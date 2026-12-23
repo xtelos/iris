@@ -183,9 +183,9 @@ fn literals_of(code: &str) -> Vec<String> {
     out
 }
 
-/// Does this code start a process? (`Command::new`, a supervised spawn, `Spec::tool`, an exec.)
+/// Does this code start a process? (`Command::new`, a supervised spawn, `Spec::tool`, an exec, and `Containment {`, which every call of `iris_os::spawn::spawn` has to build.)
 fn starts_a_process(code: &str) -> bool {
-    ["Command::new(", "Spec::tool(", "Spec::browser(", "Spec::dev_server(", ".spawn(", "execve", "posix_spawn", "execvp"].iter().any(|t| code.contains(t))
+    ["Command::new(", "Spec::tool(", "Spec::browser(", "Spec::dev_server(", "Containment {", ".spawn(", "execve", "posix_spawn", "execvp"].iter().any(|t| code.contains(t))
 }
 
 /// Does this code hold a string that names the program (`"ffmpeg"`, `"/usr/bin/ffmpeg"`)?
@@ -331,6 +331,7 @@ fn each_rule_bites_on_a_planted_violation_and_passes_the_clean_tree() {
         ("iris/src/doctor.rs", r#"std::process::Command::new("ffmpeg").arg("-version");"#),
         ("iris-browser/src/probe.rs", r#"let p = "/usr/local/bin/ffmpeg"; let c = Command::new(p);"#),
         ("iris-cdp/src/x.rs", r#"let program = "ffmpeg"; child.spawn().unwrap();"#),
+        ("iris-ritual/src/x.rs", r#"let w = Containment { program: "ffmpeg".as_ref(), args }; iris_os::spawn::spawn(&w, f);"#),
     ] {
         assert_eq!(names_the_override_or_starts_the_tool(&at(path, body)), vec![path], "rule 1 went over: {body}");
     }
@@ -343,6 +344,7 @@ fn each_rule_bites_on_a_planted_violation_and_passes_the_clean_tree() {
     for (path, body) in [
         ("iris-media/src/ffmpeg/detect.rs", "let c = Command::new(p);"),
         ("iris-media/src/ffmpeg/pipeline.rs", "sup.spawn(spec, f);"),
+        ("iris-media/src/ffmpeg/detect.rs", "iris_os::spawn::spawn(&Containment { program, args }, f);"),
         ("iris-media/src/cut/front.rs", "let s = Spec::tool(p, l);"),
         ("iris-browser/src/probe.rs", "iris_proc::supervise::Spec::tool(p, l)"),
     ] {

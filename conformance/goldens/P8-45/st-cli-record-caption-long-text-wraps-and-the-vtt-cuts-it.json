@@ -1,0 +1,203 @@
+{
+ "case_sha256": "bef0b02d8b1698001221c43ad4fd726eef518e341a7b30911d39e6e3aabe1b66",
+ "format": 1,
+ "id": "st-cli-record-caption-long-text-wraps-and-the-vtt-cuts-it",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "film": {
+    "colours": {
+     "white": {
+      "expect": "present",
+      "met": true
+     }
+    },
+    "decoded": true,
+    "frames": 35,
+    "frames_ok": true,
+    "present": true,
+    "size_ok": true
+   },
+   "tree:artifacts": [
+    "film.mp4",
+    "film.mp4.json",
+    "film.vtt"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "unknown",
+   "bytes": 43062,
+   "chunked": false,
+   "container": {
+    "avc_level": 31,
+    "avc_profile": 66,
+    "brand": "isom",
+    "complete": true,
+    "constant_frame_duration": false,
+    "duration_from_samples_s": 3.5288,
+    "fps_from_samples": 30.038540013602358,
+    "fragments": 2,
+    "incomplete_reason": null,
+    "movie_duration_s": 3.532,
+    "ok": true,
+    "sample_entry": "avc1",
+    "samples": 106,
+    "size_bytes": 43062,
+    "track_height": 400.0,
+    "track_width": 640.0
+   },
+   "dialogs": [],
+   "direction": {
+    "caption_place_asked": 0,
+    "captions": 1,
+    "cards": [],
+    "on": true,
+    "zooms": [],
+    "zooms_performed": 0,
+    "zooms_refused": 0
+   },
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": 3.513,
+   "filmed": null,
+   "forwarded": 2,
+   "frames": 2,
+   "login": null,
+   "out": "$TMP/artifacts/film.mp4",
+   "quality": {
+    "achieved_bits_per_second": 98063,
+    "avc_level": 31,
+    "avc_profile": 66,
+    "avc_profile_source": "container avcC",
+    "bitrate_requested": null,
+    "bitrate_source": "recorder default",
+    "mime_type": "video/mp4;codecs=avc1.42001f",
+    "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+    "note": "`video_bits_per_second` is the recorder's setting and `achieved_bits_per_second` (the kept file's bytes over the film's seconds) is not the setting: the real-time encoder does not spend what it is asked (below the ask on a quiet or dense page, above it on fully changing content)",
+    "profile_requested": "baseline",
+    "video_bits_per_second": 2500000,
+    "video_bits_per_second_source": "recorder read-back"
+   },
+   "reason": "2 frame(s) relayed over 0.08s into film.mp4; 1 step(s), verdict unverified",
+   "screenplay": "$TMP/sp.json",
+   "seconds": 0.0824,
+   "server_teardown": null,
+   "sidecar": "$TMP/artifacts/film.mp4.json",
+   "state": "recorded",
+   "steps": [
+    {
+     "arm": null,
+     "held_seconds": 0.5,
+     "kind": "pause",
+     "n": 1,
+     "reason": "held for 0.500s",
+     "seconds": 0.5,
+     "state": "paused"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": {
+    "chapters": [],
+    "clock": {
+     "basis": "compositor",
+     "origin": "MediaRecorder.start() in the compositor document (__iris.t0): film time 0",
+     "source": "performance.now() - __iris.t0, read when the compositor RAN the stamp command, so a stamp trails the host's send by the compositor's own queueing",
+     "span_check": {
+      "container_basis": "samples",
+      "container_s": 3.529,
+      "diff_s": 0.016,
+      "ok": true,
+      "reason": null,
+      "recorder_span_s": 3.513,
+      "tolerance_s": 0.25
+     },
+     "stamp_jitter_s": 0.001,
+     "unit": "seconds"
+    },
+    "cursor": {
+     "basis": "glide and drag events the compositor drew, banked on its own clock when it RAN each one; a frame's own cursor position is not a sample",
+     "capped_by_compositor": false,
+     "clicks": [],
+     "raw_count": 0,
+     "reason": "the compositor drew no glide event (the take ran with humanize off, or no step moved the hand)",
+     "samples": [],
+     "thinned": false,
+     "unit": "t in seconds of film; x and y in CSS pixels of the viewport"
+    },
+    "derived_from": "stamps the compositor banked at each step's boundaries and moments (send_no_wait), DOM rects read from the page's isolated world after each step's effect, and the glide events the compositor drew; a navigation aid, never evidence: no verdict reads it, and the film is what it is regardless",
+    "film": {
+     "bytes": 43062,
+     "mime_type": "video/mp4;codecs=avc1.42001f",
+     "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+     "reason": null,
+     "seconds": 3.513,
+     "sha256": "9054111a5c67e16e60aea7abdf03a5f5e2671a02a509cec78ff5ed5f32f1a85d"
+    },
+    "film_gaps": [
+     {
+      "t0": 0.111,
+      "t1": 3.513,
+      "why": "no-frames"
+     }
+    ],
+    "film_gaps_capped": false,
+    "film_gaps_reason": null,
+    "film_gaps_threshold_s": 1.0,
+    "frame": {
+     "height": 400,
+     "width": 640
+    },
+    "marks": [],
+    "reserved": [],
+    "steps": [
+     {
+      "caption": {
+       "end": 2.508,
+       "start": 2.007,
+       "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099"
+      },
+      "end": 2.508,
+      "hidden": false,
+      "id": "step-1",
+      "id_source": "position",
+      "kind": "pause",
+      "motion": {
+       "frames_decoded": 0,
+       "frames_relayed": 0
+      },
+      "n": 1,
+      "ran": true,
+      "reason": null,
+      "regions": [],
+      "start": 2.007,
+      "state": "paused",
+      "still": null,
+      "still_reason": null,
+      "t_acted": null,
+      "t_action": null,
+      "target": null,
+      "verb": null,
+      "zoom": null
+     }
+    ],
+    "version": 1
+   },
+   "variant": null,
+   "verdict": "unverified",
+   "vtt": "$TMP/artifacts/film.vtt"
+  }
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/overflow-occluded.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "overflow-occluded.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML=\"<div style='width:1800px;background:#fdd'>wide</div><button style='position:absolute;left:20px;top:100px;width:120px;height:40px'>Pay now</button><div style='position:absolute;left:0;top:90px;width:300px;height:80px;background:rgba(0,0,0,.5)'>cover</div>\"},300)</script>"
+  }
+ },
+ "id": "st-pair-21-overflow",
+ "needs": [
+  "browser"
+ ],
+ "note": "NOT pair 21 (`unverified:overflow` over `fail:occluded` cannot be planted: the two arms are read from opposite sides of `ev.settled`, see the table of the coverage report): this page shows `unverified:overflow` over `unverified:occluded` (pair 23). The lower arm alone is `st-twin-occluded-unwatched`",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 180
+}

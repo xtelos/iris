@@ -1,0 +1,31 @@
+{
+ "case_sha256": "768101efd732d51b02b415191aaa4ce2581e88d2c80a0d535a1dfd22aa4d011e",
+ "format": 1,
+ "id": "st-cli-cut-sidecar-without-a-timeline",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:timeline",
+   "evidence": false,
+   "out": null,
+   "reason": "the sidecar carries no timeline (a rehearsal or a take that never filmed)",
+   "sidecar": null,
+   "state": "refused:timeline"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

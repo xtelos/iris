@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><h1>x</h1><p>text</p><script>throw new Error('already broken');</script>

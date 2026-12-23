@@ -1,0 +1,52 @@
+{
+ "case_sha256": "7f575b91608d2e4df886dfa7e61f32c634f2c545324c5382e7bbaff2bcdac5fe",
+ "format": 1,
+ "id": "bt-sbx-list-one",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "profiles": [
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "remote-demo.example.test",
+     "kind": "sandbox",
+     "landing": "https://remote-demo.example.test:18443/signin/",
+     "login": true,
+     "name": "remote-demo@p5",
+     "port": 18443,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15.0,
+     "shadows": false,
+     "source": "sandbox",
+     "starts_server": false,
+     "urls": [
+      "https://remote-demo.example.test:18443/signin/",
+      "https://remote-demo.example.test:18443/signin/#second"
+     ]
+    }
+   ]
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: `--repo remote-demo@p5` narrows to the sandbox row: host, landing, name and routes are the remote profile file's."
+ }
+}

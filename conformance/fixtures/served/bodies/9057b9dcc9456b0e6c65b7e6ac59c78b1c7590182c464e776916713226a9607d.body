@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Sign in</title>
+<main><label>Username <input id=u aria-label="Username"></label>
+<label>Password <input id=p type=password aria-label="Password"></label>
+<button id=go type=button aria-label="Sign in">Sign in</button><div id=out></div></main>
+<script>document.getElementById('go').onclick = function(){
+  localStorage.setItem('pw', document.getElementById('p').value);
+  document.getElementById('out').innerHTML = '<button>Sign out</button>';
+};</script>

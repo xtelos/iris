@@ -1,0 +1,23 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-unknown-method-both-eras",
+ "note": "an unknown method is a JSON-RPC method-not-found error in both eras, never decorated",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "nope/nothing"
+  },
+  {
+   "method": "nope/nothing",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    }
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

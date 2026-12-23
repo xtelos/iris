@@ -1,0 +1,326 @@
+{
+ "case_sha256": "a6c95e3d0f28e88ff0619243b82addeed72e74e9e9727bebe9acaf4763a7af94",
+ "format": 1,
+ "id": "bt-slot-held-sessions-are-not-charged-a-slot",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794815609.6867394,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 1685808,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#2}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794815609.8234754,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 1686027,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": "refused:session-cap",
+     "artifact_dir": null,
+     "blackhole": true,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": null,
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": [
+      {
+       "age": 0.2,
+       "owner": null,
+       "session": "${session#1}"
+      },
+      {
+       "age": 0.0,
+       "owner": null,
+       "session": "${session#2}"
+      }
+     ],
+     "owner": null,
+     "pid": null,
+     "reason": "this process already holds 2 session(s), at the cap of 2 (IRIS_SESSION_CAP): ${session#1} (untagged, age 0s); ${session#2} (untagged, age 0s). Close one with iris_close session=<sid>, or let its idle TTL lapse; iris never closes a session to make room, and a refusal is never a pass",
+     "resolver_rule": null,
+     "session": null,
+     "slots_unavailable": null,
+     "state": "refused:session-cap",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "Sess",
+       "name_digest": "3784a50da79003f2",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"t\"\n[ctx]  heading    \"Sess\"\n[e1]   button     \"Go\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); unchanged for 0.6s after watching 0.6s",
+     "nodes": [
+      {
+       "backend_node_id": 8,
+       "frame": null,
+       "generation": 1,
+       "name": "Go",
+       "name_chars": 2,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      }
+     ],
+     "observation": "observed",
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 7,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "read the accessibility tree at generation 1",
+     "session": "${session#3}",
+     "settled": true,
+     "shown": 1,
+     "stable_for": 0.57,
+     "state": "observed",
+     "teardown": "closed",
+     "title": "t",
+     "total": 1,
+     "truncated": false,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.57
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

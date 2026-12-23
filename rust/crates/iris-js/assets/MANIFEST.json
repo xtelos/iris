@@ -1,0 +1,2824 @@
+{
+ "format": 1,
+ "about": "The in-page JavaScript of the frozen Python tree, one file per string literal that reaches Chrome as script, byte for byte what the literal evaluates to (placeholders kept: `%s`, `%(name)s`, `.replace` tokens, `/*@iris:NAME*/` markers). `source` is the iris module and the module-level name (or function, or `piece.NAME`) the literal sits in. License is the Rust workspace's own (rust/Cargo.toml), because this is iris's own code. SITES.json lists every sink and how its string is assembled. Since the cutover (D-24) these files ARE the source: the frozen Python that generated them (`tests/js_assets_run.py`, an AST census of `iris/`) was deleted, so an edit is made here by hand, with its `sha256` (and `bytes`, `lines`) updated in this manifest in the same commit; `bin/vendor-check` fails on any file that disagrees with its entry, and the `source`/`line` keys are the provenance in the last Python tree (`5786ab9f`, the parent of the deletion commit `d85d872b`; `f22224b` is only the D-7 freeze, and these assets were regenerated from a later tree), not a path that exists. SITES.json is the record of the sinks and cases the frozen census found; nothing regenerates it. The `gifenc/` entries are not in-page literals of iris's own: they are the vendored GIF encoder (gifenc 1.0.3, MIT AND MPL-2.0) and its notices, moved here from the frozen Python tree's `iris/vendor/` (cutover), pinned by the same SHA-256 and compiled into the binary by `iris-media`.",
+ "files": [
+  {
+   "path": "actions_gate/MEASURE.js",
+   "sha256": "960abd042ed211105708e31ff7571474710d4694119e45656435681c941e5e35",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_gate.py:_MEASURE",
+   "line": 38,
+   "key": "actions_gate:_MEASURE",
+   "bytes": 5377,
+   "lines": 92,
+   "placeholders": [
+    "/*@iris:boxVisible*/",
+    "/*@iris:candidates*/",
+    "/*@iris:deepFromPoint*/",
+    "/*@iris:describeNode*/",
+    "/*@iris:probePoints*/",
+    "/*@iris:secretField*/"
+   ]
+  },
+  {
+   "path": "actions_gate/on_page.js",
+   "sha256": "ab4aff672ba2a667b21b76fc94a192b7889c61918300a4d7919b8383f929f824",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_gate.py:_on_page",
+   "line": 462,
+   "key": "actions_gate:_on_page",
+   "bytes": 20,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "actions_readbacks/ARM_CONTEXTMENU.js",
+   "sha256": "5e2ee51b40d8a345d95ade7d126182ff271e687b90bf03e7cfe71c643aafab0e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_ARM_CONTEXTMENU",
+   "line": 617,
+   "key": "actions_readbacks:_ARM_CONTEXTMENU",
+   "bytes": 855,
+   "lines": 19,
+   "placeholders": []
+  },
+  {
+   "path": "actions_readbacks/FINGERPRINT.js",
+   "sha256": "3def8968242d4c4662f3f9d79b77149b8a5c6babcbab0c75f0ab10aeacd0d88f",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_FINGERPRINT",
+   "line": 26,
+   "key": "actions_readbacks:_FINGERPRINT",
+   "bytes": 560,
+   "lines": 13,
+   "placeholders": [
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "actions_readbacks/READ_CONTEXTMENU.js",
+   "sha256": "880cd483b6e35d8601f39ee1bf5539c4a33be2eff8f59b10ebb470f643fdd3ae",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_READ_CONTEXTMENU",
+   "line": 638,
+   "key": "actions_readbacks:_READ_CONTEXTMENU",
+   "bytes": 119,
+   "lines": 5,
+   "placeholders": []
+  },
+  {
+   "path": "actions_readbacks/READ_PAGE_DISABLED.js",
+   "sha256": "d18163482f8a5f2aa151bc4d32371c9a2c29a0524078616e1f4a91f3fdadc779",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_READ_PAGE_DISABLED",
+   "line": 551,
+   "key": "actions_readbacks:_READ_PAGE_DISABLED",
+   "bytes": 100,
+   "lines": 4,
+   "placeholders": []
+  },
+  {
+   "path": "actions_readbacks/READ_PAGE_STATE.js",
+   "sha256": "6fd6ffa02bf779a8ddac8f96f4d3725860394bbc9df3577812bce42081740285",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_READ_PAGE_STATE",
+   "line": 544,
+   "key": "actions_readbacks:_READ_PAGE_STATE",
+   "bytes": 167,
+   "lines": 5,
+   "placeholders": []
+  },
+  {
+   "path": "actions_readbacks/READ_PLAIN.js",
+   "sha256": "cf48f9dd053c9ac2518d9b942b6d8837f04a46dd29c2d004d884f970d0c0b8c6",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_READ_PLAIN",
+   "line": 417,
+   "key": "actions_readbacks:_READ_PLAIN",
+   "bytes": 85,
+   "lines": 5,
+   "placeholders": [
+    "/*@iris:plainField*/"
+   ]
+  },
+  {
+   "path": "actions_readbacks/READ_RECHECK.js",
+   "sha256": "a29b10ba49208cf8287011f371c5657677b1c6aa06e165eb12bde85c6de280a1",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_READ_RECHECK",
+   "line": 426,
+   "key": "actions_readbacks:_READ_RECHECK",
+   "bytes": 194,
+   "lines": 8,
+   "placeholders": [
+    "%s",
+    "/*@iris:plainField*/"
+   ]
+  },
+  {
+   "path": "actions_readbacks/READ_STATE.js",
+   "sha256": "0c4688051b07227f6c6cea812cfa9a679859a445656af7e8ac931b26460e0d86",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_READ_STATE",
+   "line": 395,
+   "key": "actions_readbacks:_READ_STATE",
+   "bytes": 556,
+   "lines": 16,
+   "placeholders": [
+    "%s",
+    "/*@iris:own*/",
+    "/*@iris:secretField*/"
+   ]
+  },
+  {
+   "path": "actions_readbacks/SCROLL_STATE.js",
+   "sha256": "3ac6b36c9acf7bf6d23b3bc5ab4c38af891bbb60ededd662fe54202917309ea3",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_SCROLL_STATE",
+   "line": 361,
+   "key": "actions_readbacks:_SCROLL_STATE",
+   "bytes": 1289,
+   "lines": 24,
+   "placeholders": []
+  },
+  {
+   "path": "actions_readbacks/SELECT_OPTION.js",
+   "sha256": "dfa5a97c27c96e93347ccf0c8f3715cd1bbf2cea7043775d78fc2caac6651471",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_readbacks.py:_SELECT_OPTION",
+   "line": 437,
+   "key": "actions_readbacks:_SELECT_OPTION",
+   "bytes": 856,
+   "lines": 22,
+   "placeholders": []
+  },
+  {
+   "path": "actions_verbs/perform_drag.js",
+   "sha256": "c335f77c5a8a8650eb4e0164639e67013a7cd8e410bd4218a342129c3f74d90f",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/actions_verbs.py:_perform_drag",
+   "line": 154,
+   "key": "actions_verbs:_perform_drag",
+   "bytes": 119,
+   "lines": 1,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "assertions/ELEMENT_STATE.js",
+   "sha256": "263e397e9a3c2172209e85e23d20964278b01055fa9d4bf8bc66a070cb951274",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/assertions.py:_ELEMENT_STATE",
+   "line": 89,
+   "key": "assertions:_ELEMENT_STATE",
+   "bytes": 361,
+   "lines": 14,
+   "placeholders": [
+    "/*@iris:boxVisible*/",
+    "/*@iris:secretField*/",
+    "/*@iris:shows*/"
+   ]
+  },
+  {
+   "path": "assertions/ELEMENT_TEXT.js",
+   "sha256": "2ec65c85160930135f397f79d12b922d7df8c2759fc933d5b080e490b37b11b7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/assertions.py:_ELEMENT_TEXT",
+   "line": 120,
+   "key": "assertions:_ELEMENT_TEXT",
+   "bytes": 254,
+   "lines": 8,
+   "placeholders": [
+    "/*@iris:renderedText*/",
+    "/*@iris:secretField*/"
+   ]
+  },
+  {
+   "path": "assertions/FORM_VALIDITY.js",
+   "sha256": "0e87ae9798986123ad5d50e3bb9e841d3b4c508c2ee9c57f54a328ea5cb22841",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/assertions.py:_FORM_VALIDITY",
+   "line": 201,
+   "key": "assertions:_FORM_VALIDITY",
+   "bytes": 1778,
+   "lines": 35,
+   "placeholders": [
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "assertions/PAGE_STATE.js",
+   "sha256": "5c7d6e00d5aaa6a101d3b5e8f63b47936837172dcce8115a6908d7cc70f3c300",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/assertions.py:_PAGE_STATE",
+   "line": 143,
+   "key": "assertions:_PAGE_STATE",
+   "bytes": 413,
+   "lines": 12,
+   "placeholders": [
+    "/*@iris:renderedText*/",
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "assertions/PAGE_URL.js",
+   "sha256": "305d076223e0260b539f371026511ea91d1537f4b73bd1dce5252dc8fdf5b5a0",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/assertions.py:_PAGE_URL",
+   "line": 133,
+   "key": "assertions:_PAGE_URL",
+   "bytes": 13,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "assertions/VISIBLE_TEXT.js",
+   "sha256": "828819dbdbfcb62c5dcb778167fd638fda38e58c4d28382733f6ed5ab88cbe00",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/assertions.py:_VISIBLE_TEXT",
+   "line": 181,
+   "key": "assertions:_VISIBLE_TEXT",
+   "bytes": 934,
+   "lines": 14,
+   "placeholders": [
+    "/*@iris:renderedText*/"
+   ]
+  },
+  {
+   "path": "browser/Browser._navigate.js",
+   "sha256": "57f654033b1bb7a0b300b2a172f0b0838f7431a553df9e9f8efee72b98cecd17",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/browser.py:Browser._navigate",
+   "line": 2308,
+   "key": "browser:Browser._navigate",
+   "bytes": 19,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "cdpdom/evaluate_with.js",
+   "sha256": "f8cdedc0dd0d17ce900cf77d8ccafd3632f81b959c5c7a422d1789b2549a1813",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cdpdom.py:evaluate_with",
+   "line": 304,
+   "key": "cdpdom:evaluate_with",
+   "bytes": 87,
+   "lines": 2,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "cdpdom/wrap.js",
+   "sha256": "bc507d1798d7e622da19a17cb2b1ebda9a3c43eb0d94889aa23039325eaf050c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cdpdom.py:wrap",
+   "line": 286,
+   "key": "cdpdom:wrap",
+   "bytes": 119,
+   "lines": 2,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "clipping/source.js",
+   "sha256": "be995394c4eda15553a28795ccbf3d7c89b6d3d87220f3e3e60a58970d43b11c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/clipping.py:_source",
+   "line": 145,
+   "key": "clipping:_source",
+   "bytes": 6635,
+   "lines": 111,
+   "placeholders": [
+    "%d",
+    "%s",
+    "/*@iris:clipBox*/",
+    "/*@iris:cssHidden*/",
+    "/*@iris:flatParent*/",
+    "/*@iris:frameScope*/",
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "contrast/HARVEST.js",
+   "sha256": "364c2b565bc471878ac2da59a032869bd0f4e0016991e6d5a0b683dd72a88fea",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/contrast.py:_HARVEST",
+   "line": 171,
+   "key": "contrast:_HARVEST",
+   "bytes": 8542,
+   "lines": 157,
+   "placeholders": [
+    "%d",
+    "/*@iris:clipBox*/",
+    "/*@iris:cssHidden*/",
+    "/*@iris:describe*/",
+    "/*@iris:flatParent*/",
+    "/*@iris:own*/",
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "contrast/MEASURE.js",
+   "sha256": "f0d5c3f9253693eba68d8dcc60847f9d6b80c2ee2dffb015876d94c76e657e1e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/contrast.py:_MEASURE",
+   "line": 345,
+   "key": "contrast:_MEASURE",
+   "bytes": 7197,
+   "lines": 133,
+   "placeholders": [
+    "% o"
+   ]
+  },
+  {
+   "path": "contrast/PARSE_COLOURS.js",
+   "sha256": "55678a20fc408dd4dcf8215faa6232469d6bb627dc07b209c74daced7306612c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/contrast.py:_PARSE_COLOURS",
+   "line": 500,
+   "key": "contrast:_PARSE_COLOURS",
+   "bytes": 806,
+   "lines": 24,
+   "placeholders": []
+  },
+  {
+   "path": "cut/AUDIO_JS.js",
+   "sha256": "6ac287d3d70c42e203d806994aef7b71d7698a60f776cbf872682a5e0306a5e0",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_AUDIO_JS",
+   "line": 3316,
+   "key": "cut:_AUDIO_JS",
+   "bytes": 960,
+   "lines": 19,
+   "placeholders": []
+  },
+  {
+   "path": "cut/CALIBRATE_JS.js",
+   "sha256": "6765c67ca5f6e40eca3b75466e9cdf4ed0e245247741351a80cad48973666949",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_CALIBRATE_JS",
+   "line": 3355,
+   "key": "cut:_CALIBRATE_JS",
+   "bytes": 2409,
+   "lines": 49,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "cut/GIFENC_LOAD_JS.js",
+   "sha256": "a92f907fdde8bbf3df873dc590c08da49a3f79f187fc866d1632cce51a50a5ad",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_GIFENC_LOAD_JS",
+   "line": 4238,
+   "key": "cut:_GIFENC_LOAD_JS",
+   "bytes": 54,
+   "lines": 3,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "cut/GIF_JS.js",
+   "sha256": "b7218ababd790620a8a7a7bed129d392dc862f2e06d4fceb82768e4c1bfa9b3e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_GIF_JS",
+   "line": 4247,
+   "key": "cut:_GIF_JS",
+   "bytes": 2719,
+   "lines": 49,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "cut/PREPARE_JS.js",
+   "sha256": "6a02fb3ad8e33ab380f986226c1180f30aa2cc7fe9be6939fc70eeed5771e56b",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_PREPARE_JS",
+   "line": 3405,
+   "key": "cut:_PREPARE_JS",
+   "bytes": 661,
+   "lines": 14,
+   "placeholders": []
+  },
+  {
+   "path": "cut/PUSH_JS.js",
+   "sha256": "73ab36048a932a3a6d691f25eac1e3f88b7737e64ae1264b2c2e0c4b6cceaacf",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_PUSH_JS",
+   "line": 3307,
+   "key": "cut:_PUSH_JS",
+   "bytes": 246,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "cut/RUN_JS.d12.js",
+   "sha256": "bf6cd6e9edec2f6a6348d7b67ef829f0a9553edb0688d9619dd1b4501b963197",
+   "license": "MIT OR Apache-2.0",
+   "source": "rust/crates/iris-media (D-12a): iris/cut.py:_RUN_JS with lagFromWindow, rzOpen, rzApply, rzFrame and rzClose changed",
+   "key": "cut:_RUN_JS#d12",
+   "bytes": 32531,
+   "lines": 537,
+   "placeholders": [
+    "%s"
+   ],
+   "decision": "D-12a"
+  },
+  {
+   "path": "cut/RUN_JS.js",
+   "sha256": "c0314e4b9d215d90616b59773827b3c40a020774bfd27f5f9966983e1639f1a4",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_RUN_JS",
+   "line": 3422,
+   "key": "cut:_RUN_JS",
+   "bytes": 26492,
+   "lines": 461,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "cut/SLICE_JS.js",
+   "sha256": "a9cfac04c321af1fff2c8bad18e21103c16b59f0883f4efdd530b4722dcd9564",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_SLICE_JS",
+   "line": 3884,
+   "key": "cut:_SLICE_JS",
+   "bytes": 284,
+   "lines": 6,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "cut/chrome_pass.1.js",
+   "sha256": "e8b0d8b5749f95740a4f1baac528944b99b2483b6785b9244a8160efb3f0cbf7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_chrome_pass",
+   "line": 4155,
+   "key": "cut:_chrome_pass#1",
+   "bytes": 25,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "cut/chrome_pass.2.js",
+   "sha256": "4d2633d296830370bac2e01c1280a330c751ea48b25e4ee2b8972170f146eafe",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_chrome_pass",
+   "line": 4185,
+   "key": "cut:_chrome_pass#2",
+   "bytes": 33,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "cut/gif_pass.1.js",
+   "sha256": "e8b0d8b5749f95740a4f1baac528944b99b2483b6785b9244a8160efb3f0cbf7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_gif_pass",
+   "line": 4615,
+   "key": "cut:_gif_pass#1",
+   "bytes": 25,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "cut/gif_pass.2.js",
+   "sha256": "fc4f50f4fc2f7213372a0253e9e565f1143413f0f402eb998330eac4b3fc6f4f",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_gif_pass",
+   "line": 4642,
+   "key": "cut:_gif_pass#2",
+   "bytes": 33,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "cut/push_audio.js",
+   "sha256": "3f3ba9c1ec138bdaac5f4a1bba0246fd30424100f41e740a84ab60ac1be1f5a6",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/cut.py:_push_audio",
+   "line": 4022,
+   "key": "cut:_push_audio",
+   "bytes": 34,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "doctor_media/PROBE_JS.js",
+   "sha256": "65da31d8e655411e967b41cebdec7638b96be6dcc2a1a1bb6699cb369e3eae67",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/doctor_media.py:_PROBE_JS",
+   "line": 47,
+   "key": "doctor_media:_PROBE_JS",
+   "bytes": 811,
+   "lines": 18,
+   "placeholders": [
+    "%(codecs)s",
+    "%(types)s"
+   ]
+  },
+  {
+   "path": "doctor_media/browser_check.js",
+   "sha256": "e8b0d8b5749f95740a4f1baac528944b99b2483b6785b9244a8160efb3f0cbf7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/doctor_media.py:browser_check",
+   "line": 109,
+   "key": "doctor_media:browser_check",
+   "bytes": 25,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "effect/picture_js.js",
+   "sha256": "37162459776129a2598727ae5d9ff2c8fd779b8521ae0c60a0767f6f24799b4d",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/effect.py:picture_js",
+   "line": 251,
+   "key": "effect:picture_js",
+   "bytes": 23,
+   "lines": 1,
+   "placeholders": [
+    "%d",
+    "%s"
+   ]
+  },
+  {
+   "path": "emulation/DEVICE_READ.js",
+   "sha256": "37bda2d0231b193e92dd9418d253aad41c4beec91ccda952dbad0bccf0a69b74",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/emulation.py:_DEVICE_READ",
+   "line": 431,
+   "key": "emulation:_DEVICE_READ",
+   "bytes": 292,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "emulation/READ.js",
+   "sha256": "7fd896f3fa5879d3e85ee20a9abd2fdb8117972beb209796621990a8c680361c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/emulation.py:_READ",
+   "line": 83,
+   "key": "emulation:_READ",
+   "bytes": 222,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "emulation/VIEWPORT_READ.js",
+   "sha256": "1e0e95bb46640adcb7a915ec79c01704201e771047556e5041bed859aa801752",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/emulation.py:_VIEWPORT_READ",
+   "line": 605,
+   "key": "emulation:_VIEWPORT_READ",
+   "bytes": 121,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "filmstrip/FILM.js",
+   "sha256": "88de4dfaff2c456c627b36d42199ce283d84a5034409650cd612109b5029e02a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/filmstrip.py:_FILM",
+   "line": 106,
+   "key": "filmstrip:_FILM",
+   "bytes": 3914,
+   "lines": 89,
+   "placeholders": [
+    "% c"
+   ]
+  },
+  {
+   "path": "frames/OWNER_FN.js",
+   "sha256": "5859f693bfd55f1a4ab43afd77d24ac5b21ee1913aedf593080d0cfd5c10a77d",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/frames.py:_OWNER_FN",
+   "line": 212,
+   "key": "frames:_OWNER_FN",
+   "bytes": 746,
+   "lines": 16,
+   "placeholders": [
+    "/*@iris:flatParent*/",
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "frames/SCROLL_KEEP.js",
+   "sha256": "23f44723914b3e0e485ffd5cae5d9819b47ba6cf6386554fb844c0658b02fa2a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/frames.py:_SCROLL_KEEP",
+   "line": 658,
+   "key": "frames:_SCROLL_KEEP",
+   "bytes": 537,
+   "lines": 12,
+   "placeholders": [
+    "/*@iris:walkRoots*/",
+    "__LIMIT__"
+   ]
+  },
+  {
+   "path": "frames/SCROLL_PUT.js",
+   "sha256": "c0de7ce9f0c7d504245ac9cb9b8cf032e468b0aeada6256cff6e770b836fd849",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/frames.py:_SCROLL_PUT",
+   "line": 675,
+   "key": "frames:_SCROLL_PUT",
+   "bytes": 1220,
+   "lines": 28,
+   "placeholders": []
+  },
+  {
+   "path": "gifenc/LICENSE.md",
+   "sha256": "47bc590c39d8ccccfc544875a9faebf44bafa828ef20315b396b5d0629f0cfd6",
+   "bytes": 1083,
+   "license": "MIT",
+   "scratch_only": true,
+   "note": "gifenc's MIT licence text, verbatim, same commit"
+  },
+  {
+   "path": "gifenc/MPL-2.0.txt",
+   "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+   "bytes": 16727,
+   "license": "MPL-2.0",
+   "scratch_only": true,
+   "note": "MPL-2.0 text (SPDX license-list-data text/MPL-2.0.txt), for the quantiser's ancestry"
+  },
+  {
+   "path": "gifenc/NOTICE",
+   "sha256": "518390bfcedab48e99f3995edaf77bd021dd073623450d7cabea3848e5e60f9e",
+   "bytes": 2877,
+   "license": "MIT AND MPL-2.0",
+   "scratch_only": true,
+   "note": "iris's notice for the vendored file (written by iris, not upstream)"
+  },
+  {
+   "path": "gifenc/gifenc.js",
+   "sha256": "ab1ff6a05a05ddb85f642ae4c3f96d9e69e56fcfc472982172b088344e0fdb59",
+   "bytes": 22617,
+   "license": "MIT AND MPL-2.0",
+   "name": "gifenc",
+   "version": "1.0.3",
+   "source": [
+    "https://github.com/mattdesl/gifenc/blob/15e2c3e65ed03c977b42fec48de59b05ee9b9f54/dist/gifenc.js",
+    "https://registry.npmjs.org/gifenc/-/gifenc-1.0.3.tgz (package/dist/gifenc.js, byte-identical)"
+   ],
+   "commit": "15e2c3e65ed03c977b42fec48de59b05ee9b9f54",
+   "tag": "v1.0.3",
+   "license_declared": "MIT",
+   "license_concluded": "MIT AND MPL-2.0",
+   "license_files": [
+    "gifenc/LICENSE.md",
+    "gifenc/MPL-2.0.txt"
+   ],
+   "notice": "gifenc/NOTICE",
+   "notice_text": "gifenc (c) 2017 Matt DesLauriers, MIT (LICENSE.md). Its quantiser src/pnnquant2.js is 'Modified from' mcychan/PnnQuant.js src/pnnquant.js, published under MPL-2.0; Source Code Form: https://github.com/mattdesl/gifenc/blob/15e2c3e65ed03c977b42fec48de59b05ee9b9f54/src/pnnquant2.js. Its LZW encoder (src/lzwEncode.js) is credited in its header to Kevin Weiner, Thibault Imbert and Johan Nordberg, and to the compress.c authors (see NOTICE). The licence conclusion is an engineer's reading, not legal review.",
+   "scratch_only": true,
+   "loaded_as": "classic script, evaluated as (function(exports){<file>})(ns) by Runtime.evaluate in the cut's scratch target",
+   "options_pinned": {
+    "quantize": {
+     "format": "rgb444"
+    },
+    "applyPalette": {
+     "format": "rgb444"
+    },
+    "why": "gifenc's default rgb565 packs colours wrongly upstream (issue #20)"
+   },
+   "purpose": "GIF output of `iris cut --gif` (P7-45); a GIF is never evidence, never on a verdict path",
+   "vendored_on": "2026-10-15"
+  },
+  {
+   "path": "graduation/serve_and_verify.js",
+   "sha256": "f94bf54c7160f55bda0a67566bbed1b999237769a6a99028c01a836097c0a456",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/graduation.py:_serve_and_verify",
+   "line": 895,
+   "key": "graduation:_serve_and_verify",
+   "bytes": 66,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "identity/READER.js",
+   "sha256": "aac1ed83a57396c545440148a5cacab69a96008f519231417e18e66abe290caf",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/identity.py:_READER",
+   "line": 55,
+   "key": "identity:_READER",
+   "bytes": 6501,
+   "lines": 148,
+   "placeholders": [
+    "/*@iris:flatParent*/",
+    "/*@iris:flatWalk*/",
+    "/*@iris:own*/",
+    "/*@iris:renderedText*/"
+   ]
+  },
+  {
+   "path": "images/READ.js",
+   "sha256": "9981e96a1a73ef5615917a3838e88a58888f188c06b38c7717efcffc47ba9bab",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/images.py:_READ",
+   "line": 101,
+   "key": "images:_READ",
+   "bytes": 3825,
+   "lines": 84,
+   "placeholders": [
+    "%d",
+    "/*@iris:cssHidden*/",
+    "/*@iris:own*/",
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "jsprelude/NATIVE.js",
+   "sha256": "4e5f457f376aaae3c2b6e8c3782953361ddbf10be8a03a4093692fec5488387d",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:NATIVE",
+   "line": 1277,
+   "key": "jsprelude:NATIVE",
+   "bytes": 288,
+   "lines": 8,
+   "placeholders": []
+  },
+  {
+   "path": "jsprelude/TOP_ELEMENT_COUNT.js",
+   "sha256": "849ddb45d3df58ac01bd167be4749f1666f0e6c3703fd9d0479aa9b7d5e6a729",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:TOP_ELEMENT_COUNT",
+   "line": 134,
+   "key": "jsprelude:TOP_ELEMENT_COUNT",
+   "bytes": 41,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "jsprelude/piece.boxVisible.js",
+   "sha256": "4547a3ac9b2a263f4924b4464fae2a298cc603f404a27e2db95208b5201722ec",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.boxVisible",
+   "line": 558,
+   "key": "jsprelude:piece.boxVisible",
+   "bytes": 175,
+   "lines": 5,
+   "placeholders": []
+  },
+  {
+   "path": "jsprelude/piece.candidates.js",
+   "sha256": "450ebbdf6d4050e5017b76b53ca62cbd089fd258d5128279e504928e1f3ed65c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.candidates",
+   "line": 899,
+   "key": "jsprelude:piece.candidates",
+   "bytes": 296,
+   "lines": 10,
+   "placeholders": []
+  },
+  {
+   "path": "jsprelude/piece.clipBox.js",
+   "sha256": "946b1134b8b8e4a7d9a99ce2593299ecdc09a6d1aec4d544fcf59cf680b70961",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.clipBox",
+   "line": 748,
+   "key": "jsprelude:piece.clipBox",
+   "bytes": 6396,
+   "lines": 134,
+   "placeholders": [
+    "/*@iris:flatParent*/",
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.closest.js",
+   "sha256": "a3a087935d68ba7d7d8f0e3f080d3959c66746dd76e86b600fa05e2e76350458",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.closest",
+   "line": 335,
+   "key": "jsprelude:piece.closest",
+   "bytes": 219,
+   "lines": 7,
+   "placeholders": [
+    "/*@iris:flatParent*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.cssHidden.js",
+   "sha256": "440122e3dc594126e11188d7b7d5969fa938610419de71fa43e0f5ff413b3109",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.cssHidden",
+   "line": 391,
+   "key": "jsprelude:piece.cssHidden",
+   "bytes": 117,
+   "lines": 5,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.deepFromPoint.js",
+   "sha256": "ecd8387c6e704b56fea83569fd91c7ef1f365fec0d3226032b2414bdd55fefc2",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.deepFromPoint",
+   "line": 884,
+   "key": "jsprelude:piece.deepFromPoint",
+   "bytes": 333,
+   "lines": 13,
+   "placeholders": [
+    "/*@iris:own*/",
+    "/*@iris:rootOf*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.describe.js",
+   "sha256": "fb0c0b689eb619c0bb9274d4bf2724270c42d6a47502b6320a675b16ef5c603c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.describe",
+   "line": 364,
+   "key": "jsprelude:piece.describe",
+   "bytes": 325,
+   "lines": 13,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.describeNode.js",
+   "sha256": "25588f2dd5fdcc69494bc9a38e88c6efef829cd3d3831f0a7c53fcb2c2bf54ac",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.describeNode",
+   "line": 379,
+   "key": "jsprelude:piece.describeNode",
+   "bytes": 305,
+   "lines": 10,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.flatParent.js",
+   "sha256": "44b23cd87389b627105980d50077c281f569e03a936703532dd872468685260f",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.flatParent",
+   "line": 290,
+   "key": "jsprelude:piece.flatParent",
+   "bytes": 785,
+   "lines": 22,
+   "placeholders": [
+    "/*@iris:rootOf*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.flatWalk.js",
+   "sha256": "35c8278494f23d0b2d53c58e7baf50e5c449685d29e09819893662d6e0a0ab46",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.flatWalk",
+   "line": 585,
+   "key": "jsprelude:piece.flatWalk",
+   "bytes": 752,
+   "lines": 25,
+   "placeholders": [
+    "/*@iris:own*/",
+    "/*@iris:rootOf*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.frameScope.js",
+   "sha256": "7423fb672909f921813a6a219f761eda6536b05dba80770df923364822668679",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.frameScope",
+   "line": 963,
+   "key": "jsprelude:piece.frameScope",
+   "bytes": 324,
+   "lines": 9,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.nodePath.js",
+   "sha256": "3ba5dcf0ef85c32c7ac3da31b98981722fe33f5a843103294f9b58e2dc9a245d",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.nodePath",
+   "line": 979,
+   "key": "jsprelude:piece.nodePath",
+   "bytes": 434,
+   "lines": 13,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.own.js",
+   "sha256": "6fc6fff2b703c716833127f15606f79422ec52e0d4ab4d93d7366aa389646db8",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.own",
+   "line": 183,
+   "key": "jsprelude:piece.own",
+   "bytes": 4047,
+   "lines": 59,
+   "placeholders": []
+  },
+  {
+   "path": "jsprelude/piece.plainField.js",
+   "sha256": "c23f7ce822ff22f36d844a86dd280ef6bc4bac6c8f38511e0b8f6c5618b0ee9e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.plainField",
+   "line": 1180,
+   "key": "jsprelude:piece.plainField",
+   "bytes": 5759,
+   "lines": 89,
+   "placeholders": [
+    "/*@iris:rootOf*/",
+    "/*@iris:secretField*/",
+    "@@FOREIGN@@"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.probePoints.js",
+   "sha256": "c4df05bd8f3579d087489cc5fa51d16e1453227fb4d1d789c1094cd422848c1f",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.probePoints",
+   "line": 925,
+   "key": "jsprelude:piece.probePoints",
+   "bytes": 1306,
+   "lines": 32,
+   "placeholders": [
+    "/*@iris:candidates*/",
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.renderedText.js",
+   "sha256": "e90472c63a42f3457fb4e52b0f43d71a7a7a362c407f1a0cbeafecddbafc544c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.renderedText",
+   "line": 662,
+   "key": "jsprelude:piece.renderedText",
+   "bytes": 2493,
+   "lines": 63,
+   "placeholders": [
+    "/*@iris:closest*/",
+    "/*@iris:own*/",
+    "/*@iris:rootOf*/",
+    "/*@iris:secretField*/",
+    "/*@iris:shows*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.rootOf.js",
+   "sha256": "d8c912c68a6587fdca8e79a5cf16c10d37a917f85e013f2e644328f92218d051",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.rootOf",
+   "line": 263,
+   "key": "jsprelude:piece.rootOf",
+   "bytes": 849,
+   "lines": 21,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.scrollParent.js",
+   "sha256": "c2db8ff9f77f4c21d97a58efd2034adf98ffc968abde4270206b0186b18c82ba",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.scrollParent",
+   "line": 317,
+   "key": "jsprelude:piece.scrollParent",
+   "bytes": 450,
+   "lines": 14,
+   "placeholders": [
+    "/*@iris:flatParent*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.secretField.js",
+   "sha256": "0ee21b2c4ae9e2f76b32aa8340342230777009180ecc71e897eb0f11f0f2a9c5",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.secretField",
+   "line": 1022,
+   "key": "jsprelude:piece.secretField",
+   "bytes": 4709,
+   "lines": 81,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.shown.js",
+   "sha256": "ac1fb20ae88cf8c1461de311f2dd7a4875dbb80d33a5111864c29002771adc3c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.shown",
+   "line": 531,
+   "key": "jsprelude:piece.shown",
+   "bytes": 945,
+   "lines": 25,
+   "placeholders": [
+    "/*@iris:flatParent*/",
+    "/*@iris:own*/",
+    "/*@iris:slotFallback*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.shows.js",
+   "sha256": "4d7ba8c45a290753bb4ed78de22acde0bccbd304a4f11cf28ccf4c00aa2c6822",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.shows",
+   "line": 419,
+   "key": "jsprelude:piece.shows",
+   "bytes": 2526,
+   "lines": 58,
+   "placeholders": [
+    "/*@iris:flatParent*/",
+    "/*@iris:own*/",
+    "/*@iris:slotFallback*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.slotFallback.js",
+   "sha256": "a6c4bbf7baa8cf169f399311c88de07cac753461b95a2d5016cc747723584686",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.slotFallback",
+   "line": 354,
+   "key": "jsprelude:piece.slotFallback",
+   "bytes": 287,
+   "lines": 8,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.walkRoots.js",
+   "sha256": "ea5e1a3c45b9b3aea7e68707645fcedf32b0538f70fcddd2a73e7df633b03586",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.walkRoots",
+   "line": 565,
+   "key": "jsprelude:piece.walkRoots",
+   "bytes": 739,
+   "lines": 18,
+   "placeholders": [
+    "/*@iris:own*/",
+    "/*@iris:rootOf*/"
+   ]
+  },
+  {
+   "path": "jsprelude/piece.walkText.js",
+   "sha256": "bc30c89a0ea7bcb4957ac31552adb121ef858bc80a6390e876c51abfdbcb972a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:piece.walkText",
+   "line": 612,
+   "key": "jsprelude:piece.walkText",
+   "bytes": 256,
+   "lines": 9,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "jsprelude/pierce_count_expr.js",
+   "sha256": "3210fd674ffd5347f12b57385dda00612fd9aadbacb97b63ab6eede55018b937",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/jsprelude.py:pierce_count_expr",
+   "line": 148,
+   "key": "jsprelude:pierce_count_expr",
+   "bytes": 487,
+   "lines": 1,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "keyboard/END.js",
+   "sha256": "79e866479cfbb1c529b4652a57bfd9e8704767b5382cfe38f420dde9ef79fdcb",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/keyboard.py:_END",
+   "line": 415,
+   "key": "keyboard:_END",
+   "bytes": 911,
+   "lines": 18,
+   "placeholders": [
+    "/*@iris:rootOf*/"
+   ]
+  },
+  {
+   "path": "keyboard/FOCUS.js",
+   "sha256": "8eec53d42ba638bcd572dcb6df3f7398a9b355350a50308dd97f12c3c0f62c57",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/keyboard.py:_FOCUS",
+   "line": 359,
+   "key": "keyboard:_FOCUS",
+   "bytes": 1025,
+   "lines": 20,
+   "placeholders": [
+    "/*@iris:rootOf*/"
+   ]
+  },
+  {
+   "path": "keyboard/GONE.js",
+   "sha256": "fdc4cd8d4f6efecee3b0fb0332788352d052833ebad0fedf80bba4150505dd84",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/keyboard.py:_GONE",
+   "line": 436,
+   "key": "keyboard:_GONE",
+   "bytes": 332,
+   "lines": 7,
+   "placeholders": [
+    "__IDS__"
+   ]
+  },
+  {
+   "path": "keyboard/NAMES.js",
+   "sha256": "389a36715355a562a4b5ea03d5876a994079a54df8e0d6cd64317fc7a631748b",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/keyboard.py:_NAMES",
+   "line": 445,
+   "key": "keyboard:_NAMES",
+   "bytes": 1488,
+   "lines": 25,
+   "placeholders": [
+    "__IDS__"
+   ]
+  },
+  {
+   "path": "keyboard/START.js",
+   "sha256": "fb5a794e5757d7bb8aed8610faa4b4dbbad9e2a7d3b6d4e49613a0c106d32bba",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/keyboard.py:_START",
+   "line": 383,
+   "key": "keyboard:_START",
+   "bytes": 1303,
+   "lines": 29,
+   "placeholders": [
+    "/*@iris:walkRoots*/",
+    "__TOP__"
+   ]
+  },
+  {
+   "path": "keyboard/enum_expr.js",
+   "sha256": "6fe48610b731785e657dfb9f49985d54af14d8b024a828d77d565b4deab83cda",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/keyboard.py:_enum_expr",
+   "line": 245,
+   "key": "keyboard:_enum_expr",
+   "bytes": 5661,
+   "lines": 103,
+   "placeholders": [
+    "/*@iris:cssHidden*/",
+    "/*@iris:walkRoots*/",
+    "__ACTION__",
+    "__ANC__",
+    "__EDIT__",
+    "__LIMIT__",
+    "__MAXEX__",
+    "__NATIVE__",
+    "__ROVING__",
+    "__WALK__"
+   ]
+  },
+  {
+   "path": "learn/LINKS.js",
+   "sha256": "3c16397bec05e3357c1f93e97242901c6c6c62ccd112ab02ac2fe77cf3d71e2a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/learn.py:_LINKS",
+   "line": 186,
+   "key": "learn:_LINKS",
+   "bytes": 930,
+   "lines": 25,
+   "placeholders": [
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "learn/MOUNT.js",
+   "sha256": "f2dc42c856f4966c9bcee8acaa6e0da354786fe226b4b7efb090ac95b991c26a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/learn.py:_MOUNT",
+   "line": 136,
+   "key": "learn:_MOUNT",
+   "bytes": 1695,
+   "lines": 46,
+   "placeholders": []
+  },
+  {
+   "path": "live_film/Camera._arm_caps_js.js",
+   "sha256": "ce4a20f4a4746952bbdb2d5ded7ca0586353fb2977270c74ddbb47e62685127e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:Camera._arm_caps_js",
+   "line": 1106,
+   "key": "live_film:Camera._arm_caps_js",
+   "bytes": 22,
+   "lines": 1,
+   "placeholders": [
+    "%d",
+    "%s"
+   ]
+  },
+  {
+   "path": "live_film/Camera._finish.1.js",
+   "sha256": "4608f4b8d784d09a955dd3f252d544b764971bb9f3a3194bc8b16811c19034d9",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:Camera._finish",
+   "line": 1704,
+   "key": "live_film:Camera._finish#1",
+   "bytes": 20,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "live_film/Camera._finish.2.js",
+   "sha256": "990232aff72f002e1b1cbae71d165183294c371b61ed5766b56cc03b257262b7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:Camera._finish",
+   "line": 1720,
+   "key": "live_film:Camera._finish#2",
+   "bytes": 67,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "live_film/Camera._mark.js",
+   "sha256": "a35a10e9dc31a259ab0dd4c1a89a7277ce9abed4aad80141f81d3599a0cfa031",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:Camera._mark",
+   "line": 902,
+   "key": "live_film:Camera._mark",
+   "bytes": 25,
+   "lines": 1,
+   "placeholders": [
+    "%d",
+    "%s"
+   ]
+  },
+  {
+   "path": "live_film/Camera._sample_dialog.js",
+   "sha256": "180ac1cb7f2313a5e51954f04f322b702ccd321066f3b33119f605239037e122",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:Camera._sample_dialog",
+   "line": 1513,
+   "key": "live_film:Camera._sample_dialog",
+   "bytes": 20,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "live_film/Camera._send_busy.js",
+   "sha256": "882342291d394690a093028ab38c35ce44cff176fdbec315df6827320d091cf6",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:Camera._send_busy",
+   "line": 1096,
+   "key": "live_film:Camera._send_busy",
+   "bytes": 15,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "live_film/Camera._stamp.js",
+   "sha256": "6adced6b10e4ee69f8a31b6dc594f7285546088c4f9731752eaa58eff530bc5e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:Camera._stamp",
+   "line": 1276,
+   "key": "live_film:Camera._stamp",
+   "bytes": 21,
+   "lines": 1,
+   "placeholders": [
+    "%d",
+    "%s"
+   ]
+  },
+  {
+   "path": "live_film/Camera.prepare.js",
+   "sha256": "fdf0febe977f529530c4be048fc9d56721c760075d9bed6e7e83b0efa874a5e8",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:Camera.prepare",
+   "line": 809,
+   "key": "live_film:Camera.prepare",
+   "bytes": 23,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "live_film/LIVE_BANK.js",
+   "sha256": "157a625ce31d5d13a02db02be186af8f93603e658bdecef44eeaa92f750befae",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:_LIVE_BANK",
+   "line": 454,
+   "key": "live_film:_LIVE_BANK",
+   "bytes": 511,
+   "lines": 7,
+   "placeholders": []
+  },
+  {
+   "path": "live_film/LIVE_JS.js",
+   "sha256": "7e90f8d00c17f591059d07773901b9ed55feb1b86620cd2affb14f5ed695dee3",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/live_film.py:_LIVE_JS",
+   "line": 391,
+   "key": "live_film:_LIVE_JS",
+   "bytes": 3248,
+   "lines": 61,
+   "placeholders": [
+    "%(max)d",
+    "%(min_ms)d"
+   ]
+  },
+  {
+   "path": "look/DRAW.js",
+   "sha256": "e6dc6d488c729e3bf4356e4dacf95ee7d2d5a8cb6efbafbdb1a24c023149c776",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/look.py:_DRAW",
+   "line": 52,
+   "key": "look:_DRAW",
+   "bytes": 2186,
+   "lines": 59,
+   "placeholders": [
+    "%(boxes)s",
+    "%(png)s",
+    "%(scale)f",
+    "%(step)d"
+   ]
+  },
+  {
+   "path": "look/RECTS.js",
+   "sha256": "e92495443545350712433b046d72c3cdfeca0135446fad4c7df574bf9d3c90a3",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/look.py:_RECTS",
+   "line": 117,
+   "key": "look:_RECTS",
+   "bytes": 211,
+   "lines": 8,
+   "placeholders": []
+  },
+  {
+   "path": "look/scale.js",
+   "sha256": "a0c8456e1b85fb101d556510b32682af5fc36ab8c97724b5d165349cad43093d",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/look.py:_scale",
+   "line": 412,
+   "key": "look:_scale",
+   "bytes": 76,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "marks/ADD_NODE.js",
+   "sha256": "cb5c3706f3fe7f635c57c4ad2540fbaef30d5c6f06ff23f0fc9d48f196e50dd2",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:_ADD_NODE",
+   "line": 277,
+   "key": "marks:_ADD_NODE",
+   "bytes": 90,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "marks/ENGINE.1.js",
+   "sha256": "6d0276b5f7185de831896bbde5f064e10f9274439e948870473073b7871febc7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:_ENGINE",
+   "line": 81,
+   "key": "marks:_ENGINE#1",
+   "bytes": 150,
+   "lines": 6,
+   "placeholders": [
+    "/*@iris:clipBox*/",
+    "/*@iris:shows*/"
+   ]
+  },
+  {
+   "path": "marks/ENGINE.2.js",
+   "sha256": "8e3f87eac981adea74a127b11bfed21db0571d99d9354b09e83dbfe32878054c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:_ENGINE",
+   "line": 87,
+   "key": "marks:_ENGINE#2",
+   "bytes": 7622,
+   "lines": 186,
+   "placeholders": [
+    "%(backoff)d",
+    "%(hard_stop)d",
+    "%(idle_gap)d",
+    "%(min_gap)d",
+    "%(nodes)d",
+    "%(raw_max)d",
+    "%(tries)d"
+   ]
+  },
+  {
+   "path": "marks/abort.js",
+   "sha256": "51e51f7c86fbab785e4a372b45dff3fd57cb02630484652c1a754213e4f424c3",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:_abort",
+   "line": 401,
+   "key": "marks:_abort",
+   "bytes": 88,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "marks/install.1.js",
+   "sha256": "ff8c9bb645c1ce8cb8644c24aabe875b2bbe6df777778d937e4c9b96b72c218e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:install",
+   "line": 364,
+   "key": "marks:install#1",
+   "bytes": 16,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "marks/install.2.js",
+   "sha256": "c7df31ad05f6daf5074e08103dc7887d31bbc5a1806e2600884a499da3106abd",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:install",
+   "line": 364,
+   "key": "marks:install#2",
+   "bytes": 18,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "marks/install.3.js",
+   "sha256": "d55c5fc89154b7fc6515b8c7d4b93ac1a55495d83d8ec4766df09ea7a849038f",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:install",
+   "line": 365,
+   "key": "marks:install#3",
+   "bytes": 62,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "marks/install.4.js",
+   "sha256": "ff8c9bb645c1ce8cb8644c24aabe875b2bbe6df777778d937e4c9b96b72c218e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:install",
+   "line": 368,
+   "key": "marks:install#4",
+   "bytes": 16,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "marks/install.5.js",
+   "sha256": "46670976b16cd73bbcfeee956815d541b9211a4a922467512b70fbe41a83fec0",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:install",
+   "line": 378,
+   "key": "marks:install#5",
+   "bytes": 26,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "marks/read.js",
+   "sha256": "c80f716fb30111ae3c3e8e6643f6736130a6c5dd6c0c4aa03367c37c4979a4d6",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/marks.py:read",
+   "line": 415,
+   "key": "marks:read",
+   "bytes": 105,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "measure/FIND_FN.js",
+   "sha256": "a0c8a263e11b1d18476af7edbd1f104afe20bec7db12f2683556d5c8886b2aa4",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/measure.py:_FIND_FN",
+   "line": 329,
+   "key": "measure:_FIND_FN",
+   "bytes": 633,
+   "lines": 19,
+   "placeholders": [
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "measure/NODE_FN.1.js",
+   "sha256": "5aa7a5298ef7b25a352a4b11c17ec5ae48bb3bd7d4b70c809d5149dcb444e7ec",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/measure.py:_NODE_FN",
+   "line": 281,
+   "key": "measure:_NODE_FN#1",
+   "bytes": 111,
+   "lines": 6,
+   "placeholders": [
+    "/*@iris:boxVisible*/",
+    "/*@iris:clipBox*/",
+    "/*@iris:scrollParent*/",
+    "/*@iris:shows*/"
+   ]
+  },
+  {
+   "path": "measure/NODE_FN.2.js",
+   "sha256": "e1990556a1a823b99ab5462d6eaa235aecc42b8172ad8e132067b29254084119",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/measure.py:_NODE_FN",
+   "line": 287,
+   "key": "measure:_NODE_FN#2",
+   "bytes": 1458,
+   "lines": 32,
+   "placeholders": []
+  },
+  {
+   "path": "measure/VIEWPORT.js",
+   "sha256": "e51a2f0d626621d00992823a7bcad3d5c9c1f4f25df5fc5f012e4ef110d31e50",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/measure.py:_VIEWPORT",
+   "line": 322,
+   "key": "measure:_VIEWPORT",
+   "bytes": 98,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "observe/where.js",
+   "sha256": "ca3d9c13167b9640e42111bc4d3aa879465af6234728efb80774c9219db9bec7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/observe.py:_where",
+   "line": 986,
+   "key": "observe:_where",
+   "bytes": 47,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "occlusion/DESCRIBE_FN.js",
+   "sha256": "4340b250f54a9fa4617945f0a9398d0b7fdb03380cabfb9f8d6e14b13548873a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/occlusion.py:_DESCRIBE_FN",
+   "line": 508,
+   "key": "occlusion:_DESCRIBE_FN",
+   "bytes": 91,
+   "lines": 5,
+   "placeholders": [
+    "/*@iris:describe*/"
+   ]
+  },
+  {
+   "path": "occlusion/SWEEP.js",
+   "sha256": "1fee5151679cc12e9cca72d6009373f47fa36f5a8da9a2a9d8e430ab5803f35a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/occlusion.py:_SWEEP",
+   "line": 89,
+   "key": "occlusion:_SWEEP",
+   "bytes": 20999,
+   "lines": 370,
+   "placeholders": [
+    "%d",
+    "%s",
+    "/*@iris:candidates*/",
+    "/*@iris:clipBox*/",
+    "/*@iris:cssHidden*/",
+    "/*@iris:deepFromPoint*/",
+    "/*@iris:describe*/",
+    "/*@iris:own*/",
+    "/*@iris:probePoints*/",
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "occlusion/SWEEP_FRAME.js",
+   "sha256": "4b9c2bd0698c85d53bc388e4380be32a539c47645b1f93e9176000a0699aa5c0",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/occlusion.py:_SWEEP_FRAME",
+   "line": 463,
+   "key": "occlusion:_SWEEP_FRAME",
+   "bytes": 18,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "offscreen/READ.js",
+   "sha256": "af695854222b60cf815ed371d2f5e7e1a48641bd85e525812541ab147ec60379",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/offscreen.py:_READ",
+   "line": 98,
+   "key": "offscreen:_READ",
+   "bytes": 5834,
+   "lines": 104,
+   "placeholders": [
+    "%d",
+    "/*@iris:cssHidden*/",
+    "/*@iris:describe*/",
+    "/*@iris:flatParent*/",
+    "/*@iris:own*/",
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "overflow/READ.js",
+   "sha256": "ff80fb0206c3981d14468df3dc283311314cf4c5bc9c89e8b055dda53c8700cf",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/overflow.py:_READ",
+   "line": 88,
+   "key": "overflow:_READ",
+   "bytes": 4156,
+   "lines": 79,
+   "placeholders": [
+    "%d",
+    "/*@iris:describe*/",
+    "/*@iris:flatParent*/",
+    "/*@iris:own*/",
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "pixel/AT_POINT.js",
+   "sha256": "f9b1b6ce98f6b88878e27ca83e15f380aa6d22c49517fbbca95a45ed2dc15095",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/pixel.py:_AT_POINT",
+   "line": 63,
+   "key": "pixel:_AT_POINT",
+   "bytes": 3361,
+   "lines": 53,
+   "placeholders": [
+    "%(addressable)s",
+    "%(x)s",
+    "%(y)s",
+    "/*@iris:deepFromPoint*/",
+    "/*@iris:describeNode*/",
+    "/*@iris:nodePath*/"
+   ]
+  },
+  {
+   "path": "prove/DIALOG.js",
+   "sha256": "aa2ad2e85a28b9fd5d1d523584810203609f42c582e404302f094fc20dfe9d2a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:_DIALOG",
+   "line": 143,
+   "key": "prove:_DIALOG",
+   "bytes": 51,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "prove/EMPTY_BODY.js",
+   "sha256": "86c2b71240c4f859ec50b0c1e89fe2fa72b465f3ab89ec7d4804e52e523a127d",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:_EMPTY_BODY",
+   "line": 84,
+   "key": "prove:_EMPTY_BODY",
+   "bytes": 280,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "prove/FAULTS.1.js",
+   "sha256": "4e3e6c22845325124e273bdf087ed2f95c090622e30fc19bd9c491dba765ee45",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:FAULTS",
+   "line": 176,
+   "key": "prove:FAULTS#1",
+   "bytes": 55,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "prove/FAULTS.2.js",
+   "sha256": "137f8675ad597e256e2cc5c736576ec740dc98d2b4b8350ab15827b60e57f30a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:FAULTS",
+   "line": 184,
+   "key": "prove:FAULTS#2",
+   "bytes": 46,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "prove/FAULTS.3.js",
+   "sha256": "6c98bdb7138e34da9c7f255f2bb0be46e2c4609724a03a9c8cb9ca449d0ca2d7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:FAULTS",
+   "line": 206,
+   "key": "prove:FAULTS#3",
+   "bytes": 103,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "prove/HIDE_ALL.js",
+   "sha256": "89997c4584d339cf86d729addfac8e8bd4c19239e0537a210c32a31c1c759c30",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:_HIDE_ALL",
+   "line": 95,
+   "key": "prove:_HIDE_ALL",
+   "bytes": 253,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "prove/KILL_CANVAS.js",
+   "sha256": "b1c7b6d3f1ee9ac48f0de05e14bc71de1626be0121e5d42043ba7ebb01123f24",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:_KILL_CANVAS",
+   "line": 129,
+   "key": "prove:_KILL_CANVAS",
+   "bytes": 309,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "prove/THROW.js",
+   "sha256": "7f3246082b74851d2108ddbc13b959aea5a2b7299c443cdab25bfd16c4d36a4a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:_THROW",
+   "line": 69,
+   "key": "prove:_THROW",
+   "bytes": 69,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "prove/can_bite.js",
+   "sha256": "c46b96ca7c523f92abe1a7313c4e364486e23c48f9a569442ab8ea1765082311",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:can_bite",
+   "line": 270,
+   "key": "prove:can_bite",
+   "bytes": 22,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "prove/took_hold.js",
+   "sha256": "c46b96ca7c523f92abe1a7313c4e364486e23c48f9a569442ab8ea1765082311",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/prove.py:took_hold",
+   "line": 529,
+   "key": "prove:took_hold",
+   "bytes": 22,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "reach/ADDRESS.1.js",
+   "sha256": "9eccf821a2dd7ac912c57ae30899a40d3c93c781bdde2ba97293eeee493a82de",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_ADDRESS",
+   "line": 586,
+   "key": "reach:_ADDRESS#1",
+   "bytes": 26,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "reach/ADDRESS.2.js",
+   "sha256": "143f4ddd6f1bace7513de9338fde5d1b864d62fcfe1ee13fb920ab4e3dd3471b",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_ADDRESS",
+   "line": 587,
+   "key": "reach:_ADDRESS#2",
+   "bytes": 354,
+   "lines": 12,
+   "placeholders": [
+    "__WANT_NTH__"
+   ]
+  },
+  {
+   "path": "reach/ADDRESS.3.js",
+   "sha256": "f90b9a4faa61287ecfb6ba71aa8ab8955d180aec6fd2b35f81583b97c3d9ed2a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_ADDRESS",
+   "line": 598,
+   "key": "reach:_ADDRESS#3",
+   "bytes": 56,
+   "lines": 3,
+   "placeholders": []
+  },
+  {
+   "path": "reach/HANDLER_ARM.js",
+   "sha256": "a4888c8734fe50f23e0a757552618ddb5718e24b8f8f43ee5a6313e9fd541efd",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_HANDLER_ARM",
+   "line": 624,
+   "key": "reach:_HANDLER_ARM",
+   "bytes": 284,
+   "lines": 11,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "reach/HANDLER_DISARM.js",
+   "sha256": "a9f55eff65f1d439fa2ee0ee3bf2cd5685e37eb7aa8c3eea055ca89e8bc9926e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_HANDLER_DISARM",
+   "line": 678,
+   "key": "reach:_HANDLER_DISARM",
+   "bytes": 179,
+   "lines": 5,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "reach/HANDLER_SEND.js",
+   "sha256": "3928da6d3d27a00d57f3a9b88262de628f0ad94e381c23dd6d85b7bdfd60b026",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_HANDLER_SEND",
+   "line": 644,
+   "key": "reach:_HANDLER_SEND",
+   "bytes": 1444,
+   "lines": 33,
+   "placeholders": [
+    "%d",
+    "%s"
+   ]
+  },
+  {
+   "path": "reach/READ.js",
+   "sha256": "4eb9a85be1b87442eb00cafd17ff942e3612893dec939ce17082101f38f46278",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_READ",
+   "line": 541,
+   "key": "reach:_READ",
+   "bytes": 27,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "reach/RECORD_ADDRESS.js",
+   "sha256": "f6ca0a57dfc739a8ffa55014f3670ab42ed49ce2982be7dd8454d319193f5343",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_RECORD_ADDRESS",
+   "line": 529,
+   "key": "reach:_RECORD_ADDRESS",
+   "bytes": 310,
+   "lines": 9,
+   "placeholders": [
+    "%d",
+    "__WANT_NAME__",
+    "__WANT_TEXT__"
+   ]
+  },
+  {
+   "path": "reach/RECORD_LISTING.js",
+   "sha256": "43e9413f9f3162318f94827b2a0b9c976c9bc6e8f60689d9db5023039b154568",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_RECORD_LISTING",
+   "line": 517,
+   "key": "reach:_RECORD_LISTING",
+   "bytes": 347,
+   "lines": 8,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "reach/SWEEP.js",
+   "sha256": "b807af2e4f4e846ebabb96f222dcf021555ba7f84759b22d845d5b28dc50e41d",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_SWEEP",
+   "line": 290,
+   "key": "reach:_SWEEP",
+   "bytes": 11495,
+   "lines": 217,
+   "placeholders": [
+    "%d",
+    "%s",
+    "/*@iris:cssHidden*/",
+    "/*@iris:describe*/",
+    "/*@iris:own*/",
+    "/*@iris:walkRoots*/",
+    "__PROLOGUE__",
+    "__RECORD__",
+    "__TAIL__"
+   ]
+  },
+  {
+   "path": "reach/WHY_MISSING.js",
+   "sha256": "7035586c4b03135a3fc033bdb5b11e75da8e28749bf3edfe6d372abadfc383ac",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/reach.py:_WHY_MISSING",
+   "line": 564,
+   "key": "reach:_WHY_MISSING",
+   "bytes": 502,
+   "lines": 16,
+   "placeholders": [
+    "%d",
+    "__WANT_NAME__",
+    "__WANT_TEXT__"
+   ]
+  },
+  {
+   "path": "receipt/ARM.js",
+   "sha256": "96f310cb3d1c5e5bdab84e8f8f400d86663235e493a2d6522714b309f8f0a64e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/receipt.py:_ARM",
+   "line": 114,
+   "key": "receipt:_ARM",
+   "bytes": 4507,
+   "lines": 88,
+   "placeholders": [
+    "%d",
+    "/*@iris:deepFromPoint*/",
+    "/*@iris:describeNode*/",
+    "/*@iris:nodePath*/"
+   ]
+  },
+  {
+   "path": "receipt/DISARM.js",
+   "sha256": "c6734e9808e2948f5b579b5abe8ddf3aa158cf498a07f2e304e4621d43b3c1a4",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/receipt.py:_DISARM",
+   "line": 204,
+   "key": "receipt:_DISARM",
+   "bytes": 274,
+   "lines": 9,
+   "placeholders": []
+  },
+  {
+   "path": "recorder/COMPOSITOR.js",
+   "sha256": "9c59eb9b429c3e2aee71a0ba0cb479c21de4fb985bab158c87a041c0d4c84c60",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_COMPOSITOR",
+   "line": 265,
+   "key": "recorder:_COMPOSITOR",
+   "bytes": 18940,
+   "lines": 387,
+   "placeholders": [
+    "%(cap_band)f",
+    "%(cap_margin)f",
+    "%(cursor)s",
+    "%(fps)d",
+    "%(h)d",
+    "%(mime)s",
+    "%(timeslice)s",
+    "%(w)d",
+    "@@GAP_MS@@",
+    "@@STAMP_CAP@@",
+    "@@TRACE_CAP@@"
+   ]
+  },
+  {
+   "path": "recorder/Direction.caption.js",
+   "sha256": "4bd021ed8945664003f784ff0dc7503fbd3d9e610f778387430fe4ed33c4783d",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Direction.caption",
+   "line": 1839,
+   "key": "recorder:_Direction.caption",
+   "bytes": 21,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "recorder/Direction.card.js",
+   "sha256": "4ca5b939d67628a9576557df5e59b79fd56baf5167eda5e4057775981139c3e0",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Direction.card",
+   "line": 1846,
+   "key": "recorder:_Direction.card",
+   "bytes": 18,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "recorder/Direction.mark.js",
+   "sha256": "3131b938affb1f17ebc1ebfacee0b0185d83a56331893865a02fa432da477d41",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Direction.mark",
+   "line": 1852,
+   "key": "recorder:_Direction.mark",
+   "bytes": 13,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "recorder/Direction.reset.js",
+   "sha256": "cc7ebdb1de5c8a436a02124c3bb484219ba45c4c8738d145d4ee0e478df5564b",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Direction.reset",
+   "line": 1889,
+   "key": "recorder:_Direction.reset",
+   "bytes": 39,
+   "lines": 1,
+   "placeholders": [
+    "%.4f"
+   ]
+  },
+  {
+   "path": "recorder/Direction.zoom.js",
+   "sha256": "5f7a98780b1116f20ecef7f82c4c068772be894cf164e3b7e92086bde2303e48",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Direction.zoom",
+   "line": 1917,
+   "key": "recorder:_Direction.zoom",
+   "bytes": 24,
+   "lines": 1,
+   "placeholders": [
+    "%.4f",
+    "%s"
+   ]
+  },
+  {
+   "path": "recorder/Direction.zoom_on_change.js",
+   "sha256": "b40b949e14a4e693fd309fe64c849f388cd18a6e2aab5e3a134215a1d0034b18",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Direction.zoom_on_change",
+   "line": 1934,
+   "key": "recorder:_Direction.zoom_on_change",
+   "bytes": 26,
+   "lines": 1,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "recorder/FILM_BANK.js",
+   "sha256": "34041fab0902e828ae4a0ef43f1f50b7fe1caab606120418bb0ce4f915655fd5",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_FILM_BANK",
+   "line": 660,
+   "key": "recorder:_FILM_BANK",
+   "bytes": 348,
+   "lines": 5,
+   "placeholders": []
+  },
+  {
+   "path": "recorder/PULL.js",
+   "sha256": "d09b918c36a30af7d8b4ee69886214577aa4a423f630da530a7192dd1b369d7d",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_PULL",
+   "line": 666,
+   "key": "recorder:_PULL",
+   "bytes": 274,
+   "lines": 9,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "recorder/PULL_NEXT.js",
+   "sha256": "a60b44132c03b0100dae7c4ff26f069785381fa66459aef34aea3ec1f3c16610",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_PULL_NEXT",
+   "line": 679,
+   "key": "recorder:_PULL_NEXT",
+   "bytes": 366,
+   "lines": 10,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "recorder/RECT_FN.js",
+   "sha256": "4ed858429716d67b324bc51d47c11deaf791375ae1f4a7c18857244ac0ff71b6",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_RECT_FN",
+   "line": 1721,
+   "key": "recorder:_RECT_FN",
+   "bytes": 265,
+   "lines": 7,
+   "placeholders": []
+  },
+  {
+   "path": "recorder/Relay.__call.js",
+   "sha256": "5d43681b0ca45c322e3b4125fc1e15d3051761818831ac05208e4dd5774bcef6",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Relay.__call__",
+   "line": 849,
+   "key": "recorder:_Relay.__call__",
+   "bytes": 24,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "recorder/Relay.cursor.js",
+   "sha256": "d40dfc19982beaf3c1025917f6c53b874ed10a0f784dcdb5696a7077de97c135",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Relay.cursor",
+   "line": 870,
+   "key": "recorder:_Relay.cursor",
+   "bytes": 20,
+   "lines": 1,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "recorder/Relay.ripple_at.js",
+   "sha256": "99d7c0a46b5d43041b702d00f3d52dc422f276264b1c201482d8ff8ae52f3ff9",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Relay.ripple_at",
+   "line": 884,
+   "key": "recorder:_Relay.ripple_at",
+   "bytes": 20,
+   "lines": 1,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "recorder/Relay.shield.js",
+   "sha256": "8b95fc8f32d010f97659958b128122447de2f92482aefeea82cc22a27005efad",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Relay.shield",
+   "line": 893,
+   "key": "recorder:_Relay.shield",
+   "bytes": 20,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "recorder/STOP.js",
+   "sha256": "6d26a2d6887701a4e72b89626e8ad6590ab52a5d3c1de23c57f5848222a33c2f",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_STOP",
+   "line": 691,
+   "key": "recorder:_STOP",
+   "bytes": 1376,
+   "lines": 21,
+   "placeholders": []
+  },
+  {
+   "path": "recorder/Spool.service.js",
+   "sha256": "4ac0639f95eece5397c0bff86081d567cd9dba9808c11da4ae752d9b767a62ab",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Spool.service",
+   "line": 2564,
+   "key": "recorder:_Spool.service",
+   "bytes": 37,
+   "lines": 1,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "recorder/Stamps._send.js",
+   "sha256": "6adced6b10e4ee69f8a31b6dc594f7285546088c4f9731752eaa58eff530bc5e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_Stamps._send",
+   "line": 995,
+   "key": "recorder:_Stamps._send",
+   "bytes": 21,
+   "lines": 1,
+   "placeholders": [
+    "%d",
+    "%s"
+   ]
+  },
+  {
+   "path": "recorder/film_take.1.js",
+   "sha256": "fdf0febe977f529530c4be048fc9d56721c760075d9bed6e7e83b0efa874a5e8",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_film_take",
+   "line": 3501,
+   "key": "recorder:_film_take#1",
+   "bytes": 23,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "recorder/film_take.2.js",
+   "sha256": "4608f4b8d784d09a955dd3f252d544b764971bb9f3a3194bc8b16811c19034d9",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_film_take",
+   "line": 3727,
+   "key": "recorder:_film_take#2",
+   "bytes": 20,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "recorder/film_take.3.js",
+   "sha256": "990232aff72f002e1b1cbae71d165183294c371b61ed5766b56cc03b257262b7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_film_take",
+   "line": 3736,
+   "key": "recorder:_film_take#3",
+   "bytes": 67,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "recorder/write_take.js",
+   "sha256": "4ac0639f95eece5397c0bff86081d567cd9dba9808c11da4ae752d9b767a62ab",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recorder.py:_write_take",
+   "line": 2787,
+   "key": "recorder:_write_take",
+   "bytes": 37,
+   "lines": 1,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "recurrence/SWEEP.js",
+   "sha256": "6b85c7bd774e88387db513affef39f3aac712b63962000b62dafaacb4c7e6c18",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/recurrence.py:_SWEEP",
+   "line": 173,
+   "key": "recurrence:_SWEEP",
+   "bytes": 2165,
+   "lines": 57,
+   "placeholders": []
+  },
+  {
+   "path": "regions/MEASURE.js",
+   "sha256": "60256b3843889deef0ce779a34ba2cc6309a64a3b1b10a357e3defb756743e08",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/regions.py:_MEASURE",
+   "line": 68,
+   "key": "regions:_MEASURE",
+   "bytes": 1116,
+   "lines": 25,
+   "placeholders": [
+    "%(keep)d",
+    "%(lines)d"
+   ]
+  },
+  {
+   "path": "regions/NODE_FN.1.js",
+   "sha256": "3a2f464141b77c01814ab10fb9d26bb19c2bbad87feec885639b66fdbe044c11",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/regions.py:_NODE_FN",
+   "line": 96,
+   "key": "regions:_NODE_FN#1",
+   "bytes": 35,
+   "lines": 3,
+   "placeholders": [
+    "/*@iris:clipBox*/"
+   ]
+  },
+  {
+   "path": "regions/NODE_FN.2.js",
+   "sha256": "ac8888ad3a0bc6e444859c0e0fcda3a56cc912998469e883f26528cf356cba92",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/regions.py:_NODE_FN",
+   "line": 99,
+   "key": "regions:_NODE_FN#2",
+   "bytes": 212,
+   "lines": 5,
+   "placeholders": []
+  },
+  {
+   "path": "regions/TEXT_EXPR.1.js",
+   "sha256": "41299d224dd797df5d6fee8a496f9e1b0b8ac569303a53b79e31bc70e1835a06",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/regions.py:_TEXT_EXPR",
+   "line": 194,
+   "key": "regions:_TEXT_EXPR#1",
+   "bytes": 15,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "regions/TEXT_EXPR.2.js",
+   "sha256": "64b4c17197e15c1c5ca810f6d819d72b23d767dabaaf14964bcf093498f1c8fe",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/regions.py:_TEXT_EXPR",
+   "line": 194,
+   "key": "regions:_TEXT_EXPR#2",
+   "bytes": 58,
+   "lines": 3,
+   "placeholders": [
+    "%d",
+    "%s"
+   ]
+  },
+  {
+   "path": "regions/TEXT_FN.1.js",
+   "sha256": "7d61280614e7acb5db8435df37f9aeae334591ce16e7499df9cbb8e47f5be973",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/regions.py:_TEXT_FN",
+   "line": 123,
+   "key": "regions:_TEXT_FN#1",
+   "bytes": 192,
+   "lines": 8,
+   "placeholders": [
+    "/*@iris:clipBox*/",
+    "/*@iris:closest*/",
+    "/*@iris:secretField*/",
+    "/*@iris:shows*/",
+    "/*@iris:walkRoots*/",
+    "/*@iris:walkText*/"
+   ]
+  },
+  {
+   "path": "regions/TEXT_FN.2.js",
+   "sha256": "c6ecb4e3ed3fd49a25c5b660b1404c2133dc3e14c71cedcf9072cdf27fc362f6",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/regions.py:_TEXT_FN",
+   "line": 131,
+   "key": "regions:_TEXT_FN#2",
+   "bytes": 2546,
+   "lines": 58,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_canvas/CANVAS_CENSUS_EXPR.js",
+   "sha256": "7d693275e0f1e583dfac3e9f623a7244c2f63611bc9d6752cb4f27b80234e6a7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_canvas.py:_CANVAS_CENSUS_EXPR",
+   "line": 120,
+   "key": "ritual_canvas:_CANVAS_CENSUS_EXPR",
+   "bytes": 1532,
+   "lines": 40,
+   "placeholders": [
+    "/*@iris:frameScope*/",
+    "/*@iris:own*/",
+    "/*@iris:walkRoots*/"
+   ]
+  },
+  {
+   "path": "ritual_canvas/CANVAS_PAINT_EXPR.js",
+   "sha256": "a29ecd89ed5c29a4e9397c0fec5a0a887cb3789fd38370184793b19da96363f7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_canvas.py:_CANVAS_PAINT_EXPR",
+   "line": 46,
+   "key": "ritual_canvas:_CANVAS_PAINT_EXPR",
+   "bytes": 1066,
+   "lines": 29,
+   "placeholders": [
+    "__CAP__"
+   ]
+  },
+  {
+   "path": "ritual_capture/CONTENT_DIGEST_EXPR.1.js",
+   "sha256": "bcfa2f6db808b089b588ad81c5dc6b42f5a323be52bc934134e6cbc0eaf5f487",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_capture.py:_CONTENT_DIGEST_EXPR",
+   "line": 337,
+   "key": "ritual_capture:_CONTENT_DIGEST_EXPR#1",
+   "bytes": 14,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_capture/CONTENT_DIGEST_EXPR.2.js",
+   "sha256": "6c4ec7e28e1d5bf04545a11b1ab1ae2683236dc7701cf932a5d4869a34b993a7",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_capture.py:_CONTENT_DIGEST_EXPR",
+   "line": 339,
+   "key": "ritual_capture:_CONTENT_DIGEST_EXPR#2",
+   "bytes": 161,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_capture/CONTENT_RULES_JS.js",
+   "sha256": "11c97dea1b362e07b5096cfc005eaf85d43aa4045492e8bce86c5f42d460fe5c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_capture.py:_CONTENT_RULES_JS",
+   "line": 128,
+   "key": "ritual_capture:_CONTENT_RULES_JS",
+   "bytes": 3587,
+   "lines": 1,
+   "placeholders": [
+    "%d",
+    "%s",
+    "/*@iris:closest*/",
+    "/*@iris:frameScope*/",
+    "/*@iris:own*/",
+    "/*@iris:shown*/",
+    "/*@iris:walkRoots*/",
+    "/*@iris:walkText*/"
+   ]
+  },
+  {
+   "path": "ritual_capture/DOM_CONTENT_EXPR.1.js",
+   "sha256": "bcfa2f6db808b089b588ad81c5dc6b42f5a323be52bc934134e6cbc0eaf5f487",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_capture.py:_DOM_CONTENT_EXPR",
+   "line": 264,
+   "key": "ritual_capture:_DOM_CONTENT_EXPR#1",
+   "bytes": 14,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_capture/DOM_CONTENT_EXPR.2.js",
+   "sha256": "e1ef5004a0d11c2e8c774f2ec63db71aa13141ecbe89a8679ff236b7d0737884",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_capture.py:_DOM_CONTENT_EXPR",
+   "line": 266,
+   "key": "ritual_capture:_DOM_CONTENT_EXPR#2",
+   "bytes": 1007,
+   "lines": 1,
+   "placeholders": [
+    "%d"
+   ]
+  },
+  {
+   "path": "ritual_hover/HOVER_AIM_EXPR.js",
+   "sha256": "0e2d615a50967748197ed5806bc26e114e501074f323de5f52b943482cde3f22",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_AIM_EXPR",
+   "line": 431,
+   "key": "ritual_hover:_HOVER_AIM_EXPR",
+   "bytes": 2601,
+   "lines": 60,
+   "placeholders": [
+    "/*@iris:probePoints*/",
+    "__INDEX__",
+    "__INVISIBLE__",
+    "__PRELUDE__",
+    "__SELECTOR__"
+   ]
+  },
+  {
+   "path": "ritual_hover/HOVER_BARE_JS.js",
+   "sha256": "1f8719faec736de35d978791baf4df1cd3f083a5ec5095cb155af6df8830eff9",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_BARE_JS",
+   "line": 56,
+   "key": "ritual_hover:_HOVER_BARE_JS",
+   "bytes": 106,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_hover/HOVER_CLEANUP_EXPR.js",
+   "sha256": "fa355e112c91f3ae432fec62111ac933ac9386b5249568f3bf2bca2320dce700",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_CLEANUP_EXPR",
+   "line": 573,
+   "key": "ritual_hover:_HOVER_CLEANUP_EXPR",
+   "bytes": 100,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_hover/HOVER_FRAMES_EXPR.js",
+   "sha256": "b40310c4e24f8c8d836435abb8f850cabbc9960641539337f5ab843885df9192",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_FRAMES_EXPR",
+   "line": 554,
+   "key": "ritual_hover:_HOVER_FRAMES_EXPR",
+   "bytes": 174,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_hover/HOVER_GATED_EXPR.1.js",
+   "sha256": "f77424fb1c48413ecb01834644ab3908296353da3a4a53a19be99913345a9d13",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_GATED_EXPR",
+   "line": 112,
+   "key": "ritual_hover:_HOVER_GATED_EXPR#1",
+   "bytes": 302,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_hover/HOVER_GATED_EXPR.2.js",
+   "sha256": "1e787365842daba397adf506d5facc7ab7476fe8e2b69e61b713406c34b3e542",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_GATED_EXPR",
+   "line": 129,
+   "key": "ritual_hover:_HOVER_GATED_EXPR#2",
+   "bytes": 2250,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_hover/HOVER_INVISIBLE_JS.js",
+   "sha256": "f3cae50dd2940c8117cf1f08b3b1d92eedf2dc6fa17f406abbd25271ba56b7db",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_INVISIBLE_JS",
+   "line": 22,
+   "key": "ritual_hover:_HOVER_INVISIBLE_JS",
+   "bytes": 569,
+   "lines": 1,
+   "placeholders": [
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "ritual_hover/HOVER_PAINT_JS.js",
+   "sha256": "37cd9ada515cf02e0096d2f9a3d98ee7eaf5168b178c39d9bc9f6991fff93ed2",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_PAINT_JS",
+   "line": 70,
+   "key": "ritual_hover:_HOVER_PAINT_JS",
+   "bytes": 528,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_hover/HOVER_PLAN_EXPR.js",
+   "sha256": "7ee05ed3f446a30cdce7ddd5fac1f86a6c9e108899bb597d08cb78a0729e17f8",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_PLAN_EXPR",
+   "line": 263,
+   "key": "ritual_hover:_HOVER_PLAN_EXPR",
+   "bytes": 8116,
+   "lines": 165,
+   "placeholders": [
+    "/*@iris:probePoints*/",
+    "__BARE__",
+    "__INVISIBLE__",
+    "__PRELUDE__",
+    "__SELECTORS__"
+   ]
+  },
+  {
+   "path": "ritual_hover/HOVER_PRELUDE_JS.js",
+   "sha256": "8de04404e8aec79658badb09f78696326493582c785627f737f7b821d3ef32bf",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_PRELUDE_JS",
+   "line": 241,
+   "key": "ritual_hover:_HOVER_PRELUDE_JS",
+   "bytes": 1106,
+   "lines": 20,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_hover/HOVER_RESTORE_EXPR.js",
+   "sha256": "4bc6035f162fdc7f01f2309c71f4095577024aa7a646467cd3f972fd572d843e",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_RESTORE_EXPR",
+   "line": 560,
+   "key": "ritual_hover:_HOVER_RESTORE_EXPR",
+   "bytes": 428,
+   "lines": 11,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_hover/HOVER_WATCH_EXPR.js",
+   "sha256": "2cbae88260508388395ad4b422e6409b5904c2a2f6cc6bc1ebf2a0d7ad81ca88",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_hover.py:_HOVER_WATCH_EXPR",
+   "line": 494,
+   "key": "ritual_hover:_HOVER_WATCH_EXPR",
+   "bytes": 2215,
+   "lines": 55,
+   "placeholders": [
+    "__INDEX__",
+    "__INVISIBLE__",
+    "__PRELUDE__",
+    "__SELECTOR__",
+    "__WANT__"
+   ]
+  },
+  {
+   "path": "ritual_verify/RESTORE_SCROLL.js",
+   "sha256": "d53fb61105200a70b4a8a1213eecc70c25a5be5a8a868ce3b1cb5652256a27f9",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_verify.py:_RESTORE_SCROLL",
+   "line": 44,
+   "key": "ritual_verify:_RESTORE_SCROLL",
+   "bytes": 141,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_verify/current_url.1.js",
+   "sha256": "9b16e5997aca1706f1bd2933cdad43220b96b974fdfbbde54324e8545095fa3c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_verify.py:current_url",
+   "line": 474,
+   "key": "ritual_verify:current_url#1",
+   "bytes": 29,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "ritual_verify/current_url.2.js",
+   "sha256": "9b16e5997aca1706f1bd2933cdad43220b96b974fdfbbde54324e8545095fa3c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/ritual_verify.py:current_url",
+   "line": 475,
+   "key": "ritual_verify:current_url#2",
+   "bytes": 29,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "stills/SECRET_EXPR.js",
+   "sha256": "7643970767a0c266e8f67ba379f6246c6e9295f8c2bed612231f9347d08f5e22",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/stills.py:_SECRET_EXPR",
+   "line": 173,
+   "key": "stills:_SECRET_EXPR",
+   "bytes": 1023,
+   "lines": 30,
+   "placeholders": [
+    "/*@iris:secretField*/",
+    "/*@iris:shows*/",
+    "/*@iris:walkRoots*/",
+    "@@MAX@@"
+   ]
+  },
+  {
+   "path": "tabs/loaded.js",
+   "sha256": "d10d1475c042a15f206baed2b1e54b0566c4ffc98dbb888f1b28ec1ab8f89747",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/tabs.py:_loaded",
+   "line": 283,
+   "key": "tabs:_loaded",
+   "bytes": 41,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "uploads/FACTS_JS.js",
+   "sha256": "1dac13712ab981022d3136967415411e41d67f8ddc175825790d7739cc0946ba",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/uploads.py:_FACTS_JS",
+   "line": 878,
+   "key": "uploads:_FACTS_JS",
+   "bytes": 449,
+   "lines": 14,
+   "placeholders": []
+  },
+  {
+   "path": "uploads/READBACK_JS.js",
+   "sha256": "8010846aef2436b699fcc3f0e7f305909acacf2a376586a8859b39da5da9f0af",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/uploads.py:_READBACK_JS",
+   "line": 895,
+   "key": "uploads:_READBACK_JS",
+   "bytes": 223,
+   "lines": 7,
+   "placeholders": []
+  },
+  {
+   "path": "visual/DIFF.js",
+   "sha256": "3cd981a4c106a62bac9e0ef3ca63765ca77f1b00d7fd4a223a9af84e39f15e4c",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/visual.py:_DIFF",
+   "line": 298,
+   "key": "visual:_DIFF",
+   "bytes": 2103,
+   "lines": 52,
+   "placeholders": []
+  },
+  {
+   "path": "visual/INK.js",
+   "sha256": "d3e59ae37906c3be650b1596ffa6e1882e9a47be6cc1368049c63c53f5c41375",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/visual.py:_INK",
+   "line": 514,
+   "key": "visual:_INK",
+   "bytes": 2479,
+   "lines": 47,
+   "placeholders": []
+  },
+  {
+   "path": "visual/Scratch.json_call.1.js",
+   "sha256": "7a980abb9e2559b958ff805bc232242c1b426e99122bfe4c4a2c58c4538df9db",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/visual.py:Scratch.json_call",
+   "line": 474,
+   "key": "visual:Scratch.json_call#1",
+   "bytes": 8,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "visual/Scratch.json_call.2.js",
+   "sha256": "580cc284fa9157e535d9dff46d2c794f88f953a09cabe448d32cb6103cbc11df",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/visual.py:Scratch.json_call",
+   "line": 477,
+   "key": "visual:Scratch.json_call#2",
+   "bytes": 19,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "visual/Scratch.load_frames.1.js",
+   "sha256": "f3ffc8f0c41654c170f9a847feee805435277a8835069bdb4eec9ef25a9f9cca",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/visual.py:Scratch.load_frames",
+   "line": 464,
+   "key": "visual:Scratch.load_frames#1",
+   "bytes": 15,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "visual/Scratch.load_frames.2.js",
+   "sha256": "6507461d9e0e3c42f8864c13d00ef5c36ae5e0c32e8c0549c54d9e68efec64bd",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/visual.py:Scratch.load_frames",
+   "line": 468,
+   "key": "visual:Scratch.load_frames#2",
+   "bytes": 19,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "visual/VIEWPORT.js",
+   "sha256": "490acdde9e585a1c10ab482bb2596ac57dab8fb19ec09a430b84bcd2c2809f45",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/visual.py:_VIEWPORT",
+   "line": 572,
+   "key": "visual:_VIEWPORT",
+   "bytes": 132,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "visual/diff.js",
+   "sha256": "16bfd01eebb81e9fef430dc47af4240696b09a63ef792d76f9b4e8c3707d0da9",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/visual.py:_diff",
+   "line": 367,
+   "key": "visual:_diff",
+   "bytes": 20,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "visual/ink.js",
+   "sha256": "16bfd01eebb81e9fef430dc47af4240696b09a63ef792d76f9b4e8c3707d0da9",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/visual.py:ink",
+   "line": 640,
+   "key": "visual:ink",
+   "bytes": 20,
+   "lines": 1,
+   "placeholders": [
+    "%s"
+   ]
+  },
+  {
+   "path": "waits/ENABLED_JS.js",
+   "sha256": "5b67ae5ab16a71fd2afedbc1bd81d1d3df78ac845b54a26666d935896e4a967a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/waits.py:_ENABLED_JS",
+   "line": 327,
+   "key": "waits:_ENABLED_JS",
+   "bytes": 268,
+   "lines": 9,
+   "placeholders": [
+    "%s",
+    "/*@iris:own*/"
+   ]
+  },
+  {
+   "path": "waits/read_idle.js",
+   "sha256": "57f654033b1bb7a0b300b2a172f0b0838f7431a553df9e9f8efee72b98cecd17",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris/waits.py:_read_idle",
+   "line": 430,
+   "key": "waits:_read_idle",
+   "bytes": 19,
+   "lines": 1,
+   "placeholders": []
+  },
+  {
+   "path": "SITES.json",
+   "sha256": "eb8c625257e2075d7f69e46108c87a619302f94af8628ee8d7de260e267e3f44",
+   "license": "MIT OR Apache-2.0",
+   "source": "tests/js_assets_run.py (generated)",
+   "key": "SITES.json",
+   "bytes": 153053
+  }
+ ]
+}

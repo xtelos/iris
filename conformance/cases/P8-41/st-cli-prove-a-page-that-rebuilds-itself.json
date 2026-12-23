@@ -1,0 +1,34 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/a.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>var up=false;function f(){if(!document.body){document.documentElement.appendChild(document.createElement('body'))}var r=document.getElementById('r');if(!r){r=document.createElement('div');r.id='r';document.body.appendChild(r)}if(!r.textContent){r.innerHTML='<p>Real content that renders every time.</p>'}up=true}setTimeout(f,300);new MutationObserver(function(){if(up){var r=document.getElementById('r');if(!r||!r.textContent){f()}}}).observe(document,{childList:true,subtree:true});</script>"
+  }
+ },
+ "id": "st-cli-prove-a-page-that-rebuilds-itself",
+ "needs": [
+  "browser"
+ ],
+ "note": "`prove` of a page that rebuilds its own content the instant it is removed, from a MutationObserver (a timer left a window after each of the fault's wipes that the capture could land in: the arm read `fail:blank` on 1 run in 4, then on 1 in 3 with a faster timer): the emptied-body fault leaves it a `pass` (`NOT-PROVEN` on the row, `not-proven` on the run)",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 600
+}

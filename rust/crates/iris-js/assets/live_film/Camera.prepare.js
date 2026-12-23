@@ -1,0 +1,1 @@
+window.__irisRec = %s;

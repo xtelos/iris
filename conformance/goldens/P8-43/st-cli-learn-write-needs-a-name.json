@@ -1,0 +1,37 @@
+{
+ "case_sha256": "994bd60b62e6c46ca6268808fad4215886bb32bbc515391f2ba1f8ea8dfa5b89",
+ "format": 1,
+ "id": "st-cli-learn-write-needs-a-name",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": "refused:profile-invalid",
+   "budget_check": null,
+   "evidence": [],
+   "profile_file": {
+    "arm": "refused:profile-invalid",
+    "path": null,
+    "reason": "--write needs --name: a file is named for its profile, and a name guessed from a hostname is not one to write to disk",
+    "shadows": null,
+    "state": "refused:profile-invalid"
+   },
+   "reason": "--write needs --name: a file is named for its profile, and a name guessed from a hostname is not one to write to disk",
+   "routes": [],
+   "skipped": [],
+   "stanza": null,
+   "start": "http://127.0.0.1:9/",
+   "state": "refused:profile-invalid",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

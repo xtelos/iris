@@ -1,0 +1,8 @@
+<!doctype html><title>Marker</title>
+<style>html,body{margin:0;height:600px;overflow:hidden;background:#101820}
+#m{position:absolute;width:64px;height:64px;background:#ff00ff;border:0;padding:0;left:80px;top:260px}</style>
+<button id=m aria-label="Marker"></button>
+<script>
+var pos=[[500,100],[860,420],[80,420]], i=0, m=document.getElementById('m');
+m.onclick=function(){var p=pos[i%pos.length]; i++; m.style.left=p[0]+'px'; m.style.top=p[1]+'px';};
+</script>

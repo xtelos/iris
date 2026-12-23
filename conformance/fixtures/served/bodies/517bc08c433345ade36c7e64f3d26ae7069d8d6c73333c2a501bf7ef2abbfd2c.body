@@ -1,0 +1,7 @@
+<!doctype html><title>space</title>
+<style>html,body{margin:0;font:16px monospace}.abs{position:absolute;margin:0;left:100px}</style>
+<p class=abs style="top:100px">Approved
+      by     finance</p>
+<pre class=abs style="top:200px">Kept
+   spaces</pre>
+<p class=abs style="top:300px;text-transform:uppercase">approved</p>

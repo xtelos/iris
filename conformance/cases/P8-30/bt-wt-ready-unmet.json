@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/mount5000.html",
+  "--json",
+  "--ready-role",
+  "button",
+  "--ready-name",
+  "Go",
+  "--ready-timeout",
+  "1"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.ready.waited_s": {
+   "max": 3,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "mount5000.html": "<!doctype html><meta charset=utf-8><title>mount5000</title><style>body{font-family:sans-serif;margin:24px}</style><h1>mount5000</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><script>setTimeout(function(){var b=document.createElement('button');b.textContent='Go';document.body.appendChild(b)},5000)</script>"
+  }
+ },
+ "id": "bt-wt-ready-unmet",
+ "needs": [
+  "browser"
+ ],
+ "note": "the same wait for a button that mounts at 5 s with a 1 s timeout: `unverified:not-ready`, exit 1, `ready.met` false, and the picture is still taken (`png_bytes` above zero)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

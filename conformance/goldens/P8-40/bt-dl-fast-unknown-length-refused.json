@@ -1,0 +1,343 @@
+{
+ "case_sha256": "0ac45e480d099f975a03084ca742a79ebe98826db5c767dfbfebfca130e255ae",
+ "format": 1,
+ "id": "bt-dl-fast-unknown-length-refused",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "tree:root": [
+    "artifacts",
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794800936.471044,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#1}/downloads",
+      "max_files": 16,
+      "max_mb": 5,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 208379,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/downloads.html; idle TTL 120s; downloads are SAVED (opted in) into $TMP/artifacts/${session#1}/downloads, at most 5 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/downloads.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        727,
+        80.875,
+        109,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        781.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#fastunk",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       781.5,
+       90.375
+      ],
+      "reason": "link \"Fast unknown\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 18,
+       "frame": null,
+       "generation": 0,
+       "name": "Fast unknown",
+       "name_chars": 12,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       781.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#fastunk",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#fastunk",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#fastunk",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#fastunk"
+      },
+      "received_by": "a#fastunk"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": "refused-too-large",
+      "count": 1,
+      "downloaded": {
+       "bytes": 0,
+       "name": null,
+       "path": null,
+       "reason": "it grew past the cap of 5 MiB while it downloaded",
+       "rel": null,
+       "renamed": false,
+       "sha256": null,
+       "state": "refused-too-large",
+       "suggested": "big.bin",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl-stream?mb=60&known=0&ms=0"
+      },
+      "downloads": [
+       {
+        "bytes": 0,
+        "name": null,
+        "path": null,
+        "reason": "it grew past the cap of 5 MiB while it downloaded",
+        "rel": null,
+        "renamed": false,
+        "sha256": null,
+        "state": "refused-too-large",
+        "suggested": "big.bin",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl-stream?mb=60&known=0&ms=0"
+       }
+      ],
+      "name": "big.bin.download",
+      "started": true,
+      "state": "refused-too-large",
+      "suggestedFilename": "big.bin",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl-stream?mb=60&known=0&ms=0",
+      "written": false
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Fast unknown",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Fast unknown\"; it started a download of 'big.bin' (http://127.0.0.1:$FIXTURE_PORT/dl-stream?mb=60&known=0&ms=0), which this session saves (downloads were opted into); the download was not saved (refused-too-large: it grew past the cap of 5 MiB while it downloaded)",
+     "ref": {
+      "backend_node_id": 18,
+      "frame": null,
+      "generation": 0,
+      "name": "Fast unknown",
+      "name_chars": 12,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Fast unknown",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "link \"Fast unknown\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/downloads.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

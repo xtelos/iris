@@ -1,0 +1,1 @@
+history.replaceState(null, '', '/dashboard');document.getElementById('root').innerHTML = '<h1>Dashboard</h1><p>Real text, so the capture clears the blank floor.</p>';

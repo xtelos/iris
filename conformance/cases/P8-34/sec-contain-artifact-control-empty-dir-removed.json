@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "s4242",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$TMP/artifacts/s4242"
+  ],
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "sec-contain-artifact-control-empty-dir-removed",
+ "note": "CONTROL: a dead session's EMPTY artifact directory under the artifact root is removed by the close",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$TMP/artifacts/s4242"
+  ],
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START_WRONG,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-gone\"\n  }\n }\n}"
+  }
+ },
+ "stranger": true,
+ "tag": "security-containment"
+}

@@ -1,0 +1,1 @@
+function (id, name) { return JSON.stringify(window.__irisMarks.addNode(id, name, this)); }

@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8>
+<style>body{margin:0;font-family:sans-serif} nav{background:#123c66;color:#fff;padding:10px}</style>
+<nav><a href="#">Home</a></nav>
+<div id="app"><p>Loading your order...</p></div>

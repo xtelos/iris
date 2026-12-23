@@ -1,0 +1,232 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[4].payload.glide_seconds": {
+   "max": 15,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[5].payload.glide_seconds": {
+   "max": 15,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[6].payload.glide_seconds": {
+   "max": 15,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Hand</title><body style='margin:0'><button id=a style='position:absolute;left:40px;top:40px;width:120px;height:40px'>Save</button><button id=b style='position:absolute;left:520px;top:300px;width:120px;height:40px'>Cancel</button><input id=q aria-label=Search style='position:absolute;left:300px;top:60px;width:200px'><p id=w style='position:absolute;left:40px;top:560px'>moves: few</p><script>var n=0;document.addEventListener('mousemove',function(){n++;if(n>=12){w.textContent='moves: many'}});</script>"
+  }
+ },
+ "id": "st-mcp-humanize-a-ref-and-a-point-and-what-speed-means",
+ "needs": [
+  "browser"
+ ],
+ "note": "a humanised click by ref is a first act (null `glide_seconds`) and the next glides from it; a humanised pixel click glides to the point (a `speed` of 0 is the default speed and `speed` 3 a faster hand), a point outside the viewport is `unverified:offscreen` and a point that is not a point is `unverified:no-target`, each refused before the hand moves",
+ "owner": "P8-44",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "bind": {
+    "cancel": "payload.nodes[1].ref",
+    "save": "payload.nodes[0].ref"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "settle": 0
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "humanize": true,
+     "ref": "$save",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "humanize": true,
+     "ref": "$cancel",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "at": "100,500",
+     "humanize": true,
+     "session": "$sid",
+     "speed": 0,
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "at": "700,500",
+     "humanize": true,
+     "session": "$sid",
+     "speed": 3,
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "at": "9999,9999",
+     "humanize": true,
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "at": "nowhere",
+     "humanize": true,
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 1,
+     "expected": "moves: many",
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "record",
+ "timeout_s": 180
+}

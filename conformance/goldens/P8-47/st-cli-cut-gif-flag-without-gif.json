@@ -1,0 +1,31 @@
+{
+ "case_sha256": "7b194edbdd3646198f84a7f48cd1b979ff2a2f24e8e69ab85de29442295c75ad",
+ "format": 1,
+ "id": "st-cli-cut-gif-flag-without-gif",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:gif-args",
+   "evidence": false,
+   "out": null,
+   "reason": "--gif-fps and --gif-width apply to --gif; it was not given",
+   "sidecar": null,
+   "state": "refused:gif-args"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-uploads",
+  "$EXT/home/docs/linkhome",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-upload-cli-root-link-to-home",
+ "note": "`session open --allow-uploads` names a path whose PARENT component is a symlink to the home directory as the upload root: judged before any browser starts",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "links": {
+   "$EXT/home/docs/linkhome": "$HOME"
+  }
+ },
+ "tag": "upload-adversarial"
+}

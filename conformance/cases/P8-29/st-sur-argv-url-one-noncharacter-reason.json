@@ -1,0 +1,32 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/a\udbff\udfff.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "id": "st-sur-argv-url-one-noncharacter-reason",
+ "needs": [
+  "browser"
+ ],
+ "note": "a url with one real U+10FFFF: the preflight reports ONE character (`character '\\U0010ffff' in position 6`), not the two a doubled encoding would count (`characters in position 6-7`)",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

@@ -1,0 +1,36 @@
+{
+ "case_sha256": "c635f7b38261b4854c74d0738cd54bbead6309d772aa8dc138e533735420e40a",
+ "format": 1,
+ "id": "sec-num-baseline-channel-tolerance-neg1",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:no-browser",
+   "baseline": null,
+   "bbox": null,
+   "changed": 0,
+   "comparison": null,
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": null,
+   "out_error": null,
+   "reason": "chrome-headless-shell not installed; run: npx playwright install chromium",
+   "session": null,
+   "state": "refused:no-browser",
+   "teardown": null,
+   "tolerance": null,
+   "total": 0
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

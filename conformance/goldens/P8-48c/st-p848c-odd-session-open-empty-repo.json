@@ -1,0 +1,26 @@
+{
+ "case_sha256": "2f4a49b140bf6db008477c782ed0c9240cddbeb4708c3da78b9bf1018fc48819",
+ "format": 1,
+ "id": "st-p848c-odd-session-open-empty-repo",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unknown-repo",
+   "reason": "unknown repo ''; known: ",
+   "session": null,
+   "state": "unknown-repo",
+   "url": null
+  }
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the unknown-repo sentence ends `known: ` (no profile is shipped, so no name is known)."
+ }
+}

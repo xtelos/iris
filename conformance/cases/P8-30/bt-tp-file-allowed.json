@@ -1,0 +1,35 @@
+{
+ "argv": [
+  "shoot",
+  "file://$TMP/page.html",
+  "--json",
+  "--allow-scheme",
+  "file"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.png_bytes": {
+   "min": 200,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "bt-tp-file-allowed",
+ "needs": [
+  "browser"
+ ],
+ "note": "with `--allow-scheme file` it is read: `pass`, a picture, and the probe did not run: `skipped_for_scheme` says so in a key",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/page.html": "<!doctype html><meta charset=utf-8><title>local</title><h1>A local page</h1><p>Enough ordinary text that the capture clears the blank floor easily.</p>"
+  }
+ },
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

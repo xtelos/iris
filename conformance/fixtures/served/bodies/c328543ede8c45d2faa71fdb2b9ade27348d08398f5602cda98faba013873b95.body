@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>Upload shadow</title>
+<h1>Shadow uploads</h1>
+<div id=openhost></div><div id=closedhost></div>
+<script>
+var o = document.getElementById('openhost').attachShadow({mode: 'open'});
+o.innerHTML = '<label>Open root <input type=file id=inopen></label>';
+var c = document.getElementById('closedhost').attachShadow({mode: 'closed'});
+c.innerHTML = '<label>Closed root <input type=file id=inclosed></label>';
+</script>

@@ -1,0 +1,53 @@
+{
+ "case_sha256": "00755119419e1da7861f70c56a87395bb61d48e70c848842ff16b920c2bbbedc",
+ "format": 1,
+ "id": "st-c34-keep-open-allow-all-hosts-wins-and-says-moot",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {
+    "localhost": "call"
+   },
+   "allow_hosts": [
+    "localhost"
+   ],
+   "arm": null,
+   "artifact_dir": "$TMP/artifacts/s2002530",
+   "blackhole": false,
+   "busy": null,
+   "deadline": 1796369709.6194205,
+   "device": null,
+   "dialog_open": null,
+   "downloads": {
+    "allowed": false
+   },
+   "holder": null,
+   "isolation": "off",
+   "keep_tabs": false,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": 2002530,
+   "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 600s (--allow-host localhost was moot: --allow-all-hosts already lets every host resolve) (iris did NOT blackhole third-party hosts for this run (--allow-all-hosts), so the page loaded whatever it asked for and this capture is NOT isolated from anybody else's CDN, fonts, trackers or flakes)",
+   "resolver_rule": null,
+   "session": "s2002530",
+   "slots_unavailable": null,
+   "state": "opened",
+   "uploads": {
+    "allowed": false
+   },
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

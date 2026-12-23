@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><title>Sign in</title>
+<style>body{margin:0;font:16px system-ui;background:#f2f4f7;color:#111;
+ display:flex;align-items:center;justify-content:center;height:100vh}
+ .card{background:#fff;padding:36px;border-radius:10px;width:320px}
+ input{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:10px;font-size:16px}
+ button{width:100%;padding:11px;font-size:16px;background:#238636;color:#fff;border:0}
+ .err{color:#b91c1c;min-height:20px}</style>
+<div class=card>
+ <h2>Sign in</h2>
+ <input id=u aria-label="Username" autocomplete=off>
+ <input id=p type=password aria-label="Password" maxlength=3 autocomplete=off>
+ <button id=go>Sign in</button>
+ <div class=err id=e></div>
+</div>
+<script>
+go.onclick=function(){
+  if(u.value==='demo' && p.value==='s3cret'){ location.href='/dash.html'; }
+  else { e.textContent='Wrong username or password'; }
+};
+</script>

@@ -1,0 +1,23 @@
+<!doctype html><title>Reel</title>
+<style>body{margin:0;font:16px system-ui;background:#0d1117;color:#e6edf3}
+.hero{height:200px;display:flex;align-items:center;justify-content:center;font-size:34px;background:#161b22}
+input{font-size:18px;padding:10px;width:240px;margin:18px}
+/* THE ONLY THING THAT MAY CHANGE ON A CLICK IS #out. A native button repaints on hover
+   by a shade that sits at the edge of the changed-region colour tolerance, so on one run
+   the cursor arriving on it widened the changed rect from the input (38% of the frame)
+   to input plus button (52%), over the 1/2.5 a 2.5x shot can hold, and iris correctly
+   refused the zoom (Z-05). An author-styled button has no UA hover shade, and the
+   narrower input leaves headroom for the focus ring losing focus. */
+button{font-size:18px;padding:10px 20px;margin:8px;background:#238636;color:#fff;border:0}
+#out{padding:18px;font-size:20px;color:#7ee787}</style>
+<div class=hero>iris reel fixture</div>
+<div><input id=q aria-label="Search"><button id=go>Search</button></div>
+<div id=out>ready</div>
+<script>
+document.getElementById('go').onclick=function(){
+  document.getElementById('out').textContent =
+    'searched for: ' + document.getElementById('q').value;};
+</script>
+<div id=tick style="padding:8px">0</div>
+<script>var __k=0;setInterval(function(){__k++;document.getElementById('tick').textContent=__k;
+document.body.style.background=(__k%2)?'#0d1117':'#10161e';},40);</script>

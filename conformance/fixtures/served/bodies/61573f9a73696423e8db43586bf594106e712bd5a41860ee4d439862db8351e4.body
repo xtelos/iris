@@ -1,0 +1,7 @@
+<!doctype html><title>Clock</title>
+<style>html,body{margin:0;height:600px;overflow:hidden;background:#101820}
+#bar{position:absolute;left:0;top:250px;height:60px;width:0;background:#00ff00}
+#m{position:absolute;width:64px;height:64px;background:#2080ff;border:0;padding:0;left:80px;top:400px}</style>
+<div id=bar></div><button id=m aria-label="Marker"></button>
+<script>var t0=performance.now(),b=document.getElementById('bar');
+(function tick(){b.style.width=Math.min(960,(performance.now()-t0)*0.05)+'px';requestAnimationFrame(tick);})();</script>

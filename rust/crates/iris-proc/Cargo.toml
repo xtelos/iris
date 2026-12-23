@@ -1,0 +1,17 @@
+[package]
+name = "iris-proc"
+description = "Linux process supervision for iris: guarded child processes, process identity read from /proc, pidfd-checked signals and a shared pool of browser slots."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# One crates.io dependency, `libc` (P8-18), and the first one in Cargo.lock. This crate has to make system calls `std` does not
+# wrap: `prctl(PR_SET_PDEATHSIG)`, `pidfd_open` and `pidfd_send_signal` (and `poll` on a pidfd), `openat` with `O_NOFOLLOW`
+# against a directory descriptor (the slot pool opens relative to the directory it checked, as the frozen Python does),
+# `flock`, `setsid`. Declaring those by hand would put the numeric constants and the variadic signatures of each architecture
+# in this tree, a worse bet than the one crate every Rust program on Linux already trusts. `rustix` was the other candidate:
+# a larger surface than these dozen calls need. Nothing else is added: no async runtime, no lock crate, no JSON crate.
+[dependencies]
+libc = "0.2"

@@ -1,0 +1,7 @@
+<!doctype html><title>d</title><input id=t aria-label=Box><button id=b>Press me</button><script>
+window.log = [];
+function L(e) { log.push({type: e.type, key: e.key === undefined ? null : e.key,
+                          repeat: e.repeat === undefined ? null : e.repeat, t: performance.now()}); }
+for (const n of ['keydown', 'keyup', 'pointerdown', 'pointerup', 'click', 'contextmenu'])
+  document.addEventListener(n, L, true);
+</script><script>window.asked = 0;document.getElementById('t').addEventListener('keydown', function(e){  if (!e.repeat) { asked++; confirm('Sure?'); } });document.getElementById('b').addEventListener('pointerdown', function(){  confirm('Really?'); });</script>

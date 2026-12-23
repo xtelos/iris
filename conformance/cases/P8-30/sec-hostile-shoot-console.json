@@ -1,0 +1,38 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/c.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "c.html": "<!doctype html><title>console</title><script>console.error('boom '+String.fromCharCode(27)+'[31m'+String.fromCharCode(27)+']0;pwned'+String.fromCharCode(7)+' \\u202e end');</script><body>hello</body>"
+  }
+ },
+ "forbid": [
+  {
+   "regex": "[\\x1b\\x07\u202e]"
+  }
+ ],
+ "id": "sec-hostile-shoot-console",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page logs a console error holding an ANSI sequence, an OSC title sequence and a bidi override: the verdict's console lines carry them escaped once and the raw bytes never reach stdout",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-hostile",
+ "timeout_s": 120
+}

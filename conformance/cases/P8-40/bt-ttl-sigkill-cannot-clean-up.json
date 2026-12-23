@@ -1,0 +1,121 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "kind": "bytes",
+    "min_size": 300,
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><h1>Sess</h1><button>Go</button><p>Real text, so the capture clears the floor.</p>"
+  }
+ },
+ "id": "bt-ttl-sigkill-cannot-clean-up",
+ "needs": [
+  "browser"
+ ],
+ "note": "SIGKILL to a server holding one session: nothing runs, so the exit is -9 and the registry STILL holds the record (with its holder recorded); the backstop, a dead holder's session collected by any later `--all`, is the CLI cases' seeded dead holders",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "a": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "signal": "KILL"
+  }
+ ],
+ "tag": "ttl-tick",
+ "timeout_s": 120
+}

@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><body style='margin:0'>
+<div style='opacity:0'><div id=op style='width:40px;height:40px'>x</div></div>
+<div style='height:0;overflow:hidden'><div id=clipped style='width:40px;height:40px'>x</div></div>
+<div style='visibility:hidden'><div id=vis style='visibility:visible;width:40px;height:40px'>x</div></div>
+<div style='visibility:hidden'><div id=inherits style='width:40px;height:40px'>x</div></div>
+<div style='content-visibility:hidden;width:40px;height:40px'><div id=cv style='width:40px;height:40px'>x</div></div>
+<details><summary>s</summary><div id=closed style='width:40px;height:40px'>x</div></details>
+<details open><summary>s</summary><div id=opened style='width:40px;height:40px'>x</div></details>
+<div style='display:none'><div id=dn style='width:40px;height:40px'>x</div></div>
+<div id=plain style='width:40px;height:40px'>x</div>

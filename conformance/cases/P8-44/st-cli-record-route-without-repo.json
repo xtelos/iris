@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "record",
+  "x.json",
+  "--route",
+  "/a",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-record-route-without-repo",
+ "note": "`--route` names a route on a PROFILE and there is no `--repo`: `refused:screenplay`",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "record"
+}

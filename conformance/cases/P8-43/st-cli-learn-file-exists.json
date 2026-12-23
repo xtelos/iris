@@ -1,0 +1,47 @@
+{
+ "argv": [
+  "learn",
+  "http://127.0.0.1:9/",
+  "--json",
+  "--write",
+  "--name",
+  "zed"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "profile",
+    "path": "$CFG/iris/profiles/zed.json"
+   }
+  ]
+ },
+ "id": "st-cli-learn-file-exists",
+ "note": "a profile file by that name already exists and `--force` is not given: `refused:profile-exists`, the file is not touched",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/zed.json": {
+    "json": {
+     "format": 1,
+     "name": "zed",
+     "port": 39291,
+     "routes": [
+      "/a"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/zed.json": "600"
+  }
+ },
+ "tag": "learn"
+}

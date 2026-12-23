@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "--owner",
+  "a",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-os-cli-owner-alone-does-nothing",
+ "note": "`--owner a` with no `--all` and no sid: `nothing-asked-for`",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "owner-scope"
+}

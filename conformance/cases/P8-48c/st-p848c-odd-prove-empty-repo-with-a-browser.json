@@ -1,0 +1,29 @@
+{
+ "argv": [
+  "prove",
+  "--repo",
+  "",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {},
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><a href='/x'>link</a><p>Real content that renders.</p>"
+  }
+ },
+ "id": "st-p848c-odd-prove-empty-repo-with-a-browser",
+ "needs": [
+  "browser"
+ ],
+ "note": "`prove --repo ''` with a browser: the same run as no target, `refused:not-passing` over a `null` url",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

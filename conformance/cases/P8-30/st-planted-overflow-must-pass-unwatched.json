@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/overflow.must-pass.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "broken.png": "this is not a png",
+   "overflow.must-pass.html": "<!doctype html>\n<!-- iris planted-defect fixture, check `overflow`, must-pass. the same page WITHOUT the defect: a 1800px table in a 1280px viewport, so the document pans sideways -->\n<meta charset=\"utf-8\">\n<title>Planted defect: overflow (must-pass)</title>\n<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}</style>\n<h1>Checkout</h1>\n<div id=\"r\"></div>\n<script>\nsetTimeout(function () {\n  document.getElementById(\"r\").innerHTML = \"<div class=\\\"data-table\\\" style=\\\"width:100%;background:#fdd\\\">A very wide results table</div>\";\n}, 300);\n</script>\n"
+  }
+ },
+ "id": "st-planted-overflow-must-pass-unwatched",
+ "needs": [
+  "browser"
+ ],
+ "note": "iris/planted/overflow.must-pass.html with NO settle budget (no flag): the planted page as it is, the verdict R6 measured to depend on the flags",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "planted-pages",
+ "timeout_s": 180
+}

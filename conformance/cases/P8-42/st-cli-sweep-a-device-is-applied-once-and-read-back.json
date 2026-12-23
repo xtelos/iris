@@ -1,0 +1,44 @@
+{
+ "argv": [
+  "sweep",
+  "stfix",
+  "--device",
+  "iphone-se",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>Same</title><h1>Dashboard</h1><p>Real content that renders every time.</p>",
+   "b.html": "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Second page</h1><p>Different words, a different picture.</p>"
+  }
+ },
+ "id": "st-cli-sweep-a-device-is-applied-once-and-read-back",
+ "needs": [
+  "browser"
+ ],
+ "note": "`sweep --device iphone-se` over two different routes: the device is applied once before the first navigation and read back, the block rides on the result under `device`, and every row is judged under it",
+ "owner": "P8-42",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\", \"/b.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 300
+}

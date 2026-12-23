@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "baseline",
+  "record",
+  "p629r2-oneshot",
+  "--repo",
+  "wideapp",
+  "--route",
+  "/now",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "now": "<!doctype html><meta charset=utf-8><title>now</title><h1>Now</h1><button>Save</button><p>Real text, so the capture clears the blank floor.</p>"
+  }
+ },
+ "id": "bt-pfh-a-one-shot-baseline-over-a-widened-origin-is-refused",
+ "needs": [
+  "browser"
+ ],
+ "note": "a one-shot `baseline record --repo` over an origin a file widened is `refused:widened-session` (never recorded), `profile_source` local, exit 1",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/wideapp.json": "{\"format\": 1, \"name\": \"wideapp\", \"port\": $FIXTURE_PORT, \"routes\": [\"/now\"], \"allow_hosts\": [\"cdn.example.invalid\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/wideapp.json": "600"
+  }
+ },
+ "tag": "baseline",
+ "timeout_s": 180
+}

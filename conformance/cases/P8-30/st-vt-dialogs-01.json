@@ -1,0 +1,63 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/gate.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/gate.html": {
+    "body": "<!doctype html><meta charset=utf-8><title>Gate</title><h1>Gate</h1><p role=status id=out>waiting</p><script>window.ok = confirm('Enter the site?');document.getElementById('out').textContent = window.ok ? 'entered' : 'stayed out';</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-dialogs-01",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAnAlertOnLoadIsNotAThirtyThreeSecondHang.test_a_confirm_on_load_was_answered_false_and_the_page_shows_it): `ritual.verify` of `/gate.html` with `no flags`, which read `unverified` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "dialog-arms",
+ "timeout_s": 180
+}

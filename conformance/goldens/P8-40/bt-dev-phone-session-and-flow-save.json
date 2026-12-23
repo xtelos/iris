@@ -1,0 +1,415 @@
+{
+ "case_sha256": "39f4cbad6f0fc1c1ed6a54c1516718d1dab99e169f6cc8bdc7c1a2d5246c4533",
+ "format": 1,
+ "id": "bt-dev-phone-session-and-flow-save",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "flow": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": "iphone-se",
+      "dpr": 2,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       375,
+       667
+      ]
+     },
+     "recorded_at": 1794809192.4428902,
+     "skipped": [],
+     "steps": []
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "phone": {
+    "decoded": true,
+    "dominant": "#ffffff",
+    "height": 1334,
+    "png": true,
+    "present": true,
+    "size_ok": true,
+    "width": 750
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794809312.383236,
+     "device": {
+      "applied": true,
+      "asked": {
+       "dpr": 2,
+       "height": 667,
+       "mobile": true,
+       "name": "iphone-se",
+       "platform": "iPhone",
+       "touch_points": 5,
+       "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+       "width": 375
+      },
+      "checks_skipped": [],
+      "error": null,
+      "note": "read_back means the browser reported this device's size, pixel ratio, user agent, platform and touch to the document; the mobile viewport behaviour (a page with no viewport meta laid out at 980, overlay scrollbars) is measured on this binary, not read per document, and whether the site's own styles or server treat it as a phone is the site's",
+      "read": {
+       "client_hints_mobile": null,
+       "dpr": 2,
+       "height": 667,
+       "platform_is_asked": true,
+       "pointer_coarse": true,
+       "touch_points": 5,
+       "user_agent_is_asked": true,
+       "width": 375
+      },
+      "read_back": true,
+      "reason": null
+     },
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 990161,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/plain; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/plain"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "bytes": 8801,
+     "isolation": "default",
+     "out": "$TMP/artifacts/phone.png",
+     "reason": null,
+     "session": "${session#1}",
+     "state": "snapped",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/plain"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": "iphone-se",
+      "dpr": 2,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       375,
+       667
+      ]
+     },
+     "path": "$TMP/config/iris/flows/phone.flow.json",
+     "reason": "wrote 0 step(s) to $TMP/config/iris/flows/phone.flow.json",
+     "skipped": [],
+     "state": "saved",
+     "steps": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#2}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794809312.5570395,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 990585,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/plain; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/plain"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unknown",
+     "artifacts": [],
+     "environment": [
+      {
+       "field": "viewport",
+       "now": [
+        1280,
+        800
+       ],
+       "recorded": [
+        375,
+        667
+       ]
+      },
+      {
+       "field": "dpr",
+       "now": 1,
+       "recorded": 2
+      },
+      {
+       "field": "device",
+       "now": null,
+       "recorded": "iphone-se"
+      }
+     ],
+     "failed_step": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": "iphone-se",
+      "dpr": 2,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       375,
+       667
+      ]
+     },
+     "reason": "0 step(s) replayed; verdict unverified: no step ran, so nothing was asked of the page; the environment disagrees with the recording in 3 field(s): viewport, dpr, device",
+     "state": "replayed",
+     "steps": [],
+     "verdict": "unverified"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unknown",
+     "artifacts": [],
+     "environment": [],
+     "failed_step": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": "iphone-se",
+      "dpr": 2,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       375,
+       667
+      ]
+     },
+     "reason": "0 step(s) replayed; verdict unverified: no step ran, so nothing was asked of the page",
+     "state": "replayed",
+     "steps": [],
+     "verdict": "unverified"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/plain"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/plain"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

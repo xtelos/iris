@@ -1,0 +1,1 @@
+<!doctype html><title>Hand</title><body style='margin:0'><button id=b style='position:absolute;left:700px;top:420px;width:120px;height:40px'>Go</button><script>window.__moves=0;document.addEventListener('mousemove',function(){window.__moves++});</script>

@@ -1,0 +1,1 @@
+<h1 id=x>hello iris</h1><script>setTimeout(function(){throw new Error('late-throw')}, 200)</script>

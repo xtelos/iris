@@ -1,0 +1,1 @@
+<!doctype html><title>t</title><button onclick="for(var i=0;i<5000;i++)console.log('row '+i)">Noisy</button><button onclick="throw new Error('SAVE-FAILED')">Save</button>

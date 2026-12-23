@@ -1,0 +1,38 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-wsv-no-such-session",
+ "note": "a wait on a session that does not exist is refused by name: `no-such-session`",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Go",
+     "role": "button",
+     "session": "no-such-session",
+     "until": "visible"
+    },
+    "name": "iris_wait"
+   }
+  }
+ ],
+ "tag": "wait"
+}

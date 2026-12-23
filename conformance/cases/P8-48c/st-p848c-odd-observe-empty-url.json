@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-observe-empty-url",
+ "note": "`observe --url ''`: an empty url is read as not given (`if args.url:`), so the run falls through to the profile lookup of a repo nobody named: `unknown-repo`, `unknown repo None`, exit 1, no browser",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe"
+}

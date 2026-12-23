@@ -1,0 +1,27 @@
+{
+ "case_sha256": "6cb0b699d5cf9c6dcec86569380bbaf4602e839ff4478bd17444b17a250f2e93",
+ "format": 1,
+ "id": "st-cli-no-repo",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:no-repo",
+   "port": 4321,
+   "profile_source": "local",
+   "reason": "no checkout of 'demo-serve' found at ~/demo-serve or ~/*/demo-serve; iris will not run 'npm run dev' from an unrelated directory",
+   "repo": "demo-serve",
+   "state": "refused:no-repo"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the profile is the seeded file `demo-serve` (start, port 4321) with no checkout under HOME: `refused:no-repo` names `demo-serve` and port 4321."
+ }
+}

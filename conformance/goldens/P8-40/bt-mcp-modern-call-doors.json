@@ -1,0 +1,155 @@
+{
+ "case_sha256": "445db232652caf0cd611daa2f01c05c516fa6ecf9395ef942326d6bed7ae09c4",
+ "format": 1,
+ "id": "bt-mcp-modern-call-doors",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "artifact_root": {
+      "escape": "--outside-root / outside_root: true",
+      "path": "$TMP/artifacts",
+      "source": "default"
+     },
+     "chrome_error": null,
+     "chrome_exit_status": null,
+     "chrome_shell": null,
+     "chrome_shell_state": "absent",
+     "chrome_version": null,
+     "flows_dir": "$TMP/config/iris/flows",
+     "flows_fallback_dir": null,
+     "flows_in_checkout": 0,
+     "flows_in_checkout_note": "this iris reads no checkout and ships no flows of its own; every flow is read from flows_dir",
+     "full_chromium_is_not_a_fallback": "it hangs on this box even on a data: URL; iris will not use it",
+     "note": "IRIS_CHROME=/nonexistent, and iris cannot see anything there",
+     "ok": false,
+     "profiles": {
+      "arm": "absent",
+      "collisions": [],
+      "count": 0,
+      "dir": "$TMP/config/iris/profiles",
+      "invalid": [],
+      "local_only": [],
+      "note": null,
+      "shadowing": [],
+      "state": "absent",
+      "widening": []
+     },
+     "servers_state": "$TMP/servers.json",
+     "servers_state_note": null,
+     "servers_state_writable": true,
+     "sessions": [],
+     "sessions_open": 0,
+     "sessions_state": "$TMP/sessions.json",
+     "sessions_state_note": null,
+     "sessions_state_writable": true,
+     "slots": {
+      "arm": null,
+      "beyond_k": [],
+      "dir": "$TMP/slots",
+      "fix": null,
+      "free": 4,
+      "held_sessions": 0,
+      "holders": [],
+      "note": null,
+      "occupied": 0,
+      "reason": null,
+      "slots": 4,
+      "state": "not-created",
+      "unusable": {},
+      "wait": 30.0
+     },
+     "target_policy": {
+      "allowable_by_flag": [
+       "file",
+       "view-source"
+      ],
+      "allowed_schemes": [
+       "http",
+       "https",
+       "data",
+       "about:blank"
+      ],
+      "arm": "refused:scheme",
+      "env": "IRIS_ALLOW_SCHEMES",
+      "env_allowed": [],
+      "env_ignored": [],
+      "everything_else": "refused",
+      "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+      "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)",
+      "never_allowed": [
+       "javascript"
+      ],
+      "state": "refused:scheme"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ],
+     "resultType": "complete"
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "unknown tool 'nope'; known: iris_act, iris_baseline, iris_check, iris_close, iris_doctor, iris_down, iris_flow, iris_flow_validate, iris_look, iris_measure, iris_observe, iris_open, iris_pause, iris_ports, iris_profiles, iris_prove, iris_record, iris_record_start, iris_record_stop, iris_serve, iris_sessions, iris_shoot, iris_snap, iris_sweep, iris_tabs, iris_upload, iris_verify, iris_wait",
+       "type": "text"
+      }
+     ],
+     "isError": true,
+     "resultType": "complete"
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_shoot requires argument 'url'",
+       "type": "text"
+      }
+     ],
+     "isError": true,
+     "resultType": "complete"
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "arguments must be an object",
+       "type": "text"
+      }
+     ],
+     "isError": true,
+     "resultType": "complete"
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: doctor's `flows_fallback_dir` is null and `flows_in_checkout_note` says the binary reads no checkout and ships no flows of its own (there are no built-in flows or fallback directory)."
+ }
+}

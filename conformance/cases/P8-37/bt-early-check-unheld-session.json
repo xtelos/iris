@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "check",
+  "--session",
+  "s404",
+  "--check",
+  "not_blank",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-check-unheld-session",
+ "note": "check on a session this process does not hold is `no-such-session`, exit 1",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "check"
+}

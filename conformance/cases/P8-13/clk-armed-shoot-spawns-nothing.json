@@ -1,0 +1,48 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$TMP/stub/chrome",
+  "IRIS_TEST_CLOCK": "1700000000,0.25"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$TMP/stub/spawned"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>T</title><h1>Hello</h1>"
+  }
+ },
+ "id": "clk-armed-shoot-spawns-nothing",
+ "note": "the seam ARMED (the harness root is a private root) with IRIS_CHROME a stub that appends to $TMP/stub/spawned if it is ever exec'd: `iris shoot` answers `refused:test-clock` (SPEC C-30), and the tree shows no `spawned` file, so neither the launch nor the `--version` probe ran",
+ "owner": "P8-13",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/stub/chrome": "#!/bin/sh\necho spawned >> $TMP/stub/spawned\nexit 1\n"
+  },
+  "modes": {
+   "$TMP/stub/chrome": "755"
+  }
+ },
+ "tag": "clock-seam"
+}

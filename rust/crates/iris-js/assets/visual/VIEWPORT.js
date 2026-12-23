@@ -1,0 +1,1 @@
+JSON.stringify([window.innerWidth, window.innerHeight, document.documentElement.clientWidth, document.documentElement.clientHeight])

@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>loop</title><style>body{font-family:sans-serif;margin:24px}</style><h1>loop</h1><p>Real text, so the capture clears the blank floor.</p><button>Save</button><p id=c>0</p><script>var n=0;setInterval(function(){n++;document.getElementById('c').textContent='tick '+n+' '+'x'.repeat(n%7)},60)</script>

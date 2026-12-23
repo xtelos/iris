@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "--all",
+  "--owner=--everyone",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-os-cli-bad-owner-with-all-refused-flag",
+ "note": "`session close --all --owner=<flag>`: `refused:owner`, exit nonzero, before anything is read from the registry",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "owner-scope"
+}

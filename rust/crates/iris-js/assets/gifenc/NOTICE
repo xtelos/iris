@@ -1,0 +1,40 @@
+gifenc 1.0.3, vendored by iris (P7-45) as dist/gifenc.js, byte for byte, never edited.
+
+Licence: MIT AND MPL-2.0
+
+  gifenc is Copyright (c) 2017 Matt DesLauriers and is distributed under the MIT licence:
+  the licence text ships beside the file as LICENSE.md (verbatim, from the same commit).
+
+  The file's colour quantiser (src/pnnquant2.js in the upstream repository, bundled into
+  dist/gifenc.js) is marked upstream "Modified from" mcychan/PnnQuant.js src/pnnquant.js
+  (Copyright (C) 2004-2019 Mark Tyler and Dmitry Groshev, Copyright (c) 2018-2021 Miller Cy Chan),
+  a project that was published under the Mozilla Public License 2.0 when gifenc was written. The
+  concluded licence of the bundle is therefore MIT AND MPL-2.0, and the MPL-2.0 text ships
+  beside the file as MPL-2.0.txt.
+
+  The Source Code Form of the MPL-2.0-derived part (src/pnnquant2.js at the pinned commit) is
+  available at:
+  https://github.com/mattdesl/gifenc/blob/15e2c3e65ed03c977b42fec48de59b05ee9b9f54/src/pnnquant2.js
+  and the file iris runs is the upstream build output of that commit, available at:
+  https://github.com/mattdesl/gifenc/blob/15e2c3e65ed03c977b42fec48de59b05ee9b9f54/dist/gifenc.js
+
+  The colour LZW encoder bundled into the same file (src/lzwEncode.js upstream) carries this attribution in
+  its own header comment, which the build output dropped, so it is copied here from that file at the pinned
+  commit (names and roles as written there; the contact addresses are omitted): Authors Kevin Weiner (original
+  Java version), Thibault Imbert (AS3 version), Johan Nordberg (JS version); Acknowledgements: GIFCOMPR.C, GIF
+  Image compression routines, Lempel-Ziv compression based on 'compress', GIF modifications by David Rowley;
+  based on compress.c, File compression ala IEEE Computer, June 1984, by Spencer W. Thomas, Jim McKie, Steve
+  Davies, Ken Turkowski, James A. Woods and Joe Orost; V8/JS optimizations by Matt DesLauriers; JS
+  optimization by Mathieu Henri (@p01). That header names no licence, and iris does not conclude one from
+  it: the bundle's concluded licence above rests on the two files named above.
+
+  The licence conclusion above is an engineer's reading of the file's lineage, NOT legal review. Nothing is
+  owed until iris, or a mirror of it, is distributed, and a public mirror must carry these notices.
+
+Pin: tag v1.0.3 = commit 15e2c3e65ed03c977b42fec48de59b05ee9b9f54; dist/gifenc.js is 22617 bytes,
+sha256 ab1ff6a05a05ddb85f642ae4c3f96d9e69e56fcfc472982172b088344e0fdb59, byte-identical to
+package/dist/gifenc.js in the npm tarball gifenc-1.0.3.tgz. iris/vendor/MANIFEST.json,
+iris/cut.py (GIFENC_SHA256) and tests/test_vendor.py each carry that hash.
+
+Use: iris runs this file only in `iris cut --gif`, in a scratch Chrome target with the network
+blackholed, never on a verdict path. A GIF it makes is a derived film and is never evidence.

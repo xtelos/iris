@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/",
+  "--allow-host",
+  "*",
+  "--ready-timeout",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "rd-allow-host-refusal-precedes-the-readiness-refusal",
+ "note": "the allow-host check comes before the readiness check (cmd_shoot order)",
+ "owner": "P8-28",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "ready"
+}

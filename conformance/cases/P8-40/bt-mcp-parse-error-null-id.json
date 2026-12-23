@@ -1,0 +1,19 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-parse-error-null-id",
+ "note": "an unparseable line is answered with a -32700 parse error whose id is null, and the next request is answered",
+ "owner": "P8-40",
+ "script": [
+  {
+   "raw": "{not json",
+   "reply": "any"
+  },
+  {
+   "method": "ping"
+  }
+ ],
+ "tag": "mcp-protocol"
+}

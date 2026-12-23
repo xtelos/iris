@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<h1 style='color:lab(80 0 0)'>Quarterly report</h1><p style='color:lab(80 0 0)'>Terms and conditions apply to every order.</p>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-modern-colour-04",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestModernColourIsMeasuredThroughAScratchCanvas.test_the_other_modern_spellings_are_measured_too): `ritual.verify` of `/` with `--window 900x650 --contrast`, which read `fail:contrast` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

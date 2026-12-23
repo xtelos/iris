@@ -1,0 +1,34 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "text",
+    "path": "$SESSIONS"
+   }
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-sess-corrupt-left-alone",
+ "note": "a corrupt state file lists nothing, says `persisted: false` (a corrupt file is never 'no sessions'), and is left byte-identical",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{ not json at all \u0000"
+  }
+ },
+ "tag": "sessions-list"
+}

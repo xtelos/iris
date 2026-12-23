@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}</style><button id=late></button><script>setTimeout(function(){document.getElementById("late").textContent="Save";document.body.insertAdjacentHTML("beforeend","<p>ready</p>");}, 700);</script>

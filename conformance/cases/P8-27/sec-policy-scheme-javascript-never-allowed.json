@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "javascript:alert(1)",
+  "--allow-scheme",
+  "file",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-scheme-javascript-never-allowed",
+ "note": "`--allow-scheme file` does not unlock `javascript:`: it stays refused",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

@@ -1,0 +1,37 @@
+{
+ "case_sha256": "7ce48064fb1c9c0192c6318ac0f7100529f18317975c62ce47805b562746dd33",
+ "format": 1,
+ "id": "bt-sp-an-invalid-screenplay-exits-nonzero-and-names-the-problem",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "invalid",
+   "notes": [],
+   "pacing": [
+    {
+     "dwell": 0.0,
+     "dwell_source": "default",
+     "interval": null,
+     "n": 1,
+     "pace": 1.0,
+     "pace_source": "default"
+    }
+   ],
+   "path": "$TMP/config/iris/flows/bad.json",
+   "problems": [
+    "step 1: caption carries {{pass}}, which iris substitutes only into `value` and `expected`. In a caption it would be DRAWN INTO THE FILM."
+   ],
+   "reason": "1 problem(s): step 1: caption carries {{pass}}, which iris substitutes only into `value` and `expected`. In a caption it would be DRAWN INTO THE FILM.",
+   "state": "invalid"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

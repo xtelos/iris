@@ -1,0 +1,59 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/doc.pdf",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$SESSIONS"
+  ],
+  "tree": [
+   "$TMP/tmp"
+  ]
+ },
+ "fixture": {
+  "server": "nodoc"
+ },
+ "id": "bt-nd-session-open-on-a-file-is-refused",
+ "needs": [
+  "browser"
+ ],
+ "note": "`session open` on a PDF: `refused:no-document`, exit 1, `session` and `pid` null, every result key present, no session recorded and no browser profile directory left behind",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sessions",
+ "timeout_s": 240
+}

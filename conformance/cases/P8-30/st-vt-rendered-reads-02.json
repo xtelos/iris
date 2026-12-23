@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><html lang=en><head><meta charset=utf-8><title>React App</title></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id=root><h1>Dashboard</h1><p>Welcome back.</p></div><script>!function(e){var t={};function n(r){if(t[r])return t[r].exports}window.__BUNDLE__=n}([]);</script></body></html>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-rendered-reads-02",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestNotBlankReadsWhatIsRendered.test_shoot_says_the_cra_white_screen_is_blank): `ritual.verify` of `/` with `--window 900x650`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

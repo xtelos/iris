@@ -1,0 +1,99 @@
+{
+ "case_sha256": "8aa61315a1f64fe34201ac08bb8c70da838fc9afb0c52307d22d44a7813092cd",
+ "format": 1,
+ "id": "bt-pfh-one-shot-measure-of-a-repo-reports-widened",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "closed_roots": null,
+   "count": 1,
+   "dpr": 1.0,
+   "isolation": "widened",
+   "measured": 1,
+   "measures": [
+    {
+     "arm": null,
+     "class": null,
+     "clip_rect": {
+      "height": 21.0,
+      "width": 48.0,
+      "x": 8.0,
+      "y": 80.88
+     },
+     "clip_unknown": null,
+     "clipped": false,
+     "fractions": [
+      0.00625,
+      0.101094,
+      0.0375,
+      0.02625
+     ],
+     "frame": null,
+     "id": null,
+     "in_viewport": true,
+     "quads": [
+      [
+       8.0,
+       80.88,
+       56.0,
+       80.88,
+       56.0,
+       101.88,
+       8.0,
+       101.88
+      ]
+     ],
+     "quads_total": 1,
+     "reason": null,
+     "rect": {
+      "height": 21.0,
+      "width": 48.0,
+      "x": 8.0,
+      "y": 80.88
+     },
+     "scroll": {
+      "container": null,
+      "frame": null
+     },
+     "state": "measured",
+     "style_unknown": [],
+     "styles": {},
+     "tag": "button",
+     "target": {
+      "locator": {
+       "name": "Save",
+       "nth": null,
+       "role": "button"
+      }
+     },
+     "visible": true
+    }
+   ],
+   "notes": [],
+   "profile_source": "local",
+   "reason": "1 target(s) measured; this is a reading, not a verdict",
+   "scroll": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "session": null,
+   "state": "measured",
+   "url": "http://localhost:$FIXTURE_PORT/now",
+   "viewport": {
+    "height": 800.0,
+    "width": 1280.0
+   }
+  }
+ },
+ "owner": "P8-36",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

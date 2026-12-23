@@ -1,0 +1,54 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--bounce"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "app.js": "var c=document.createElement('canvas');c.width=200;c.height=150;document.body.appendChild(c);var g=c.getContext('2d');function d(){if(!g)return;g.fillStyle='#3e3';g.fillRect(10,10,180,130);requestAnimationFrame(d);}d();",
+   "index.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}</style><h1>Scene</h1><p>Real text for the blank floor.</p><script src='/app.js'></script>"
+  }
+ },
+ "id": "bt-prove-probe-reads-the-clean-page",
+ "needs": [
+  "browser"
+ ],
+ "note": "a canvas that comes from the bundle: dead-canvas is NOT `inert` (the probe reads the clean page, not the previous fault's wreckage)",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

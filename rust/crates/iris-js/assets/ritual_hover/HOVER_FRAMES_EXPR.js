@@ -1,0 +1,1 @@
+new Promise(function (resolve) {  var done = function () { resolve('"ok"'); };  requestAnimationFrame(function () { requestAnimationFrame(done); });  setTimeout(done, 100);})

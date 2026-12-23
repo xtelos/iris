@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><style>html,body{margin:0}body{font:16px sans-serif;background:#fff}</style><header style='background:#123c66;color:#fff;padding:12px'>Site</header><x-l>\n   \n</x-l><script>customElements.define(\"x-l\", class extends HTMLElement{constructor(){super(); var root = this.attachShadow({mode:\"open\"}); root.innerHTML = \"<div><slot>No items yet fallback<\\/slot><\\/div>\";}});</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-shadow-everywher-20",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestASlotFallbackIsNotShownOnceSomethingIsSlottedIn.test_the_same_page_reads_fail_blank_end_to_end): `ritual.verify` of `/` with `--window 900x650`, which read `fail:blank` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shadow",
+ "timeout_s": 180
+}

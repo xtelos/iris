@@ -1,0 +1,58 @@
+{
+ "argv": [
+  "profiles",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-list-sorts-local-names-among-the-shipped",
+ "note": "files `alpha`, `demo` and `zeta` are listed in sorted order, each `local` with `shadows: false` (iris ships no profile; the id predates the removal of the shipped rows, which these names were sorted among)",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/alpha.json": {
+    "json": {
+     "format": 1,
+     "name": "alpha",
+     "port": 43021,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   },
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 43023,
+     "routes": [
+      "/x"
+     ]
+    }
+   },
+   "$CFG/iris/profiles/zeta.json": {
+    "json": {
+     "format": 1,
+     "name": "zeta",
+     "port": 43022,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/alpha.json": "600",
+   "$CFG/iris/profiles/demo.json": "600",
+   "$CFG/iris/profiles/zeta.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

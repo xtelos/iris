@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style>
+<h1>Who gets the order?</h1>
+<div class="card top-outlined-card" role="button" tabindex="0"
+     onclick="pick('gift')">Gift boxes</div>
+<div class="card card-bundle-item" role="button" tabindex="0"
+     onclick="pick('desk')">Stationery</div>
+<a class="card" href="/home-office">Home Office</a>

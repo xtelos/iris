@@ -1,0 +1,1 @@
+<!doctype html><title>Alert click</title><button onclick="alert('careful');this.textContent='done'">Go</button>

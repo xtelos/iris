@@ -1,0 +1,44 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Alert</title><script>alert('hello from the page')</script><h1>after the alert</h1>"
+  }
+ },
+ "id": "bt-dlg-observe-alert-on-load",
+ "needs": [
+  "browser"
+ ],
+ "note": "a one-shot observe of an alert page RETURNS (named, not a stall) instead of waiting for ever",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "dialog-arms",
+ "timeout_s": 120
+}

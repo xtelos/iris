@@ -1,0 +1,1 @@
+<!doctype html><title>dv</title><body><div id=t role=textbox tabindex=0 aria-label=Card style='border:1px solid;width:200px;height:30px'></div><script>var t=document.getElementById('t');var v=[];var c=v;for(var i=0;i<5000;i++){var n=[];c.push(n);c=n;}Object.defineProperty(t,'value',{get:function(){return v},configurable:true});</script>

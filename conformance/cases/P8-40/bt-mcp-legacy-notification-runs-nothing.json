@@ -1,0 +1,56 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "mcp",
+ "files": {
+  "forbid": [
+   "$TMP/artifacts/n.png"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "x.html": "<!doctype html><title>x</title><body>x</body>"
+  }
+ },
+ "id": "bt-mcp-legacy-notification-runs-nothing",
+ "needs": [
+  "browser"
+ ],
+ "note": "a tools/call with no id is a notification: no answer is due and the tool does not run for effect either (`iris_shoot` would have written n.png and spawned a browser; the PNG is absent and a ping is still answered)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "notify": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "n.png",
+     "url": "$FIXTURE_URL/x.html"
+    },
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "ping"
+  }
+ ],
+ "tag": "mcp-protocol",
+ "timeout_s": 60
+}

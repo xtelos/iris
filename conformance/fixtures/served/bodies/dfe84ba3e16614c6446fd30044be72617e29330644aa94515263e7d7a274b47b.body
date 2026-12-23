@@ -1,0 +1,11 @@
+<!doctype html><title>Speed pack</title><div id=log>LOG:</div>
+<button id=save onclick="L('S')">Save</button>
+<button id=cancel onclick="L('C')">Cancel</button>
+<button id=open onclick="opener()">Open</button>
+<input type=password aria-label=Secret id=pw><input type=text aria-label=Notes id=notes>
+<script>
+function L(c){document.getElementById('log').textContent+=c}
+function opener(){document.getElementById('open').remove();var d=document.createElement('div');
+d.id='dlg';d.innerHTML='<button id=yes onclick="L(\'Y\')">Yes</button><button id=no onclick="L(\'N\')">No</button>';
+document.body.appendChild(d)}
+</script>

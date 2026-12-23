@@ -1,0 +1,89 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/dialog-after.html",
+  "--json",
+  "--after",
+  "noop"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "dialog-after.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><script>alert('hello')</script><p>text</p>"
+  }
+ },
+ "id": "st-pair-07-after",
+ "needs": [
+  "browser"
+ ],
+ "note": "pair 7, unverified:after over unverified:dialog: a page that raises an alert on load AND a `--after` flow that opens no state: the flow's refusal is stated before the dialog. The lower defect alone is `st-twin-dialog`",
+ "owner": "P8-39",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/noop": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "pause",
+       "seconds": 0.1
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/dialog-after.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "flow-run",
+ "timeout_s": 180
+}

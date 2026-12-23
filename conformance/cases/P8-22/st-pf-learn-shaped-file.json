@@ -1,0 +1,42 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "learned",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-learn-shaped-file",
+ "note": "the file `iris learn --write` writes (format, name, port, routes, canvas_routes, settle rounded to one place) is read as written: kind `local`, settle 2.5",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/learned.json": {
+    "json": {
+     "canvas_routes": [
+      "#/graph"
+     ],
+     "format": 1,
+     "name": "learned",
+     "port": 43123,
+     "routes": [
+      "/",
+      "/about",
+      "#/graph"
+     ],
+     "settle": 2.5
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/learned.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

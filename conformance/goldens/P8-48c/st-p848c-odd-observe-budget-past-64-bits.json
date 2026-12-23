@@ -1,0 +1,89 @@
+{
+ "case_sha256": "ae942865e8c3de6ff3c0bfda6608dd9948ade237bcabb0d3640a88ada7150d1c",
+ "format": 1,
+ "id": "st-p848c-odd-observe-budget-past-64-bits",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 99999999999999999999,
+   "context": [
+    {
+     "name": "Dashboard",
+     "name_digest": "67b696468610b879",
+     "role": "heading"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 1,
+   "landmarks_shown": 1,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"t\"\n[ctx]  heading    \"Dashboard\"\n[e1]   button     \"Go\"\n[e2]   link       \"link\"\n2 actionable node(s), 2 shown, 0 omitted (char budget 99999999999999999999); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [
+    {
+     "backend_node_id": 10,
+     "frame": null,
+     "generation": 1,
+     "name": "Go",
+     "name_chars": 2,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 11,
+     "frame": null,
+     "generation": 1,
+     "name": "link",
+     "name_chars": 4,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e2",
+     "role": "link"
+    }
+   ],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 10,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 0,
+   "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s3811343",
+   "settled": false,
+   "shown": 2,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "t",
+   "total": 2,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

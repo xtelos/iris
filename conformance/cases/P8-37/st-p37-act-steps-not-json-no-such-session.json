@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--steps",
+  "not json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-act-steps-not-json-no-such-session",
+ "note": "a batch that is not JSON, which `_steps_plan` would refuse on a live session and the registry refuses first on a session nobody recorded: `no-such-session` with the verb `steps`, exit 1",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-steps"
+}

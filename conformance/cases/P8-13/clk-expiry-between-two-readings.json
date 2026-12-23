@@ -1,0 +1,56 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent",
+  "IRIS_TEST_CLOCK": "1700000000,0.25"
+ },
+ "expect": {
+  "stdout.sessions[*].holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "stdout.sessions[*].pid": {
+   "name": "pid",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "clk-expiry-between-two-readings",
+ "note": "iris sessions on the test clock 1700000000,0.25 against a LIVE record (the stranger, its true identity) whose deadline, 1700000000.125, falls between the clock's first reading (1700000000.0) and its second (1700000000.25): the listing reads the clock after the first, so `expires_in` is -0.1 and is compared Exact; a listing closes nothing, so the registry is byte-identical and the stranger lives",
+ "owner": "P8-13",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 1700000000.125,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1699999000.5,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-live\"\n  }\n }\n}",
+   "$TMP/tmp/iris-session-live/Default/Preferences": "{}"
+  }
+ },
+ "stranger": true,
+ "tag": "clock-seam"
+}

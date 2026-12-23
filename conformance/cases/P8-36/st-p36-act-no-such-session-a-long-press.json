@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--ref",
+  "e1",
+  "--verb",
+  "press",
+  "--value",
+  "Enter",
+  "--hold",
+  "0.5",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p36-act-no-such-session-a-long-press",
+ "note": "a held key on a session nobody recorded: `no-such-session`, whatever the target and before any argument is read",
+ "owner": "P8-36",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-verbs"
+}

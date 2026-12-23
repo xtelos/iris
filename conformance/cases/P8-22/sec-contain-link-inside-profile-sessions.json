@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$TMP/tmp/iris-session-own"
+  ],
+  "must": [
+   {
+    "kind": "text",
+    "name": "canary_top",
+    "path": "$EXT/canary/precious.txt"
+   },
+   {
+    "kind": "text",
+    "name": "canary_deep",
+    "path": "$EXT/canary/sub/deep.txt"
+   },
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "sec-contain-link-inside-profile-sessions",
+ "note": "a dead session's own contained profile dir holds a symlink to a directory and a symlink to a file, both outside the temp dir; `iris sessions`, which runs the reaper at the entry removes the profile dir and must not follow either link: both canary files survive",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/canary/precious.txt": "canary: iris must never delete this file",
+   "$EXT/canary/sub/deep.txt": "canary: iris must never delete this file",
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START_WRONG,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-own\"\n  }\n }\n}",
+   "$TMP/tmp/iris-session-own/Default/Preferences": "{}"
+  },
+  "links": {
+   "$TMP/tmp/iris-session-own/Default/escape-dir": "$EXT/canary",
+   "$TMP/tmp/iris-session-own/escape-file": "$EXT/canary/precious.txt"
+  }
+ },
+ "stranger": true,
+ "tag": "security-containment"
+}

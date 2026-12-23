@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "s\udbff\udfff\udb80\udc00",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-sur-argv-echo-session-close-id",
+ "note": "caller text is encoded where it is printed and nowhere else: the id a `session close` refuses by shape, in the reason",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close",
+ "timeout_s": 60
+}

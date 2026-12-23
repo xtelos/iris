@@ -1,0 +1,690 @@
+{
+ "case_sha256": "4eb9e8aee87ee23f0b208c0ab053f6b29a30a7847a0df2c60bc65829adbbd9a7",
+ "format": 1,
+ "id": "bt-nm-loose-act-saves-and-replays",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "flow": {
+    "json": {
+     "format": 4,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "recorded_at": 1794801257.0304205,
+     "skipped": [],
+     "steps": [
+      {
+       "at": 1794801255.424619,
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "approvals a",
+        "name_mode": "prefix",
+        "nth": null,
+        "role": "button"
+       },
+       "value": null,
+       "verb": "click"
+      },
+      {
+       "at": 1794801256.3470023,
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Review",
+        "nth": 0,
+        "role": "button"
+       },
+       "value": null,
+       "verb": "click"
+      },
+      {
+       "at": 1794801257.0183382,
+       "check": "visible",
+       "expected": null,
+       "kind": "check",
+       "locator": {
+        "name": "Review all",
+        "name_mode": "normalised",
+        "nth": null,
+        "role": [
+         "button",
+         "link"
+        ]
+       }
+      }
+     ]
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794801374.577232,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 264297,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/names.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/names.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        149.09375,
+        118.4375,
+        133,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        215.59375,
+        128.9375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       215.59375,
+       128.9375
+      ],
+      "reason": "button \"Approvals archive\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 13,
+       "frame": null,
+       "generation": 0,
+       "name": "Approvals archive",
+       "name_chars": 17,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       215.59375,
+       128.9375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/names.html",
+      "hit:AA",
+      21,
+      442
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/names.html",
+      "names",
+      21,
+      442
+     ],
+     "dom_changed": true,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "approvals a",
+      "name_mode": "prefix",
+      "nth": null,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on button \"Approvals archive\"",
+     "ref": {
+      "backend_node_id": 13,
+      "frame": null,
+      "generation": 0,
+      "name": "Approvals archive",
+      "name_chars": 17,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Approvals archive",
+      "name_mode": "prefix",
+      "nth": 0,
+      "ref": "e1",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Approvals archive\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/names.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/names.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        386.875,
+        118.4375,
+        63,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        418.375,
+        128.9375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       418.375,
+       128.9375
+      ],
+      "reason": "button \"Review\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 15,
+       "frame": null,
+       "generation": 0,
+       "name": "Review",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       418.375,
+       128.9375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/names.html",
+      "hit:R",
+      21,
+      442
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/names.html",
+      "hit:AA",
+      21,
+      442
+     ],
+     "dom_changed": true,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Review",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on button \"Review\"",
+     "ref": {
+      "backend_node_id": 15,
+      "frame": null,
+      "generation": 0,
+      "name": "Review",
+      "name_chars": 6,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e2",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Review",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e2",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": "button \"Review\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/names.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/names.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": true,
+     "arm": null,
+     "check": "visible",
+     "expected": null,
+     "locator": {
+      "name": "Review all",
+      "name_mode": "normalised",
+      "nth": null,
+      "role": [
+       "button",
+       "link"
+      ]
+     },
+     "near": [],
+     "polls": 1,
+     "reason": "button or link \"Review all\" (name mode normalised) [matched link \"Review all\"] is visible",
+     "sensitive": false,
+     "session_verdict": "acted",
+     "session_worst_step": 4,
+     "state": "assert-ok",
+     "waited": 0.65
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "path": "$TMP/config/iris/flows/loose.flow.json",
+     "reason": "wrote 3 step(s) to $TMP/config/iris/flows/loose.flow.json",
+     "skipped": [],
+     "state": "saved",
+     "steps": 3
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "artifacts": [
+      "$TMP/artifacts/${session#1}/step-01.png",
+      "$TMP/artifacts/${session#1}/step-02.png"
+     ],
+     "environment": [],
+     "failed_step": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "reason": "3 step(s) replayed; verdict acted",
+     "state": "replayed",
+     "steps": [
+      {
+       "arm": null,
+       "artifact": "$TMP/artifacts/${session#1}/step-01.png",
+       "kind": "act",
+       "locator": {
+        "name": "approvals a",
+        "name_mode": "prefix",
+        "nth": null,
+        "role": "button"
+       },
+       "matched": {
+        "mode": "prefix",
+        "name": "Approvals archive",
+        "role": "button"
+       },
+       "n": 1,
+       "reason": "click on button \"Approvals archive\"",
+       "sensitive": false,
+       "state": "acted",
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "artifact": "$TMP/artifacts/${session#1}/step-02.png",
+       "kind": "act",
+       "locator": {
+        "name": "Review",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 2,
+       "reason": "click on button \"Review\"",
+       "sensitive": false,
+       "state": "acted",
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "check": "visible",
+       "kind": "check",
+       "locator": {
+        "name": "Review all",
+        "name_mode": "normalised",
+        "nth": null,
+        "role": [
+         "button",
+         "link"
+        ]
+       },
+       "n": 3,
+       "reason": "button or link \"Review all\" (name mode normalised) [matched link \"Review all\"] is visible",
+       "state": "assert-ok"
+      }
+     ],
+     "verdict": "acted"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/names.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

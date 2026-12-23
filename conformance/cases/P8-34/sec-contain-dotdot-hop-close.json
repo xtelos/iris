@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "s4242",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "text",
+    "path": "$EXT/iris-session-victim/precious.txt"
+   },
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "sec-contain-dotdot-hop-close",
+ "note": "a forged session record names a `..` through a symlink: contained once normalised, a different directory as the kernel resolves it as its profile directory and a live stranger as its process; `iris session close` of the forged session: the canary file and the stranger both survive",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$EXT/elsewhere"
+  ],
+  "files": {
+   "$EXT/iris-session-victim/precious.txt": "canary: iris must never delete this file",
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START_WRONG,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/hop/../iris-session-victim\"\n  }\n }\n}"
+  },
+  "links": {
+   "$TMP/tmp/hop": "$EXT/elsewhere"
+  }
+ },
+ "stranger": true,
+ "tag": "security-containment"
+}

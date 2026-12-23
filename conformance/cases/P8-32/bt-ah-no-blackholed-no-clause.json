@@ -1,0 +1,33 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Own</title><h1>Own</h1><p>all on one host</p>"
+  }
+ },
+ "id": "bt-ah-no-blackholed-no-clause",
+ "needs": [
+  "browser"
+ ],
+ "note": "the NEGATIVE control: a page that asks nobody else is `pass` with `blackholed: []`, and the reason names neither `blackholed` nor WIDENED",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "host-policy",
+ "timeout_s": 120
+}

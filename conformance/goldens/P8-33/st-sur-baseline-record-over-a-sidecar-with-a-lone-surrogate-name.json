@@ -1,0 +1,43 @@
+{
+ "case_sha256": "526ed261874ebcbce0f7a762a4a6e7fb31117fcbd489e03bef11eca2cd79093e",
+ "format": 1,
+ "id": "st-sur-baseline-record-over-a-sidecar-with-a-lone-surrogate-name",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "tree:vis": [
+    "a_.json",
+    "a_.png"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "baseline": "$EXT/vis/a_.png",
+   "bbox": null,
+   "changed": 0,
+   "comparison": "recorded",
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": "a_",
+   "out_error": null,
+   "outside_root": true,
+   "reason": "wrote a baseline for 'a_' (12151 bytes)",
+   "session": "s3683183",
+   "state": "recorded",
+   "teardown": "closed",
+   "tolerance": null,
+   "total": 0
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

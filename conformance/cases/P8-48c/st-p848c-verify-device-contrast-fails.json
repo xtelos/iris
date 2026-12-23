@@ -1,0 +1,63 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/a.html",
+  "--json",
+  "--device",
+  "iphone-15",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>c</title><meta name=viewport content=\"width=device-width,initial-scale=1\"><style>body{margin:0;font:20px sans-serif;background:#fff;color:#000}#lo{color:#999;margin:20px}</style><h1>Dashboard</h1><div id=lo>Low contrast grey text</div><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p848c-verify-device-contrast-fails",
+ "needs": [
+  "browser"
+ ],
+ "note": "`verify --device iphone-15 --contrast` on a low-contrast page: `fail:contrast` under the phone's window and pixel ratio, the harvest and the capture read in the same pixels",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "verify-device",
+ "timeout_s": 300
+}

@@ -1,0 +1,88 @@
+{
+ "case_sha256": "bd847f28319254300f8a2810b819e8deedab0756ba35767208d6056fac47515c",
+ "format": 1,
+ "id": "st-cli-record-clock-page-ledger-rehearsed",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "tree:artifacts": []
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "rehearsed",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 3 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does). Ledger: acted. This is not a verification of the app",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Open",
+      "role": "button"
+     },
+     "n": 1,
+     "reason": "click on button \"Open\"",
+     "resolution": "resolved",
+     "state": "acted",
+     "verb": "click"
+    },
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Confirm",
+      "role": "button"
+     },
+     "n": 2,
+     "reason": "click on button \"Confirm\"",
+     "resolution": "resolved",
+     "state": "acted",
+     "verb": "click"
+    },
+    {
+     "arm": null,
+     "check": "text",
+     "kind": "check",
+     "locator": null,
+     "n": 3,
+     "reason": "the page's visible text (22 chars) contains 'confirmed'",
+     "resolution": "resolved",
+     "state": "assert-ok"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "acted",
+   "vtt": null
+  }
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

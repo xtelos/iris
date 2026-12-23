@@ -1,0 +1,36 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--selector",
+  "i.n",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><i class=n>0</i><i class=n>1</i><i class=n>2</i><i class=n>3</i><i class=n>4</i><i class=n>5</i><i class=n>6</i><i class=n>7</i><i class=n>8</i><i class=n>9</i><i class=n>10</i><i class=n>11</i><i class=n>12</i><i class=n>13</i><i class=n>14</i><i class=n>15</i><i class=n>16</i><i class=n>17</i><i class=n>18</i><i class=n>19</i><i class=n>20</i><i class=n>21</i><i class=n>22</i><i class=n>23</i><i class=n>24</i>"
+  }
+ },
+ "id": "st-p35-measure-a-selector-that-matches-more-than-twenty",
+ "needs": [
+  "browser"
+ ],
+ "note": "twenty-five matches: only the first twenty are measured and the last says so",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 180
+}

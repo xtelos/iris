@@ -1,0 +1,1 @@
+<!doctype html><title>swap</title><button id=b style='opacity:0'>Swapped</button><script>setTimeout(function(){var o=document.getElementById('b');var n=o.cloneNode(true);n.style.opacity='1';o.replaceWith(n);},1500);</script>

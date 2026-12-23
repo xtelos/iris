@@ -1,0 +1,59 @@
+{
+ "case_sha256": "13cf23461e774dafaf86350a1c83dbd4ecefabb5975056dec53666e7914f2dbd",
+ "format": 1,
+ "id": "st-p848c-pinned-learn-url-measures-the-sandbox",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": null,
+   "budget_check": {
+    "budget": 2.0,
+    "reason": null,
+    "route": "/p.html",
+    "settled": true,
+    "watched": 1.2689871730000002
+   },
+   "evidence": [
+    {
+     "canvases": 0,
+     "census": {
+      "embeds": 0,
+      "frames": 0,
+      "readable": 0,
+      "shadow_canvases": 0,
+      "total": 0,
+      "visible": 0
+     },
+     "mounts": [
+      0.636
+     ],
+     "notes": [],
+     "route": "/p.html",
+     "samples": 1,
+     "worst_mount": 0.636
+    }
+   ],
+   "reason": "1 route(s) measured, worst mount 0.64s, settle 2.0",
+   "routes": [
+    "/p.html"
+   ],
+   "skipped": [],
+   "stanza": "    \"remote-demo\": Profile(\n        \"remote-demo\", 45571,\n        host='remote-demo.example.test',\n        scheme='https',\n        routes=(\n            '/p.html',\n        ),\n        settle=2.0,\n    ),",
+   "start": "https://remote-demo.example.test:$FIXTURE_PORT/p.html",
+   "state": "learned",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the app, host and route names are the profile file's (remote-demo, remote-demo.example.test, /signin/, remote-demo-login.json, remote-demo-dev, demo, demo-serve); run-specific values (pids, ports, deadlines, byte counts, timings) differ, all under the case's own bind and range rules; the mount seconds written in the reason (0.58 s, now 0.60 s) are clock readings, masked by `learn-mount-seconds-in-reason`. Some inputs are examples written by hand; their answers were recorded again and read field by field."
+ }
+}

@@ -1,0 +1,22 @@
+usage: iris observe [-h] (--session SESSION | --url URL | --repo REPO)
+                    [--route ROUTE] [--allow-scheme SCHEME] [--budget BUDGET]
+                    [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --session SESSION     a session THIS process holds (MCP, not a shell)
+  --url URL             one-shot: open, observe, close
+  --repo REPO           one-shot against a known profile's route
+  --route ROUTE
+  --allow-scheme SCHEME
+                        also open a non-web: target (repeatable; allowable:
+                        file, view-source). By default iris opens http, https,
+                        data: and about:blank only, and `javascript:` is never
+                        allowed
+  --budget BUDGET       character budget for the listing; truncation is always
+                        stated
+  --settle SETTLE       seconds to wait for the page to stop changing; 0 does
+                        not wait and reports the listing as unsettled
+  --ttl TTL
+  --dpr DPR
+  --json

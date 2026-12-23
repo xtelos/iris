@@ -1,0 +1,14 @@
+<!doctype html><title>Window</title>
+<style>body{margin:0;font:16px system-ui;background:#0d1117;color:#e6edf3}
+button{font-size:18px;padding:10px 20px;margin:8px;background:#238636;color:#fff;border:0}
+#slot{padding:18px;min-height:60px}#out{padding:18px;font-size:20px;color:#7ee787}</style>
+<div><button id=open>Open</button></div><div id=slot></div><div id=out>waiting</div>
+<script>
+document.getElementById('open').onclick=function(){
+  var slot=document.getElementById('slot');
+  slot.innerHTML='<button id=confirm>Confirm</button>';
+  document.getElementById('confirm').onclick=function(){
+    document.getElementById('out').textContent='confirmed';};
+  setTimeout(function(){slot.innerHTML='<p>the window closed</p>';}, 5000);
+};
+</script>

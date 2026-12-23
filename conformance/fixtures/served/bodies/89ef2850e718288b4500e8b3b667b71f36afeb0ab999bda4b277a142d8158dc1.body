@@ -1,0 +1,7 @@
+<!doctype html><title>Captions</title>
+<style>body{margin:0;font:16px system-ui;background:#0d1117;color:#e6edf3}
+button{position:absolute;left:100px;top:100px;width:140px;height:40px}</style>
+<button id="a">Alpha</button><button id="b" style="left:300px">Beta</button>
+<p id="out" style="position:absolute;top:200px;left:100px"></p>
+<script>for (const id of ['a','b']) document.getElementById(id).onclick =
+  () => { document.getElementById('out').textContent = id; };</script>

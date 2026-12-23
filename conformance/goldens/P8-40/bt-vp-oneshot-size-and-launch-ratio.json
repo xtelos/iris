@@ -1,0 +1,161 @@
+{
+ "case_sha256": "06cac4b21541da26f8da000dc791ff0ec18b6074cb5dbb28a56d305c38d1e41c",
+ "format": 1,
+ "id": "bt-vp-oneshot-size-and-launch-ratio",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "stamp-vp-f": {
+    "json": {
+     "bytes": 14868,
+     "environment": {
+      "applied": "launch",
+      "browser_build": null,
+      "dpr": 2,
+      "iris_version": "0.3.0.dev0",
+      "os": "Linux",
+      "swiftshader": true,
+      "viewport": [
+       390,
+       800
+      ]
+     },
+     "name": "vp-f"
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": "$TMP/baselines/vp-f.png",
+     "bbox": null,
+     "changed": 0,
+     "comparison": "recorded",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "vp-f",
+     "out_error": null,
+     "reason": "wrote a baseline for 'vp-f' (14868 bytes)",
+     "session": "${session#1}",
+     "state": "recorded",
+     "teardown": "closed",
+     "tolerance": null,
+     "total": 0,
+     "viewport": {
+      "applied": true,
+      "asked": {
+       "dpr": 2,
+       "height": 800,
+       "width": 390
+      },
+      "capture": null,
+      "error": null,
+      "mobile": false,
+      "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+      "reached": "launch",
+      "read": {
+       "dpr": 2,
+       "height": 800,
+       "width": 390
+      },
+      "read_back": true,
+      "reason": null
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "vp-f",
+     "out_error": null,
+     "reason": "0 of 1248000 pixel(s) differ by more than 8 per channel (0.0000%, tolerance 0.1000%)",
+     "session": "${session#2}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 1248000,
+     "viewport": {
+      "applied": true,
+      "asked": {
+       "dpr": 2,
+       "height": 800,
+       "width": 390
+      },
+      "capture": null,
+      "error": null,
+      "mobile": false,
+      "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+      "reached": "launch",
+      "read": {
+       "dpr": 2,
+       "height": 800,
+       "width": 390
+      },
+      "read_back": true,
+      "reason": null
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

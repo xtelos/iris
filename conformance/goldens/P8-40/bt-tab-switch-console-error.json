@@ -1,0 +1,718 @@
+{
+ "case_sha256": "0e26016e51d1fe052e84e715ff5e5592532bfd12feb2a9c2f2845618df08183d",
+ "format": 1,
+ "id": "bt-tab-switch-console-error",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794795843.7062452,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": true,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 3052944,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/tabs.html; idle TTL 120s; keep_tabs: a popup the page opens stays open as a TAB (at most 8, this page included; `tabs` lists them, `tab switch` drives one)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/tabs.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        80.875,
+        109,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        62.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#t1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       62.5,
+       90.375
+      ],
+      "reason": "link \"Open tab one\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 10,
+       "frame": null,
+       "generation": 0,
+       "name": "Open tab one",
+       "name_chars": 12,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       62.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#t1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#t1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#t1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#t1"
+      },
+      "received_by": "a#t1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+      "Tabs",
+      32,
+      291
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+      "Tabs",
+      32,
+      291
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Open tab one",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [
+      {
+       "can_access_opener": false,
+       "closed_by_iris": false,
+       "nested": false,
+       "scheme": null,
+       "scheme_ok": true,
+       "state": "open",
+       "tab": "t2",
+       "target": "D06CF7ED7FD6252F5D1C060532B7F54F",
+       "title": "Tab 1",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/tab.html?n=1"
+      }
+     ],
+     "opened_pages_total": 1,
+     "reason": "click on link \"Open tab one\"; it opened 1 new page(s) (the first: http://127.0.0.1:$FIXTURE_PORT/tab.html?n=1), iris kept 1 as tab(s) (`tabs` lists them), none became the session's page",
+     "ref": {
+      "backend_node_id": 10,
+      "frame": null,
+      "generation": 0,
+      "name": "Open tab one",
+      "name_chars": 12,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Open tab one",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "link \"Open tab one\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        122,
+        80.875,
+        108,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        176,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#t2",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       176,
+       90.375
+      ],
+      "reason": "link \"Open tab two\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 11,
+       "frame": null,
+       "generation": 0,
+       "name": "Open tab two",
+       "name_chars": 12,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       176.0,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#t2",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#t2",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#t2",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#t2"
+      },
+      "received_by": "a#t2"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+      "Tabs",
+      32,
+      291
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+      "Tabs",
+      32,
+      291
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Open tab two",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [
+      {
+       "can_access_opener": false,
+       "closed_by_iris": false,
+       "nested": false,
+       "scheme": null,
+       "scheme_ok": true,
+       "state": "open",
+       "tab": "t3",
+       "target": "2D57DD4A8097E7632D9B409BDC41F5F9",
+       "title": "Tab 2",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/tab.html?n=2"
+      }
+     ],
+     "opened_pages_total": 1,
+     "reason": "click on link \"Open tab two\"; it opened 1 new page(s) (the first: http://127.0.0.1:$FIXTURE_PORT/tab.html?n=2), iris kept 1 as tab(s) (`tabs` lists them), none became the session's page",
+     "ref": {
+      "backend_node_id": 11,
+      "frame": null,
+      "generation": 0,
+      "name": "Open tab two",
+      "name_chars": 12,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e2",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Open tab two",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e2",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": "link \"Open tab two\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "active": "t3",
+     "arm": null,
+     "closed": null,
+     "count": 3,
+     "loaded": true,
+     "reason": "the session now drives t3; refs from the former tab are stale (observe again), and the former tab is still open",
+     "session": "${session#1}",
+     "state": "switched",
+     "switched_to": null,
+     "tab": "t3",
+     "tabs": [
+      {
+       "active": false,
+       "dialog_message": null,
+       "dialog_type": null,
+       "id": "t1",
+       "index": 1,
+       "opener": null,
+       "scheme_ok": true,
+       "title": "Tabs",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/tabs.html"
+      },
+      {
+       "active": false,
+       "dialog_message": null,
+       "dialog_type": null,
+       "id": "t2",
+       "index": 2,
+       "opener": "t1",
+       "scheme_ok": true,
+       "title": "Tab 1",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/tab.html?n=1"
+      },
+      {
+       "active": true,
+       "dialog_message": null,
+       "dialog_type": null,
+       "id": "t3",
+       "index": 3,
+       "opener": "t1",
+       "scheme_ok": true,
+       "title": "Tab 2",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/tab.html?n=2"
+      }
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        42,
+        80.875,
+        34,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        59,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button#err",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       59,
+       91.375
+      ],
+      "reason": "button \"Err\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Err",
+       "name_chars": 3,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [
+      "console.error: tab boom 2 [source: http://127.0.0.1:$FIXTURE_PORT/tab.html?n=2]"
+     ],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       59.0,
+       91.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button#err",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button#err",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button#err",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button#err"
+      },
+      "received_by": "button#err"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/tab.html?n=2",
+      "Tab 2",
+      12,
+      30
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/tab.html?n=2",
+      "Tab 2",
+      12,
+      30
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Err",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on button \"Err\"; 1 console error(s) appeared",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Err",
+      "name_chars": 3,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e3",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Err",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e3",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 5,
+     "session_verdict": "acted",
+     "session_worst_step": 5,
+     "state": "acted",
+     "target": "button \"Err\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/tab.html?n=2",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/tab.html?n=2",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/tabs.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

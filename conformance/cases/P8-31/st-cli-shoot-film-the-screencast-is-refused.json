@@ -1,0 +1,70 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/a.html",
+  "--json",
+  "--film",
+  "$TMP/artifacts/sheet.png",
+  "--film-seconds",
+  "0.5"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.film**.elapsed": {
+   "max": 60,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<p>Real content that renders every time.</p>'},300)</script>"
+  }
+ },
+ "id": "st-cli-shoot-film-the-screencast-is-refused",
+ "install": {
+  "edit": {
+   "iris/motion.py": [
+    [
+     "b.call(\"Page.startScreencast\", params, timeout=left())",
+     "b.call(\"Page.startScreencastNo\", params, timeout=left())"
+    ]
+   ]
+  },
+  "kind": "cdp-rename"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "SEAM. `shoot --film` with the `Page.startScreencast` command named something Chrome has no command for: Chrome's own error reply ends the film, `film.state` `unverified:motion`",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "film",
+ "timeout_s": 240
+}

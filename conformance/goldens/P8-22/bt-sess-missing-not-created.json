@@ -1,0 +1,62 @@
+{
+ "case_sha256": "b8da2588cb3ac166052b06f63c22fee50b85d6d5bb4fc897473268a36cabc8e5",
+ "format": 1,
+ "id": "bt-sess-missing-not-created",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:servers_json": {
+    "present": false
+   },
+   "forbid:sessions_json": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "tree:root": [
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "state",
+    "tmp"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "count": 0,
+   "sessions": [],
+   "slots": {
+    "arm": null,
+    "beyond_k": [],
+    "dir": "$TMP/slots",
+    "fix": null,
+    "free": 4,
+    "held_sessions": 0,
+    "holders": [],
+    "note": null,
+    "occupied": 0,
+    "reason": null,
+    "slots": 4,
+    "state": "not-created",
+    "unusable": {},
+    "wait": 30.0
+   },
+   "state_file": "$TMP/sessions.json"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "case_sha256": "d361696305db321f081f0acc66c7eb9b8cd5b60dcb21895e11e3f899d5fcf1af",
+ "format": 1,
+ "id": "st-cli-record-chunked-the-browser-goes-away-with-chunks-on-disk",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "film.mp4.partial"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "unverified:record",
+   "bytes": 751,
+   "chunked": true,
+   "container": null,
+   "dialogs": null,
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": null,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "the browser went away during the take: the browser pipe closed (seam); the 1 chunk(s) already on disk are kept as a playable prefix at $TMP/artifacts/film.mp4.partial (not a finished film, no sidecar)",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "unverified:record",
+   "steps": [],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": null,
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,1152 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "film.mp4"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "files.film.frames": {
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout**.bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.dropped_frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.end": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.film_seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.forwarded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_decoded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.movie_duration_s": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.recorder_span_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.size_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.stamp_jitter_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.start": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t0": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t1": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.container.duration_from_samples_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.container.fps_from_samples": {
+   "max": 240,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.container.fragments": {
+   "max": 61,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.container.samples": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.quality.achieved_bits_per_second": {
+   "max": 2500000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].held_seconds": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.chapters[*].t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.clock.span_check.container_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.clock.span_check.diff_s": {
+   "max": 0.25,
+   "min": -0.25,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.clicks[*].t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.clicks[*].window[*]": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.samples[*][0]": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.film.sha256": {
+   "rule": "any-string"
+  },
+  "stdout.timeline.steps[*].still.t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.steps[*].t_acted": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.steps[*].t_action": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.steps[*].target.t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "colours": [
+     {
+      "colour": "#ffffff",
+      "expect": "present",
+      "min_frames": 3,
+      "name": "white",
+      "tolerance": 30
+     }
+    ],
+    "kind": "film",
+    "min_frames": 20,
+    "name": "film",
+    "path": "$TMP/artifacts/film.mp4"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "01-s0",
+    "path": "$TMP/artifacts/film.mp4.stills/01-s0.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "02-s1",
+    "path": "$TMP/artifacts/film.mp4.stills/02-s1.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "03-s2",
+    "path": "$TMP/artifacts/film.mp4.stills/03-s2.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "04-s3",
+    "path": "$TMP/artifacts/film.mp4.stills/04-s3.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "05-s4",
+    "path": "$TMP/artifacts/film.mp4.stills/05-s4.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "06-s5",
+    "path": "$TMP/artifacts/film.mp4.stills/06-s5.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "07-s6",
+    "path": "$TMP/artifacts/film.mp4.stills/07-s6.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "08-s7",
+    "path": "$TMP/artifacts/film.mp4.stills/08-s7.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "09-s8",
+    "path": "$TMP/artifacts/film.mp4.stills/09-s8.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "10-s9",
+    "path": "$TMP/artifacts/film.mp4.stills/10-s9.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "11-s10",
+    "path": "$TMP/artifacts/film.mp4.stills/11-s10.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "12-s11",
+    "path": "$TMP/artifacts/film.mp4.stills/12-s11.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "13-s12",
+    "path": "$TMP/artifacts/film.mp4.stills/13-s12.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "14-s13",
+    "path": "$TMP/artifacts/film.mp4.stills/14-s13.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "15-s14",
+    "path": "$TMP/artifacts/film.mp4.stills/15-s14.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "16-s15",
+    "path": "$TMP/artifacts/film.mp4.stills/16-s15.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "17-s16",
+    "path": "$TMP/artifacts/film.mp4.stills/17-s16.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "18-s17",
+    "path": "$TMP/artifacts/film.mp4.stills/18-s17.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "19-s18",
+    "path": "$TMP/artifacts/film.mp4.stills/19-s18.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "20-s19",
+    "path": "$TMP/artifacts/film.mp4.stills/20-s19.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "21-s20",
+    "path": "$TMP/artifacts/film.mp4.stills/21-s20.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "22-s21",
+    "path": "$TMP/artifacts/film.mp4.stills/22-s21.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "23-s22",
+    "path": "$TMP/artifacts/film.mp4.stills/23-s22.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "24-s23",
+    "path": "$TMP/artifacts/film.mp4.stills/24-s23.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "25-s24",
+    "path": "$TMP/artifacts/film.mp4.stills/25-s24.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "26-s25",
+    "path": "$TMP/artifacts/film.mp4.stills/26-s25.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "27-s26",
+    "path": "$TMP/artifacts/film.mp4.stills/27-s26.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "28-s27",
+    "path": "$TMP/artifacts/film.mp4.stills/28-s27.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "29-s28",
+    "path": "$TMP/artifacts/film.mp4.stills/29-s28.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "30-s29",
+    "path": "$TMP/artifacts/film.mp4.stills/30-s29.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "31-s30",
+    "path": "$TMP/artifacts/film.mp4.stills/31-s30.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "32-s31",
+    "path": "$TMP/artifacts/film.mp4.stills/32-s31.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "33-s32",
+    "path": "$TMP/artifacts/film.mp4.stills/33-s32.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "34-s33",
+    "path": "$TMP/artifacts/film.mp4.stills/34-s33.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "35-s34",
+    "path": "$TMP/artifacts/film.mp4.stills/35-s34.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "36-s35",
+    "path": "$TMP/artifacts/film.mp4.stills/36-s35.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "37-s36",
+    "path": "$TMP/artifacts/film.mp4.stills/37-s36.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "38-s37",
+    "path": "$TMP/artifacts/film.mp4.stills/38-s37.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "39-s38",
+    "path": "$TMP/artifacts/film.mp4.stills/39-s38.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "40-s39",
+    "path": "$TMP/artifacts/film.mp4.stills/40-s39.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "41-s40",
+    "path": "$TMP/artifacts/film.mp4.stills/41-s40.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "42-s41",
+    "path": "$TMP/artifacts/film.mp4.stills/42-s41.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "43-s42",
+    "path": "$TMP/artifacts/film.mp4.stills/43-s42.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "44-s43",
+    "path": "$TMP/artifacts/film.mp4.stills/44-s43.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "45-s44",
+    "path": "$TMP/artifacts/film.mp4.stills/45-s44.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "46-s45",
+    "path": "$TMP/artifacts/film.mp4.stills/46-s45.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "47-s46",
+    "path": "$TMP/artifacts/film.mp4.stills/47-s46.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "48-s47",
+    "path": "$TMP/artifacts/film.mp4.stills/48-s47.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "49-s48",
+    "path": "$TMP/artifacts/film.mp4.stills/49-s48.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "50-s49",
+    "path": "$TMP/artifacts/film.mp4.stills/50-s49.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "51-s50",
+    "path": "$TMP/artifacts/film.mp4.stills/51-s50.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "52-s51",
+    "path": "$TMP/artifacts/film.mp4.stills/52-s51.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "53-s52",
+    "path": "$TMP/artifacts/film.mp4.stills/53-s52.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "54-s53",
+    "path": "$TMP/artifacts/film.mp4.stills/54-s53.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "55-s54",
+    "path": "$TMP/artifacts/film.mp4.stills/55-s54.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "56-s55",
+    "path": "$TMP/artifacts/film.mp4.stills/56-s55.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "57-s56",
+    "path": "$TMP/artifacts/film.mp4.stills/57-s56.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "58-s57",
+    "path": "$TMP/artifacts/film.mp4.stills/58-s57.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "59-s58",
+    "path": "$TMP/artifacts/film.mp4.stills/59-s58.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "60-s59",
+    "path": "$TMP/artifacts/film.mp4.stills/60-s59.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "61-s60",
+    "path": "$TMP/artifacts/film.mp4.stills/61-s60.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "62-s61",
+    "path": "$TMP/artifacts/film.mp4.stills/62-s61.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "63-s62",
+    "path": "$TMP/artifacts/film.mp4.stills/63-s62.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "64-s63",
+    "path": "$TMP/artifacts/film.mp4.stills/64-s63.png"
+   }
+  ],
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Stills</title><style>body{margin:0;font:20px sans-serif;background:#fff;color:#123}button{font-size:20px;margin:8px}p{margin:8px}#box{width:120px;height:40px;background:#36c;margin:8px}</style><h1>Dashboard</h1><p>Welcome back, <b>Ada</b>. Status: <span id=st>ready</span></p><div id=box></div><button id=go onclick=\"document.getElementById('st').textContent='done'\">Go</button>"
+  }
+ },
+ "id": "st-cli-record-still-up-to-the-bound-of-64",
+ "needs": [
+  "browser",
+  "ffmpeg"
+ ],
+ "note": "sixty-four `still` keys, the most a take keeps (`timeline_schema.STILLS_MAX`): every picture is written, in position order, and the block counts 64 of 64 requested",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "record": {
+       "height": 200,
+       "width": 320
+      }
+     },
+     "steps": [
+      {
+       "id": "s0",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s1",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s2",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s3",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s4",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s5",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s6",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s7",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s8",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s9",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s10",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s11",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s12",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s13",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s14",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s15",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s16",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s17",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s18",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s19",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s20",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s21",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s22",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s23",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s24",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s25",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s26",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s27",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s28",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s29",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s30",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s31",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s32",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s33",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s34",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s35",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s36",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s37",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s38",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s39",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s40",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s41",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s42",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s43",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s44",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s45",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s46",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s47",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s48",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s49",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s50",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s51",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s52",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s53",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s54",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s55",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s56",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s57",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s58",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s59",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s60",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s61",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s62",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      },
+      {
+       "id": "s63",
+       "kind": "pause",
+       "seconds": 0.05,
+       "still": {
+        "scale": 1
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "stills",
+ "timeout_s": 240
+}

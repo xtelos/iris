@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><title>uploads</title>
+<input id=one type=file aria-label="Pick one">
+<input id=many type=file multiple aria-label="Pick many">
+<input id=dir type=file webkitdirectory aria-label="Pick dir">
+<input id=off type=file disabled aria-label="Pick off">
+<input id=txt type=text aria-label="Plain text">
+<input id=rw type=file aria-label="Pick rw">
+<input id=clr type=file aria-label="Pick clr">
+<div id=host><input id=rm type=file aria-label="Pick rm"></div>
+<input id=dlg type=file aria-label="Pick dlg">
+<script>
+document.getElementById('rw').addEventListener('change', function () {
+  var dt = new DataTransfer(); dt.items.add(new File(['swapped'], 'other.txt')); this.files = dt.files;
+});
+document.getElementById('clr').addEventListener('change', function () { this.value = ''; });
+document.getElementById('rm').addEventListener('change', function () { document.getElementById('host').remove(); });
+document.getElementById('dlg').addEventListener('change', function () { confirm('keep it?'); });
+</script>

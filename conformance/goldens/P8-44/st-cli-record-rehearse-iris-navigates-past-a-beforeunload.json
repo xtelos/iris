@@ -1,0 +1,106 @@
+{
+ "case_sha256": "0df3ed4d3251b75b052a83b9f4e05e632be6ed52d1ec82ca4b9f330b21dd136f",
+ "format": 1,
+ "id": "st-cli-record-rehearse-iris-navigates-past-a-beforeunload",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "rehearsed",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [
+    {
+     "answer": "accepted",
+     "at": 1796770603.288,
+     "message": "",
+     "own_navigation": true,
+     "type": "beforeunload",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    }
+   ],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 3 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does). Ledger: acted. This is not a verification of the app; iris answered 1 JavaScript dialog(s) the page raised during the rehearsal (named in `dialogs`), so what a later step read is the page after iris's answer",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Mark",
+      "role": "button"
+     },
+     "n": 1,
+     "reason": "click on button \"Mark\"",
+     "resolution": "resolved",
+     "state": "acted",
+     "verb": "click"
+    },
+    {
+     "arm": null,
+     "dialogs": [
+      {
+       "answer": "accepted",
+       "at": 1796770603.288,
+       "message": "",
+       "own_navigation": true,
+       "type": "beforeunload",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "elapsed": 0.014,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/next.html",
+     "kind": "navigate",
+     "moved": null,
+     "n": 2,
+     "reason": "navigated to http://127.0.0.1:$FIXTURE_PORT/next.html in 0.014s",
+     "resolution": "resolved",
+     "state": "navigated",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/next.html"
+    },
+    {
+     "arm": null,
+     "asked": "button \"Arrived\" is visible",
+     "elapsed": 0.009,
+     "kind": "wait",
+     "n": 3,
+     "polls": 1,
+     "reason": "button \"Arrived\" is visible after 0.009s (1 poll): button \"Arrived\" is visible. A met wait changes no verdict: it does not lift `unverified:unsettled` or any other arm",
+     "resolution": "resolved",
+     "state": "waited",
+     "timeout_s": 3.0,
+     "until": "visible"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "acted",
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

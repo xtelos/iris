@@ -1,0 +1,48 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-collision-two-local",
+ "note": "two local-only files on one port collide and the first by name wins URL lookups",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/aaa.json": {
+    "json": {
+     "format": 1,
+     "name": "aaa",
+     "port": 45010,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   },
+   "$CFG/iris/profiles/bbb.json": {
+    "json": {
+     "format": 1,
+     "name": "bbb",
+     "port": 45010,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/aaa.json": "600",
+   "$CFG/iris/profiles/bbb.json": "600"
+  }
+ },
+ "tag": "doctor"
+}

@@ -1,0 +1,37 @@
+{
+ "case_sha256": "505ebd7f76f37d14357f8162aeaa8920785a9aaea841ec28a7fa7594da48109f",
+ "format": 1,
+ "id": "bt-pfh-a-one-shot-baseline-over-a-widened-origin-is-refused",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:widened-session",
+   "baseline": null,
+   "bbox": null,
+   "changed": 0,
+   "comparison": null,
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": null,
+   "out_error": null,
+   "profile_source": "local",
+   "reason": "the one-shot would run under a widened resolver rule (isolation: widened; hosts allowed: cdn.example.invalid), and a baseline must be captured under the same resolver policy every compare uses (third-party hosts blackholed). A local profile file's allow_hosts for this origin widened it: remove them, or baseline another origin",
+   "session": null,
+   "state": "refused:widened-session",
+   "teardown": "closed",
+   "tolerance": null,
+   "total": 0
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

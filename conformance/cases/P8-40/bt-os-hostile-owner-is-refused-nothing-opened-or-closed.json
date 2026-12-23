@@ -1,0 +1,291 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_SESSION_CAP": "6"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><h1>Sess</h1><button>Go</button><p>Real text, so the capture clears the floor.</p>"
+  }
+ },
+ "id": "bt-os-hostile-owner-is-refused-nothing-opened-or-closed",
+ "needs": [
+  "browser"
+ ],
+ "note": "eight hostile `owner` values (a newline, a NUL, a bidi override, a flag, empty, 65 characters, a number, a list) are each `refused:owner` on `iris_open` AND on `iris_close all`; the session b opened before them is still the only one listed",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "b": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "owner": "b",
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "owner": "a\nb",
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "all": true,
+     "owner": "a\nb"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "owner": "a\u0000b",
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "all": true,
+     "owner": "a\u0000b"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "owner": "a\u202eb",
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "all": true,
+     "owner": "a\u202eb"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "owner": "--everyone",
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "all": true,
+     "owner": "--everyone"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "owner": "",
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "all": true,
+     "owner": ""
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "owner": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "all": true,
+     "owner": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "owner": 5,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "all": true,
+     "owner": 5
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "owner": [
+      "b"
+     ],
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "all": true,
+     "owner": [
+      "b"
+     ]
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_sessions"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$b"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "owner-scope",
+ "timeout_s": 240
+}

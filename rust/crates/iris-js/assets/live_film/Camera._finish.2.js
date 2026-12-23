@@ -1,0 +1,1 @@
+({rows: window.__iris.trace, capped: !!window.__iris.trace_capped})

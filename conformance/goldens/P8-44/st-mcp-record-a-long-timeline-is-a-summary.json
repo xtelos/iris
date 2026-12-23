@@ -1,0 +1,491 @@
+{
+ "case_sha256": "2ecdce08fd8e8f7583a4133a80fe878cfcde067074e20d251ccc262a61c2f447",
+ "format": 1,
+ "id": "st-mcp-record-a-long-timeline-is-a-summary",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "tree:artifacts": [
+    "long.mp4",
+    "long.mp4.json"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "adjusted": [],
+     "arm": "unknown",
+     "bytes": 14174,
+     "chunked": false,
+     "container": {
+      "avc_level": 31,
+      "avc_profile": 66,
+      "brand": "isom",
+      "complete": true,
+      "constant_frame_duration": false,
+      "duration_from_samples_s": 5.013233333333333,
+      "fps_from_samples": 29.920809590616837,
+      "fragments": 2,
+      "incomplete_reason": null,
+      "movie_duration_s": 5.015,
+      "ok": true,
+      "sample_entry": "avc1",
+      "samples": 150,
+      "size_bytes": 14174,
+      "track_height": 400.0,
+      "track_width": 640.0
+     },
+     "dialogs": [],
+     "direction": {
+      "caption_place_asked": 0,
+      "captions": 0,
+      "cards": [],
+      "on": true,
+      "zooms": [],
+      "zooms_performed": 0,
+      "zooms_refused": 0
+     },
+     "dropped_frames": 0,
+     "failed_step": null,
+     "film_seconds": 5.018,
+     "filmed": null,
+     "forwarded": 2,
+     "frames": 2,
+     "login": null,
+     "out": "$TMP/artifacts/long.mp4",
+     "quality": {
+      "achieved_bits_per_second": 22597,
+      "avc_level": 31,
+      "avc_profile": 66,
+      "avc_profile_source": "container avcC",
+      "bitrate_requested": null,
+      "bitrate_source": "recorder default",
+      "mime_type": "video/mp4;codecs=avc1.42001f",
+      "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+      "note": "`video_bits_per_second` is the recorder's setting and `achieved_bits_per_second` (the kept file's bytes over the film's seconds) is not the setting: the real-time encoder does not spend what it is asked (below the ask on a quiet or dense page, above it on fully changing content)",
+      "profile_requested": "baseline",
+      "video_bits_per_second": 2500000,
+      "video_bits_per_second_source": "recorder read-back"
+     },
+     "reason": "2 frame(s) relayed over 0.04s into long.mp4; 40 step(s), verdict unverified",
+     "screenplay": "$TMP/sp.json",
+     "seconds": 0.0449,
+     "server_teardown": null,
+     "sidecar": "$TMP/artifacts/long.mp4.json",
+     "state": "recorded",
+     "steps": [
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 1,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 2,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 3,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 4,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 5,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 6,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 7,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 8,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 9,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 10,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 11,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 12,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 13,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 14,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 15,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 16,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 17,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 18,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 19,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 20,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 21,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 22,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 23,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 24,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 25,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 26,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 27,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 28,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 29,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 30,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 31,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 32,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 33,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 34,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 35,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 36,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 37,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 38,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 39,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      },
+      {
+       "arm": null,
+       "held_seconds": 0.05,
+       "kind": "pause",
+       "n": 40,
+       "reason": "held for 0.050s",
+       "seconds": 0.05,
+       "state": "paused"
+      }
+     ],
+     "stills": null,
+     "teardown": "closed",
+     "timeline": {
+      "chars": 16372,
+      "in_sidecar": "$TMP/artifacts/long.mp4.json",
+      "note": "the full timeline is under the `timeline` key of the sidecar at `in_sidecar`, and in the result of the equivalent `iris record --json` command",
+      "steps": 40,
+      "truncated": true,
+      "version": 1
+     },
+     "variant": null,
+     "verdict": "unverified",
+     "vtt": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

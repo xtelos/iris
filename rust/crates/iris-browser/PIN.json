@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "about": "The one browser iris runs (SPEC D-6, I-2): a Chrome for Testing chrome-headless-shell build, and the SHA-256 of the archive Chrome for Testing serves for it. `src/pin.rs` compiles these values in and `tests/pin_file.rs` fails when this file and that table differ. Chrome for Testing publishes no hashes, so each was computed by downloading the archive (HTTPS, from the official location named below) and, where the box could check it, by extracting it and comparing the binary with the one the Python suite already runs. A platform that could not be checked here is `observed`: its archive hash is what the official URL served and matched the object's own md5 in the `x-goog-hash` response header, but no binary was run or compared, so `iris browser install` REFUSES it (`refused:unverified-platform`) instead of installing unchecked.",
+  "version": "151.0.7922.34",
+  "source": "https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json",
+  "measured": "2026-11-22",
+  "platforms": [
+    {
+      "platform": "linux64",
+      "status": "verified",
+      "url": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+      "archive_sha256": "3cfc2bd00d1bafcf8a68dc74c9c92bb7150ddc8d26ade948a776316e1cec4f14",
+      "archive_bytes": 120231126,
+      "archive_md5_base64": "eSBHs8JiXX1LD8fE/GfXrQ==",
+      "top_dir": "chrome-headless-shell-linux64",
+      "binary": "chrome-headless-shell",
+      "binary_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+      "cross_check": "every one of the 17 files the archive extracts to is byte-identical (diff -rq, no output) to the directory of the chrome-headless-shell the box and the Python suite run (~/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64), whose --version prints `Google Chrome for Testing 151.0.7922.34`."
+    },
+    {
+      "platform": "mac-arm64",
+      "status": "observed",
+      "url": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/mac-arm64/chrome-headless-shell-mac-arm64.zip",
+      "archive_sha256": "cb46a336dbe3d6f1339c5039c3083e4e5dd8e4379710790e34f8f4a865e2452d",
+      "archive_bytes": 99275008,
+      "archive_md5_base64": "CsLoalE/1S91T/W48QAi1A==",
+      "top_dir": "chrome-headless-shell-mac-arm64",
+      "binary": "chrome-headless-shell",
+      "binary_sha256": null,
+      "cross_check": "none: no Mac on this box (Q-6), the archive was not opened on that platform"
+    },
+    {
+      "platform": "mac-x64",
+      "status": "observed",
+      "url": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/mac-x64/chrome-headless-shell-mac-x64.zip",
+      "archive_sha256": "608e2b5b1815b45e8bf59c9a381412b62df3ce36f2c182bc04e22fcf04ad53ea",
+      "archive_bytes": 103580477,
+      "archive_md5_base64": "tOYnxDzVSyQgzT701Z5XGQ==",
+      "top_dir": "chrome-headless-shell-mac-x64",
+      "binary": "chrome-headless-shell",
+      "binary_sha256": null,
+      "cross_check": "none: no Mac on this box (Q-6), the archive was not opened on that platform"
+    },
+    {
+      "platform": "win64",
+      "status": "observed",
+      "url": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/win64/chrome-headless-shell-win64.zip",
+      "archive_sha256": "46cc69ef55ba29268ffe32dda4192a9d2165be42c3f4e923241153d519493aea",
+      "archive_bytes": 120106945,
+      "archive_md5_base64": "/BiaqS/vFlhkgTISwTFIhw==",
+      "top_dir": "chrome-headless-shell-win64",
+      "binary": "chrome-headless-shell.exe",
+      "binary_sha256": null,
+      "cross_check": "none: Windows is not run on this box (Q-6), the archive was not opened on that platform"
+    }
+  ],
+  "unsupported": [
+    {
+      "platform": "linux-arm64",
+      "reason": "Chrome for Testing publishes no chrome-headless-shell for Linux on ARM (the 2026-11-22 known-good-versions-with-downloads.json lists linux64, mac-arm64, mac-x64, win32 and win64 and nothing else), so there is no build to pin"
+    },
+    {
+      "platform": "win-arm64",
+      "reason": "Chrome for Testing publishes no build for Windows on ARM (SPEC C-3)"
+    }
+  ]
+}

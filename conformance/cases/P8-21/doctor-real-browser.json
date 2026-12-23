@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "cli",
+ "id": "doctor-real-browser",
+ "needs": [
+  "browser"
+ ],
+ "note": "doctor reads the real browser; the golden records the build and refuses comparison across builds",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "doctor"
+}

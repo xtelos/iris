@@ -1,0 +1,35 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/anchors.html",
+  "--depth",
+  "1",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "anchors.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Sections</h1><a href=\"/anchors.html#one\">One</a><a href=\"/anchors.html#two\">Two</a><a href=\"/other.html\">Other</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>",
+   "other.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Other</h1><a href=\"/late.html\">Back</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},250);</script>"
+  },
+  "port": 41873
+ },
+ "id": "st-cli-learn-the-human-form-prints-the-stanza-and-the-evidence",
+ "lane": "serial",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` with no `--json`: the closing line, the stanza, the EVIDENCE table (route, samples, worst mount, canvases), the notes, and the NOT MEASURED block for the ambiguous fragment links, on the fixture's own fixed port",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

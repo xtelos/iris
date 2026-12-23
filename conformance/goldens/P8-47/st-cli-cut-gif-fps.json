@@ -1,0 +1,25 @@
+{
+ "case_sha256": "c8dbc61208ea7df01c65e70b82a667109b22f9038b49d20a4e5d8adf8501ab4b",
+ "format": 1,
+ "id": "st-cli-cut-gif-fps",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:gif-fps",
+   "evidence": false,
+   "out": null,
+   "reason": "--gif-fps is one of 5, 8, 10, 20, 25, 50 (a GIF frame's delay is a whole number of centiseconds, so 15 fps is not representable); got '15'",
+   "sidecar": null,
+   "state": "refused:gif-fps"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

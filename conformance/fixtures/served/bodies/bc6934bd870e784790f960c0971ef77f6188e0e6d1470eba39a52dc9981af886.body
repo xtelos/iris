@@ -1,0 +1,6 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Stall Fixture</title>
+<h1>Stall Fixture</h1>
+<p>Everything here is same-origin and fine except one tracker.</p>
+<script src="http://localhost:48615/tracker.js"></script>

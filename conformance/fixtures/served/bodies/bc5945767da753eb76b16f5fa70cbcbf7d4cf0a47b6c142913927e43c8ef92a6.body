@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>kbd</title><style>body{margin:0;font:16px sans-serif}button,a,input,select,textarea{font:inherit}</style><h1>Cross</h1><button>top one</button><iframe src='http://127.0.0.1:46205/frame.html' width=300 height=100></iframe><button>top two</button>

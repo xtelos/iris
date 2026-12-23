@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "learn",
+  "https://a]b@h/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-learn-url-userinfo-bracket-no-browser",
+ "note": "`learn https://a]b@h/` with no browser: the same order, `unverified` first",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn"
+}

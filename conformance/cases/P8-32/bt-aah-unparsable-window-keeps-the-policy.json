@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/",
+  "--json",
+  "--window",
+  "390-844",
+  "--allow-all-hosts"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-aah-unparsable-window-keeps-the-policy",
+ "note": "the unparsable-window arm keeps the policy: the reason says `invalid --window`, `blackhole` false, `viewport` null and every result key is there",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "host-policy"
+}

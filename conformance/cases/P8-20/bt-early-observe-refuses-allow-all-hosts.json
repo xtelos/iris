@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "http://127.0.0.1:1/",
+  "--allow-all-hosts"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-observe-refuses-allow-all-hosts",
+ "note": "`--allow-all-hosts` exists on `shoot` and on a session, not on `observe`: the parser refuses it, exit 2",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

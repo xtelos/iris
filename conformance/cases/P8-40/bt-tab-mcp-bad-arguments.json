@@ -1,0 +1,67 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-tab-mcp-bad-arguments",
+ "note": "the `iris_tabs` argument door: an action outside the enum is `not a known action`, an extra argument `takes no argument`, a flag-shaped tab and a switch with no tab are each refused",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "open",
+     "session": "s1"
+    },
+    "name": "iris_tabs"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "frame": "x",
+     "session": "s1"
+    },
+    "name": "iris_tabs"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "switch",
+     "session": "s1",
+     "tab": "--json"
+    },
+    "name": "iris_tabs"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "switch",
+     "session": "s1"
+    },
+    "name": "iris_tabs"
+   }
+  }
+ ],
+ "tag": "tabs"
+}

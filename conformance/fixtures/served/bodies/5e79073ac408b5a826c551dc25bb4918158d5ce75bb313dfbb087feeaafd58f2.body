@@ -1,0 +1,150 @@
+<!doctype html><meta charset=utf-8><title>v</title><div class=c data-want=0><label>Kennwort <input></label></div>
+<div class=c data-want=0><label>Passwort <input></label></div>
+<div class=c data-want=0><label>Mot de passe <input></label></div>
+<div class=c data-want=0><label>Contraseña <input></label></div>
+<div class=c data-want=0><label>Contrasena <input></label></div>
+<div class=c data-want=0><label>Clave <input></label></div>
+<div class=c data-want=0><label>Senha <input></label></div>
+<div class=c data-want=0><label>Wachtwoord <input></label></div>
+<div class=c data-want=0><label>Пароль <input></label></div>
+<div class=c data-want=0><label>Şifre <input></label></div>
+<div class=c data-want=0><label>Sifre <input></label></div>
+<div class=c data-want=0><label>Hasło <input></label></div>
+<div class=c data-want=0><label>Haslo <input></label></div>
+<div class=c data-want=0><label>密码 <input></label></div>
+<div class=c data-want=0><label>密碼 <input></label></div>
+<div class=c data-want=0><label>パスワード <input></label></div>
+<div class=c data-want=0><label>비밀번호 <input></label></div>
+<div class=c data-want=0><label>Passphrase <input></label></div>
+<div class=c data-want=0><label>Recovery phrase <input></label></div>
+<div class=c data-want=0><label>Seed phrase <input></label></div>
+<div class=c data-want=0><label>Secret answer <input></label></div>
+<div class=c data-want=0><label>Security code <input></label></div>
+<div class=c data-want=0><label>License key <input></label></div>
+<div class=c data-want=0><label>API key <input></label></div>
+<div class=c data-want=0><label>Client secret <input></label></div>
+<div class=c data-want=0><label>Private key <input></label></div>
+<div class=c data-want=0><label>Token <input></label></div>
+<div class=c data-want=0><label>Key <input></label></div>
+<div class=c data-want=0><label>PIN <input></label></div>
+<div class=c data-want=0><label>Code <input></label></div>
+<div class=c data-want=0><label>Mnemonic <input></label></div>
+<div class=c data-want=0><label>Memorable word <input></label></div>
+<div class=c data-want=0><label>Geheimzahl <input></label></div>
+<div class=c data-want=0><label>Sicherheitscode <input></label></div>
+<div class=c data-want=0><label>Codice di sicurezza <input></label></div>
+<div class=c data-want=0><label>Chave de acesso <input></label></div>
+<div class=c data-want=0><label>Segredo <input></label></div>
+<div class=c data-want=0><label>Parola d'ordine <input></label></div>
+<div class=c data-want=0><label>Pincode <input></label></div>
+<div class=c data-want=0><label>Klucz <input></label></div>
+<div class=c data-want=0><label>Anahtar <input></label></div>
+<div class=c data-want=0><label>Tajne <input></label></div>
+<div class=c data-want=0><label>пин <input></label></div>
+<div class=c data-want=0><label>ключ <input></label></div>
+<div class=c data-want=0><label>код <input></label></div>
+<div class=c data-want=0><label>口令 <input></label></div>
+<div class=c data-want=0><label>验证码 <input></label></div>
+<div class=c data-want=0><label>ログイン <input></label></div>
+<div class=c data-want=0><label>ワンタイムコード <input></label></div>
+<div class=c data-want=0><label>Username <input></label></div>
+<div class=c data-want=0><label>Email <input></label></div>
+<div class=c data-want=0><label>Phone <input></label></div>
+<div class=c data-want=0><label>Account <input></label></div>
+<div class=c data-want=0><label>Wallet <input></label></div>
+<div class=c data-want=0><label>Identity <input></label></div>
+<div class=c data-want=0><input type=search aria-label="Kennwort"></div>
+<div class=c data-want=0><input type=search aria-label="Passwort"></div>
+<div class=c data-want=0><input type=search aria-label="Mot de passe"></div>
+<div class=c data-want=0><input type=search aria-label="Contraseña"></div>
+<div class=c data-want=0><input type=search aria-label="Contrasena"></div>
+<div class=c data-want=0><input type=search aria-label="Clave"></div>
+<div class=c data-want=0><input type=search aria-label="Senha"></div>
+<div class=c data-want=0><input type=search aria-label="Wachtwoord"></div>
+<div class=c data-want=0><input type=search aria-label="Пароль"></div>
+<div class=c data-want=0><input type=search aria-label="Şifre"></div>
+<div class=c data-want=0><input type=search aria-label="Sifre"></div>
+<div class=c data-want=0><input type=search aria-label="Hasło"></div>
+<div class=c data-want=0><input type=search aria-label="Haslo"></div>
+<div class=c data-want=0><input type=search aria-label="密码"></div>
+<div class=c data-want=0><input type=search aria-label="密碼"></div>
+<div class=c data-want=0><input type=search aria-label="パスワード"></div>
+<div class=c data-want=0><input type=search aria-label="비밀번호"></div>
+<div class=c data-want=0><input type=search aria-label="Passphrase"></div>
+<div class=c data-want=0><input type=search aria-label="Recovery phrase"></div>
+<div class=c data-want=0><input type=search aria-label="Seed phrase"></div>
+<div class=c data-want=0><input type=search aria-label="Secret answer"></div>
+<div class=c data-want=0><input type=search aria-label="Security code"></div>
+<div class=c data-want=0><input type=search aria-label="License key"></div>
+<div class=c data-want=0><input type=search aria-label="API key"></div>
+<div class=c data-want=0><input type=search aria-label="Client secret"></div>
+<div class=c data-want=0><input type=search aria-label="Private key"></div>
+<div class=c data-want=0><input type=search aria-label="Token"></div>
+<div class=c data-want=0><input type=search aria-label="Key"></div>
+<div class=c data-want=0><input type=search aria-label="PIN"></div>
+<div class=c data-want=0><input type=search aria-label="Code"></div>
+<div class=c data-want=0><input type=search aria-label="Mnemonic"></div>
+<div class=c data-want=0><input type=search aria-label="Memorable word"></div>
+<div class=c data-want=0><input type=search aria-label="Geheimzahl"></div>
+<div class=c data-want=0><input type=search aria-label="Sicherheitscode"></div>
+<div class=c data-want=0><input type=search aria-label="Codice di sicurezza"></div>
+<div class=c data-want=0><input type=search aria-label="Chave de acesso"></div>
+<div class=c data-want=0><input type=search aria-label="Segredo"></div>
+<div class=c data-want=0><input type=search aria-label="Parola d'ordine"></div>
+<div class=c data-want=0><input type=search aria-label="Pincode"></div>
+<div class=c data-want=0><input type=search aria-label="Klucz"></div>
+<div class=c data-want=0><input type=search aria-label="Anahtar"></div>
+<div class=c data-want=0><input type=search aria-label="Tajne"></div>
+<div class=c data-want=0><input type=search aria-label="пин"></div>
+<div class=c data-want=0><input type=search aria-label="ключ"></div>
+<div class=c data-want=0><input type=search aria-label="код"></div>
+<div class=c data-want=0><input type=search aria-label="口令"></div>
+<div class=c data-want=0><input type=search aria-label="验证码"></div>
+<div class=c data-want=0><input type=search aria-label="ログイン"></div>
+<div class=c data-want=0><input type=search aria-label="ワンタイムコード"></div>
+<div class=c data-want=0><input type=search aria-label="Username"></div>
+<div class=c data-want=0><input type=search aria-label="Email"></div>
+<div class=c data-want=0><input type=search aria-label="Phone"></div>
+<div class=c data-want=0><input type=search aria-label="Account"></div>
+<div class=c data-want=0><input type=search aria-label="Wallet"></div>
+<div class=c data-want=0><input type=search aria-label="Identity"></div>
+<div class=c data-want=0><input aria-label="Widget"></div>
+<div class=c data-want=0><input aria-label="Reference"></div>
+<div class=c data-want=0><input aria-label="Quantity"></div>
+<div class=c data-want=0><input></div>
+<div class=c data-want=0><input type=email aria-label="Name"></div>
+<div class=c data-want=0><input type=url aria-label="Name"></div>
+<div class=c data-want=0><input type=tel aria-label="Name"></div>
+<div class=c data-want=0><input type=number aria-label="Name"></div>
+<div class=c data-want=0><div contenteditable role=textbox aria-label="Name"></div></div>
+<div class=c data-want=0><input aria-label="Zip"></div>
+<div class=c data-want=0><input name="f1" id="x9"></div>
+<div class=c data-want=1><input type=search></div>
+<div class=c data-want=1><input aria-label="Search"></div>
+<div class=c data-want=1><input aria-label="Query"></div>
+<div class=c data-want=1><input name=q></div>
+<div class=c data-want=1><input aria-label="Find"></div>
+<div class=c data-want=1><input aria-label="Filter"></div>
+<div class=c data-want=1><input aria-label="Name"></div>
+<div class=c data-want=1><input aria-label="Nickname"></div>
+<div class=c data-want=1><input aria-label="City"></div>
+<div class=c data-want=1><input aria-label="Address line 1"></div>
+<div class=c data-want=1><input aria-label="Comment"></div>
+<div class=c data-want=1><input aria-label="Message"></div>
+<div class=c data-want=1><input aria-label="Subject"></div>
+<div class=c data-want=1><input aria-label="Title"></div>
+<div class=c data-want=1><input aria-label="Note"></div>
+<div class=c data-want=1><input aria-label="Description"></div>
+<div class=c data-want=1><textarea aria-label="Comment"></textarea></div>
+<div class=c data-want=1><input autocomplete="nickname"></div>
+<div class=c data-want=1><input placeholder="Search products"></div>
+<div class=c data-want=1><input name="first_name"></div>
+<div class=c data-want=1><input id="city"></div>
+<div class=c data-want=1><label>Message <input></label></div>
+<div class=c data-want=0><input aria-label="Search token"></div>
+<div class=c data-want=0><input aria-label="Name or email"></div>
+<div class=c data-want=0><input aria-label="Comment code"></div>
+<div class=c data-want=0><input type=search aria-label="Password"></div>
+<div class=c data-want=0><input type=search name=pin></div>
+<div class=c data-want=0><input aria-label="Nickname" maxlength=4></div>
+<div class=c data-want=0><input aria-label="Nickname" inputmode=numeric></div>

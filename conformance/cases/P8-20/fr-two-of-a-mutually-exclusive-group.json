@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "observe",
+  "--session",
+  "s1",
+  "--url",
+  "http://localhost:1/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-two-of-a-mutually-exclusive-group",
+ "note": "`--session` and `--url` are one group: the second one seen is refused (`not allowed with argument --session`)",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

@@ -1,0 +1,9 @@
+usage: iris down [-h] [--sessions] [--json] [repo]
+
+positional arguments:
+  repo
+
+options:
+  -h, --help  show this help message and exit
+  --sessions  also tear down every recorded browser session
+  --json

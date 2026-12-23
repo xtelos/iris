@@ -1,0 +1,27 @@
+{
+ "case_sha256": "03e2e350ee92dc62ae5eb14b0f7bc2019efbc78fd3197ba308d5a2786874ba18",
+ "format": 1,
+ "id": "flow-validate-malformed",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unreadable",
+   "pacing": [],
+   "path": "$TMP/config/iris/flows/bad.json",
+   "problems": [
+    "could not read a flow at $TMP/config/iris/flows/bad.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+   ],
+   "reason": "could not read a flow at $TMP/config/iris/flows/bad.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "state": "unreadable"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

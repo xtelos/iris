@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/",
+  "--ready-role",
+  "button",
+  "--ready-name",
+  " Save",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "rd-ready-name-with-a-leading-space",
+ "note": "an accessible name never carries surrounding whitespace, so such a name would match nothing",
+ "owner": "P8-28",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "ready"
+}

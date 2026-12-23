@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>dlg-alert</title><h1>dlg</h1><script>alert('LOADALERT'); try { window.opener.document.title = 'answered:' + 'alert' } catch (e) {}; document.title = 'dlg-after-alert';</script>

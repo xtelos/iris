@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "look",
+  "--session",
+  "s1",
+  "--repo",
+  "remote-demo@p5",
+  "--route",
+  "/x",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-sur-look-session-beside-a-sandbox-name",
+ "note": "`look` takes its targets as a set that is not exclusive: a session beside a sandbox name is `refused:sandbox` (the Python's `run_verb` resolves the name before `cmd_look` looks for the session), never `no-such-session`",
+ "owner": "P8-39",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/remote-demo.json": "600"
+  }
+ },
+ "tag": "signin"
+}

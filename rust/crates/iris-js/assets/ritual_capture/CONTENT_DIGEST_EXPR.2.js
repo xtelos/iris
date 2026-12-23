@@ -1,0 +1,1 @@
+  if (!START) return '0|0|0';  var st = survey(false);  if (st.truncated) return 'truncated:' + WALK_LIMIT;  return st.chars + '|' + st.nodes + '|' + st.els;})()

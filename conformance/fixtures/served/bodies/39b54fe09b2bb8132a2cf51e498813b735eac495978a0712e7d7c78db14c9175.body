@@ -1,0 +1,7 @@
+<!doctype html><title>secret</title><input id=t type=password aria-label=Secret><script>
+window.log = [];
+function L(e) { log.push({type: e.type, key: e.key === undefined ? null : e.key,
+                          repeat: e.repeat === undefined ? null : e.repeat, t: performance.now()}); }
+for (const n of ['keydown', 'keyup', 'pointerdown', 'pointerup', 'click', 'contextmenu'])
+  document.addEventListener(n, L, true);
+</script>

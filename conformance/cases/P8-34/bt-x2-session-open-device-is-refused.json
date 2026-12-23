@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--device",
+  "nokia",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-x2-session-open-device-is-refused",
+ "note": "`session open --device nokia` names a device iris does not know: `refused:device` and its arm, exit 2, before any browser",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "exit-2"
+}

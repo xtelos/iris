@@ -1,0 +1,53 @@
+{
+ "case_sha256": "13e0e1b69947ce102752775c507bc687d55eab5c2d9b68c719cd403a7c7e687f",
+ "format": 1,
+ "id": "st-cli-record-card-a-title-with-a-token-is-refused",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": []
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [
+    "header.record: title carries {{pass}}, which iris does not substitute: it would be drawn into the film literally, braces and all. A credential there would be PUBLISHED."
+   ],
+   "arm": "refused:screenplay",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": null,
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": null,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "the screenplay will not film: 1 problem(s): header.record: title carries {{pass}}, which iris does not substitute: it would be drawn into the film literally, braces and all. A credential there would be PUBLISHED.",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "refused:screenplay",
+   "steps": [],
+   "stills": null,
+   "teardown": null,
+   "timeline": null,
+   "variant": null,
+   "verdict": null,
+   "vtt": null
+  }
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

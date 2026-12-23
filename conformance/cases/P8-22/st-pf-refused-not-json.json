@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "broken",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-refused-not-json",
+ "note": "a file that is not JSON is skipped with the decoder's own words (`Expecting property name`), never half-loaded",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/broken.json": "{ not json"
+  },
+  "modes": {
+   "$CFG/iris/profiles/broken.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

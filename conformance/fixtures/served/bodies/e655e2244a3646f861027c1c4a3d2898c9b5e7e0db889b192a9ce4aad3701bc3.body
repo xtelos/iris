@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>kbd</title><style>body{margin:0;font:16px sans-serif}button,a,input,select,textarea{font:inherit}</style><h1>Trap first</h1><input id=t aria-label=trap onkeydown="if(event.key==='Tab')event.preventDefault()"><button>after</button>

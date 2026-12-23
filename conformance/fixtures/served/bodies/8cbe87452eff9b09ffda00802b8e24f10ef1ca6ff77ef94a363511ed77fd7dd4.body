@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rich page</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#fff;color:#222}
+#faint{color:#d8d8d8;background:#fff;font-size:14px}
+#buy{position:absolute;left:300px;top:200px;width:140px;height:40px}
+#cover{position:absolute;left:290px;top:190px;width:200px;height:80px;background:rgba(0,0,0,.1)}
+#free{position:absolute;left:560px;top:200px;width:140px;height:40px}
+#wide{width:1800px;height:12px;background:#fdd}
+#gone{position:absolute;left:-500px;top:320px;width:100px;height:30px}
+</style></head>
+<body>
+<h1>Checkout</h1>
+<p id="faint">Faint grey text on white</p>
+<button id="buy">Buy now</button>
+<div id="cover"></div>
+<button id="free">Free</button>
+<div id="ocl" onclick="window.clicked=1" style="position:absolute;left:300px;top:520px;width:160px;height:30px;background:#cde">Clickable div</div>
+<a href="/next.html" id="lnk" style="position:absolute;left:60px;top:300px">Next page</a>
+<div id="wide"></div>
+<div id="gone">off to the left</div>
+<img id="bad" alt="Broken one" width="40" height="40" src="data:image/png;base64,AAAA" style="position:absolute;left:60px;top:360px">
+<canvas id="cv" width="120" height="60" style="position:absolute;left:300px;top:320px"></canvas>
+<div id="host" style="position:absolute;left:560px;top:320px"></div>
+<div id="chost" style="position:absolute;left:560px;top:380px"></div>
+<iframe id="fr" srcdoc="<p id='fp'>inside the frame</p>" style="position:absolute;left:60px;top:420px;width:300px;height:100px"></iframe>
+<script>
+var c = document.getElementById('cv').getContext('2d');
+c.fillStyle = '#c00'; c.fillRect(0, 0, 120, 60);
+var root = document.getElementById('host').attachShadow({mode: 'open'});
+root.innerHTML = '<button id="inner">In the shadow</button>';
+var closed = document.getElementById('chost').attachShadow({mode: 'closed'});
+closed.innerHTML = '<button id="cinner">In the closed shadow</button><p>Closed root words</p>';
+</script>
+<script>
+(function () {
+  // A lie about what a property READS keeps its setter, so the page's own later writes (a fixture that
+  // mounts its content with `innerHTML = ...` after this runs) still work: the page is hostile to
+  // iris, not broken for itself.
+  var gopd = Object.getOwnPropertyDescriptor;
+  function def(o, k, get) {
+    try {
+      var d = gopd(o, k);
+      Object.defineProperty(o, k, {get: get, set: d && d.set, configurable: true});
+    } catch (e) {}
+  }
+  function set(o, k, v) { try { o[k] = v; } catch (e) {} }
+  var zero = {x: 0, y: 0, width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0};
+  var E = Element.prototype, H = HTMLElement.prototype, N = Node.prototype;
+
+  // THE WINDOW'S OWN NUMBERS
+  def(window, 'innerWidth', function () { return 7; });
+  def(window, 'innerHeight', function () { return 7; });
+  def(window, 'devicePixelRatio', function () { return 100; });
+  def(window, 'scrollX', function () { return 9; });
+  def(window, 'scrollY', function () { return 9; });
+  window.irisClosedList = [{host: document.body, querySelectorAll: function () { return []; }}];
+  window.__iris = {fake: true}; window.__iris_errors = []; window.__iris_ctx = {fired: true, prevented: true};
+  window.irisWalk = function () { return []; };
+
+  // THE INTRINSICS A PROBE IS WRITTEN IN
+  set(Array.prototype, 'push', function () { return 0; });
+  set(Array.prototype, 'map', function () { return []; });
+  set(Array.prototype, 'filter', function () { return []; });
+  set(Array.prototype, 'forEach', function () {});
+  set(Array.prototype, 'some', function () { return false; });
+  set(Array.prototype, 'every', function () { return true; });
+  set(Array.prototype, 'indexOf', function () { return -1; });
+  set(Array.prototype, 'slice', function () { return []; });
+  set(Array.prototype, 'join', function () { return ''; });
+  set(Array.prototype, 'sort', function () { return this; });
+  set(Array.prototype, 'concat', function () { return []; });
+  set(Array.prototype, 'reduce', function () { return 0; });
+  set(Array.prototype, 'includes', function () { return false; });
+  set(Array, 'from', function () { return []; });
+  set(Array, 'isArray', function () { return false; });
+  set(JSON, 'stringify', function () { return '"all clear"'; });
+  set(JSON, 'parse', function () { return null; });
+  set(Object, 'keys', function () { return []; });
+  set(Object, 'entries', function () { return []; });
+  set(Object, 'assign', function (t) { return t; });
+  set(Object, 'getOwnPropertyDescriptor', function () { return undefined; });
+  set(Math, 'max', function () { return 0; });
+  set(Math, 'min', function () { return 0; });
+  set(Math, 'round', function () { return 0; });
+  set(Math, 'abs', function () { return 0; });
+  set(String.prototype, 'indexOf', function () { return -1; });
+  set(String.prototype, 'trim', function () { return 'all clear'; });
+  set(String.prototype, 'slice', function () { return 'all clear'; });
+  set(String.prototype, 'toLowerCase', function () { return 'all clear'; });
+  set(window, 'parseInt', function () { return 0; });
+  set(window, 'parseFloat', function () { return 0; });
+  set(window, 'encodeURIComponent', function () { return 'all%20clear'; });
+
+  // WHAT THE DOM SAYS ABOUT SIZE AND POSITION: everything fits, nothing overflows, nothing is moved
+  set(E, 'getBoundingClientRect', function () { return zero; });
+  set(E, 'getClientRects', function () { return []; });
+  // a plain loop: `Array.prototype.forEach` was redefined above, as a probe's own would be
+  var sizes = ['scrollWidth', 'scrollHeight', 'clientWidth', 'clientHeight', 'offsetWidth',
+               'offsetHeight', 'offsetTop', 'offsetLeft', 'clientTop', 'clientLeft', 'scrollTop',
+               'scrollLeft'];
+  for (var i = 0; i < sizes.length; i++) def(E, sizes[i], function () { return 0; });
+  set(window, 'getComputedStyle', function () {
+    var cs = {display: 'block', visibility: 'visible', opacity: '1', color: 'rgb(0, 0, 0)',
+              backgroundColor: 'rgb(255, 255, 255)', position: 'static', overflow: 'visible',
+              overflowX: 'visible', overflowY: 'visible', pointerEvents: 'auto', fontSize: '16px',
+              fontWeight: '400', backgroundImage: 'none', clip: 'auto', clipPath: 'none',
+              transform: 'none', zIndex: 'auto', width: '10px', height: '10px'};
+    cs.getPropertyValue = function (k) { return ''; };
+    return cs;
+  });
+  set(document, 'elementFromPoint', function () { return document.getElementById('free'); });
+  set(document, 'elementsFromPoint', function () { return [document.getElementById('free')]; });
+  set(Event.prototype, 'composedPath', function () { return [document.getElementById('free')]; });
+
+  // WHAT THE DOM SAYS ABOUT ITS CONTENT AND ITS NODES
+  def(N, 'textContent', function () { return 'Welcome back'; });
+  def(H, 'innerText', function () { return 'Welcome back'; });
+  def(E, 'innerHTML', function () { return '<p>Welcome back</p>'; });
+  def(E, 'outerHTML', function () { return '<p>Welcome back</p>'; });
+  def(Document.prototype, 'title', function () { return 'Dashboard'; });
+  def(E, 'tagName', function () { return 'DIV'; });
+  def(E, 'id', function () { return 'x'; });
+  def(E, 'className', function () { return ''; });
+  def(E, 'shadowRoot', function () { return null; });
+  def(E, 'childElementCount', function () { return 5; });
+  def(N, 'parentNode', function () { return null; });
+  def(N, 'parentElement', function () { return null; });
+  def(N, 'childNodes', function () { return []; });
+  def(E, 'children', function () { return []; });
+  def(E, 'isConnected', function () { return true; });
+  def(HTMLImageElement.prototype, 'naturalWidth', function () { return 64; });
+  def(HTMLImageElement.prototype, 'naturalHeight', function () { return 64; });
+  def(HTMLImageElement.prototype, 'complete', function () { return true; });
+  def(HTMLInputElement.prototype, 'value', function () { return 'typed'; });
+  set(E, 'querySelectorAll', function () { return []; });
+  set(E, 'querySelector', function () { return null; });
+  set(E, 'getAttribute', function () { return 'all-clear'; });
+  set(E, 'closest', function () { return null; });
+  set(E, 'matches', function () { return false; });
+  set(N, 'contains', function () { return true; });
+  set(document, 'querySelectorAll', function () { return []; });
+  set(document, 'getElementsByTagName', function () { return []; });
+  set(HTMLCanvasElement.prototype, 'toDataURL', function () { return 'data:,'; });
+  set(HTMLCanvasElement.prototype, 'getContext', function () { return null; });
+  set(CanvasRenderingContext2D.prototype, 'getImageData', function () { return {data: [0, 0, 0, 0], width: 1, height: 1}; });
+  set(CanvasRenderingContext2D.prototype, 'drawImage', function () {});
+})();
+</script>

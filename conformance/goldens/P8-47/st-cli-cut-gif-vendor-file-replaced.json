@@ -1,0 +1,31 @@
+{
+ "case_sha256": "9f1f2d4b85019118ca213712852042be137351e948b461c70403bb9096c43d24",
+ "format": 1,
+ "id": "st-cli-cut-gif-vendor-file-replaced",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:vendor-mismatch",
+   "evidence": false,
+   "out": null,
+   "reason": "the vendored GIF encoder is not the pinned file (it is 26 bytes, the pin is 22617); nothing was run. Restore iris/vendor/gifenc/ from the repository",
+   "sidecar": null,
+   "state": "refused:vendor-mismatch"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

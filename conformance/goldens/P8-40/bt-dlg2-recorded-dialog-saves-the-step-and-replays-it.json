@@ -1,0 +1,545 @@
+{
+ "case_sha256": "70182433384e69adf7746f2f958b3ce7e0b2e41435d3ee414a4241c826d02858",
+ "format": 1,
+ "id": "bt-dlg2-recorded-dialog-saves-the-step-and-replays-it",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "flow": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "recorded_at": 1794804954.3891404,
+     "skipped": [],
+     "steps": [
+      {
+       "at": 1794804954.1048346,
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Delete",
+        "nth": 0,
+        "role": "button"
+       },
+       "value": null,
+       "verb": "click"
+      },
+      {
+       "answer": "accept",
+       "at": 1794804954.3663576,
+       "kind": "dialog"
+      },
+      {
+       "at": 1794804954.379179,
+       "check": "text",
+       "expected": "deleted",
+       "kind": "check",
+       "locator": null
+      }
+     ]
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794805073.2939868,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 689906,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/controls.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/controls.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        115.875,
+        59,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        37.5,
+        126.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button#del",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       37.5,
+       126.375
+      ],
+      "reason": "button \"Delete\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 10,
+       "frame": null,
+       "generation": 0,
+       "name": "Delete",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.01
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "interrupted": true,
+      "press_confirmed": true,
+      "receipt": {
+       "events": [
+        {
+         "by": "button#del",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button#del",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button#del",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button#del"
+      },
+      "received_by": "button#del"
+     },
+     "dialog_open": {
+      "message": "Delete everything?",
+      "type": "confirm"
+     },
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Delete",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "click on button \"Delete\" reached the page (the receipt saw it land on the target) and the page raised a confirm dialog ('Delete everything?') that is OPEN now: the effect is not measured, because nothing can be read while a dialog blocks the page, and any later part of this verb (a second click, the rest of the text) was not sent. Answer it with the `dialog` verb (accept or dismiss)",
+     "ref": {
+      "backend_node_id": 10,
+      "frame": null,
+      "generation": 0,
+      "name": "Delete",
+      "name_chars": 6,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the reading after the act: a JavaScript dialog is open, so the page cannot be listed until it is answered (the `dialog` verb)",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": {
+      "matches": 1,
+      "name": "Delete",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Delete\"",
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "answered": "accept",
+      "message": "Delete everything?",
+      "type": "confirm"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "accepted the confirm dialog ('Delete everything?')",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dialog"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": 40,
+     "arm": null,
+     "check": "text",
+     "expected": "deleted",
+     "locator": null,
+     "near": [],
+     "polls": 1,
+     "reason": "the page's visible text (40 chars) contains 'deleted'",
+     "sensitive": false,
+     "session_verdict": "acted",
+     "session_worst_step": 4,
+     "state": "assert-ok",
+     "waited": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "path": "$TMP/config/iris/flows/confirm.flow.json",
+     "reason": "wrote 3 step(s) to $TMP/config/iris/flows/confirm.flow.json",
+     "skipped": [],
+     "state": "saved",
+     "steps": 3
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "artifacts": [],
+     "environment": [],
+     "failed_step": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "reason": "3 step(s) replayed; verdict acted",
+     "state": "replayed",
+     "steps": [
+      {
+       "arm": null,
+       "kind": "act",
+       "locator": {
+        "name": "Delete",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 1,
+       "reason": "click on button \"Delete\" reached the page (the receipt saw it land on the target) and the page raised a confirm dialog ('Delete everything?') that is OPEN now: the effect is not measured, because nothing can be read while a dialog blocks the page, and any later part of this verb (a second click, the rest of the text) was not sent. Answer it with the `dialog` verb (accept or dismiss)",
+       "sensitive": false,
+       "state": "acted",
+       "verb": "click"
+      },
+      {
+       "answer": "accept",
+       "arm": null,
+       "kind": "dialog",
+       "n": 2,
+       "reason": "accepted the confirm dialog ('Delete everything?')",
+       "state": "acted"
+      },
+      {
+       "arm": null,
+       "check": "text",
+       "kind": "check",
+       "locator": null,
+       "n": 3,
+       "reason": "the page's visible text (40 chars) contains 'deleted'",
+       "state": "assert-ok"
+      }
+     ],
+     "verdict": "acted"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": 40,
+     "arm": null,
+     "check": "text",
+     "expected": "deleted",
+     "locator": null,
+     "near": [],
+     "polls": 1,
+     "reason": "the page's visible text (40 chars) contains 'deleted'",
+     "sensitive": false,
+     "session_verdict": "acted",
+     "session_worst_step": 5,
+     "state": "assert-ok",
+     "waited": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/controls.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

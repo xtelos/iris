@@ -1,0 +1,18 @@
+{
+ "case_sha256": "267cdff267db666c2a4f25f99af0d41d2db01369855e9636108ac224940dd06b",
+ "format": 1,
+ "id": "st-cli-tl-plant-slice-b-timeline-marks-1-track-30",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 4 problem(s)\n  marks[1]: a track on a mark that is not seen\n  marks[1].track.seconds None is not 0.1 to 10.0\n  marks[1].track.viewport_css must be {width, height} greater than 0, got None\n  marks[1].track.samples is not a list\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

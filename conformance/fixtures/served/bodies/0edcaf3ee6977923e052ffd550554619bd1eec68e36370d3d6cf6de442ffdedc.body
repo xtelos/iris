@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>
+<body style="background:#555"><div id=host style="margin:100px 20px"></div>
+<div style="margin:10px 20px;height:30px;overflow:hidden;width:300px;background:#fff"><div id=host2></div></div><script>
+var r = document.getElementById('host').attachShadow({mode: 'open'});
+r.innerHTML = '<div style="height:30px;overflow:hidden;background:#fff;width:300px">' +
+  '<p style="margin:0;height:30px;color:#000">inside</p>' +
+  '<p style="margin:0;height:30px;color:#000">hidden line</p></div>';
+var h2 = document.getElementById('host2');
+h2.attachShadow({mode: 'open'}).innerHTML = '<p style="margin:0;height:30px;color:#000">second inside</p>' +
+  '<p style="margin:0;height:30px;color:#000">second hidden</p>';
+</script></body>

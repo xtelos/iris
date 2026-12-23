@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "sweep",
+  "not-a-repo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-sweep-unknown-repo",
+ "note": "sweep of an unknown repo is refused with the known ones named",
+ "owner": "P8-42",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sweep"
+}

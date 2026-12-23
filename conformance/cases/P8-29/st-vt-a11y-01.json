@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/lategood.html",
+  "--json",
+  "--settle",
+  "3",
+  "--a11y"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/lategood.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0}</style><h1>Form</h1><div id=r></div><script>setTimeout(function(){document.getElementById(\"r\").innerHTML=\"<p>Contact details</p><button>Save</button>\";}, 300);</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-a11y-01",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAgainstTheRealBinary.test_a_labelled_page_reaches_a_PASS): `ritual.verify` of `/lategood.html` with `--settle 3 --a11y`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

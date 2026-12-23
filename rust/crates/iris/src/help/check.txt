@@ -1,0 +1,22 @@
+usage: iris check [-h] --session SESSION --check
+                  {visible,hidden,text,count,attr,url,console_clean,network_ok,not_blank,form_valid}
+                  [--role ROLE] [--name NAME] [--nth NTH] [--name-mode MODE]
+                  [--expected EXPECTED] [--deadline DEADLINE] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --session SESSION
+  --check {visible,hidden,text,count,attr,url,console_clean,network_ok,not_blank,form_valid}
+  --role ROLE
+  --name NAME
+  --nth NTH
+  --name-mode MODE      how --name is compared: exact (the default),
+                        normalised (case, whitespace, zero-width folded),
+                        prefix (the name starts with it) or pattern (a glob: *
+                        any run, ? one character, at most 64 characters).
+                        Ambiguity is still REFUSED in every mode. --role may
+                        list up to 5 roles, comma separated (button,link),
+                        matched as any-of.
+  --expected EXPECTED
+  --deadline DEADLINE
+  --json

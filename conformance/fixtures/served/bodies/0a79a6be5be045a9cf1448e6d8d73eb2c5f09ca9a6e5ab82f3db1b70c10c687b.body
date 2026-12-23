@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>@media (hover: hover){.q .g{display:none}.q:hover .g{display:block}}</style>
+<p>Gated on a media query this binary reports false, so no mouse move reaches it.</p>
+<div class=q style="width:200px;height:60px;background:#ddd">media-gated
+  <div class=g style="display:none">never reachable here</div></div>

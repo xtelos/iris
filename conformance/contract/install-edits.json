@@ -1,0 +1,159 @@
+{
+ "about": "see conformance/tools/pin_install_edits.py: credited install.edit seams read against the frozen source, pinned by the hash of the kind and the edit",
+ "edits": {
+  "008a581b55ea0c5061fc9a299d5c0f13efaad0bd1ab3f57eb798c617f090c737": {
+   "case": "st-cli-record-chunked-the-write-out-bound-runs-out",
+   "files": [
+    "iris/recorder.py"
+   ],
+   "kind": "constant"
+  },
+  "13b862c07cca907e03208729969adb887db067e5619ab290181175879aa0ee2c": {
+   "case": "st-mcp-seam-the-upload-command-is-refused",
+   "files": [
+    "iris/uploads.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "2a138e55482f6c0cc94f381385525b9889513a9cb55a9d90b81d99d8010b106a": {
+   "case": "st-cli-prove-a-fault-cannot-be-injected",
+   "files": [
+    "iris/prove.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "3361a51ae3452f17a85abf8c24ceb9960ab07cb76593d25f9dbe27ce0b927141": {
+   "case": "st-cli-record-the-screencast-is-refused",
+   "files": [
+    "iris/recorder.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "34f9623ac66d189a71e7d95df21737a6a9c3beef924cabb64502f2fa5f07ffb5": {
+   "case": "st-cli-cut-gif-pass-outlasts-its-limit",
+   "files": [
+    "iris/cut.py"
+   ],
+   "kind": "constant"
+  },
+  "39a0cb7862982f52fee8f35efc33d0e975666014ef54d856e2a6e0dbb157a8be": {
+   "case": "st-mcp-seam-the-tab-switch-is-refused",
+   "files": [
+    "iris/browser.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "3c157233cf99a89007255d7a1334518ec9a67251082d10c0e2af119a6126e651": {
+   "case": "st-mcp-seam-batch-budget-runs-out",
+   "files": [
+    "iris/batch.py"
+   ],
+   "kind": "constant"
+  },
+  "5e0614813f284628213a3a5823c085ae44f130e7017ce6eefa8a58bc3455c6a1": {
+   "case": "st-cli-record-the-take-outlasts-its-bound",
+   "files": [
+    "iris/recorder.py"
+   ],
+   "kind": "constant"
+  },
+  "5faac92388c32770ebf1defc9cab663df2dd87ea2143f180431a4af9dd271a14": {
+   "case": "st-mcp-seam-the-accessibility-read-is-refused",
+   "files": [
+    "iris/observe.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "63752dc83e6157b92a73fd5a95c9444b351af7e1e7f2464fdff38549bfe4dc2b": {
+   "case": "st-mcp-live-take-the-finish-bound-runs-out",
+   "files": [
+    "iris/live_film.py"
+   ],
+   "kind": "constant"
+  },
+  "6e04871486fe713f29ce6c281198a06bb2faec2564a08fab603813316418a764": {
+   "case": "st-mcp-seam-look-cannot-compose-the-overlay",
+   "files": [
+    "iris/visual.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "790e0eff509e92945ac5ab9a1433df7bf13b0c41f993d412b5ea37be466fdfc3": {
+   "case": "st-cli-prove-the-call-budget-ends-it",
+   "files": [
+    "iris/cli.py"
+   ],
+   "kind": "constant"
+  },
+  "7b54130d95e1c4519151fd5f5854dc4ccd3c2e7de98fbe9fed19956b7b42d271": {
+   "case": "st-mcp-seam-the-mouse-command-is-refused",
+   "files": [
+    "iris/actions_input.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "83102da689853b57e65effad84815c8926c9cb864ac3bf435f91991ff1147be3": {
+   "case": "st-cli-remux-ffmpeg-runs-past-its-bound",
+   "files": [
+    "iris/ffmpeg.py"
+   ],
+   "kind": "constant"
+  },
+  "8ebb0a15aaaaf1a227f7b4b9a2dd32c1e0d342ccc4eccf9cab07efa45ec768b6": {
+   "case": "st-cli-shoot-film-byte-budget-too-small",
+   "files": [
+    "iris/motion.py"
+   ],
+   "kind": "constant"
+  },
+  "8f655f8d20a906c4598277890573f684e36a60609ad553bf501b78ed7b3f029e": {
+   "case": "st-cli-shoot-the-a11y-read-is-refused",
+   "files": [
+    "iris/a11y.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "aafcb7ea7b2ca54702a71cab69fe80db36af0c1d8923f74ebddb9ae11e2ccf1c": {
+   "case": "st-cli-record-the-box-tree-nests-deeper-than-allowed",
+   "files": [
+    "iris/mp4.py"
+   ],
+   "kind": "constant"
+  },
+  "aef6239b1a8ee717caa57c795f54be0b715e21813db9c4f6a3fa2d1e20f13cf8": {
+   "case": "st-cli-measure-the-quads-call-is-refused",
+   "files": [
+    "iris/measure.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "bf6b500fd024b0e55e79822af1006df7344407f71304dd19a94a15f639f3f6bb": {
+   "case": "st-mcp-seam-the-pixel-compare-cannot-open-its-scratch-page",
+   "files": [
+    "iris/visual.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "ccaa2d8a1fe6376a58bc421b9920f18a6cec900c824ab579b82c3fc6de6095df": {
+   "case": "st-cli-cut-gif-monitor-buffer-too-small",
+   "files": [
+    "iris/browser.py"
+   ],
+   "kind": "constant"
+  },
+  "ddf4abc9bf47f855e398ab350ba7a5cef16b8fb5fbadbf71fb2a92e8c8f667f2": {
+   "case": "st-cli-baseline-the-capture-is-refused",
+   "files": [
+    "iris/browser.py"
+   ],
+   "kind": "cdp-rename"
+  },
+  "fd85d018f01cfa75b90c65f0d257bcf2031eac62cbb7a490334c8775c534c044": {
+   "case": "st-cli-shoot-film-the-screencast-is-refused",
+   "files": [
+    "iris/motion.py"
+   ],
+   "kind": "cdp-rename"
+  }
+ }
+}

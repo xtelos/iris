@@ -1,0 +1,559 @@
+{
+ "case_sha256": "1d3cf93a0cd2eff9e8a9a9e7846bc1044fa766702ad4ded9df77e1c363d3e3df",
+ "format": 1,
+ "id": "sec-signin-awkward-value",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "scan:_TMP": {
+    "enough": true
+   },
+   "tree:root": [
+    "artifacts",
+    "bin",
+    "bin/python3",
+    "config",
+    "config/iris",
+    "config/iris/credentials.json",
+    "config/iris/flows",
+    "config/iris/flows/remote-demo-login.json",
+    "config/iris/profiles",
+    "config/iris/profiles/remote-demo.json",
+    "config/iris/sandboxes.json",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tlsfixture",
+    "tlsfixture/1000.pem",
+    "tlsfixture/index.txt",
+    "tlsfixture/index.txt.attr",
+    "tlsfixture/index.txt.old",
+    "tlsfixture/serial",
+    "tlsfixture/serial.old",
+    "tlsfixture/server.cnf",
+    "tlsfixture/server.csr",
+    "tlsfixture/server.key",
+    "tlsfixture/server.pem",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1797631379.1113453,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": {
+      "arm": null,
+      "reason": null,
+      "state": "signed-in"
+     },
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 573398,
+     "profile_source": "sandbox",
+     "reason": "opened a session on https://remote-demo.example.test:$FIXTURE_PORT/p.html; idle TTL 120s",
+     "resolver_rule": "MAP remote-demo.example.test 127.0.0.1, MAP * ~NOTFOUND",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "https://remote-demo.example.test:$FIXTURE_PORT/p.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "Dashboard",
+       "name_digest": "67b696468610b879",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: https://remote-demo.example.test:$FIXTURE_PORT/p.html   title: \"Dashboard [redacted]\"\n[ctx]  heading    \"Dashboard\"\n[e1]   button     \"Open the ledger\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 43,
+       "frame": null,
+       "generation": 1,
+       "name": "Open the ledger",
+       "name_chars": 15,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 9,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 1,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "Dashboard [redacted]",
+     "total": 1,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "https://remote-demo.example.test:$FIXTURE_PORT/p.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        115.875,
+        120,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        68,
+        126.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       68,
+       126.375
+      ],
+      "reason": "button \"Open the ledger\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 43,
+       "frame": null,
+       "generation": 1,
+       "name": "Open the ledger",
+       "name_chars": 15,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       68.0,
+       126.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "https://remote-demo.example.test:$FIXTURE_PORT/p.html",
+      "Dashboard [redacted]",
+      9,
+      216
+     ],
+     "dom_before": [
+      "https://remote-demo.example.test:$FIXTURE_PORT/p.html",
+      "Dashboard [redacted]",
+      9,
+      216
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Open the ledger",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on button \"Open the ledger\"",
+     "ref": {
+      "backend_node_id": 43,
+      "frame": null,
+      "generation": 1,
+      "name": "Open the ledger",
+      "name_chars": 15,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e2",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Open the ledger",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e2",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 4,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Open the ledger\"",
+     "url_after": "https://remote-demo.example.test:$FIXTURE_PORT/p.html",
+     "url_before": "https://remote-demo.example.test:$FIXTURE_PORT/p.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "Dashboard",
+       "name_digest": "67b696468610b879",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 2,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: https://remote-demo.example.test:$FIXTURE_PORT/p.html   title: \"Dashboard [redacted]\"\n[ctx]  heading    \"Dashboard\"\n[e3]   button     \"Open the ledger\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 43,
+       "frame": null,
+       "generation": 2,
+       "name": "Open the ledger",
+       "name_chars": 15,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 9,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 1,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "Dashboard [redacted]",
+     "total": 1,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "https://remote-demo.example.test:$FIXTURE_PORT/p.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": 1,
+     "arm": "fail:assert",
+     "check": "console_clean",
+     "expected": null,
+     "locator": null,
+     "near": [],
+     "polls": 4,
+     "reason": "1 console error(s): console.error: payload [redacted] [source: https://remote-demo.example.test:$FIXTURE_PORT/p.html]",
+     "sensitive": false,
+     "session_verdict": "fail:assert",
+     "session_worst_step": 6,
+     "state": "fail:assert",
+     "waited": 0.31
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "count": 1,
+     "persisted": true,
+     "sessions": [
+      {
+       "age": 5.6,
+       "allow_host_sources": {},
+       "allow_hosts": [],
+       "artifact_dir": "$TMP/artifacts/${session#1}",
+       "blackhole": true,
+       "device": null,
+       "expires_in": 120.0,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": "default",
+       "live_here": true,
+       "mine": true,
+       "opened_at": 1797631259.1113453,
+       "owner": null,
+       "pid": 573398,
+       "reaping": false,
+       "session": "${session#1}",
+       "url": "https://remote-demo.example.test:$FIXTURE_PORT/p.html"
+      }
+     ],
+     "slots": {
+      "arm": null,
+      "beyond_k": [],
+      "dir": "$TMP/slots",
+      "fix": null,
+      "free": 4,
+      "held_sessions": 1,
+      "holders": [],
+      "note": null,
+      "occupied": 0,
+      "reason": null,
+      "slots": 4,
+      "state": "not-created",
+      "unusable": {},
+      "wait": 30.0
+     },
+     "state_file": "$TMP/sessions.json"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "https://remote-demo.example.test:$FIXTURE_PORT/p.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: `serverInfo.version` is the Rust build's (masked by the `mcp-server-version` entry); the app, host and route names are the profile file's (remote-demo, remote-demo.example.test, /signin/, remote-demo-login.json, remote-demo-dev, demo, demo-serve); the seeded profile file and the renamed flow, credential and sandbox files are in the private tree listing; run-specific values (pids, ports, deadlines, byte counts, timings) differ, all under the case's own bind and range rules."
+ }
+}

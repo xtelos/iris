@@ -1,0 +1,152 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Rows</title><button id=save>Save</button><table id=list><tr><td><input aria-label=Item value=Alpha></td><td><button onclick=\"hv(this)\">Remove</button></td></tr><tr><td><input aria-label=Item value=Bravo></td><td><button onclick=\"hv(this)\">Remove</button></td></tr><tr><td><input aria-label=Item value=Charlie></td><td><button onclick=\"hv(this)\">Remove</button></td></tr></table><div id=o>HIT-none</div><button onmouseover=\"var l=document.querySelectorAll('#list input'),t=[l[0].value,l[1].value,l[2].value];l[0].value=t[2];l[1].value=t[0];l[2].value=t[1]\">RotateV</button><button onmouseover=\"document.querySelector('#list input').value='Alpha 2'\">Edit</button><button onmouseover=\"document.querySelector('#list tr td').insertAdjacentHTML('beforeend','<input type=checkbox aria-label=Pick>')\">AddBox</button><button onmouseover=\"document.querySelector('input[type=checkbox]').checked=true\">Tick</button><script>function hv(b){document.getElementById('o').textContent='HIT-'+b.closest('tr').querySelector('input').value}</script>"
+  }
+ },
+ "id": "bt-reid-an-untouched-value-row-still-acts",
+ "needs": [
+  "browser"
+ ],
+ "note": "an untouched table of inputs: the third Remove ref acts on the row whose input says Charlie",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "bind": {
+    "d": "payload.nodes[6].ref"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ref": "$d",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 0,
+     "expected": "HIT-Charlie",
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "reidentify",
+ "timeout_s": 180
+}

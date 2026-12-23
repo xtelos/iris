@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>p</title><body><div id=a class='one two'><span>hi</span><svg id=s class=icon width=20 height=20><path class=icon d='M0 0h5v5z'/></svg><form id=f><input name=x></form></div><div id=host></div><slot id=sl></slot><script>var r=document.getElementById('host').attachShadow({mode:'open'});r.innerHTML='<b id=in>x</b>';</script>

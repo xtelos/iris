@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--allow-host",
+  "*",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-allow-host-wildcard-all",
+ "note": "`--allow-host *` is refused (it would match every host) before a browser starts: refused:allow-host",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

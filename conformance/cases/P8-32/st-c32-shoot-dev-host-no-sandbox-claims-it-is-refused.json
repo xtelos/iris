@@ -1,0 +1,46 @@
+{
+ "argv": [
+  "shoot",
+  "https://remote-demo.example.test:39777/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-c32-shoot-dev-host-no-sandbox-claims-it-is-refused",
+ "note": "`shoot` of a URL on the remote host's name whose port no sandbox entry claims (and no `sandboxes.json` exists): `refused:sandbox` with the Python's `verdict` and `state` (the `reason` names the remote host in this binary's words), decided before a browser or a socket exists: the real remote host is never dialled",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/remote-demo.json": "600"
+  }
+ },
+ "tag": "preflight",
+ "timeout_s": 60
+}

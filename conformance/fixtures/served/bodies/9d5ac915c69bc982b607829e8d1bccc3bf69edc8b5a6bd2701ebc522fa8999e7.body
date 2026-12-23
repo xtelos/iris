@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style><p>Scene</p><canvas id=c width=400 height=300></canvas><script>var g=document.getElementById('c').getContext('2d');function d(){g.fillStyle='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');g.fillRect(0,0,400,300);requestAnimationFrame(d);}d();</script>

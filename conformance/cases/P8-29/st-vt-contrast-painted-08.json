@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/thin_fail.html",
+  "--json",
+  "--window",
+  "900x700",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/thin_fail.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>\n<body style=\"background:#fff;color:#222\"><p style=\"padding:8px;font-size:16px\">Ordinary body copy that passes.</p>\n<p id=thin14 style=\"margin:0;padding:8px;font-family:Ubuntu;font-weight:100;font-size:14px;color:#999999\">Light grey thin caption</p>\n<p id=thin9 style=\"margin:0;padding:8px;font-family:'Ubuntu Thin';font-size:9px;color:#949494\">Tiny thin grey text</p>\n<p id=light12 style=\"margin:0;padding:8px;font-family:'Ubuntu Light';font-size:12px;color:#aaaaaa\">Light grey text</p></body>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-contrast-painted-08",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestThePixelWitnessOnlyRefusesAPass.test_thin_light_text_is_a_fail_not_a_refusal): `ritual.verify` of `/thin_fail.html` with `--window 900x700 --contrast`, which read `fail:contrast` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

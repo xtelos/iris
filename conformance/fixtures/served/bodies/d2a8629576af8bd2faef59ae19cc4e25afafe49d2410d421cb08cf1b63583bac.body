@@ -1,0 +1,1 @@
+<!doctype html><title>Plain</title><button onclick="this.textContent='clicked'">Go</button>

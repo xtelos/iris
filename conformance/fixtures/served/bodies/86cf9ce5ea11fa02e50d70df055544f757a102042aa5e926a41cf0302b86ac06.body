@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8>
+<nav><a href="#">Home</a><a href="#">Sign in</a>
+  <svg width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></nav>
+<div id="app"></div><footer>&copy; 2026 fixture</footer>

@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "sweep",
+  "stfix",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-sweep-without-a-browser-names-the-declared-states",
+ "note": "`sweep` with no browser installed (`IRIS_CHROME` names nothing): `unverified` 'chrome-headless-shell not installed', and the profile's declared `states` still travel so a state that was never run is visible",
+ "owner": "P8-42",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": 9, \"routes\": [\"/a.html\"], \"states\": [{\"name\": \"opened\", \"route\": \"/a.html\", \"flow\": \"opens\"}]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 120
+}

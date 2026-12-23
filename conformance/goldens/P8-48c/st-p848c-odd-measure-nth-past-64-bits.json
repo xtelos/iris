@@ -1,0 +1,34 @@
+{
+ "case_sha256": "6f31e9d30c4693f37aed6d25b9b16da540879bfa0b357d0a36efe20076fdd64f",
+ "format": 1,
+ "id": "st-p848c-odd-measure-nth-past-64-bits",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:target",
+   "blackhole": null,
+   "closed_roots": null,
+   "count": 0,
+   "dpr": null,
+   "isolation": null,
+   "measured": 0,
+   "measures": [],
+   "notes": [],
+   "reason": "nth must be a whole number from 0 to 9999",
+   "scroll": null,
+   "session": null,
+   "state": "refused:target",
+   "url": null,
+   "viewport": null
+  }
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

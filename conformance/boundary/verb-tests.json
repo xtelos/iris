@@ -1,0 +1,4859 @@
+{
+ "count": 808,
+ "counts": {
+  "b-verb": 364,
+  "b-verb+raw": 444
+ },
+ "format": 1,
+ "rule": "R6 section 1 (`docs/research/iris-rewrite-2026-11-11/iris-rewrite-6-tests-as-oracle.md`): a test that needs the real browser, serves a fixture page, and drives a verb-shaped function (`ritual.verify`, `actions.act` / `check` / `act_at` / `act_locator` / `act_offtree`, `observe.observe`, `recorder.record`, `flow.run` / `save`, `sweep.*`, `prove.*`, `look.*`, `measure.measure`, `session.open_session` / `close_session`, `waits.*`, `learn.*`) and nothing below the boundary except, for `b-verb+raw`, a raw `Browser` / `evaluate` set-up or read. The list is R6's classifier output of 2026-11-11 (808 ids: 364 `b-verb`, 444 `b-verb+raw`); P8-12 batch 5 checked every id against the tree (`conformance/tools/boundary_tests.py enumerate_tests`: all 808 exist, none was added or renamed since) and ran every one of them green once under the capture runner, but for one test id that is an example written by hand.",
+ "tests": [
+  {
+   "class": "b-verb",
+   "def": "tests/test_a11y.py:527",
+   "id": "tests.test_a11y.TestAgainstTheRealBinary.test_a_labelled_page_reaches_a_PASS",
+   "module": "tests.test_a11y"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_a11y.py:493",
+   "id": "tests.test_a11y.TestAgainstTheRealBinary.test_it_reaches_the_verdict_end_to_end",
+   "module": "tests.test_a11y"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_a11y_optin.py:133",
+   "id": "tests.test_a11y_optin.TestTheRealBinary.test_a_default_reading_is_not_read_false_not_None",
+   "module": "tests.test_a11y_optin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_a11y_optin.py:128",
+   "id": "tests.test_a11y_optin.TestTheRealBinary.test_a_default_run_reads_no_tree_at_all",
+   "module": "tests.test_a11y_optin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_a11y_optin.py:159",
+   "id": "tests.test_a11y_optin.TestTheRealBinary.test_a_not_read_default_is_never_a_clean_bill",
+   "module": "tests.test_a11y_optin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_a11y_optin.py:139",
+   "id": "tests.test_a11y_optin.TestTheRealBinary.test_a_settled_default_run_polls_only_inside_the_settle_loop",
+   "module": "tests.test_a11y_optin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_a11y_optin.py:151",
+   "id": "tests.test_a11y_optin.TestTheRealBinary.test_the_arm_on_reads_after_the_capture_and_finds",
+   "module": "tests.test_a11y_optin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_actions.py:555",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_clean_button_is_actionable",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_actions.py:594",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_control_disabled_by_an_ancestor_fieldset_is_refused",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_actions.py:609",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_control_inside_a_shadow_root_is_not_accused_of_being_covered",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_actions.py:568",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_disabled_button_is_refused",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:523",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_genuinely_covered_element_is_still_refused",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_actions.py:574",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_genuinely_zero_sized_button_is_refused",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:621",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_ref_inside_an_iframe_is_refused_rather_than_measured_wrong",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:643",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_removed_element_is_refused",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:416",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_sliver_past_the_left_edge_is_still_reached",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:438",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_sliver_thinner_than_the_corner_inset_is_still_reached",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:325",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_sticky_header_over_the_centre_is_not_an_unreachable_element",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:392",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_a_thin_uncovered_strip_is_found_at_the_corners",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_actions.py:582",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_an_element_below_the_fold_is_scrolled_to_rather_than_refused",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:475",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_an_element_fixed_entirely_outside_the_viewport_is_refused",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:369",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_an_element_straddling_the_viewport_edge_is_not_offscreen",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:559",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_an_overlay_is_named_in_the_refusal",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:586",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_replacing_the_element_refuses_and_dispatches_nothing",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_actions.py:541",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_the_fake_reading_matches_what_the_binary_actually_returns",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_actions.py:495",
+   "id": "tests.test_actions.TestActionabilityAgainstTheRealBinary.test_the_interceptor_named_is_the_one_at_the_centre",
+   "module": "tests.test_actions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_allow_host.py:497",
+   "id": "tests.test_allow_host.TestSessionOnTheRealBinary.test_a_listed_host_loads_and_the_session_records_and_names_the_widening",
+   "module": "tests.test_allow_host"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_allow_host.py:545",
+   "id": "tests.test_allow_host.TestSessionOnTheRealBinary.test_allow_all_hosts_wins_and_nothing_is_recorded_as_widened",
+   "module": "tests.test_allow_host"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_allow_host.py:512",
+   "id": "tests.test_allow_host.TestSessionOnTheRealBinary.test_the_default_session_records_no_key_and_lists_an_empty_list",
+   "module": "tests.test_allow_host"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_assertion_parity.py:218",
+   "id": "tests.test_assertion_parity.TestCountAgainstTheRealBinary.test_the_listing_really_is_truncated",
+   "module": "tests.test_assertion_parity"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_assertion_parity.py:260",
+   "id": "tests.test_assertion_parity.TestCountOfALongHeadingAgainstTheRealBinary.test_the_fixture_name_is_over_the_cap_and_stored_cut",
+   "module": "tests.test_assertion_parity"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_assertions.py:479",
+   "id": "tests.test_assertions.TestAssertionsAgainstTheRealBinary.test_form_valid_holds_once_the_field_is_filled_properly",
+   "module": "tests.test_assertions"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_assertions.py:449",
+   "id": "tests.test_assertions.TestAssertionsAgainstTheRealBinary.test_form_valid_sees_what_nothing_else_can",
+   "module": "tests.test_assertions"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_blindness.py:455",
+   "id": "tests.test_blindness.TestAnActAfterTheBufferFilledOnARealPage.test_a_step_before_the_cap_carries_no_drop",
+   "module": "tests.test_blindness"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_blindness.py:434",
+   "id": "tests.test_blindness.TestAnActAfterTheBufferFilledOnARealPage.test_a_throwing_act_after_the_cap_says_its_list_is_incomplete",
+   "module": "tests.test_blindness"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_blindness.py:484",
+   "id": "tests.test_blindness.TestTheUnmeasuredArmOnARealPage.test_a_translucent_ancestor_is_still_unmeasured_and_now_unverified",
+   "module": "tests.test_blindness"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_blindness.py:475",
+   "id": "tests.test_blindness.TestTheUnmeasuredArmOnARealPage.test_a_translucent_modern_colour_is_refused_not_guessed",
+   "module": "tests.test_blindness"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_blocked_scripts.py:166",
+   "id": "tests.test_blocked_scripts.TestBlockedScriptsIsProvableAgainstARealBundle.test_the_blocked_requests_are_recorded_not_hidden",
+   "module": "tests.test_blocked_scripts"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:996",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_ON_it_reports_the_finding_whether_or_not_it_moved_the_verdict",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1031",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_MOVING_loader_plus_one_late_change_is_now_caught",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1071",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_STILL_loader_plus_one_late_change_is_the_residual_that_REMAINS",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1318",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_canvas_that_clears_and_redraws_is_not_a_dead_canvas",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1337",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_dead_canvas_is_caught_even_when_the_baseline_never_settled",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:959",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_finished_route_with_a_LOOPING_DECORATION_still_passes",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1360",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_page_that_never_holds_still_is_unverified_not_a_pass",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1388",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_page_with_nothing_on_it_at_all_still_settles",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1369",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_scene_that_paints_late_settles_on_the_paint",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:926",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_shell_captured_before_its_route_mounts_is_never_a_pass",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_capture_settle.py:1101",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_skeleton_holding_perfectly_still_does_not_end_the_watch",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1241",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_a_spinner_that_is_itself_content_never_satisfies_the_budget",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1225",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_content_still_arriving_at_the_deadline_is_unverified",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:980",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_off_means_NOTHING_IS_FILMED_not_merely_nothing_downgraded",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1445",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_the_default_run_does_not_reach_for_the_settle_machinery",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:942",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_the_same_page_with_a_settle_budget_shows_the_route",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1263",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_the_same_spinner_passes_once_the_route_actually_arrives",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_settle.py:1008",
+   "id": "tests.test_capture_settle.TestASpinnerCannotSatisfyAVerdict.test_with_the_downgrade_ON_that_same_page_is_refused",
+   "module": "tests.test_capture_settle"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_capture_vs_sink.py:321",
+   "id": "tests.test_capture_vs_sink.TestALivePageThatEchoesTheTypedPassword.test_the_steps_after_the_typing_print_no_prefix_of_the_password",
+   "module": "tests.test_capture_vs_sink"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_checks.py:518",
+   "id": "tests.test_checks.TestAgainstTheRealBinary.test_a_blank_page_is_never_a_pass_and_never_the_checks_own_fail",
+   "module": "tests.test_checks"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_checks.py:526",
+   "id": "tests.test_checks.TestAgainstTheRealBinary.test_a_sign_in_card_with_no_login_declared_is_not_flagged_as_a_defect",
+   "module": "tests.test_checks"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_checks.py:477",
+   "id": "tests.test_checks.TestAgainstTheRealBinary.test_each_unlabeled_page_names_only_its_own_defect_class",
+   "module": "tests.test_checks"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_checks.py:464",
+   "id": "tests.test_checks.TestAgainstTheRealBinary.test_every_must_fail_page_returns_its_own_fail",
+   "module": "tests.test_checks"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_checks.py:509",
+   "id": "tests.test_checks.TestAgainstTheRealBinary.test_the_live_readings_still_have_the_shape_the_pure_tests_assume",
+   "module": "tests.test_checks"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_checks.py:471",
+   "id": "tests.test_checks.TestAgainstTheRealBinary.test_the_must_pass_twin_passes",
+   "module": "tests.test_checks"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_checks.py:496",
+   "id": "tests.test_checks.TestAgainstTheRealBinary.test_with_every_check_switched_on_no_fixture_trips_another_check",
+   "module": "tests.test_checks"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:820",
+   "id": "tests.test_closed_roots.TestAClosedRootCanvasIsCountedLikeAnOpenOne.test_a_page_with_content_of_its_own_and_no_closed_root_is_unchanged",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:814",
+   "id": "tests.test_closed_roots.TestAClosedRootCanvasIsCountedLikeAnOpenOne.test_it_reads_the_same_as_the_open_root_widget",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:805",
+   "id": "tests.test_closed_roots.TestAClosedRootCanvasIsCountedLikeAnOpenOne.test_the_closed_one_counts_its_canvas_as_unread_scope",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:809",
+   "id": "tests.test_closed_roots.TestAClosedRootCanvasIsCountedLikeAnOpenOne.test_the_closed_pass_names_the_canvas_it_did_not_look_inside",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:782",
+   "id": "tests.test_closed_roots.TestALateClosedRootOnAnExistingHostIsCaught.test_a_root_attached_late_to_a_host_that_was_in_the_html_is_read",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:699",
+   "id": "tests.test_closed_roots.TestDiscoveryDoesNotFloodThePagesEventBuffer.test_a_grid_shaped_table_re_bound_cell_by_cell_drops_nothing",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:694",
+   "id": "tests.test_closed_roots.TestDiscoveryDoesNotFloodThePagesEventBuffer.test_a_settle_on_verify_of_a_live_list_page_reads_pass_with_nothing_dropped",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:363",
+   "id": "tests.test_closed_roots.TestNestedAndEmptyAndFramed.test_a_closed_root_inside_an_open_one_inside_a_closed_one_is_read",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:391",
+   "id": "tests.test_closed_roots.TestNestedAndEmptyAndFramed.test_a_frame_in_a_closed_root_is_found_and_the_page_is_unverified_unread",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:375",
+   "id": "tests.test_closed_roots.TestNestedAndEmptyAndFramed.test_a_genuinely_empty_closed_root_is_still_fail_blank",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:426",
+   "id": "tests.test_closed_roots.TestNestedAndEmptyAndFramed.test_the_old_blank_control_for_a_closed_body_root_now_passes",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:285",
+   "id": "tests.test_closed_roots.TestTheClosedFixtureOnTheRealBinary.test_closed_html_reads_pass",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:289",
+   "id": "tests.test_closed_roots.TestTheClosedFixtureOnTheRealBinary.test_the_pass_says_what_it_did_not_look_inside",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_closed_roots.py:559",
+   "id": "tests.test_closed_roots.TestTheSettleDigestReadsClosedRoots.test_a_closed_only_mount_is_a_change_the_watch_sees_and_a_pass",
+   "module": "tests.test_closed_roots"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_compositor_retention.py:377",
+   "id": "tests.test_compositor_retention.TestTheDirectionStillWorks.test_zoom_changed_still_zooms_to_the_crop_it_zoomed_to_before",
+   "module": "tests.test_compositor_retention"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_contrast.py:412",
+   "id": "tests.test_contrast.TestAgainstTheRealBinary.test_it_is_OPT_IN_and_the_reading_is_reported_either_way",
+   "module": "tests.test_contrast"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_contrast.py:332",
+   "id": "tests.test_contrast.TestAgainstTheRealBinary.test_the_harvest_happens_at_the_CAPTURE_S_moment",
+   "module": "tests.test_contrast"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_contrast_painted.py:459",
+   "id": "tests.test_contrast_painted.TestARectIsIntersectedWithEveryClippingAncestor.test_the_verdict_over_the_scroller_is_the_one_visible_failure_and_no_phantoms",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_contrast_painted.py:665",
+   "id": "tests.test_contrast_painted.TestFormControlTextIsMeasuredNotDropped.test_a_page_whose_only_text_is_a_textarea_is_not_a_pass",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_contrast_painted.py:660",
+   "id": "tests.test_contrast_painted.TestFormControlTextIsMeasuredNotDropped.test_the_verdict_over_a_page_with_pale_form_text_is_fail_contrast",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_contrast_painted.py:583",
+   "id": "tests.test_contrast_painted.TestNearInvisibleTextIsMeasuredWhenThePixelsShowIt.test_the_verdict_is_fail_contrast_not_unverified",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_contrast_painted.py:541",
+   "id": "tests.test_contrast_painted.TestRectsAreReadInTheCapturesOwnWindow.test_a_page_that_moves_while_it_is_captured_is_unmeasured_not_guessed",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_contrast_painted.py:562",
+   "id": "tests.test_contrast_painted.TestRectsAreReadInTheCapturesOwnWindow.test_a_still_page_is_measured_exactly_as_before",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_contrast_painted.py:401",
+   "id": "tests.test_contrast_painted.TestSvgTextIsMeasuredByItsFill.test_light_svg_labels_on_a_dark_band_are_not_a_false_red",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_contrast_painted.py:623",
+   "id": "tests.test_contrast_painted.TestThePixelWitnessOnlyRefusesAPass.test_a_page_whose_only_text_is_that_thin_claim_is_not_a_pass",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_contrast_painted.py:603",
+   "id": "tests.test_contrast_painted.TestThePixelWitnessOnlyRefusesAPass.test_thin_light_text_is_a_fail_not_a_refusal",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_contrast_painted.py:687",
+   "id": "tests.test_contrast_painted.TestWcagExemptionsAreNotCandidates.test_a_disabled_control_and_an_aria_hidden_subtree_are_neither_failed_nor_refused",
+   "module": "tests.test_contrast_painted"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_cursor_glide.py:506",
+   "id": "tests.test_cursor_glide.TestTheFilmShowsTheGlide.test_A_DRAG_IS_DRAWN_AS_A_CARRY_NOT_A_JUMP_TOO",
+   "module": "tests.test_cursor_glide"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_cursor_glide.py:488",
+   "id": "tests.test_cursor_glide.TestTheFilmShowsTheGlide.test_THE_FILMS_FRAMES_SHOW_MANY_CURSOR_POSITIONS_NOT_THREE",
+   "module": "tests.test_cursor_glide"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_cursor_glide.py:546",
+   "id": "tests.test_cursor_glide.TestTheFilmShowsTheGlide.test_the_sidecar_says_how_many_positions_the_compositor_drew",
+   "module": "tests.test_cursor_glide"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_cut_real.py:447",
+   "id": "tests.test_cut_real.TestTheCliVerb.test_exit_status_progress_and_an_existing_output_is_refused",
+   "module": "tests.test_cut_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_device.py:693",
+   "id": "tests.test_device.TestClearAndReset.test_a_session_close_takes_the_device_out_before_the_browser_goes",
+   "module": "tests.test_device"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_device.py:1789",
+   "id": "tests.test_device.TestEveryGeometryReaderFollowsThePictureOnTheRealBinary.test_a_point_outside_the_picture_is_still_refused_and_nothing_is_pressed",
+   "module": "tests.test_device"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_device.py:1756",
+   "id": "tests.test_device.TestEveryGeometryReaderFollowsThePictureOnTheRealBinary.test_a_visible_point_past_the_layout_viewport_is_described_and_pressed",
+   "module": "tests.test_device"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_device.py:1555",
+   "id": "tests.test_device.TestTheRestOfThePixelReadersOnTheRealBinary.test_a_pixel_press_under_a_no_meta_phone_lands_and_stamps_the_pictures_scale",
+   "module": "tests.test_device"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1316",
+   "id": "tests.test_dialogs.TestADialogOnlyProvesThePressWhenTheReceiptSaysItLanded.test_a_flow_replay_of_click_then_accept_is_not_acted_when_the_click_never_landed",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1328",
+   "id": "tests.test_dialogs.TestADialogOnlyProvesThePressWhenTheReceiptSaysItLanded.test_a_flow_replay_whose_click_handler_raises_it_is_still_acted",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1373",
+   "id": "tests.test_dialogs.TestARecordedDialogStepOnEveryPath.test_a_dialog_step_on_a_dismiss_browser_reads_a_named_state_not_no_dialog",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1048",
+   "id": "tests.test_dialogs.TestASessionHoldsAConfirmForTheCaller.test_a_one_shot_open_dismisses_instead_of_holding",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_dialogs.py:1041",
+   "id": "tests.test_dialogs.TestASessionHoldsAConfirmForTheCaller.test_an_alert_on_load_opens_the_session_and_says_it_dismissed_it",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1504",
+   "id": "tests.test_dialogs.TestAStopOnFailureFlowStopsAtADialog.test_a_keydown_confirm_on_the_username_never_lets_a_partial_credential_through",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1525",
+   "id": "tests.test_dialogs.TestAStopOnFailureFlowStopsAtADialog.test_a_step_a_dialog_step_answers_is_not_demoted_so_the_flow_goes_on",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1487",
+   "id": "tests.test_dialogs.TestAStopOnFailureFlowStopsAtADialog.test_a_step_that_met_a_confirm_in_its_handler_stops_the_flow_before_the_password",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1515",
+   "id": "tests.test_dialogs.TestAStopOnFailureFlowStopsAtADialog.test_without_stop_on_failure_the_replay_still_runs_every_step",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:690",
+   "id": "tests.test_dialogs.TestAnAlertOnLoadIsNotAThirtyThreeSecondHang.test_a_confirm_on_load_was_answered_false_and_the_page_shows_it",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:720",
+   "id": "tests.test_dialogs.TestAnAlertOnLoadIsNotAThirtyThreeSecondHang.test_a_dialog_a_hover_handler_raises_is_answered_and_named",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:700",
+   "id": "tests.test_dialogs.TestAnAlertOnLoadIsNotAThirtyThreeSecondHang.test_a_page_with_no_dialog_passes_with_an_empty_list",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:710",
+   "id": "tests.test_dialogs.TestAnAlertOnLoadIsNotAThirtyThreeSecondHang.test_one_browser_across_routes_does_not_leak_a_dialog_into_the_next_route",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_dialogs.py:840",
+   "id": "tests.test_dialogs.TestEveryOneShotDoorAnswersInsteadOfHanging.test_a_take_of_a_page_that_alerts_mid_film_finishes_and_says_so",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:805",
+   "id": "tests.test_dialogs.TestEveryOneShotDoorAnswersInsteadOfHanging.test_an_after_flow_whose_click_raises_a_confirm_reads_unverified_naming_it",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:821",
+   "id": "tests.test_dialogs.TestEveryOneShotDoorAnswersInsteadOfHanging.test_prove_proves_the_dialog_arm_live_and_not_proven_without_the_fault",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1144",
+   "id": "tests.test_dialogs.TestTheFlowFormat.test_a_dialog_step_with_nothing_open_reads_unverified_not_acted",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1127",
+   "id": "tests.test_dialogs.TestTheFlowFormat.test_a_flow_that_meets_a_dialog_with_no_answering_step_dismisses_it_and_says_so",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_dialogs.py:1152",
+   "id": "tests.test_dialogs.TestTheFlowFormat.test_an_unknown_kind_is_still_refused_by_name",
+   "module": "tests.test_dialogs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_download_field.py:45",
+   "id": "tests.test_download_field.TestActReportsADownload.test_a_click_that_downloads_nothing_has_no_download_field",
+   "module": "tests.test_download_field"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_download_field.py:33",
+   "id": "tests.test_download_field.TestActReportsADownload.test_a_click_that_downloads_stays_acted_and_names_the_download",
+   "module": "tests.test_download_field"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_download_field.py:51",
+   "id": "tests.test_download_field.TestActReportsADownload.test_a_pixel_click_on_the_download_link_reports_it_too",
+   "module": "tests.test_download_field"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_download_field.py:59",
+   "id": "tests.test_download_field.TestActReportsADownload.test_nothing_was_written_anywhere",
+   "module": "tests.test_download_field"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_downloads_real.py:633",
+   "id": "tests.test_downloads_real.TestADownloadsRootThatKeepsNoModesIsRefused.test_the_real_root_here_passes_the_real_check",
+   "module": "tests.test_downloads_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_downloads_real.py:513",
+   "id": "tests.test_downloads_real.TestADownloadsSessionLoadsAndStoresExactlyLikeAPlainOne.test_a_20_mib_indexeddb_blob_and_cache_api_write_succeed",
+   "module": "tests.test_downloads_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_downloads_real.py:275",
+   "id": "tests.test_downloads_real.TestDenyIsTheDefault.test_max_download_mb_without_the_opt_in_is_refused",
+   "module": "tests.test_downloads_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_downloads_real.py:260",
+   "id": "tests.test_downloads_real.TestDenyIsTheDefault.test_the_policy_of_an_opted_in_session_is_allow_and_a_plain_one_is_deny",
+   "module": "tests.test_downloads_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_downloads_real.py:691",
+   "id": "tests.test_downloads_real.TestHostileNames.test_every_hostile_name_lands_as_a_plain_safe_file_inside_the_directory",
+   "module": "tests.test_downloads_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_downloads_real.py:308",
+   "id": "tests.test_downloads_real.TestTheCapIsEnforcedWhileItDownloads.test_the_cap_and_its_clamps_are_reported",
+   "module": "tests.test_downloads_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_downloads_real.py:169",
+   "id": "tests.test_downloads_real.TestTheOptIn.test_a_script_is_saved_not_run",
+   "module": "tests.test_downloads_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_downloads_real.py:444",
+   "id": "tests.test_downloads_real.TestWhatBoundsADownloadBetweenCalls.test_no_file_size_limit_is_set_on_the_browser_or_on_any_child_of_it",
+   "module": "tests.test_downloads_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_downloads_real.py:593",
+   "id": "tests.test_downloads_real.TestWhatLooksLikeAPartialIsNeverOneOfOurs.test_names_that_look_like_hex_survive_the_session_close_twice_over",
+   "module": "tests.test_downloads_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_effect.py:169",
+   "id": "tests.test_effect.TestAgainstTheRealBinary.test_THE_CASE_dom_changed_CANNOT_SEE",
+   "module": "tests.test_effect"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_effect.py:307",
+   "id": "tests.test_effect.TestAgainstTheRealBinary.test_a_pixel_step_carries_the_reading_beside_its_own_verdict",
+   "module": "tests.test_effect"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_effect.py:320",
+   "id": "tests.test_effect.TestAgainstTheRealBinary.test_a_pixel_step_that_changed_nothing_says_so_without_failing",
+   "module": "tests.test_effect"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_film_not_lost.py:1016",
+   "id": "tests.test_film_not_lost.TestTheControlSeesDirectionMoveTheLedgerThroughThePagesClock.test_the_shipped_direction_does_not_move_the_ledger_on_a_page_with_a_clock",
+   "module": "tests.test_film_not_lost"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_flow.py:259",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_a_clean_replay_names_no_failed_step",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_flow.py:199",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_a_flow_recorded_in_one_session_replays_in_a_fresh_one",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_flow.py:364",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_a_non_verb_action_is_not_written_as_an_act_step",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_flow.py:237",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_a_replay_whose_environment_disagrees_says_so",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_flow.py:285",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_a_step_that_fails_does_not_stop_the_report_naming_it",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_flow.py:374",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_a_step_that_verified_something_unshapeable_is_named_not_dropped",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_flow.py:310",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_an_ambiguous_locator_in_a_flow_is_blindness_not_failure",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_flow.py:321",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_an_unknown_step_kind_is_refused_rather_than_skipped",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_flow.py:394",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_every_replay_path_carries_the_same_keys",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_flow.py:334",
+   "id": "tests.test_flow.TestRecordAndReplayAgainstTheRealBinary.test_save_reads_the_shape_a_REAL_session_writes",
+   "module": "tests.test_flow"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:602",
+   "id": "tests.test_frames_real.TestAFrameThatCannotBeReadIsUnreadAndNamed.test_a_contrast_harvest_that_times_out_in_a_frame_makes_it_unread",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:605",
+   "id": "tests.test_frames_real.TestAFrameThatCannotBeReadIsUnreadAndNamed.test_a_frame_whose_accessibility_tree_cannot_be_read_is_unread_in_the_survey",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:564",
+   "id": "tests.test_frames_real.TestAFrameThatCannotBeReadIsUnreadAndNamed.test_a_frame_whose_world_cannot_be_made_is_unread_and_a_big_one_demotes",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:623",
+   "id": "tests.test_frames_real.TestAFrameThatCannotBeReadIsUnreadAndNamed.test_a_small_frame_a_check_could_not_read_is_named_on_the_pass",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:572",
+   "id": "tests.test_frames_real.TestAFrameThatCannotBeReadIsUnreadAndNamed.test_a_small_one_passes_and_is_named_as_not_read",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:599",
+   "id": "tests.test_frames_real.TestAFrameThatCannotBeReadIsUnreadAndNamed.test_an_occlusion_sweep_that_times_out_in_a_frame_makes_it_unread",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:596",
+   "id": "tests.test_frames_real.TestAFrameThatCannotBeReadIsUnreadAndNamed.test_an_overflow_read_that_times_out_in_a_frame_makes_it_unread",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:682",
+   "id": "tests.test_frames_real.TestAPageWithoutFrames.test_a_page_that_never_loaded_has_an_unmeasured_survey",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:673",
+   "id": "tests.test_frames_real.TestAPageWithoutFrames.test_the_reading_is_a_whole_survey_of_nothing_and_the_verdict_is_what_it_was",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:545",
+   "id": "tests.test_frames_real.TestAccessibilityInAFrame.test_an_unlabeled_control_in_a_frame_is_a_fail_naming_the_frame",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:416",
+   "id": "tests.test_frames_real.TestContrastInAFrame.test_a_faded_frame_is_refused_not_measured",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:359",
+   "id": "tests.test_frames_real.TestContrastInAFrame.test_a_failing_text_in_a_same_origin_frame_is_a_fail",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:399",
+   "id": "tests.test_frames_real.TestContrastInAFrame.test_a_frame_inside_a_frame_is_carried_through_both_offsets",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:391",
+   "id": "tests.test_frames_real.TestContrastInAFrame.test_a_scaled_frame_is_carried_by_its_scale",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:408",
+   "id": "tests.test_frames_real.TestContrastInAFrame.test_a_srcdoc_frame_is_read",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:379",
+   "id": "tests.test_frames_real.TestContrastInAFrame.test_it_stays_opt_in",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:384",
+   "id": "tests.test_frames_real.TestContrastInAFrame.test_readable_text_in_a_frame_is_measured_and_passes",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:371",
+   "id": "tests.test_frames_real.TestContrastInAFrame.test_the_same_text_in_the_page_itself_is_the_same_fail",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:190",
+   "id": "tests.test_frames_real.TestDominance.test_a_1x1_tracker_is_named_and_never_demotes",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:146",
+   "id": "tests.test_frames_real.TestDominance.test_a_cross_origin_frame_covering_60_percent_demotes",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:277",
+   "id": "tests.test_frames_real.TestDominance.test_a_cross_origin_frame_inside_a_frame_a_scrolled_clipper_hides_is_not_counted",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:236",
+   "id": "tests.test_frames_real.TestDominance.test_a_frame_clipped_away_by_its_container_covers_none_of_the_viewport",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:221",
+   "id": "tests.test_frames_real.TestDominance.test_a_frame_outside_the_viewport_covers_none_of_it",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:207",
+   "id": "tests.test_frames_real.TestDominance.test_a_frame_that_shows_nothing_is_named_and_not_unread",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_real.py:299",
+   "id": "tests.test_frames_real.TestDominance.test_a_launch_window_is_the_viewport",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:268",
+   "id": "tests.test_frames_real.TestDominance.test_a_nested_unread_frame_is_clipped_to_the_viewport_through_the_outer_frame",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:252",
+   "id": "tests.test_frames_real.TestDominance.test_a_sandbox_that_keeps_the_origin_is_read",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:245",
+   "id": "tests.test_frames_real.TestDominance.test_a_sandboxed_frame_is_unread_even_from_the_same_origin",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:183",
+   "id": "tests.test_frames_real.TestDominance.test_a_small_embed_at_5_percent_is_named_and_never_demotes",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:163",
+   "id": "tests.test_frames_real.TestDominance.test_a_three_frame_gallery_at_27_percent_demotes",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:257",
+   "id": "tests.test_frames_real.TestDominance.test_an_unread_frame_inside_a_read_one_is_placed_through_the_outer_frame",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:230",
+   "id": "tests.test_frames_real.TestDominance.test_half_a_frame_below_the_fold_covers_half_of_what_it_would",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:196",
+   "id": "tests.test_frames_real.TestDominance.test_overlapping_frames_are_counted_once",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:173",
+   "id": "tests.test_frames_real.TestDominance.test_the_boundary_on_the_real_page_is_the_quarter",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:156",
+   "id": "tests.test_frames_real.TestDominance.test_the_reason_names_the_host_and_never_the_path_or_the_query",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:286",
+   "id": "tests.test_frames_real.TestDominance.test_the_viewport_is_the_one_the_page_is_judged_in_under_a_per_call_width",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:505",
+   "id": "tests.test_frames_real.TestOcclusionInAFrame.test_a_clear_control_inside_a_frame_passes_and_is_counted",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:497",
+   "id": "tests.test_frames_real.TestOcclusionInAFrame.test_a_control_covered_inside_a_frame_is_a_fail_occluded",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:511",
+   "id": "tests.test_frames_real.TestOcclusionInAFrame.test_a_frame_read_is_no_longer_an_unread_scope",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:532",
+   "id": "tests.test_frames_real.TestOcclusionInAFrame.test_a_page_covering_the_frame_is_the_pages_cover_and_is_named_never_clean",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_real.py:517",
+   "id": "tests.test_frames_real.TestOcclusionInAFrame.test_the_sweep_leaves_the_page_where_it_found_it",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:473",
+   "id": "tests.test_frames_real.TestOverflowInAFrame.test_a_frame_that_fits_is_a_pass_and_says_it_was_read",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:424",
+   "id": "tests.test_frames_real.TestOverflowInAFrame.test_a_frame_that_pans_sideways_is_a_fail_overflow",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:479",
+   "id": "tests.test_frames_real.TestOverflowInAFrame.test_a_page_declared_wide_by_design_is_not_failed_for_its_frame",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:490",
+   "id": "tests.test_frames_real.TestOverflowInAFrame.test_a_page_with_no_readable_frame_has_no_frame_keys",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:435",
+   "id": "tests.test_frames_real.TestOverflowInAFrame.test_a_widget_slot_overflowing_its_box_is_read_and_never_a_verdict",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:450",
+   "id": "tests.test_frames_real.TestOverflowInAFrame.test_an_editor_frame_with_an_unreachable_8px_overflow_is_judged_like_the_page",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:483",
+   "id": "tests.test_frames_real.TestOverflowInAFrame.test_the_page_and_its_frame_both_overflowing_are_both_said",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:444",
+   "id": "tests.test_frames_real.TestOverflowInAFrame.test_the_page_like_floor_is_200_by_100",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:469",
+   "id": "tests.test_frames_real.TestOverflowInAFrame.test_without_a_settle_it_is_the_blindness_arm_like_the_page",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:648",
+   "id": "tests.test_frames_real.TestTheCaps.test_a_failure_at_the_deepest_level_entered_is_found_and_one_past_it_is_not",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:640",
+   "id": "tests.test_frames_real.TestTheCaps.test_the_depth_cap_leaves_the_deeper_frames_unexamined_and_says_so",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:657",
+   "id": "tests.test_frames_real.TestTheCaps.test_the_frame_cap_and_the_read_cap_are_counted_not_dropped",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:340",
+   "id": "tests.test_frames_real.TestUnderADevice.test_with_a_viewport_meta_the_layout_is_the_devices_and_the_frame_dominates",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_real.py:346",
+   "id": "tests.test_frames_real.TestUnderADevice.test_with_no_viewport_meta_the_picture_holds_a_980_layout_and_the_frame_does_not",
+   "module": "tests.test_frames_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_retry.py:64",
+   "id": "tests.test_frames_retry.TestAnOverflowFailureSurvivesTheRetry.test_the_control_without_a_retry_is_unread_and_demotes",
+   "module": "tests.test_frames_retry"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:350",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_a_banner_off_the_control_is_clean",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:328",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_a_banner_over_a_frames_control_is_named_and_never_clean",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:363",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_a_banner_that_takes_every_probe_point_is_a_cover",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:368",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_a_banner_that_takes_no_pointer_events_is_no_cover",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_scroll.py:383",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_a_control_below_the_top_viewport_is_not_a_partial",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_scroll.py:407",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_a_cross_origin_frame_is_unread_and_has_no_partial",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_scroll.py:373",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_a_frame_inside_a_frame_is_tested_through_both",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:412",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_a_frameless_page_reading_has_the_same_keys_as_before",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:392",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_a_top_test_that_cannot_be_made_names_the_frame",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:356",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_one_probe_point_that_reaches_the_frame_is_a_reachable_control",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:341",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_the_banner_is_the_embedders_so_the_frame_is_still_no_unread_scope",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:345",
+   "id": "tests.test_frames_scroll.TestACoverTheEmbeddingPageDraws.test_without_the_banner_the_frame_is_clean_and_says_nothing",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:177",
+   "id": "tests.test_frames_scroll.TestAnUnrestorableScrollIsNotASilentlyMovedPage.test_a_clean_run_carries_no_restore_failed_key",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:166",
+   "id": "tests.test_frames_scroll.TestAnUnrestorableScrollIsNotASilentlyMovedPage.test_a_fail_outranks_the_restore_failure",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:132",
+   "id": "tests.test_frames_scroll.TestAnUnrestorableScrollIsNotASilentlyMovedPage.test_a_frame_world_that_cannot_be_restored_is_restore_failed_and_unverified",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:154",
+   "id": "tests.test_frames_scroll.TestAnUnrestorableScrollIsNotASilentlyMovedPage.test_a_ledger_that_could_not_be_taken_is_restore_failed_too",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:142",
+   "id": "tests.test_frames_scroll.TestAnUnrestorableScrollIsNotASilentlyMovedPage.test_the_top_document_that_cannot_be_restored_is_named_as_the_page",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:243",
+   "id": "tests.test_frames_scroll.TestTheLedgerItself.test_a_page_that_scrolls_smoothly_is_still_put_back_at_once",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:229",
+   "id": "tests.test_frames_scroll.TestTheLedgerItself.test_a_position_the_page_will_not_hold_is_restore_failed",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:109",
+   "id": "tests.test_frames_scroll.TestTheSweepPutsEveryScrollerBack.test_a_page_with_no_frame_to_sweep_is_not_asked",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:63",
+   "id": "tests.test_frames_scroll.TestTheSweepPutsEveryScrollerBack.test_a_pane_that_holds_the_frame_is_left_where_it_was",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:78",
+   "id": "tests.test_frames_scroll.TestTheSweepPutsEveryScrollerBack.test_a_scroller_inside_the_frame_is_left_where_it_was",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:95",
+   "id": "tests.test_frames_scroll.TestTheSweepPutsEveryScrollerBack.test_a_sweep_that_throws_midway_still_puts_everything_back",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_frames_scroll.py:103",
+   "id": "tests.test_frames_scroll.TestTheSweepPutsEveryScrollerBack.test_the_frames_own_scrollers_come_back_when_its_sweep_dies_midway",
+   "module": "tests.test_frames_scroll"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:252",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_a_cross_origin_frame_reads_unverified_not_fail_blank",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:276",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_a_display_none_frame_is_not_unread_so_the_blank_page_stays_blank",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:308",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_a_frame_inside_page_chrome_is_not_counted",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:280",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_a_frame_parked_off_the_page_is_not_unread",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:245",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_a_full_viewport_same_origin_frame_reads_unverified_not_fail_blank",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:272",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_a_page_that_really_is_blank_still_reads_fail_blank",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:390",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_a_real_url_frame_is_still_told_to_point_iris_at_it",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:383",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_a_srcdoc_frame_is_named_srcdoc_and_not_told_to_find_its_url",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:375",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_an_about_blank_frame_is_named_for_what_it_is_not_called_cross_origin",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:299",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_an_empty_page_with_only_a_1x1_tracker_is_unread_a_pinned_trade",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:290",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_own_content_beside_a_1x1_tracker_frame_still_passes",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:295",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_own_content_beside_a_display_none_tracker_frame_still_passes",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:285",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_own_content_beside_a_small_frame_still_passes",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_frames_unread.py:394",
+   "id": "tests.test_frames_unread.TestAFramesOnlyPageAgainstTheRealBinary.test_the_settle_path_agrees_with_the_predicate_on_a_frames_only_page",
+   "module": "tests.test_frames_unread"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hold.py:1508",
+   "id": "tests.test_hold.TestATakeOnTheRealBinaryHoldsForReal.test_a_filmed_take_holds_the_key_and_the_long_press_and_the_ledger_matches_a_rehearsal",
+   "module": "tests.test_hold"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_hold.py:1295",
+   "id": "tests.test_hold.TestFlowBatchAndLogCarryHold.test_a_replay_holds_for_real",
+   "module": "tests.test_hold"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hostile_producers.py:167",
+   "id": "tests.test_hostile_producers.TestADownloadNameAndUrl.test_the_download_clause_and_field_are_escaped_and_bounded",
+   "module": "tests.test_hostile_producers"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_hostile_producers.py:150",
+   "id": "tests.test_hostile_producers.TestADragLandedOnAnElementTheDropTargetNamed.test_landed_on_is_escaped_and_bounded_in_the_reason_and_the_detail",
+   "module": "tests.test_hostile_producers"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:574",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_M1_a_visible_target_with_no_transition_still_passes",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:580",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_M2_aims_at_the_instance_it_gated_not_the_first_match",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:585",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_M3_waits_out_a_css_transition",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:601",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_M4_scrolls_to_a_target_below_the_fold",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:606",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_M5_a_broken_reveal_beside_one_visible_at_rest_is_unverifiable",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_hover_aim.py:683",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_P636_a_wrapped_hover_target_whose_tooltip_works_is_verified",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_hover_aim.py:665",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_P636_a_wrapped_link_in_a_box_less_wrapper_is_not_a_pass_over_a_tooltip_never_tried",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:840",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_R04_occlusion_does_not_read_the_panel_iris_opened",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:729",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_broken_middle_row_of_nine_is_found",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:736",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_broken_middle_row_of_thirty_is_found",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:633",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_genuinely_unreachable_media_gated_rule_stays_unverifiable",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:779",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_hover_alone_after_a_combinator_that_is_broken_is_unverifiable",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:769",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_leading_hover_whose_reveal_is_broken_is_unverifiable_not_a_pass",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:741",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_list_past_the_cap_that_passes_says_it_was_a_sample",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:757",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_list_within_the_cap_passes_with_no_caveat",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:784",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_pseudo_element_tooltip_is_unverifiable_never_not_gated",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:595",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_reveal_slower_than_the_cap_reads_unseen_not_verified",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:793",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_selector_whose_only_target_is_hidden_by_important_is_unverifiable",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:590",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_a_transition_with_a_delay_is_waited_for_too",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:752",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_an_unbroken_list_past_the_cap_also_says_so",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_hover_aim.py:798",
+   "id": "tests.test_hover_aim.TestTheHoverFixtures.test_not_gated_still_means_nothing_hidden_under_a_hover_part",
+   "module": "tests.test_hover_aim"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_humanize.py:407",
+   "id": "tests.test_humanize.TestAGlideCannotBreakActsContract.test_a_browser_that_dies_mid_glide_is_a_step_not_a_traceback",
+   "module": "tests.test_humanize"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_humanize.py:269",
+   "id": "tests.test_humanize.TestAgainstTheRealBinary.test_a_PLAIN_act_also_moves_the_pointers_model",
+   "module": "tests.test_humanize"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_humanize.py:290",
+   "id": "tests.test_humanize.TestAgainstTheRealBinary.test_a_verb_that_does_not_move_the_mouse_does_not_move_the_model",
+   "module": "tests.test_humanize"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_humanize.py:247",
+   "id": "tests.test_humanize.TestAgainstTheRealBinary.test_humanize_dispatches_a_whole_path",
+   "module": "tests.test_humanize"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_humanize.py:236",
+   "id": "tests.test_humanize.TestAgainstTheRealBinary.test_the_default_dispatches_exactly_the_one_event_it_always_did",
+   "module": "tests.test_humanize"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_humanize.py:307",
+   "id": "tests.test_humanize.TestAgainstTheRealBinary.test_the_pointer_ends_where_the_verb_acted",
+   "module": "tests.test_humanize"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_humanize.py:509",
+   "id": "tests.test_humanize.TestTheGateIsRetakenAfterTheHandArrives.test_a_glide_that_opens_a_cover_is_refused_rather_than_misreported",
+   "module": "tests.test_humanize"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_humanize.py:500",
+   "id": "tests.test_humanize.TestTheGateIsRetakenAfterTheHandArrives.test_the_plain_path_still_clicks_the_button",
+   "module": "tests.test_humanize"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_images.py:927",
+   "id": "tests.test_images.TestAForeignBrokenImageIsAttributedToItsHost.test_it_is_named_as_the_other_hosts_and_does_not_fire_the_arm",
+   "module": "tests.test_images"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_images.py:726",
+   "id": "tests.test_images.TestAgainstTheRealBinary.test_a_file_page_owns_its_broken_image_FILE_scheme",
+   "module": "tests.test_images"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_learn.py:231",
+   "id": "tests.test_learn.TestAgainstTheRealBinary.test_a_KNOWN_mount_is_measured_from_the_frame_series",
+   "module": "tests.test_learn"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_learn.py:242",
+   "id": "tests.test_learn.TestAgainstTheRealBinary.test_a_TRUNCATED_film_cannot_say_the_page_settled",
+   "module": "tests.test_learn"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_learn.py:300",
+   "id": "tests.test_learn.TestAgainstTheRealBinary.test_a_page_offering_NO_links_is_reported_not_passed_over",
+   "module": "tests.test_learn"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_learn.py:258",
+   "id": "tests.test_learn.TestAgainstTheRealBinary.test_a_page_that_NEVER_settles_has_no_mount_and_does_not_hang",
+   "module": "tests.test_learn"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_learn.py:294",
+   "id": "tests.test_learn.TestAgainstTheRealBinary.test_the_crawl_finds_links_and_is_BOUNDED",
+   "module": "tests.test_learn"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_learn.py:322",
+   "id": "tests.test_learn.TestAgainstTheRealBinary.test_the_crawl_respects_its_WALL_CLOCK",
+   "module": "tests.test_learn"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_live_s5_review_real.py:307",
+   "id": "tests.test_live_s5_review_real.TestTheNavigationEntryIsTheIdentityOfADocumentInHistory.test_a_reload_keeps_its_entry_and_an_unreadable_session_is_none_within_the_timeout",
+   "module": "tests.test_live_s5_review_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_live_s5_review_real.py:318",
+   "id": "tests.test_live_s5_review_real.TestTheNavigationEntryIsTheIdentityOfADocumentInHistory.test_the_read_replays_nothing_to_an_ordinary_reader_and_queues_what_it_did_not_ask_for",
+   "module": "tests.test_live_s5_review_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_look.py:413",
+   "id": "tests.test_look.TestComposingThePicture.test_describe_at_DISPATCHES_NOTHING",
+   "module": "tests.test_look"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_look.py:434",
+   "id": "tests.test_look.TestComposingThePicture.test_describe_at_refuses_a_non_finite_point",
+   "module": "tests.test_look"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_look.py:429",
+   "id": "tests.test_look.TestComposingThePicture.test_describe_at_refuses_a_point_off_the_viewport",
+   "module": "tests.test_look"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_marks_page.py:316",
+   "id": "tests.test_marks_page.TestAHostilePageCannotMoveAMark.test_the_reading_of_a_hostile_page_is_the_reading_of_a_plain_one",
+   "module": "tests.test_marks_page"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_marks_page.py:263",
+   "id": "tests.test_marks_page.TestAMarkIsReadOnceAndTheHostNeverPollsTheDwell.test_every_call_runs_in_the_isolated_world",
+   "module": "tests.test_marks_page"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_marks_page.py:159",
+   "id": "tests.test_marks_page.TestAMarkTimesAnAppearance.test_a_located_node_that_fades_in_is_timed_too",
+   "module": "tests.test_marks_page"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_marks_page.py:391",
+   "id": "tests.test_marks_page.TestWhatIsNotSeenIsNotAlwaysNotSeen.test_a_node_seen_and_then_replaced_keeps_what_iris_saw",
+   "module": "tests.test_marks_page"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_marks_page.py:379",
+   "id": "tests.test_marks_page.TestWhatIsNotSeenIsNotAlwaysNotSeen.test_a_node_the_page_replaces_is_unmeasured_not_unseen",
+   "module": "tests.test_marks_page"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mcp_diet.py:367",
+   "id": "tests.test_mcp_diet.TestTheStaticPageSentence.test_it_is_what_the_code_does_on_a_real_static_page",
+   "module": "tests.test_mcp_diet"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_measure.py:399",
+   "id": "tests.test_measure.TestAMeasureLeavesThePageUntouched.test_a_locator_burns_no_ref_generation",
+   "module": "tests.test_measure"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_measure.py:377",
+   "id": "tests.test_measure.TestAMeasureLeavesThePageUntouched.test_every_target_form_moves_nothing_and_emits_no_event",
+   "module": "tests.test_measure"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_measure.py:76",
+   "id": "tests.test_measure.TestTheFrameOffset.test_THE_BUTTON_AT_8_IN_A_FRAME_AT_300_READS_308",
+   "module": "tests.test_measure"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_modern_colour.py:83",
+   "id": "tests.test_modern_colour.TestModernColourIsMeasuredThroughAScratchCanvas.test_a_translucent_modern_colour_is_refused_not_guessed",
+   "module": "tests.test_modern_colour"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_modern_colour.py:61",
+   "id": "tests.test_modern_colour.TestModernColourIsMeasuredThroughAScratchCanvas.test_dark_oklch_text_is_measured_and_passes",
+   "module": "tests.test_modern_colour"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_modern_colour.py:54",
+   "id": "tests.test_modern_colour.TestModernColourIsMeasuredThroughAScratchCanvas.test_near_white_oklch_text_on_white_is_measured_and_fails",
+   "module": "tests.test_modern_colour"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_modern_colour.py:145",
+   "id": "tests.test_modern_colour.TestModernColourIsMeasuredThroughAScratchCanvas.test_the_default_run_is_untouched",
+   "module": "tests.test_modern_colour"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_modern_colour.py:67",
+   "id": "tests.test_modern_colour.TestModernColourIsMeasuredThroughAScratchCanvas.test_the_other_modern_spellings_are_measured_too",
+   "module": "tests.test_modern_colour"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_modern_colour.py:77",
+   "id": "tests.test_modern_colour.TestModernColourIsMeasuredThroughAScratchCanvas.test_the_readback_agrees_with_rgb_to_within_rounding",
+   "module": "tests.test_modern_colour"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_modern_colour.py:90",
+   "id": "tests.test_modern_colour.TestModernColourIsMeasuredThroughAScratchCanvas.test_the_scratch_canvas_is_off_document_and_touches_no_app_canvas",
+   "module": "tests.test_modern_colour"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:746",
+   "id": "tests.test_mouse_lands.TestAControlThatAnimatesOnlyWhileHoveredCanBeClicked.test_CONTROL_an_animation_does_not_excuse_a_cover_that_appears_on_hover",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:723",
+   "id": "tests.test_mouse_lands.TestAControlThatAnimatesOnlyWhileHoveredCanBeClicked.test_a_continuous_spin_on_hover_is_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:738",
+   "id": "tests.test_mouse_lands.TestAControlThatAnimatesOnlyWhileHoveredCanBeClicked.test_a_hover_wiggle_that_stays_under_the_cursor_is_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:730",
+   "id": "tests.test_mouse_lands.TestAControlThatAnimatesOnlyWhileHoveredCanBeClicked.test_a_scale_pulse_on_hover_is_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:706",
+   "id": "tests.test_mouse_lands.TestAControlThatReactsToItsOwnPointerdownIsNotIntercepted.test_CONTROL_a_cover_a_window_capture_pointerdown_raised_first_is_still_caught",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:684",
+   "id": "tests.test_mouse_lands.TestAControlThatReactsToItsOwnPointerdownIsNotIntercepted.test_a_control_that_replaces_its_own_node_on_pointerdown",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:653",
+   "id": "tests.test_mouse_lands.TestAControlThatReactsToItsOwnPointerdownIsNotIntercepted.test_a_modal_dropdown_that_disables_pointer_events_on_its_own_pointerdown",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:676",
+   "id": "tests.test_mouse_lands.TestAControlThatReactsToItsOwnPointerdownIsNotIntercepted.test_a_pointerdown_preventDefault_which_suppresses_the_compat_mousedown",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:665",
+   "id": "tests.test_mouse_lands.TestAControlThatReactsToItsOwnPointerdownIsNotIntercepted.test_a_select_whose_listbox_mounts_over_it_on_its_own_pointerdown",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:691",
+   "id": "tests.test_mouse_lands.TestAControlThatReactsToItsOwnPointerdownIsNotIntercepted.test_every_press_verb_survives_a_control_that_reacts_to_its_pointerdown",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:538",
+   "id": "tests.test_mouse_lands.TestAHostilePageCannotForgeTheReceipt.test_a_page_that_calls_every_report_function_it_can_find_is_not_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:602",
+   "id": "tests.test_mouse_lands.TestAHostilePageCannotForgeTheReceipt.test_a_page_that_patched_the_dom_apis_before_iris_armed_cannot_forge_a_hit",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:570",
+   "id": "tests.test_mouse_lands.TestAHostilePageCannotForgeTheReceipt.test_no_iris_global_is_left_behind_after_an_act",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:561",
+   "id": "tests.test_mouse_lands.TestAHostilePageCannotForgeTheReceipt.test_no_report_function_is_on_window_while_the_press_is_delivered",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:546",
+   "id": "tests.test_mouse_lands.TestAHostilePageCannotForgeTheReceipt.test_the_cover_a_forging_page_raised_still_reads_intercepted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:626",
+   "id": "tests.test_mouse_lands.TestAHostilePageCannotForgeTheReceipt.test_the_listener_and_its_handle_are_not_on_the_pages_window",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:614",
+   "id": "tests.test_mouse_lands.TestAHostilePageCannotForgeTheReceipt.test_the_patched_page_cannot_forge_a_hover_or_a_pixel_press_either",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:579",
+   "id": "tests.test_mouse_lands.TestAHostilePageCannotForgeTheReceipt.test_the_pixel_door_is_closed_the_same_way",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:779",
+   "id": "tests.test_mouse_lands.TestAWheelOnARowInsideAScrollingList.test_CONTROL_a_cover_over_the_list_is_still_intercepted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:786",
+   "id": "tests.test_mouse_lands.TestAWheelOnARowInsideAScrollingList.test_CONTROL_a_list_that_cannot_scroll_does_not_pass_on_the_strength_of_being_a_list",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:772",
+   "id": "tests.test_mouse_lands.TestAWheelOnARowInsideAScrollingList.test_the_list_scrolls_and_the_wheel_is_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:168",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_CONTROL_without_a_cover_the_click_lands_and_is_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:176",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_click_is_refused_when_its_own_mouseover_reveals_a_cover",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:251",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_control_that_keeps_running_from_the_cursor_is_refused_not_chased_forever",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:212",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_cover_MOUNTED_by_a_mouseenter_handler_is_refused",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:208",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_cover_revealed_by_css_hover_alone_is_refused",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:182",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_double_click_is_refused_the_same_way",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:197",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_drag_is_refused_at_its_source",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:239",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_hover_transition_settles_and_is_not_mistaken_for_a_cover",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:224",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_refusal_is_a_sticky_non_pass_on_the_ledger",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:186",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_right_click_is_refused_the_same_way",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:202",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_a_wheel_is_refused_and_scrolls_nothing",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:191",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_check_is_refused_the_same_way",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:230",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_hover_is_NOT_refused_a_hover_that_opens_a_menu_is_the_hover_working",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:216",
+   "id": "tests.test_mouse_lands.TestPreventionRefusesBeforeAnythingIsPressed.test_the_refusal_moves_the_pointer_model_because_the_pointer_moved",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:271",
+   "id": "tests.test_mouse_lands.TestThePixelDoorHoldsTheSamePromise.test_a_landed_pixel_click_stays_unverified_pixel_and_carries_a_receipt",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:264",
+   "id": "tests.test_mouse_lands.TestThePixelDoorHoldsTheSamePromise.test_a_pixel_click_whose_point_is_covered_on_hover_presses_nothing",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:286",
+   "id": "tests.test_mouse_lands.TestThePixelDoorHoldsTheSamePromise.test_a_pixel_hover_the_cover_took_is_intercepted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:278",
+   "id": "tests.test_mouse_lands.TestThePixelDoorHoldsTheSamePromise.test_a_pixel_press_a_cover_took_between_the_check_and_the_press_is_intercepted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:820",
+   "id": "tests.test_mouse_lands.TestThePixelDoorsIdentityAndFrames.test_CONTROL_a_different_node_sitting_at_the_point_is_still_refused",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:808",
+   "id": "tests.test_mouse_lands.TestThePixelDoorsIdentityAndFrames.test_a_node_that_gains_a_class_on_hover_is_still_the_same_node_for_a_click",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:831",
+   "id": "tests.test_mouse_lands.TestThePixelDoorsIdentityAndFrames.test_a_pixel_click_into_a_frame_stays_unverified_pixel_and_says_it_was_not_receipted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:815",
+   "id": "tests.test_mouse_lands.TestThePixelDoorsIdentityAndFrames.test_and_for_a_pixel_hover",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:316",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_CONTROL_the_same_page_without_the_late_cover_is_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:307",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_click_a_late_cover_took_is_intercepted_and_the_page_agrees",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:321",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_cover_mounted_by_a_POINTERDOWN_handler_is_intercepted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:334",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_double_click_whose_first_click_raises_a_cover_is_intercepted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:376",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_drag_that_lands_is_acted_and_reports_what_it_was_released_over",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:369",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_drag_whose_source_press_a_late_cover_took_is_intercepted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:398",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_hover_a_late_cover_took_is_intercepted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:343",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_late_cover_on_a_right_click_does_not_borrow_its_default_prevented",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:422",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_press_a_page_listener_hid_from_iris_reads_unknown_never_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:356",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_right_click_that_lands_keeps_its_readback",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:383",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_wheel_a_late_cover_took_is_intercepted_even_though_the_document_scrolled",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:392",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_a_wheel_over_a_pane_that_scrolls_is_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:363",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_check_a_late_cover_took_is_intercepted_and_the_box_is_unchanged",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:403",
+   "id": "tests.test_mouse_lands.TestTheReceiptCatchesWhatPreventionCannot.test_the_humanized_path_is_receipted_too",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:493",
+   "id": "tests.test_mouse_lands.TestTheReceiptDoesNotFalseRedAnHonestControl.test_a_backdrop_the_control_mounts_on_mousedown_is_acted_the_release_is_not_judged",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:482",
+   "id": "tests.test_mouse_lands.TestTheReceiptDoesNotFalseRedAnHonestControl.test_a_click_that_NAVIGATES_is_acted_the_receipt_outlives_the_document",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:476",
+   "id": "tests.test_mouse_lands.TestTheReceiptDoesNotFalseRedAnHonestControl.test_a_late_cover_over_the_web_component_is_still_caught",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_mouse_lands.py:456",
+   "id": "tests.test_mouse_lands.TestTheReceiptDoesNotFalseRedAnHonestControl.test_a_web_component_control_stays_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_mouse_lands.py:470",
+   "id": "tests.test_mouse_lands.TestTheReceiptDoesNotFalseRedAnHonestControl.test_every_press_verb_on_the_web_component_stays_acted",
+   "module": "tests.test_mouse_lands"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:427",
+   "id": "tests.test_moved.TestAChallengePageCarriesStatusWithdrawn.test_401_429_and_503_stay_plain_fail_status_until_they_are_observed",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:409",
+   "id": "tests.test_moved.TestAChallengePageCarriesStatusWithdrawn.test_a_challenge_page_chrome_was_served_carries_the_withdrawn_code",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:416",
+   "id": "tests.test_moved.TestAChallengePageCarriesStatusWithdrawn.test_a_page_whose_status_was_judged_carries_none",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:421",
+   "id": "tests.test_moved.TestAChallengePageCarriesStatusWithdrawn.test_a_wall_chrome_was_refused_by_too_is_still_fail_status_and_withdraws_nothing",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:383",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_a_blackholed_dead_end_still_reads_unverified_exactly_as_before",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:337",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_a_client_side_move_is_read_the_same_way",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:358",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_a_hash_route_that_ends_somewhere_else_is_a_move_and_an_untouched_one_is_not",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:367",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_a_hostile_final_url_reaches_the_reason_escaped_and_bounded",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:342",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_a_move_a_healthy_site_makes_is_not_a_move_under_stay",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:300",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_a_server_redirect_to_a_sign_in_path_keeps_pass_and_says_it_moved",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:329",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_a_withdrawn_status_and_a_move_by_default_say_each_thing_once",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:317",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_a_withdrawn_status_and_a_move_under_stay_say_each_thing_once",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:375",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_another_origin_reads_elsewhere_and_names_the_final_url",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:352",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_the_case_of_the_host_in_the_asked_url_is_not_a_move",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_moved.py:309",
+   "id": "tests.test_moved.TestAgainstTheRealBinary.test_the_same_run_under_stay_reads_unverified_and_still_has_the_field",
+   "module": "tests.test_moved"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_moved_doors.py:274",
+   "id": "tests.test_moved_doors.TestARealSessionOpenSaysItMoved.test_a_session_opened_on_a_redirected_url_carries_moved_and_the_note",
+   "module": "tests.test_moved_doors"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_moved_doors.py:281",
+   "id": "tests.test_moved_doors.TestARealSessionOpenSaysItMoved.test_a_session_opened_where_it_was_asked_carries_none",
+   "module": "tests.test_moved_doors"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:329",
+   "id": "tests.test_name_modes_real.TestAHeadingTheDisplayAlteredIsUndecidedNeverAbsent.test_every_door_refuses_to_call_it_absent",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:353",
+   "id": "tests.test_name_modes_real.TestAHeadingTheDisplayAlteredIsUndecidedNeverAbsent.test_the_controls_are_unaffected_because_the_table_keeps_their_whole_names",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:514",
+   "id": "tests.test_name_modes_real.TestAHostilePageCannotStallTheVerificationPath.test_nfkc_expansion_names_cost_about_what_an_exact_act_costs",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:527",
+   "id": "tests.test_name_modes_real.TestAHostilePageCannotStallTheVerificationPath.test_rows_at_the_cap_spend_the_budget_and_the_rest_are_undecided",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:422",
+   "id": "tests.test_name_modes_real.TestARoleListJudgesAmbiguityOnTheWholeUnion.test_a_list_of_two_control_roles_with_one_match_still_acts",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:379",
+   "id": "tests.test_name_modes_real.TestARoleListJudgesAmbiguityOnTheWholeUnion.test_act_refuses_and_names_both",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:416",
+   "id": "tests.test_name_modes_real.TestARoleListJudgesAmbiguityOnTheWholeUnion.test_an_nth_cannot_index_across_the_two_kinds",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:405",
+   "id": "tests.test_name_modes_real.TestARoleListJudgesAmbiguityOnTheWholeUnion.test_present_is_unmet_when_neither_kind_paints",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:397",
+   "id": "tests.test_name_modes_real.TestARoleListJudgesAmbiguityOnTheWholeUnion.test_wait_hidden_and_absent_do_not_pass_and_present_sees_the_heading_paint",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:460",
+   "id": "tests.test_name_modes_real.TestEveryDoorCountsTheSameMatches.test_the_grid",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:140",
+   "id": "tests.test_name_modes_real.TestEveryModeOnThePage.test_a_zero_width_character_is_folded_away_from_the_whole_name_in_the_table",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:147",
+   "id": "tests.test_name_modes_real.TestEveryModeOnThePage.test_an_over_long_name_is_read_whole_from_the_table",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:111",
+   "id": "tests.test_name_modes_real.TestEveryModeOnThePage.test_exact",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_name_modes_real.py:122",
+   "id": "tests.test_name_modes_real.TestEveryModeOnThePage.test_normalised_does_not_mean_a_prefix",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:115",
+   "id": "tests.test_name_modes_real.TestEveryModeOnThePage.test_normalised_folds_case_and_whitespace_and_means_the_whole_name",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:131",
+   "id": "tests.test_name_modes_real.TestEveryModeOnThePage.test_pattern",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_name_modes_real.py:126",
+   "id": "tests.test_name_modes_real.TestEveryModeOnThePage.test_prefix_over_the_two_drafts_is_ambiguous",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:166",
+   "id": "tests.test_name_modes_real.TestRoleAnyOf.test_a_list_with_one_match_resolves_and_logs_the_list",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:162",
+   "id": "tests.test_name_modes_real.TestRoleAnyOf.test_one_role_alone_is_not_ambiguous",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:156",
+   "id": "tests.test_name_modes_real.TestRoleAnyOf.test_the_union_is_ambiguous_across_roles",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:88",
+   "id": "tests.test_name_modes_real.TestTheDoneWhenOnThePage.test_a_longer_prefix_resolves_and_the_result_says_what_matched",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:105",
+   "id": "tests.test_name_modes_real.TestTheDoneWhenOnThePage.test_an_nth_chooses_among_the_matches_of_the_mode",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:80",
+   "id": "tests.test_name_modes_real.TestTheDoneWhenOnThePage.test_prefix_approvals_is_ambiguous_and_clicks_nothing",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_name_modes_real.py:98",
+   "id": "tests.test_name_modes_real.TestTheDoneWhenOnThePage.test_the_same_name_in_exact_mode_is_a_miss_with_near",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_name_modes_real.py:281",
+   "id": "tests.test_name_modes_real.TestWaitsUseTheModes.test_a_bad_mode_is_refused_by_the_parser_before_any_wait",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_name_modes_real.py:257",
+   "id": "tests.test_name_modes_real.TestWaitsUseTheModes.test_a_wait_for_an_ambiguous_prefix_times_out_and_is_never_waited",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_name_modes_real.py:252",
+   "id": "tests.test_name_modes_real.TestWaitsUseTheModes.test_a_wait_for_one_prefix_match_is_waited",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_name_modes_real.py:262",
+   "id": "tests.test_name_modes_real.TestWaitsUseTheModes.test_enabled_and_present_use_the_mode_and_the_list",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_name_modes_real.py:270",
+   "id": "tests.test_name_modes_real.TestWaitsUseTheModes.test_present_asks_whether_any_match_paints_as_it_does_for_an_exact_locator_with_twins",
+   "module": "tests.test_name_modes_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_near_candidates.py:787",
+   "id": "tests.test_near_candidates.TestAmbiguityTokensThroughTheRealBinary.test_a_recorder_rehearsal_names_no_token",
+   "module": "tests.test_near_candidates"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_near_candidates.py:612",
+   "id": "tests.test_near_candidates.TestNearAgainstTheRealBinary.test_a_screenplay_rehearsal_carries_near_on_the_step",
+   "module": "tests.test_near_candidates"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_near_candidates.py:597",
+   "id": "tests.test_near_candidates.TestNearAgainstTheRealBinary.test_check_and_flow_through_the_real_binary",
+   "module": "tests.test_near_candidates"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_no_document.py:430",
+   "id": "tests.test_no_document.TestAStaleDocumentIsNeverAPass.test_a_pdf_navigated_to_from_a_healthy_page_is_not_a_pass_of_that_page",
+   "module": "tests.test_no_document"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_no_document.py:442",
+   "id": "tests.test_no_document.TestAStaleDocumentIsNeverAPass.test_a_server_that_answers_the_bounces_return_trip_with_a_file_is_unverified_not_remount",
+   "module": "tests.test_no_document"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_no_document.py:373",
+   "id": "tests.test_no_document.TestVerifyAgainstRealPages.test_a_204_reads_unverified_and_says_no_content_not_download",
+   "module": "tests.test_no_document"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_no_document.py:359",
+   "id": "tests.test_no_document.TestVerifyAgainstRealPages.test_a_pdf_reads_unverified_with_the_download_reason_and_not_fail_blank",
+   "module": "tests.test_no_document"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_no_document.py:366",
+   "id": "tests.test_no_document.TestVerifyAgainstRealPages.test_an_attachment_and_a_redirect_to_a_pdf_read_the_same",
+   "module": "tests.test_no_document"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_no_document.py:379",
+   "id": "tests.test_no_document.TestVerifyAgainstRealPages.test_an_ordinary_page_still_passes",
+   "module": "tests.test_no_document"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_no_document.py:384",
+   "id": "tests.test_no_document.TestVerifyAgainstRealPages.test_every_path_carries_the_same_keys",
+   "module": "tests.test_no_document"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_no_document.py:390",
+   "id": "tests.test_no_document.TestVerifyAgainstRealPages.test_the_reason_never_quotes_a_status_it_did_not_judge",
+   "module": "tests.test_no_document"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_no_document_doors.py:217",
+   "id": "tests.test_no_document_doors.TestLearnRefusesAFile.test_measure_reads_the_raw_navigations_answer",
+   "module": "tests.test_no_document_doors"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_no_document_doors.py:118",
+   "id": "tests.test_no_document_doors.TestOpenASessionOnAFile.test_a_204_is_refused_the_same_way_and_says_204",
+   "module": "tests.test_no_document_doors"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_no_document_doors.py:123",
+   "id": "tests.test_no_document_doors.TestOpenASessionOnAFile.test_a_page_still_opens",
+   "module": "tests.test_no_document_doors"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_no_document_doors.py:168",
+   "id": "tests.test_no_document_doors.TestRecordRefusesAFile.test_a_page_is_still_rehearsed",
+   "module": "tests.test_no_document_doors"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_no_document_doors.py:161",
+   "id": "tests.test_no_document_doors.TestRecordRefusesAFile.test_a_rehearsal_of_a_204_is_refused_too",
+   "module": "tests.test_no_document_doors"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_no_document_doors.py:149",
+   "id": "tests.test_no_document_doors.TestRecordRefusesAFile.test_a_take_of_a_pdf_is_refused_and_writes_no_film_of_about_blank",
+   "module": "tests.test_no_document_doors"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_observe.py:1953",
+   "id": "tests.test_observe.TestRealBrowserPerception.test_a_client_rendered_page_is_not_reported_as_empty",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_observe.py:1929",
+   "id": "tests.test_observe.TestRealBrowserPerception.test_a_navigation_invalidates_a_ref",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_observe.py:1876",
+   "id": "tests.test_observe.TestRealBrowserPerception.test_a_real_page_prunes_to_the_things_worth_acting_on",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_observe.py:1893",
+   "id": "tests.test_observe.TestRealBrowserPerception.test_a_ref_resolves_to_the_element_it_named",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_observe.py:1922",
+   "id": "tests.test_observe.TestRealBrowserPerception.test_a_removed_element_is_caught",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_observe.py:1900",
+   "id": "tests.test_observe.TestRealBrowserPerception.test_replacing_the_element_is_caught_even_though_cdp_answers_happily",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_observe.py:1936",
+   "id": "tests.test_observe.TestRealBrowserPerception.test_the_details_role_is_really_what_chrome_calls_it",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_observe.py:1888",
+   "id": "tests.test_observe.TestRealBrowserPerception.test_the_real_annotations_arrive",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_observe.py:1969",
+   "id": "tests.test_observe.TestRealBrowserPerception.test_the_real_tree_is_big_enough_that_the_budget_matters",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_observe.py:2019",
+   "id": "tests.test_observe.TestRealIframePerception.test_a_ref_inside_a_frame_resolves_and_catches_replacement",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_observe.py:2011",
+   "id": "tests.test_observe.TestRealIframePerception.test_the_pay_button_inside_the_frame_is_perceived",
+   "module": "tests.test_observe"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:543",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_THE_SIGNAL_SURVIVES_BEING_DRIVEN",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:658",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_FIXED_page_refuses_and_points_at_the_ordinary_door",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:789",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_REFUSED_offtree_drive_still_carries_its_stamp",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:611",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_capped_candidate_listing_says_how_many_it_withheld",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:559",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_clean_ref_step_afterwards_does_not_clear_it",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:703",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_node_excluded_for_wrapping_a_link_is_not_called_absent_either",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:809",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_node_that_grew_a_role_makes_an_existing_ref_refuse",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:652",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_node_that_is_not_there_is_a_fail",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:695",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_present_but_unrendered_node_is_not_called_absent",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:828",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_ref_from_a_previous_generation_is_still_refused",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:767",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_ref_to_a_node_that_stopped_RENDERING_says_so",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:725",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_refused_gate_is_not_relabelled_as_an_offtree_drive",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:742",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_replaced_node_is_refused_rather_than_driven",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:682",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_a_tabindex_only_div_still_reads_as_a_hole_and_is_drivable",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:603",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_an_ambiguous_want_is_refused_and_names_the_collisions",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:640",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_an_nth_past_the_end_is_a_fail_and_never_clamps",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:733",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_an_unknown_verb_is_refused_before_the_page_is_touched",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:586",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_driving_one_does_not_change_what_observe_reports",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:633",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_nth_picks_the_one_the_caller_meant",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:595",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_observe_still_issues_no_ref_for_one",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:713",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_the_actionability_gate_is_not_skipped",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:673",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_the_fixed_page_IS_drivable_through_the_ordinary_door",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:570",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_the_ordinary_ref_door_cannot_launder_an_offtree_ref",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_offtree_drive.py:525",
+   "id": "tests.test_offtree_drive.TestAgainstTheRealBinary.test_the_relabelled_page_is_refused_end_to_end_and_dispatches_nothing",
+   "module": "tests.test_offtree_drive"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_pass_rate_causes.py:503",
+   "id": "tests.test_pass_rate_causes.TestTheVerdictEndToEnd.test_TWIN_the_clear_sliver_is_a_pass",
+   "module": "tests.test_pass_rate_causes"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_pass_rate_causes.py:507",
+   "id": "tests.test_pass_rate_causes.TestTheVerdictEndToEnd.test_a_page_whose_only_hidden_control_is_wholly_off_the_edge_still_passes",
+   "module": "tests.test_pass_rate_causes"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_pass_rate_causes.py:498",
+   "id": "tests.test_pass_rate_causes.TestTheVerdictEndToEnd.test_the_gutter_only_control_is_unverified_unmeasured_never_a_pass",
+   "module": "tests.test_pass_rate_causes"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_pass_rate_causes.py:492",
+   "id": "tests.test_pass_rate_causes.TestTheVerdictEndToEnd.test_the_sliver_under_a_chat_panel_is_unverified_occluded_never_a_pass",
+   "module": "tests.test_pass_rate_causes"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_pixel.py:198",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_A_CLICK_THAT_WORKED_IS_STILL_UNVERIFIED",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_pixel.py:295",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_A_MOVE_THAT_CHANGES_WHAT_IS_UNDER_THE_POINT_REFUSES_THE_PRESS",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_pixel.py:267",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_EVERY_PIXEL_VERB_ACTUALLY_DISPATCHES",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_pixel.py:227",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_OFF_VIEWPORT_IS_REFUSED_NOT_SCROLLED_TO",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_pixel.py:250",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_THE_TAINT_CANNOT_BE_LAUNDERED_THROUGH_A_REF",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_pixel.py:331",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_a_change_the_CLICK_makes_is_still_said_out_loud",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_pixel.py:382",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_a_contextmenu_at_a_point_SAYS_it_reads_nothing_back",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_pixel.py:237",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_a_negative_coordinate_is_refused_as_off_viewport",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_pixel.py:394",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_a_pixel_step_reports_the_page_s_own_reaction",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_pixel.py:352",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_a_point_that_did_NOT_change_says_nothing_about_it",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_pixel.py:244",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_a_verb_a_point_cannot_carry_is_refused_before_dispatch",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_pixel.py:365",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_the_reading_PIERCES_a_shadow_root",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_pixel.py:217",
+   "id": "tests.test_pixel.TestDrivingAPoint.test_what_sat_under_the_point_is_RECORDED",
+   "module": "tests.test_pixel"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_popups.py:758",
+   "id": "tests.test_popups.TestAConfirmThatOpensAPopup.test_MED_dismissing_it_opens_nothing_and_says_none",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_popups.py:744",
+   "id": "tests.test_popups.TestAConfirmThatOpensAPopup.test_MED_the_click_says_it_could_not_look_and_the_answer_reports_and_closes_the_popup",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:767",
+   "id": "tests.test_popups.TestADownloadIsANamedResult.test_a_download_in_a_new_tab_is_a_named_refusal_and_the_popup_is_reported",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:795",
+   "id": "tests.test_popups.TestADownloadIsANamedResult.test_a_download_name_with_a_path_in_it_is_a_bare_name",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:693",
+   "id": "tests.test_popups.TestAPageThatOpensHundreds.test_HIGH_a_popup_that_opens_three_hundred_leaves_no_page_open_after_the_act_or_a_later_one",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:709",
+   "id": "tests.test_popups.TestAPageThatOpensHundreds.test_HIGH_three_hundred_from_one_click_are_counted_listed_eight_and_all_closed",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:581",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_THE_OPENER_FILTER_a_page_made_by_someone_else_is_not_reported_or_closed",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:555",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_blank_link_opens_one_page_and_it_is_reported_and_closed",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:669",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_blob_popup_is_named_refused_closed_and_its_content_never_reaches_the_result",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:577",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_click_that_opens_nothing_says_none_not_null",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:678",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_hostile_title_is_escaped",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:647",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_popup_opened_between_acts_is_closed_at_the_next_one_and_not_blamed_on_it",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:643",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_popup_opened_by_a_timer_during_the_settle_is_reported",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:638",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_popup_that_closes_itself_is_reported_closed_but_not_by_iris",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:631",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_popup_that_is_never_answered_has_a_url_and_is_closed",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:625",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_popup_that_never_finishes_loading_is_still_closed",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:607",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_popup_that_opens_a_popup_is_two_pages_and_both_close",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:570",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_same_tab_link_opens_no_page_and_changes_the_url",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:603",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_a_target_blank_link_cannot_reach_its_opener_and_still_is_reported",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:663",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_file_and_chrome_popups_from_a_web_page_never_exist",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:656",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_javascript_popup_is_reported_with_no_url_and_closed",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:597",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_noopener_is_reported_too_because_openerId_is_still_set",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:685",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_the_popup_is_not_attached_and_the_session_stays_on_the_opener",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:614",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_twenty_popups_are_counted_eight_are_listed_and_every_one_is_closed",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:592",
+   "id": "tests.test_popups.TestAnActReportsAPageItOpened.test_window_open_from_a_click_is_reported",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:868",
+   "id": "tests.test_popups.TestTheOtherDoors.test_a_flow_replay_row_carries_it",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:842",
+   "id": "tests.test_popups.TestTheOtherDoors.test_a_locator_act_reports_it",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:830",
+   "id": "tests.test_popups.TestTheOtherDoors.test_a_pixel_click_on_a_same_tab_link_reports_none",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:821",
+   "id": "tests.test_popups.TestTheOtherDoors.test_a_pixel_click_reports_the_popup_it_opened",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_popups.py:836",
+   "id": "tests.test_popups.TestTheOtherDoors.test_an_offtree_click_reports_the_popup_it_opened",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_popups.py:925",
+   "id": "tests.test_popups.TestTheRecorderReportsTheSame.test_a_filmed_take_puts_them_on_the_timeline_step_and_it_validates",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_popups.py:915",
+   "id": "tests.test_popups.TestTheRecorderReportsTheSame.test_a_rehearsal_row_carries_the_popup_and_the_download",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_popups.py:936",
+   "id": "tests.test_popups.TestTheRecorderReportsTheSame.test_the_filmed_ledger_is_the_rehearsals",
+   "module": "tests.test_popups"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_profile_file_hosts.py:71",
+   "id": "tests.test_profile_file_hosts.TestASessionReportsAFilesWidening.test_a_file_and_a_call_are_one_list_and_each_host_names_where_it_came_from",
+   "module": "tests.test_profile_file_hosts"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_profile_file_hosts.py:156",
+   "id": "tests.test_profile_file_hosts.TestASessionReportsAFilesWidening.test_a_file_list_and_a_call_list_past_sixteen_together_are_still_reported_whole",
+   "module": "tests.test_profile_file_hosts"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_profile_file_hosts.py:167",
+   "id": "tests.test_profile_file_hosts.TestASessionReportsAFilesWidening.test_a_host_the_file_and_the_call_both_name_is_the_files",
+   "module": "tests.test_profile_file_hosts"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_profile_file_hosts.py:131",
+   "id": "tests.test_profile_file_hosts.TestASessionReportsAFilesWidening.test_allow_all_hosts_wins_and_the_file_list_is_moot",
+   "module": "tests.test_profile_file_hosts"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_profile_file_hosts.py:79",
+   "id": "tests.test_profile_file_hosts.TestASessionReportsAFilesWidening.test_the_listing_row_and_the_live_session_carry_the_same_facts",
+   "module": "tests.test_profile_file_hosts"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_profile_file_hosts.py:60",
+   "id": "tests.test_profile_file_hosts.TestASessionReportsAFilesWidening.test_the_open_result_says_widened_names_the_host_its_source_and_the_reason",
+   "module": "tests.test_profile_file_hosts"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_profile_file_hosts.py:211",
+   "id": "tests.test_profile_file_hosts.TestTheOneShotsAndTheRecordingReportIt.test_the_sidecar_of_a_plain_take_is_unchanged",
+   "module": "tests.test_profile_file_hosts"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_profile_file_hosts.py:192",
+   "id": "tests.test_profile_file_hosts.TestTheOneShotsAndTheRecordingReportIt.test_the_sidecar_of_a_take_names_the_file_widening",
+   "module": "tests.test_profile_file_hosts"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_reach.py:738",
+   "id": "tests.test_reach.TestObserveNoLongerClaimsCompletenessOverThem.test_a_page_with_unaddressable_cards_is_NOT_observed",
+   "module": "tests.test_reach"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_reach.py:748",
+   "id": "tests.test_reach.TestObserveNoLongerClaimsCompletenessOverThem.test_the_fixed_twin_is_observed",
+   "module": "tests.test_reach"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_readings.py:151",
+   "id": "tests.test_readings.TestR07TheBouncesOwnAbortIsNotTheAppsFailure.test_a_frame_still_loading_when_iris_bounces_is_not_a_failed_request",
+   "module": "tests.test_readings"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_readings.py:188",
+   "id": "tests.test_readings.TestR07TheBouncesOwnAbortIsNotTheAppsFailure.test_a_real_failed_request_still_fails_under_the_bounce",
+   "module": "tests.test_readings"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_readings.py:193",
+   "id": "tests.test_readings.TestR07TheBouncesOwnAbortIsNotTheAppsFailure.test_an_abort_the_page_makes_itself_is_still_the_apps",
+   "module": "tests.test_readings"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_readings.py:183",
+   "id": "tests.test_readings.TestR07TheBouncesOwnAbortIsNotTheAppsFailure.test_without_the_bounce_the_same_page_has_nothing_to_ignore",
+   "module": "tests.test_readings"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_readings.py:281",
+   "id": "tests.test_readings.TestT12AgainstARealPageThatLiesAboutItsScale.test_a_pixel_click_that_opens_a_dialog_reads_moved_not_still",
+   "module": "tests.test_readings"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_readings.py:307",
+   "id": "tests.test_readings.TestT12AgainstARealPageThatLiesAboutItsScale.test_describe_at_reports_the_scale_iris_set",
+   "module": "tests.test_readings"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_readings.py:313",
+   "id": "tests.test_readings.TestT12AgainstARealPageThatLiesAboutItsScale.test_look_draws_and_reports_at_the_png_scale",
+   "module": "tests.test_readings"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_readings.py:297",
+   "id": "tests.test_readings.TestT12AgainstARealPageThatLiesAboutItsScale.test_the_same_click_at_a_real_dpr_2_reads_two_not_a_hundred",
+   "module": "tests.test_readings"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:330",
+   "id": "tests.test_ready_real.TestAHeadingOrLandmarkIsAskedWhetherItPaints.test_an_unpainted_heading_is_never_a_met_condition_on_a_verify",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:443",
+   "id": "tests.test_ready_real.TestAReadyWaitThatSawTheNetworkMountIsRewatched.test_a_late_mount_that_then_holds_still_stays_settled_and_passes",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:429",
+   "id": "tests.test_ready_real.TestAReadyWaitThatSawTheNetworkMountIsRewatched.test_a_page_mid_mount_is_not_called_overflowing_off_an_unwatched_instant",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:452",
+   "id": "tests.test_ready_real.TestAReadyWaitThatSawTheNetworkMountIsRewatched.test_a_quiet_page_that_is_ready_at_once_pays_no_rewatch",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:470",
+   "id": "tests.test_ready_real.TestAReadyWaitThatSawTheNetworkMountIsRewatched.test_a_run_that_asked_for_no_watch_is_never_rewatched",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:462",
+   "id": "tests.test_ready_real.TestAReadyWaitThatSawTheNetworkMountIsRewatched.test_the_rewatch_never_lifts_a_page_that_was_already_unsettled",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:439",
+   "id": "tests.test_ready_real.TestAReadyWaitThatSawTheNetworkMountIsRewatched.test_the_same_page_without_a_condition_is_what_it_was",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:185",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_a_control_that_appears_inside_the_wait_is_a_pass_unchanged",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:202",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_a_control_that_never_appears_is_not_ready_and_the_capture_is_still_written",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:265",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_a_flow_that_never_opened_its_state_skips_the_wait_and_says_why",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:233",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_a_met_condition_leaves_a_fail_a_fail",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:220",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_a_met_condition_never_lifts_unsettled",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:258",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_a_page_that_names_its_control_hostilely_cannot_reach_the_result",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:215",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_a_text_condition_unmet_is_the_same_arm",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:241",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_an_unmet_condition_outranks_a_fail_below_it_as_the_table_says",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:247",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_hostile_condition_words_cannot_forge_a_line_or_reach_the_terminal",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:193",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_no_condition_is_the_old_behaviour_byte_for_byte_in_the_verdict",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ready_real.py:290",
+   "id": "tests.test_ready_real.TestVerifyOnARealPage.test_the_wait_is_clamped_and_bounded_on_the_real_path",
+   "module": "tests.test_ready_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1079",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_DIRECTION_CHANGES_NOTHING_EITHER",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1177",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_DIRECTION_DOES_NOT_SPEND_THE_STEPS_WALL_CLOCK_BUDGET",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1048",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_THE_RELAY_CHANGES_NOTHING",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1120",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_a_caption_and_a_zoom_are_reported_as_performed",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1241",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_a_caption_and_a_zoom_on_a_PAUSE_step_are_not_dropped",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1398",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_a_non_finite_fps_falls_back_and_says_so",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1296",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_a_rehearsal_really_films_nothing",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1159",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_a_title_card_is_drawn_before_the_first_frame_arrives",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1212",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_a_zoom_frames_the_locator_it_NAMES_not_the_step_s_own_target",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1139",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_a_zoom_on_a_change_nobody_can_find_is_refused_not_guessed",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1330",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_an_empty_out_writes_no_file_and_still_produces_a_ledger",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1260",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_an_undirected_take_does_not_pay_for_cards_it_did_not_draw",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1379",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_chunked_mode_says_what_it_cost",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1108",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_direction_off_draws_nothing_counts_nothing_and_reads_nothing",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1403",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_no_browser_survives_a_take",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1307",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_the_film_covers_the_whole_take_not_just_its_first_moment",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1132",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_the_sidecar_carries_what_was_drawn",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1360",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_the_sidecar_claims_no_nominal_fps",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1370",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_the_sidecar_says_which_host_policy_produced_the_film",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1338",
+   "id": "tests.test_recorder.TestAgainstTheRealBinary.test_the_take_is_a_real_mp4_whose_duration_matches_the_sidecar",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_recorder.py:1835",
+   "id": "tests.test_recorder.TestSomebodyElsesHost.test_a_strangers_asset_is_IN_the_film_by_default_and_gone_when_blackholed",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1853",
+   "id": "tests.test_recorder.TestSomebodyElsesHost.test_a_third_party_that_throws_does_not_change_the_take",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_recorder.py:891",
+   "id": "tests.test_recorder.TestTheFilmActuallyShowsIt.test_a_caption_is_REALLY_DRAWN_as_a_band_across_the_bottom",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_recorder.py:875",
+   "id": "tests.test_recorder.TestTheFilmActuallyShowsIt.test_a_title_card_is_REALLY_DRAWN_dark_with_light_text_on_it",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_recorder.py:909",
+   "id": "tests.test_recorder.TestTheFilmActuallyShowsIt.test_an_undirected_take_of_the_same_screenplay_draws_NO_caption",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1704",
+   "id": "tests.test_recorder.TestTheWorldOutsideTheFixture.test_A_FAILED_LOGIN_DOES_NOT_PRINT_THE_PASSWORD",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_recorder.py:1669",
+   "id": "tests.test_recorder.TestTheWorldOutsideTheFixture.test_THE_SHIELD_IS_LOWERED_AND_THE_REST_OF_THE_TAKE_IS_FILMED",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1656",
+   "id": "tests.test_recorder.TestTheWorldOutsideTheFixture.test_a_failed_login_refuses_the_take_and_dispatches_nothing",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1741",
+   "id": "tests.test_recorder.TestTheWorldOutsideTheFixture.test_a_missing_credential_refuses_before_anything_is_typed",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1580",
+   "id": "tests.test_recorder.TestTheWorldOutsideTheFixture.test_a_take_signs_in_and_then_films_the_signed_in_app",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder.py:1589",
+   "id": "tests.test_recorder.TestTheWorldOutsideTheFixture.test_the_shield_is_a_film_gap_in_the_timeline",
+   "module": "tests.test_recorder"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder_quality.py:589",
+   "id": "tests.test_recorder_quality.TestARealTakeReadsBackWhatTheRecorderDid.test_a_ceiling_ask_is_clamped_and_the_recorder_reads_the_clamp_back",
+   "module": "tests.test_recorder_quality"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_recorder_quality.py:598",
+   "id": "tests.test_recorder_quality.TestARealTakeReadsBackWhatTheRecorderDid.test_no_file_still_reads_the_recorder_back",
+   "module": "tests.test_recorder_quality"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_recorder_quality.py:656",
+   "id": "tests.test_recorder_quality.TestDpr2IsACaseOnTheTimeSensitiveControl.test_a_directed_dpr_2_take_leaves_the_ledger_a_dpr_1_take_produces",
+   "module": "tests.test_recorder_quality"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_redaction.py:1172",
+   "id": "tests.test_redaction.TestASignInNeverPutsThePasswordInAString.test_after_perform_and_flow_run_of_a_literal_password_report_no_value",
+   "module": "tests.test_redaction"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_redaction.py:1143",
+   "id": "tests.test_redaction.TestASignInNeverPutsThePasswordInAString.test_flow_run_with_secrets_scrubs_a_plain_field_s_echo_without_the_field_marking_it",
+   "module": "tests.test_redaction"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_redaction.py:1107",
+   "id": "tests.test_redaction.TestASignInNeverPutsThePasswordInAString.test_flow_run_with_secrets_scrubs_the_dialog_the_page_built_from_the_password",
+   "module": "tests.test_redaction"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_regions_page.py:157",
+   "id": "tests.test_regions_page.TestARectIsCutByWhatClipsIt.test_a_control_half_inside_a_clipper_is_cut_and_says_so",
+   "module": "tests.test_regions_page"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_regions_page.py:164",
+   "id": "tests.test_regions_page.TestARectIsCutByWhatClipsIt.test_a_controls_own_overflow_does_not_clip_its_own_border_box",
+   "module": "tests.test_regions_page"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_regions_page.py:173",
+   "id": "tests.test_regions_page.TestARectIsCutByWhatClipsIt.test_a_located_control_scrolled_out_of_its_scroller_is_refused_too",
+   "module": "tests.test_regions_page"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_rehearse.py:503",
+   "id": "tests.test_rehearse.TestALoginIsDisclosed.test_a_login_that_cannot_run_still_refuses_before_the_screenplay",
+   "module": "tests.test_rehearse"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_rehearse.py:493",
+   "id": "tests.test_rehearse.TestALoginIsDisclosed.test_the_sign_in_is_reported_and_the_password_is_not",
+   "module": "tests.test_rehearse"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_rendered_reads.py:171",
+   "id": "tests.test_rendered_reads.TestNotBlankReadsWhatIsRendered.test_shoot_says_the_cra_white_screen_is_blank",
+   "module": "tests.test_rendered_reads"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:1957",
+   "id": "tests.test_ritual.TestOptionalRequestsEndToEnd.test_declared_the_same_page_passes_and_says_what_was_waived",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:1953",
+   "id": "tests.test_ritual.TestOptionalRequestsEndToEnd.test_undeclared_the_missing_asset_fails_the_run",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:1051",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_404_route_is_fail_status_not_a_pass_end_to_end",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:740",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_a_2d_canvas_that_dies_on_remount_is_caught_end_to_end",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:752",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_a_2d_canvas_that_keeps_painting_passes_without_a_caveat",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:875",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_a_canvas_in_an_iframe_is_counted_as_unread_not_as_absent",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:899",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_a_canvas_removed_on_remount_is_not_reported_as_zero",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:843",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_a_canvas_that_arrives_after_the_first_reading_is_not_lost",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:1070",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_a_console_error_that_fires_shortly_after_load_is_still_caught",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_ritual.py:810",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_a_shadow_canvas_is_never_counted_as_one_the_bounce_covered",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:951",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_a_webgl_canvas_is_neither_failed_nor_vouched_for",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:1037",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_bounce_detects_a_genuine_remount_failure_end_to_end",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:1023",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_normal_verify_path_has_the_same_key_set_as_the_unreachable_path",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:922",
+   "id": "tests.test_ritual.TestRitualAgainstRealBrowser.test_the_same_canvas_page_without_a_bounce_says_it_was_not_tested",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_ritual.py:2330",
+   "id": "tests.test_ritual.TestTheInvisibleArmAgainstTheShapesThatBrokeIt.test_a_healthy_late_reveal_is_told_apart_from_a_broken_one",
+   "module": "tests.test_ritual"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_scrub_layers.py:460",
+   "id": "tests.test_scrub_layers.TestTheCallersLocatorSurvivesFlowSave.test_a_button_named_like_the_typed_password_saves_and_replays",
+   "module": "tests.test_scrub_layers"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_scrub_layers.py:473",
+   "id": "tests.test_scrub_layers.TestTheCallersLocatorSurvivesFlowSave.test_a_profile_sign_in_then_steps_save_and_replay",
+   "module": "tests.test_scrub_layers"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_scrub_layers.py:491",
+   "id": "tests.test_scrub_layers.TestTheCallersLocatorSurvivesFlowSave.test_a_role_list_is_saved_as_the_caller_wrote_it",
+   "module": "tests.test_scrub_layers"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_select_focus_named.py:177",
+   "id": "tests.test_select_focus_named.TestARevertedSelectAndAGlidedRefusalAgainstTheRealBinary.test_a_humanized_refusal_does_not_claim_the_page_saw_nothing",
+   "module": "tests.test_select_focus_named"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_select_focus_named.py:171",
+   "id": "tests.test_select_focus_named.TestARevertedSelectAndAGlidedRefusalAgainstTheRealBinary.test_a_missing_option_is_still_a_missing_option",
+   "module": "tests.test_select_focus_named"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_select_focus_named.py:160",
+   "id": "tests.test_select_focus_named.TestARevertedSelectAndAGlidedRefusalAgainstTheRealBinary.test_a_selection_the_page_reverted_is_not_called_a_missing_option",
+   "module": "tests.test_select_focus_named"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_select_focus_named.py:189",
+   "id": "tests.test_select_focus_named.TestARevertedSelectAndAGlidedRefusalAgainstTheRealBinary.test_without_a_glide_the_reason_names_none",
+   "module": "tests.test_select_focus_named"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_select_focus_named.py:108",
+   "id": "tests.test_select_focus_named.TestSelectAndFocusAgainstTheRealBinary.test_a_focus_on_an_unfocusable_element_has_its_own_state",
+   "module": "tests.test_select_focus_named"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_select_focus_named.py:98",
+   "id": "tests.test_select_focus_named.TestSelectAndFocusAgainstTheRealBinary.test_a_native_select_still_selects_by_label_and_by_value",
+   "module": "tests.test_select_focus_named"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_select_focus_named.py:83",
+   "id": "tests.test_select_focus_named.TestSelectAndFocusAgainstTheRealBinary.test_no_matching_option_has_its_own_state_and_escaped_labels",
+   "module": "tests.test_select_focus_named"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_select_focus_named.py:75",
+   "id": "tests.test_select_focus_named.TestSelectAndFocusAgainstTheRealBinary.test_select_with_no_value_leaves_the_field_alone",
+   "module": "tests.test_select_focus_named"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_session.py:717",
+   "id": "tests.test_session.TestRealBrowserSessions.test_a_real_session_held_elsewhere_is_killed_by_group_from_this_process",
+   "module": "tests.test_session"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_session.py:689",
+   "id": "tests.test_session.TestRealBrowserSessions.test_a_session_dies_with_the_process_that_opened_it",
+   "module": "tests.test_session"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_session.py:680",
+   "id": "tests.test_session.TestRealBrowserSessions.test_an_unreachable_target_spawns_no_browser",
+   "module": "tests.test_session"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_session.py:670",
+   "id": "tests.test_session.TestRealBrowserSessions.test_closing_a_live_session_leaves_nothing_behind",
+   "module": "tests.test_session"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_session.py:1168",
+   "id": "tests.test_session.TestSessionResultsCarryOneShape.test_a_successful_open_carries_exactly_those_keys_too",
+   "module": "tests.test_session"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_session.py:1134",
+   "id": "tests.test_session.TestSessionResultsCarryOneShape.test_the_no_browser_refusal_carries_the_full_key_set",
+   "module": "tests.test_session"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_session.py:1158",
+   "id": "tests.test_session.TestSessionResultsCarryOneShape.test_the_unreachable_outcome_carries_them_too",
+   "module": "tests.test_session"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_session.py:530",
+   "id": "tests.test_session.TestUnrecordableSessionIsClosedNotKept.test_a_session_that_cannot_be_recorded_is_torn_down",
+   "module": "tests.test_session"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_session_allow_all_hosts.py:362",
+   "id": "tests.test_session_allow_all_hosts.TestTheRealBinary.test_the_default_session_cannot_reach_a_second_host",
+   "module": "tests.test_session_allow_all_hosts"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_session_allow_all_hosts.py:370",
+   "id": "tests.test_session_allow_all_hosts.TestTheRealBinary.test_the_flag_lets_the_session_load_it_and_says_so",
+   "module": "tests.test_session_allow_all_hosts"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_session_cap.py:538",
+   "id": "tests.test_session_cap.TestOnTheRealBinary.test_the_default_cap_refuses_a_third_held_open",
+   "module": "tests.test_session_cap"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:706",
+   "id": "tests.test_shadow_everywhere.TestABareSvgDocumentIsJudgedByItsOwnRoot.test_a_drawn_svg_document_reads_pass_not_fail_blank",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:726",
+   "id": "tests.test_shadow_everywhere.TestABareSvgDocumentIsJudgedByItsOwnRoot.test_an_empty_svg_document_still_reads_fail_blank_end_to_end",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:803",
+   "id": "tests.test_shadow_everywhere.TestABareSvgThatDrawsNothingIsBlank.test_a_drawn_document_reads_pass_end_to_end",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:793",
+   "id": "tests.test_shadow_everywhere.TestABareSvgThatDrawsNothingIsBlank.test_each_one_reads_fail_blank_end_to_end",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:673",
+   "id": "tests.test_shadow_everywhere.TestAShadowRootAttachedToTheBodyIsWalked.test_a_closed_body_root_is_read_through_cdp_too",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:664",
+   "id": "tests.test_shadow_everywhere.TestAShadowRootAttachedToTheBodyIsWalked.test_a_page_whose_content_is_all_in_the_body_root_reads_pass",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:468",
+   "id": "tests.test_shadow_everywhere.TestASlotFallbackIsNotShownOnceSomethingIsSlottedIn.test_the_same_page_reads_fail_blank_end_to_end",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:317",
+   "id": "tests.test_shadow_everywhere.TestContrastOverflowAndOffscreenReadInsideARoot.test_an_overflow_inside_a_root_is_a_fail_overflow_that_names_the_control",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:280",
+   "id": "tests.test_shadow_everywhere.TestContrastOverflowAndOffscreenReadInsideARoot.test_low_contrast_text_inside_a_root_is_found",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:302",
+   "id": "tests.test_shadow_everywhere.TestContrastOverflowAndOffscreenReadInsideARoot.test_readable_text_inside_a_root_is_measured_and_passes",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_shadow_everywhere.py:614",
+   "id": "tests.test_shadow_everywhere.TestTheChromeRuleCrossesTheFlatTree.test_content_slotted_into_a_shadow_header_is_chrome_by_the_flat_tree",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:176",
+   "id": "tests.test_shadow_everywhere.TestTheContentPredicateCrossesOpenShadowRoots.test_a_closed_root_is_read_through_cdp_and_the_page_passes",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:152",
+   "id": "tests.test_shadow_everywhere.TestTheContentPredicateCrossesOpenShadowRoots.test_a_shadow_root_holding_only_a_style_sheet_is_still_blank",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:115",
+   "id": "tests.test_shadow_everywhere.TestTheContentPredicateCrossesOpenShadowRoots.test_the_lit_shaped_page_moves_from_fail_blank_to_pass",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:213",
+   "id": "tests.test_shadow_everywhere.TestTheP710ResidualAFrameInsideAShadowRoot.test_a_display_none_frame_in_a_root_is_not_unread",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:231",
+   "id": "tests.test_shadow_everywhere.TestTheP710ResidualAFrameInsideAShadowRoot.test_a_frame_in_a_CLOSED_root_is_seen_through_cdp_and_is_never_a_pass",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:217",
+   "id": "tests.test_shadow_everywhere.TestTheP710ResidualAFrameInsideAShadowRoot.test_a_frame_in_a_root_under_page_chrome_is_not_counted",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:199",
+   "id": "tests.test_shadow_everywhere.TestTheP710ResidualAFrameInsideAShadowRoot.test_an_empty_page_with_a_frame_in_an_open_root_reads_unverified_unread",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:226",
+   "id": "tests.test_shadow_everywhere.TestTheP710ResidualAFrameInsideAShadowRoot.test_own_shadow_content_beside_a_frame_in_the_root_still_passes",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:263",
+   "id": "tests.test_shadow_everywhere.TestTheSettleDigestCrossesOpenShadowRoots.test_a_page_whose_whole_content_mounts_late_in_a_root_is_not_blank",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_shadow_everywhere.py:255",
+   "id": "tests.test_shadow_everywhere.TestTheSettleDigestCrossesOpenShadowRoots.test_a_shadow_only_mount_is_a_change_the_watch_sees_and_a_pass",
+   "module": "tests.test_shadow_everywhere"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_sidecar_timeline.py:346",
+   "id": "tests.test_sidecar_timeline.TestAChunkedTakeKeepsItsTimeline.test_the_spool_servicing_does_not_cost_the_timeline_its_times",
+   "module": "tests.test_sidecar_timeline"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_sidecar_timeline.py:364",
+   "id": "tests.test_sidecar_timeline.TestARehearsalReturnsNoTimeline.test_film_false_dispatches_and_claims_no_time",
+   "module": "tests.test_sidecar_timeline"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_sidecar_timeline.py:333",
+   "id": "tests.test_sidecar_timeline.TestStepTimesAreCompositorFilmTime.test_a_take_without_direction_still_has_a_timeline",
+   "module": "tests.test_sidecar_timeline"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_sidecar_timeline.py:508",
+   "id": "tests.test_sidecar_timeline.TestV08NoFileIsNotRecorded.test_out_empty_is_not_recorded_and_says_no_file_was_asked_for",
+   "module": "tests.test_sidecar_timeline"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_signin.py:603",
+   "id": "tests.test_signin.TestSigningIntoARealApp.test_a_credentials_entry_that_is_not_a_credential_is_a_refusal_not_an_exception",
+   "module": "tests.test_signin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_signin.py:381",
+   "id": "tests.test_signin.TestSigningIntoARealApp.test_a_half_working_login_is_never_a_pass",
+   "module": "tests.test_signin"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_signin.py:562",
+   "id": "tests.test_signin.TestSigningIntoARealApp.test_iris_goes_back_to_the_route_after_the_login_lands_elsewhere",
+   "module": "tests.test_signin"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_signin.py:370",
+   "id": "tests.test_signin.TestSigningIntoARealApp.test_the_authenticated_page_is_what_gets_photographed",
+   "module": "tests.test_signin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_signin.py:639",
+   "id": "tests.test_signin.TestSigningIntoARealApp.test_the_password_appears_in_nothing_iris_hands_back_or_writes",
+   "module": "tests.test_signin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_signin.py:583",
+   "id": "tests.test_signin.TestSigningIntoARealApp.test_the_routes_own_failed_request_survives_the_login_boundary",
+   "module": "tests.test_signin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_signin.py:542",
+   "id": "tests.test_signin.TestSigningIntoARealApp.test_the_sign_in_pages_console_is_not_blamed_on_the_route",
+   "module": "tests.test_signin"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_state_write_free.py:784",
+   "id": "tests.test_state_write_free.TestAWriterNeverOverwritesAFileItCannotRead.test_open_over_a_corrupt_file_refuses_and_names_the_file_and_the_fix",
+   "module": "tests.test_state_write_free"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_stills.py:1541",
+   "id": "tests.test_stills.TestACredentialOnThePageIsNeverPictured.test_only_a_rendered_credential_field_that_holds_text_refuses_the_picture",
+   "module": "tests.test_stills"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_stills.py:1457",
+   "id": "tests.test_stills.TestARealDpr2Take.test_a_dpr_2_picture_is_twice_the_scale_asked_and_the_whole_sidecar_holds",
+   "module": "tests.test_stills"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_stills.py:1473",
+   "id": "tests.test_stills.TestARealDpr2Take.test_a_dpr_2_window_whose_picture_would_pass_the_bound_is_refused_before_it_is_rendered",
+   "module": "tests.test_stills"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_stills.py:1380",
+   "id": "tests.test_stills.TestARealTake.test_a_second_take_to_the_same_path_with_fewer_stills_removes_the_stale_one",
+   "module": "tests.test_stills"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_stills.py:1406",
+   "id": "tests.test_stills.TestARealTake.test_the_ledger_of_a_take_with_stills_is_the_ledger_of_one_without",
+   "module": "tests.test_stills"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_stills.py:1577",
+   "id": "tests.test_stills.TestAScrolledPageIsStilledWhereItIsScrolled.test_the_picture_is_the_scrolled_viewport",
+   "module": "tests.test_stills"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_stills.py:1519",
+   "id": "tests.test_stills.TestMarksAreReadBeforeTheStill.test_a_take_without_a_still_reads_the_same_mark_the_same_way",
+   "module": "tests.test_stills"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_stills.py:1658",
+   "id": "tests.test_stills.TestV05AStillDoesNotMoveAPageThatHasAClock.test_the_shipped_still_leaves_the_ledger_a_rehearsal_produces",
+   "module": "tests.test_stills"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_tabs_real.py:1009",
+   "id": "tests.test_tabs_real.TestTheRefusals.test_a_device_session_cannot_keep_tabs",
+   "module": "tests.test_tabs_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_target_policy.py:873",
+   "id": "tests.test_target_policy.TestAgainstTheRealBinary.test_the_crawl_follows_a_same_origin_link_and_no_file_javascript_view_source_or_chrome_link",
+   "module": "tests.test_target_policy"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:450",
+   "id": "tests.test_timeline_marks_take.TestARealTakesFilmGapsAndSpanCheck.test_a_chunked_film_whose_header_duration_is_zero_is_still_checked_by_its_samples",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:433",
+   "id": "tests.test_timeline_marks_take.TestARealTakesFilmGapsAndSpanCheck.test_a_page_that_never_stops_changing_has_no_dark_stretch_anywhere",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:421",
+   "id": "tests.test_timeline_marks_take.TestARealTakesFilmGapsAndSpanCheck.test_a_still_stretch_in_the_middle_of_the_film_is_a_dark_stretch_not_only_the_tail",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:417",
+   "id": "tests.test_timeline_marks_take.TestARealTakesFilmGapsAndSpanCheck.test_a_take_with_no_card_has_no_card_gap",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:442",
+   "id": "tests.test_timeline_marks_take.TestARealTakesFilmGapsAndSpanCheck.test_the_recorders_span_is_checked_against_the_containers_duration",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:401",
+   "id": "tests.test_timeline_marks_take.TestARealTakesFilmGapsAndSpanCheck.test_the_title_and_end_cards_are_card_gaps_and_a_long_hold_is_a_dark_stretch",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:242",
+   "id": "tests.test_timeline_marks_take.TestMarksWithoutDirectionAndWithoutACamera.test_an_out_empty_take_carries_the_marks_on_the_result",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:218",
+   "id": "tests.test_timeline_marks_take.TestMarksWithoutDirectionAndWithoutACamera.test_no_direction_still_gets_marks",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:234",
+   "id": "tests.test_timeline_marks_take.TestMarksWithoutDirectionAndWithoutACamera.test_the_filmed_ledger_is_the_rehearsals_with_marks_on",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_marks_take.py:283",
+   "id": "tests.test_timeline_marks_take.TestV05MarksDoNotMoveAPageThatHasAClock.test_the_shipped_marks_leave_the_ledger_a_rehearsal_produces",
+   "module": "tests.test_timeline_marks_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_take.py:904",
+   "id": "tests.test_timeline_take.TestAZoomedStepReadsItsRegionsAfterTheDwellToo.test_a_zoom_row_has_its_own_start_and_the_region_waits_for_the_dwell",
+   "module": "tests.test_timeline_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_take.py:889",
+   "id": "tests.test_timeline_take.TestTheSameScreenplayWithoutACameraOrWithoutDirection.test_a_chunked_take_hashes_what_the_spool_appended_and_what_the_write_out_added",
+   "module": "tests.test_timeline_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_take.py:831",
+   "id": "tests.test_timeline_take.TestTheSameScreenplayWithoutACameraOrWithoutDirection.test_no_direction_returns_a_timeline_with_regions_and_targets_and_no_captions",
+   "module": "tests.test_timeline_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_take.py:844",
+   "id": "tests.test_timeline_take.TestTheSameScreenplayWithoutACameraOrWithoutDirection.test_the_ledger_is_the_rehearsals_with_a_camera_and_without",
+   "module": "tests.test_timeline_take"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_timeline_take.py:961",
+   "id": "tests.test_timeline_take.TestV05TheReadsDoNotMoveAPageThatHasAClock.test_the_shipped_reads_leave_the_ledger_a_rehearsal_produces",
+   "module": "tests.test_timeline_take"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_uploads_real.py:355",
+   "id": "tests.test_uploads_real.TestOffByDefaultOnBothFaces.test_the_open_result_says_whether_uploads_are_on",
+   "module": "tests.test_uploads_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_uploads_real.py:852",
+   "id": "tests.test_uploads_real.TestTheSizeCapNumbers.test_a_non_finite_or_odd_cap_is_the_default_and_a_negative_one_the_floor",
+   "module": "tests.test_uploads_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_variants.py:637",
+   "id": "tests.test_variants.TestARealTakeShowsTheVariant.test_a_binary_that_ignores_the_emulation_says_read_back_false_and_names_it",
+   "module": "tests.test_variants"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_variants.py:727",
+   "id": "tests.test_variants.TestAVariantNeverSpendsTheStepsClock.test_a_busy_page_costs_the_ledger_nothing_and_the_variant_reads_unmeasured",
+   "module": "tests.test_variants"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_variants.py:787",
+   "id": "tests.test_variants.TestAVariantNeverSpendsTheStepsClock.test_both_calls_are_given_a_bounded_timeout_by_the_take",
+   "module": "tests.test_variants"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1237",
+   "id": "tests.test_verbs.TestContextMenuAgainstTheRealBinary.test_a_page_that_does_NOT_suppress_is_not_rounded_up",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_verbs.py:1229",
+   "id": "tests.test_verbs.TestContextMenuAgainstTheRealBinary.test_a_page_that_suppresses_the_native_menu_is_reported_as_such",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1322",
+   "id": "tests.test_verbs.TestContextMenuAgainstTheRealBinary.test_it_gates_on_actionability_like_every_other_verb",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1308",
+   "id": "tests.test_verbs.TestContextMenuAgainstTheRealBinary.test_it_is_a_RIGHT_button_press",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_verbs.py:1247",
+   "id": "tests.test_verbs.TestContextMenuAgainstTheRealBinary.test_suppressing_the_native_menu_is_NOT_evidence_a_menu_exists",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1224",
+   "id": "tests.test_verbs.TestContextMenuAgainstTheRealBinary.test_the_event_reaches_the_page",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_verbs.py:1300",
+   "id": "tests.test_verbs.TestContextMenuAgainstTheRealBinary.test_the_menu_the_page_drew_is_observable_afterwards",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:814",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_contenteditable_is_read_back_too",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:923",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_control_that_grows_its_value_mid_type_reports_it_landed_but_is_the_pages_word",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:806",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_field_that_ignores_keystrokes_is_never_acted",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:957",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_field_that_navigates_on_the_first_keystroke_is_never_acted",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:903",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_field_that_rejects_the_keystroke_is_never_acted",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1148",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_step_reports_what_it_actually_changed",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:787",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_type_that_does_not_land_is_never_acted",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1127",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_type_with_no_text_never_reaches_the_page_either",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_verbs.py:1156",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_verb_that_changed_nothing_says_so",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:879",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_a_widget_holding_a_number_is_not_a_place_text_can_land",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1111",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_an_unknown_key_never_reaches_the_page",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1105",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_check_and_select_fire_change",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1100",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_clear_empties_the_field_with_real_keys",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:978",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_clearing_a_rich_text_editor_reports_what_it_actually_did",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:861",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_clearing_an_element_that_holds_no_text_is_never_acted",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1071",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_click_and_dblclick_are_both_seen",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1162",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_console_errors_raised_by_the_step_are_reported",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1077",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_dblclick_sends_the_sequence_a_person_sends",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:762",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_every_printable_character_survives_a_round_trip",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1094",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_press_delivers_modifiers",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:744",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_punctuation_arrives_instead_of_moving_the_caret",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1007",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_retyping_a_prefilled_value_over_its_own_selection_is_acted",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:770",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_shift_is_reported_to_the_page_for_a_shifted_character",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1053",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_the_fast_path_fires_no_key_events_at_all_and_says_so",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:1040",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_typing_fires_real_key_events",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_verbs.py:835",
+   "id": "tests.test_verbs.TestVerbsAgainstTheRealBinary.test_typing_into_an_element_that_holds_no_text_is_never_acted",
+   "module": "tests.test_verbs"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_verify_redaction.py:166",
+   "id": "tests.test_verify_redaction.TestRitualVerifyScrubsTheWholeResult.test_a_run_with_no_login_is_returned_byte_for_byte",
+   "module": "tests.test_verify_redaction"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_verify_redaction.py:159",
+   "id": "tests.test_verify_redaction.TestRitualVerifyScrubsTheWholeResult.test_a_signed_in_run_keeps_its_console_text_and_loses_only_the_password",
+   "module": "tests.test_verify_redaction"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_verify_redaction.py:138",
+   "id": "tests.test_verify_redaction.TestRitualVerifyScrubsTheWholeResult.test_every_leak_shape_through_ritual_verify",
+   "module": "tests.test_verify_redaction"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_verify_redaction.py:148",
+   "id": "tests.test_verify_redaction.TestRitualVerifyScrubsTheWholeResult.test_the_bounced_get_form_names_where_it_ended_without_the_password",
+   "module": "tests.test_verify_redaction"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_viewport_real.py:450",
+   "id": "tests.test_viewport_real.TestASessionOpenedAsADeviceIsPutBackToThatDevice.test_the_pixel_scale_under_a_device_override_is_still_right",
+   "module": "tests.test_viewport_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_viewport_real.py:705",
+   "id": "tests.test_viewport_real.TestEveryReaderAgreesAcrossAGridOfWidthAndRatio.test_a_point_past_the_override_width_is_outside_it_not_hit",
+   "module": "tests.test_viewport_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_viewport_real.py:693",
+   "id": "tests.test_viewport_real.TestEveryReaderAgreesAcrossAGridOfWidthAndRatio.test_an_at_click_lands_on_the_same_css_point_at_every_ratio",
+   "module": "tests.test_viewport_real"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_vtt.py:1028",
+   "id": "tests.test_vtt.TestARealTakeWritesAVtt.test_no_direction_has_no_caption_and_so_no_vtt",
+   "module": "tests.test_vtt"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:1102",
+   "id": "tests.test_wait_real.TestABusyRendererCostsTheStepsOwnTimeout.test_a_navigate_on_a_busy_renderer_is_bounded_by_the_steps_timeout",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:1111",
+   "id": "tests.test_wait_real.TestABusyRendererCostsTheStepsOwnTimeout.test_a_relative_navigate_whose_base_cannot_be_read_in_time_says_so_and_is_bounded",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:1099",
+   "id": "tests.test_wait_real.TestABusyRendererCostsTheStepsOwnTimeout.test_a_url_prefix_wait_with_timeout_1_answers_within_a_second_and_a_half",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:1096",
+   "id": "tests.test_wait_real.TestABusyRendererCostsTheStepsOwnTimeout.test_a_url_wait_with_timeout_1_answers_within_a_second_and_a_half",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:273",
+   "id": "tests.test_wait_real.TestEveryState.test_a_dialog_the_page_raised_is_a_timeout_that_names_it_not_a_hang",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:253",
+   "id": "tests.test_wait_real.TestEveryState.test_a_disabled_control_is_not_enabled_and_an_enabled_one_is_not_disabled",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:242",
+   "id": "tests.test_wait_real.TestEveryState.test_a_page_with_nothing_to_act_on_cannot_say_a_control_is_absent",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:204",
+   "id": "tests.test_wait_real.TestEveryState.test_each_state_met_late_waits_at_least_as_long_as_the_page_took",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:213",
+   "id": "tests.test_wait_real.TestEveryState.test_each_state_that_already_holds_answers_in_one_poll",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:220",
+   "id": "tests.test_wait_real.TestEveryState.test_each_state_that_never_holds_is_a_timeout_and_never_a_fail",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:229",
+   "id": "tests.test_wait_real.TestEveryState.test_hidden_is_satisfied_by_absence_and_the_reason_says_which",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:259",
+   "id": "tests.test_wait_real.TestEveryState.test_hostile_page_strings_never_reach_a_reason_raw",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:514",
+   "id": "tests.test_wait_real.TestNavigate.test_a_data_page_and_about_blank_are_navigated_to_when_the_flow_asks_for_them_exactly",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:537",
+   "id": "tests.test_wait_real.TestNavigate.test_a_download_and_a_204_are_no_document_not_a_navigated_page",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:494",
+   "id": "tests.test_wait_real.TestNavigate.test_a_flow_of_a_bad_navigate_and_a_wait_never_reads_acted",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:582",
+   "id": "tests.test_wait_real.TestNavigate.test_a_flow_of_navigate_and_wait_replays_acted",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:594",
+   "id": "tests.test_wait_real.TestNavigate.test_a_flow_stops_at_a_refused_navigation_under_stop_on_failure",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:455",
+   "id": "tests.test_wait_real.TestNavigate.test_a_host_the_sessions_resolver_rules_kill_is_elsewhere_and_says_how_to_widen",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:565",
+   "id": "tests.test_wait_real.TestNavigate.test_a_load_that_never_finishes_is_wait_timeout_inside_the_steps_own_timeout",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:545",
+   "id": "tests.test_wait_real.TestNavigate.test_a_navigation_starts_a_new_ref_generation",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:445",
+   "id": "tests.test_wait_real.TestNavigate.test_a_redirect_to_another_origin_is_elsewhere",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:470",
+   "id": "tests.test_wait_real.TestNavigate.test_a_refused_connection_is_elsewhere_on_the_error_page_and_never_navigated",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:557",
+   "id": "tests.test_wait_real.TestNavigate.test_a_refused_navigation_keeps_the_refs_it_did_not_touch",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:374",
+   "id": "tests.test_wait_real.TestNavigate.test_a_relative_url_resolves_against_the_page_iris_is_on",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:437",
+   "id": "tests.test_wait_real.TestNavigate.test_a_same_origin_redirect_is_reported_and_is_not_a_refusal",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:430",
+   "id": "tests.test_wait_real.TestNavigate.test_a_token_in_the_url_is_not_a_credential_door",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:383",
+   "id": "tests.test_wait_real.TestNavigate.test_an_absolute_http_url_navigates",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:416",
+   "id": "tests.test_wait_real.TestNavigate.test_user_information_is_masked_in_every_key_and_sentence",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:334",
+   "id": "tests.test_wait_real.TestNetworkIdle.test_a_domain_netwatch_already_armed_stays_armed_and_keeps_buffering",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:316",
+   "id": "tests.test_wait_real.TestNetworkIdle.test_a_page_that_never_goes_quiet_times_out_naming_the_request",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:293",
+   "id": "tests.test_wait_real.TestNetworkIdle.test_a_request_that_starts_after_the_wait_began_holds_it",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:302",
+   "id": "tests.test_wait_real.TestNetworkIdle.test_a_request_the_page_made_at_load_is_seen_when_the_domain_was_on_before_it",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:310",
+   "id": "tests.test_wait_real.TestNetworkIdle.test_an_idle_page_is_idle_after_the_quiet_period_and_not_before",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:321",
+   "id": "tests.test_wait_real.TestNetworkIdle.test_the_domain_is_given_back_and_nothing_leaks_into_the_event_buffer",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:348",
+   "id": "tests.test_wait_real.TestNetworkIdle.test_the_wait_does_not_fill_a_shared_buffer_that_evidence_reads",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:105",
+   "id": "tests.test_wait_real.TestTheDoneWhen.test_a_button_that_mounts_at_700ms_is_waited_for",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:112",
+   "id": "tests.test_wait_real.TestTheDoneWhen.test_a_page_timer_that_starts_at_load_is_waited_for_too",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:147",
+   "id": "tests.test_wait_real.TestTheDoneWhen.test_a_poll_that_costs_nothing_is_not_a_settle_watch",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:134",
+   "id": "tests.test_wait_real.TestTheDoneWhen.test_a_wait_that_is_already_met_answers_at_once",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:120",
+   "id": "tests.test_wait_real.TestTheDoneWhen.test_one_that_mounts_at_5s_with_timeout_1_is_wait_timeout_and_never_a_fail",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:140",
+   "id": "tests.test_wait_real.TestTheDoneWhen.test_the_timeout_is_the_steps_own_and_not_the_default_of_five",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:1057",
+   "id": "tests.test_wait_real.TestTheTimeoutIsHard.test_a_timeout_with_no_time_for_the_watch_is_a_timeout_and_never_a_claimed_absence",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wait_real.py:1046",
+   "id": "tests.test_wait_real.TestTheTimeoutIsHard.test_absent_and_hidden_never_outlast_their_timeout_by_more_than_a_reading",
+   "module": "tests.test_wait_real"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wheel_drag_pause.py:399",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_a_drag_that_fails_mid_flight_does_not_leave_the_button_down",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wheel_drag_pause.py:471",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_a_wheel_over_a_shadow_hosted_control_reads_the_pane",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_wheel_drag_pause.py:370",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_a_wheel_that_moves_nothing_says_so_rather_than_claiming_it_scrolled",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb",
+   "def": "tests/test_wheel_drag_pause.py:379",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_a_wheel_with_an_unparseable_delta_is_a_step_not_a_traceback",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wheel_drag_pause.py:445",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_a_zero_distance_drag_is_refused_rather_than_clicking",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wheel_drag_pause.py:385",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_drag_completes_a_real_html5_drop",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wheel_drag_pause.py:506",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_drag_without_a_destination_dispatches_nothing",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wheel_drag_pause.py:525",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_the_same_string_lands_without_a_cadence",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wheel_drag_pause.py:513",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_type_with_a_cadence_lands_the_same_string",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wheel_drag_pause.py:351",
+   "id": "tests.test_wheel_drag_pause.TestAgainstTheRealBinary.test_wheel_reads_the_scroll_position_AFTER_a_smooth_animation",
+   "module": "tests.test_wheel_drag_pause"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds.py:894",
+   "id": "tests.test_worlds.TestAnActReadbackIsTheBrowsersNotThePages.test_a_checkbox_that_cannot_be_ticked_and_claims_it_is_ticked_did_not_take",
+   "module": "tests.test_worlds"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds.py:880",
+   "id": "tests.test_worlds.TestAnActReadbackIsTheBrowsersNotThePages.test_a_field_that_rejects_every_key_and_claims_it_took_one_is_unverified",
+   "module": "tests.test_worlds"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds.py:805",
+   "id": "tests.test_worlds.TestTheTimelineReadsCarryTheWorld.test_a_node_read_and_a_text_read_both_run_in_iris_s_world",
+   "module": "tests.test_worlds"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds.py:307",
+   "id": "tests.test_worlds.TestWhenTheWorldCannotBeHad.test_a_click_is_not_dispatched_on_a_gate_that_could_not_look",
+   "module": "tests.test_worlds"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds.py:296",
+   "id": "tests.test_worlds.TestWhenTheWorldCannotBeHad.test_the_actionability_gate_is_unverified_not_actionable",
+   "module": "tests.test_worlds"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:146",
+   "id": "tests.test_worlds_review.TestACustomElementsOwnStateIsThePagesAndOnlyAddsCaution.test_a_button_disabled_by_its_class_property_is_refused_not_clicked",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:137",
+   "id": "tests.test_worlds_review.TestACustomElementsOwnStateIsThePagesAndOnlyAddsCaution.test_a_custom_checkbox_that_takes_the_click_is_still_only_the_pages_word",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:158",
+   "id": "tests.test_worlds_review.TestACustomElementsOwnStateIsThePagesAndOnlyAddsCaution.test_a_custom_element_that_says_it_is_enabled_is_still_actionable",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:124",
+   "id": "tests.test_worlds_review.TestACustomElementsOwnStateIsThePagesAndOnlyAddsCaution.test_check_leaves_an_already_ticked_custom_checkbox_ticked",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:188",
+   "id": "tests.test_worlds_review.TestAnActWhoseOnlyEvidenceIsThePagesOwnWordIsNotActed.test_a_div_that_rejects_every_key_and_claims_it_took_them_is_not_acted",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:217",
+   "id": "tests.test_worlds_review.TestAnActWhoseOnlyEvidenceIsThePagesOwnWordIsNotActed.test_a_flow_sees_it_as_a_failure_not_a_success",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:199",
+   "id": "tests.test_worlds_review.TestAnActWhoseOnlyEvidenceIsThePagesOwnWordIsNotActed.test_a_widget_that_keeps_a_value_the_page_wrote_is_capped_too",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:209",
+   "id": "tests.test_worlds_review.TestAnActWhoseOnlyEvidenceIsThePagesOwnWordIsNotActed.test_clearing_such_a_widget_is_capped_too",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:379",
+   "id": "tests.test_worlds_review.TestAnUntrustedContextmenuDoesNotArmTheListener.test_a_page_that_swallows_the_real_event_is_unverified",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:390",
+   "id": "tests.test_worlds_review.TestAnUntrustedContextmenuDoesNotArmTheListener.test_a_real_page_that_takes_the_menu_over_still_reads_it",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:384",
+   "id": "tests.test_worlds_review.TestAnUntrustedContextmenuDoesNotArmTheListener.test_a_synthetic_prevented_event_does_not_make_it_acted",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:458",
+   "id": "tests.test_worlds_review.TestDeeplyNestedPageJsonIsUnreadNotAnException.test_a_type_into_such_a_field_reports_the_keys_it_sent_and_is_not_a_pass",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_worlds_review.py:453",
+   "id": "tests.test_worlds_review.TestDeeplyNestedPageJsonIsUnreadNotAnException.test_observe_does_not_raise",
+   "module": "tests.test_worlds_review"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wrapped_links.py:227",
+   "id": "tests.test_wrapped_links.TestEveryLineOutOfViewCountsAsOutOfView.test_the_gate_says_it_cannot_look_rather_than_refusing_a_point_that_does_not_exist",
+   "module": "tests.test_wrapped_links"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wrapped_links.py:279",
+   "id": "tests.test_wrapped_links.TestTheGateAgreesWithTheSweepOnTheSamePage.test_RESIDUAL_a_link_wholly_under_a_sticky_header_is_refused_by_the_gate_wrapped_or_not",
+   "module": "tests.test_wrapped_links"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wrapped_links.py:241",
+   "id": "tests.test_wrapped_links.TestTheGateAgreesWithTheSweepOnTheSamePage.test_a_clean_wrapped_link_is_actionable_at_a_point_INSIDE_a_line_box",
+   "module": "tests.test_wrapped_links"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wrapped_links.py:247",
+   "id": "tests.test_wrapped_links.TestTheGateAgreesWithTheSweepOnTheSamePage.test_a_click_on_a_wrapped_link_LANDS_on_it",
+   "module": "tests.test_wrapped_links"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wrapped_links.py:267",
+   "id": "tests.test_wrapped_links.TestTheGateAgreesWithTheSweepOnTheSamePage.test_where_one_line_is_covered_the_gate_picks_the_OTHER_line",
+   "module": "tests.test_wrapped_links"
+  },
+  {
+   "class": "b-verb+raw",
+   "def": "tests/test_wrapped_links.py:255",
+   "id": "tests.test_wrapped_links.TestTheGateAgreesWithTheSweepOnTheSamePage.test_where_the_sweep_finds_a_cover_the_gate_refuses_and_names_it",
+   "module": "tests.test_wrapped_links"
+  }
+ ]
+}

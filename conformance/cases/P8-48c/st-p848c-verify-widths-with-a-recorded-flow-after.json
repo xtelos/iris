@@ -1,0 +1,90 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/a.html",
+  "--json",
+  "--widths",
+  "390,768",
+  "--after",
+  "goes"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button onclick=\"document.getElementById('o').textContent='opened'\">Go</button><p id=o>closed</p><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p848c-verify-widths-with-a-recorded-flow-after",
+ "needs": [
+  "browser"
+ ],
+ "note": "`verify --widths 390,768 --after goes`: the flow is replayed at EACH width before its capture (a click that opens a paragraph), both rows `pass` and the winner's `after` block says the flow ran",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/goes": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": null,
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "verify-widths",
+ "timeout_s": 400
+}

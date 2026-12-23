@@ -1,0 +1,32 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/",
+  "--ready-role",
+  "button",
+  "--ready-name",
+  "Save",
+  "--ready-nth",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "rd-ready-role-and-name-are-read-then-no-browser",
+ "note": "a good role condition passes the parser and the run goes on to the browser check, where there is none",
+ "owner": "P8-28",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "ready"
+}

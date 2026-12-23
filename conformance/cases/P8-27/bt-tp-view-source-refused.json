@@ -1,0 +1,25 @@
+{
+ "argv": [
+  "shoot",
+  "view-source:$FIXTURE_URL/short.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {},
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "short.html": "<!doctype html><meta charset=utf-8><title>local</title><h1>A local page</h1><p>Enough ordinary text that the capture clears the blank floor easily.</p>"
+  }
+ },
+ "id": "bt-tp-view-source-refused",
+ "note": "`view-source:` over http is refused by default: `refused:scheme`, no picture",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-early",
+ "timeout_s": 120
+}

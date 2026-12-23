@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "observe",
+  "--session",
+  "s999999",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-obs-an-unrecorded-session-is-no-such-session",
+ "note": "`observe --session s999999` (a session iris has never heard of): `no-such-session`, exit 1: told apart from `refused:not-live-here`, which means a session iris knows and does not hold",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe"
+}

@@ -1,0 +1,4 @@
+<!doctype html><title>Anim</title><style>body{margin:0}#b{width:300px;height:300px;background:#c33}</style>
+<div id=b></div><button id=go>Go</button>
+<script>var t = 0; (function f() { t++; document.getElementById('b').style.transform = 'translateX(' + (t % 600) + 'px)';
+requestAnimationFrame(f); })();</script>

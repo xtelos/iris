@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/canvas.html",
+  "--depth",
+  "0",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "canvas.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Canvas</h1><canvas id=c width=300 height=200></canvas><script>var g=document.getElementById('c').getContext('2d');g.fillStyle='#a22';g.fillRect(10,10,200,100)</script><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>"
+  }
+ },
+ "id": "st-cli-learn-a-canvas-route-is-named-in-the-stanza",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` of a page with a canvas: the canvas is counted in the evidence and the route is listed under `canvas_routes` in the stanza",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

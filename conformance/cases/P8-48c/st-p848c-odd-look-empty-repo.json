@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "look",
+  "--repo",
+  "",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-look-empty-repo",
+ "note": "`look --repo ''`: an empty repo is the lookup of the name `''`: `unknown-repo`, `unknown repo ''`",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "look"
+}

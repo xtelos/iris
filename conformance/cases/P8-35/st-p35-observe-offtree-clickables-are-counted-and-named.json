@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Cards</h1><button>Real</button><div id=a onclick='x=1' style='width:200px;height:40px;cursor:pointer'>Card one</div><div style='cursor:pointer;width:200px;height:40px'>Pointer only</div><div tabindex=0 role=button onclick='y=1'>Roled</div><a href='#'><span style='cursor:pointer'>Inside a link</span></a>"
+  }
+ },
+ "id": "st-p35-observe-offtree-clickables-are-counted-and-named",
+ "needs": [
+  "browser"
+ ],
+ "note": "a div with an `onclick`, a pointer-only div, a roled div and a span inside a link: the ones with no role are counted with how they were found and named in the listing, the roled one and the wrapped one are not; `observed-partial`",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

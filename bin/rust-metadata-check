@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""The workspace-shape check `bin/gate`'s Rust leg runs after `cargo build` (P8-01).
+
+    bin/rust-metadata-check TREE NODEPS.json FULL.json
+
+TREE is the root of the archived tree being judged. NODEPS.json is `cargo metadata --no-deps` and FULL.json
+is `cargo metadata` (with dependencies), both `--locked --offline --format-version 1`, both run in TREE/rust
+by the gate in its constructed environment. Exit 0 when everything checks out, 1 with one line per problem
+on stdout otherwise, each line starting with the stamp reason the gate uses (`unlisted-crate`,
+`outside-path`).
+
+Two rules, both about what cargo judges versus what the commit holds:
+
+  * `unlisted-crate`: the manifest guard admits every regular `rust/**/Cargo.toml`, but cargo builds, tests
+    and deny-checks only the workspace root and its members (and path dependencies inside the workspace,
+    which cargo makes members). A manifest that is neither is never compiled, tested or licence-checked, so
+    a crate with a syntax error and a GPL licence would pass the gate. `[workspace] exclude` and a missing
+    `members` entry land here too. Every admitted manifest must be the workspace root or a member.
+  * `outside-path`: a `path =` dependency that resolves outside TREE/rust builds and licence-checks code
+    from the box's filesystem and not from the commit (an absolute path into a working checkout would build
+    its uncommitted state). A package with no `source` (a path package) must live under TREE/rust, and so
+    must the `path` of every dependency entry, used or not. Registry packages (a `source` that starts with
+    `registry+` or `sparse+`) are judged by cargo-deny's sources rule, which names crates.io only.
+
+Stdlib only, Python 3.10 floor. Extensionless on purpose (the gate calls it by path), like bin/vendor-check.
+"""
+import json
+import os
+import sys
+
+
+def _under(path, root):
+    path, root = os.path.realpath(path), os.path.realpath(root)
+    return path == root or path.startswith(root + os.sep)
+
+
+def check(tree, nodeps, full):
+    rust = os.path.join(tree, "rust")
+    problems = []
+
+    root_manifest = os.path.realpath(os.path.join(nodeps["workspace_root"], "Cargo.toml"))
+    members = {os.path.realpath(p["manifest_path"]) for p in nodeps["packages"]}
+    if root_manifest != os.path.realpath(os.path.join(rust, "Cargo.toml")):
+        problems.append("unlisted-crate: the workspace root is %s, not rust/Cargo.toml" % root_manifest)
+
+    admitted = []
+    for here, dirs, names in os.walk(rust, followlinks=False):
+        dirs.sort()
+        admitted.extend(os.path.join(here, n) for n in names if n == "Cargo.toml")
+    for path in sorted(admitted):
+        real = os.path.realpath(path)
+        if real != root_manifest and real not in members:
+            problems.append("unlisted-crate: %s is not the workspace root or a workspace member, so cargo never "
+                            "builds, tests or licence-checks it (list it in `members`)"
+                            % os.path.relpath(path, tree))
+
+    seen = set()
+    for source in (nodeps, full):
+        for pkg in source["packages"]:
+            name = "%s %s" % (pkg["name"], pkg["version"])
+            if pkg.get("source") is None and not _under(pkg["manifest_path"], rust):
+                line = "outside-path: %s lives at %s, outside rust/" % (name, pkg["manifest_path"])
+                if line not in seen:
+                    seen.add(line)
+                    problems.append(line)
+            for dep in pkg.get("dependencies", []):
+                if dep.get("path") and not _under(dep["path"], rust):
+                    line = ("outside-path: %s depends on `path = %s`, outside rust/" % (name, dep["path"]))
+                    if line not in seen:
+                        seen.add(line)
+                        problems.append(line)
+    return problems
+
+
+def main(argv):
+    if len(argv) != 4:
+        print("usage: bin/rust-metadata-check TREE NODEPS.json FULL.json", file=sys.stderr)
+        return 2
+    try:
+        with open(argv[2], encoding="utf-8") as fh:
+            nodeps = json.load(fh)
+        with open(argv[3], encoding="utf-8") as fh:
+            full = json.load(fh)
+        problems = check(argv[1], nodeps, full)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        # The input is cargo's own output: anything unreadable or off-shape is a refusal, never a pass.
+        print("unreadable-metadata: %s: %s" % (type(exc).__name__, exc))
+        return 1
+    for line in problems:
+        print(line)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

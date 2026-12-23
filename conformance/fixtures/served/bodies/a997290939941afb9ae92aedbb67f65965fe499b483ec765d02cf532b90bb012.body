@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8>
+<nav><a href="#">Home</a></nav>
+<div style="content-visibility:hidden">Deferred route text, directly inside</div>

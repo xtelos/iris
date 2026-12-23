@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/page.html",
+  "--json",
+  "--window",
+  "1000x700"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "inner.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><p style='color:#cccccc;background:#fff;padding:8px'>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83c\udf89 faint</p>",
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Outer</h1><iframe src='/inner.html' style='width:400px;height:200px'></iframe>"
+  }
+ },
+ "id": "st-sur-frame-contrast-text-cut",
+ "needs": [
+  "browser"
+ ],
+ "note": "a same-origin frame holding a light grey paragraph whose own text is 39 `a` and an emoji: the frame's contrast harvest (an emoji across the 40-unit cut leaves a lone high surrogate in the probe's JSON)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "frames",
+ "timeout_s": 180
+}

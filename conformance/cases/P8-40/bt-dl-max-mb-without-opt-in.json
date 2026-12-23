@@ -1,0 +1,51 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "mcp",
+ "fixture": {
+  "server": "popup"
+ },
+ "id": "bt-dl-max-mb-without-opt-in",
+ "needs": [
+  "browser"
+ ],
+ "note": "`max_download_mb` without `allow_downloads` is `refused:downloads` over MCP, and no session was opened",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "max_download_mb": 5,
+     "url": "$FIXTURE_URL/downloads.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_sessions"
+   }
+  }
+ ],
+ "tag": "downloads",
+ "timeout_s": 60
+}

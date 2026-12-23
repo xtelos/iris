@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "ftp://example.com/x",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-scheme-ftp",
+ "note": "the target `ftp://example.com/x` is not a web target and cannot be allowed: refused:scheme before any browser starts",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

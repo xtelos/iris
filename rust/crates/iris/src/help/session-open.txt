@@ -1,0 +1,132 @@
+usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]
+                         [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]
+                         [--window WxH] [--device NAME] [--allow-all-hosts]
+                         [--allow-host HOST] [--allow-internal-hosts] [--hold]
+                         [--keep-open] [--login] [--settle SETTLE]
+                         [--keep-tabs] [--allow-downloads]
+                         [--max-download-mb MB] [--allow-uploads DIR]
+                         [--max-upload-mb MB] [--owner TAG] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --url URL             any URL, like `iris shoot`
+  --repo REPO           a known profile, like `iris verify`
+  --route ROUTE
+  --allow-scheme SCHEME
+                        also open a non-web: target (repeatable; allowable:
+                        file, view-source). By default iris opens http, https,
+                        data: and about:blank only, and `javascript:` is never
+                        allowed
+  --ttl TTL             idle seconds before iris reaps it (default 600;
+                        bounded 1 to 3600, a value outside is clamped and a
+                        non-number is the default, and the reason says so)
+  --dpr DPR
+  --window WxH          viewport SIZE, like 1600x1000; the same parse and the
+                        same caveat as `iris shoot --window` (a size, not a
+                        device; for a phone use --device NAME). Default is the
+                        browser default, 1280x800.
+  --device NAME         emulate a named phone or tablet (iphone-se, iphone-15,
+                        pixel-8, ipad-mini): its CSS size, pixel ratio, user
+                        agent (client hints where it has them), touch, coarse
+                        pointer and mobile viewport (a page with no viewport
+                        meta lays out at 980 and is scaled to fit). Applied
+                        before the first navigation and READ BACK: a device
+                        the browser did not take is `unverified:device`, never
+                        a capture of something else. Measured on this binary:
+                        none of that is moved by --window. A whole look, so it
+                        cannot be combined with --window, --widths or a --dpr
+                        other than 1. A phone has no mouse: a plain :hover
+                        reveal is not visited under a device
+                        (unverifiable:hover), and the result's
+                        device.checks_skipped lists what did not run
+  --allow-all-hosts     do not blackhole third-party hosts for this session's
+                        browser, so a sign-in that hops through somebody
+                        else's host (a Clerk handshake) can complete. OFF by
+                        default, like `iris shoot`: the blackhole is what
+                        keeps a session against a known app deterministic. The
+                        open result, `iris session list` and every observe,
+                        snap and look on the session report blackhole: false.
+  --allow-host HOST     (repeatable) keep the blackhole but let THIS host
+                        resolve for this call: a bare hostname
+                        (cdn.example.com) or one `*.` wildcard over a
+                        registrable suffix (*.example.com). Refused before a
+                        browser starts, as refused:allow-host: `*`, `*.com`,
+                        an IP literal, a scheme, path or port, whitespace,
+                        more than 16 entries, cloud metadata names, DNS-
+                        rebinding services (*.nip.io), a wildcard over a
+                        shared suffix (*.github.io) and an internal name
+                        (localhost) unless --allow-internal-hosts. `*.x`
+                        covers subdomains of x, not x. The only blanket escape
+                        is --allow-all-hosts. Joins the profile's own
+                        allowlist for the origin. The verdict's reason names
+                        the widening and `resolver_rule` carries the exact
+                        rule; a request to an allowed host that fails now
+                        counts as the page's (reachability and accountability
+                        widen together)
+  --allow-internal-hosts
+                        the SECOND opt-in for --allow-host: let an INTERNAL
+                        name (localhost, a single-label name, *.local,
+                        *.internal, *.lan, *.corp, ...) through. The page can
+                        then reach services on this machine or network under
+                        that name, and the result says isolation: widened-to-
+                        internal. Cloud metadata names, DNS-rebinding services
+                        and wildcards over shared suffixes stay refused
+  --hold                stay in the foreground holding the session until its
+                        TTL or Ctrl-C; without it a session dies with this
+                        process, so the default opens one, reports, and closes
+                        it again
+  --keep-open           return immediately and leave the session running. Only
+                        honest when the CALLING process outlives the call,
+                        which means the MCP server; from a shell the session
+                        dies with the command, which is why --hold exists
+  --login               sign in with the profile's recorded flow before
+                        handing the session back (needs --repo). A login that
+                        does not complete CLOSES the session rather than
+                        return a browser sitting on the sign-in page
+  --settle SETTLE       seconds to let the sign-in page mount before replaying
+                        the flow. Defaults to the PROFILE's measured budget
+                        (for example 15s for a form that mounts late); pass 0
+                        to skip the watch deliberately
+  --keep-tabs           keep the popups the page opens as TABS instead of
+                        closing them (at most 8, this page included): `iris
+                        tabs` lists them, `iris tab switch ID` drives one,
+                        `iris tab close [ID]` closes one. OFF by default: a
+                        popup is reported and closed. Not with --device, and
+                        refused by `iris record`
+  --allow-downloads     SAVE the downloads the page starts, into <session
+                        artifact dir>/downloads/ (0700): a sanitised name (an
+                        executable-looking extension gets .download), mode
+                        0600, a size cap, at most 16 files, never opened or
+                        run, reported as `download.downloaded` on the act that
+                        caused it and by `iris downloads`. OFF by default,
+                        everywhere: a download is refused and nothing is
+                        written
+  --max-download-mb MB  with --allow-downloads: the per-file cap in MiB
+                        (default 25, from 1 to 256; a value outside is clamped
+                        and the reason says so). Enforced at every iris call
+                        and at the MCP server's idle tick (every 0.5s while a
+                        download runs, else 5s); NOT a hard limit between
+                        those (a one-shot CLI has no tick; its browser dies
+                        with the command)
+  --allow-uploads DIR   turn the `upload` verb ON for this session, from this
+                        ONE directory (an absolute path, an existing directory
+                        at least three levels deep, kept as its realpath;
+                        never /, /tmp, a mount point, a home or a parent of
+                        one, a credential or system location, or iris's own
+                        state). OFF by default, on both faces: without it
+                        `iris upload` answers refused:uploads-off. The page is
+                        given a private COPY, and a file put in an input is
+                        READ BY THE PAGE, which may be remote; iris cannot see
+                        where it goes. This is the HUMAN face: over MCP a root
+                        must lie inside one listed in IRIS_UPLOAD_ROOTS in the
+                        server's environment. Not with `iris record`
+  --max-upload-mb MB    with --allow-uploads: the per-file cap in MiB (default
+                        25, from 1 to 256; a value outside is clamped and the
+                        reason says so)
+  --owner TAG           a cooperation tag for this session (1 to 64 of
+                        A-Za-z0-9_.-), recorded so a later `session close
+                        --all --owner TAG` takes only the sessions its caller
+                        tagged. NOT authentication: any caller can still close
+                        by session id or --everyone. Subagents sharing one
+                        iris mcp server pass the same tag to open and close
+  --json

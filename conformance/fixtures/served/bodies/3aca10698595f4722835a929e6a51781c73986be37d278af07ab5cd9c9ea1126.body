@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>idle</title><style>body{font-family:sans-serif;margin:24px}</style><h1>idle</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><script>setTimeout(function(){fetch('/slow?ms=700').then(function(r){return r.text()})},100)</script>

@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/flip",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "redirect"
+ },
+ "id": "bt-mv-prove-a-target-that-moves-after-the-baseline",
+ "needs": [
+  "browser"
+ ],
+ "note": "`/flip` is a page for the first browser request and a redirect to `/login.html` after: every fault row that ran is `blind` and says `the server sent the document to`; the headline is not `proven` and the exit is nonzero (the different-landing-path control is the same run)",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

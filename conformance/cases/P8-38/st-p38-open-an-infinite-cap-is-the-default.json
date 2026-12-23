@@ -1,0 +1,57 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--allow-uploads",
+  "$EXT/home/docs/uproot/in",
+  "--max-upload-mb",
+  "inf",
+  "--keep-open",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>held</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p38-open-an-infinite-cap-is-the-default",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--max-upload-mb inf`: the 25 MiB default, never unbounded",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/home/docs/uproot/in/ok.txt": "ok"
+  }
+ },
+ "tag": "upload",
+ "timeout_s": 240
+}

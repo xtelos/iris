@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>o</title><h1>Orders</h1><button>Real</button><form id=f onclick='window.hit=1'>Delete everything</form><input type=hidden form=f name=zzz>"
+  }
+ },
+ "id": "st-fc-observe-shadowed-outside-control",
+ "needs": [
+  "browser"
+ ],
+ "note": "C-10 (T-13, 2026-12-03): the CONTROL: a form with a real `onclick` and an `<input form=f name=zzz>` outside it, a harmless name: `observed-partial`. Recorded from the fixed frozen Python.",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

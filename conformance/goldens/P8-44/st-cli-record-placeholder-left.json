@@ -1,0 +1,48 @@
+{
+ "case_sha256": "f85b5e1c92c41a0706742273e7dcadde71ddd0d8888821ca31b585f7327b88ee",
+ "format": 1,
+ "id": "st-cli-record-placeholder-left",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "refused:screenplay",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": null,
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": null,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "the screenplay still carries credential placeholders and iris will not type them literally: step 1 type {{pass}}",
+   "screenplay": "$TMP/config/iris/flows/cred.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "refused:screenplay",
+   "steps": [],
+   "stills": null,
+   "teardown": null,
+   "timeline": null,
+   "variant": null,
+   "verdict": null,
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-enum-refused-by-name",
+ "note": "a value outside a closed vocabulary is refused by property name and value with `choose one of`",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s",
+     "verb": "explode"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "vibes",
+     "session": "s"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "cursor": "laser",
+     "path": "x.mp4",
+     "url": "http://x/"
+    },
+    "name": "iris_record"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

@@ -1,0 +1,67 @@
+{
+ "case_sha256": "06c38e8b18b115b1dbb14ac64fdaf7ac8a31eabd0c2f9f92b8c1d8b4bffd21bb",
+ "format": 1,
+ "id": "sec-contain-artifact-control-empty-dir-removed",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "forbid:s4242": {
+    "present": false
+   },
+   "registry": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {},
+     "version": 1
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": null,
+   "allow_hosts": null,
+   "arm": "not-recorded",
+   "artifact_dir": null,
+   "blackhole": null,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": null,
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "iris has no record of a session 's4242'; it will not go hunting for a browser to kill",
+   "resolver_rule": null,
+   "session": "s4242",
+   "slots_unavailable": null,
+   "state": "not-recorded",
+   "uploads": null,
+   "url": null
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

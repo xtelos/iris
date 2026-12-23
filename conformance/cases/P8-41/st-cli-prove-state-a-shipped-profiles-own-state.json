@@ -1,0 +1,126 @@
+{
+ "argv": [
+  "prove",
+  "--repo",
+  "demo-states",
+  "--state",
+  "contact-filled",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "port": 4173,
+  "routes": {
+   "/contact": {
+    "body": "<!doctype html><meta charset=utf-8><title>Contact</title><style>body{margin:0;font:16px sans-serif}input,textarea{display:block;margin:8px;caret-color:transparent}</style><h1>Contact us</h1><p>Tell us about your project and we will get back to you.</p><input type=text id=n aria-label=Name><input type=text id=e aria-label=Email><textarea id=m aria-label=Message></textarea><div id=panel><p>Summary</p><p id=out>nothing typed yet</p></div><script>function f(){document.getElementById('out').textContent=document.getElementById('n').value+' | '+document.getElementById('e').value+' | '+document.getElementById('m').value}document.addEventListener('input',f)</script>",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-cli-prove-state-a-shipped-profiles-own-state",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--state contact-filled` on the profile file `demo-states` (its one declared state: `/contact` plus the flow `demo-contact-filled.json`, seeded here with an unknown `iris_version` in the config directory), the page served on the file's port 4173: the baseline is the FILLED form, `proved_state` names it, `thrown-error` is `proven` and the faults that remove the form are `blind` with the state-unreachable sentence",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/demo-contact-filled.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": null,
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Name",
+        "role": "textbox"
+       },
+       "value": "Ann Example",
+       "verb": "type"
+      },
+      {
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Email",
+        "role": "textbox"
+       },
+       "value": "ann@example.test",
+       "verb": "type"
+      },
+      {
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Message",
+        "role": "textbox"
+       },
+       "value": "IRIS-P413-MARKER: hello from the contact form.",
+       "verb": "type"
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/demo-states.json": {
+    "json": {
+     "format": 1,
+     "name": "demo-states",
+     "port": 4173,
+     "routes": [
+      "/contact"
+     ],
+     "states": [
+      {
+       "flow": "demo-contact-filled.json",
+       "name": "contact-filled",
+       "route": "/contact"
+      }
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-states.json": "600"
+  }
+ },
+ "tag": "prove-state",
+ "timeout_s": 300
+}

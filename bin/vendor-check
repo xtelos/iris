@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""The vendor-provenance check `bin/gate` runs when the Rust tree's pinned asset directory exists (P7-01, P8-01).
+
+    bin/vendor-check TREE
+
+TREE is the root of the tree being judged (the gate passes its `git archive` copy of the commit,
+this script never reads the checkout it lives in). Exit 0 when there is nothing to say or
+everything checks out, 1 with one line per problem on stdout otherwise.
+
+A vendored file is an exception that nobody can audit unless it is pinned, so every one is pinned by a manifest.
+The one directory that may hold JavaScript is `rust/crates/iris-js/assets/` (SPEC C-12), and `bin/gate` admits `*.js`
+there and nowhere else only because this check pins every file in it. The manifest shape:
+
+    rust/crates/iris-js/assets/MANIFEST.json
+    {"files": [{"path": "gifenc/gifenc.js",
+                "sha256": "<64 lowercase hex>",
+                "license": "MIT"}]}
+
+`path` is relative to the asset directory, in normal form, never absolute, never leaving the directory.
+`license` is a non-empty string (an SPDX id by convention). Extra keys (a URL, a version) are
+allowed and ignored here. Every file under the directory except `MANIFEST.json` must be listed,
+every listed file must exist with exactly that hash, a licence file is a vendored file like any
+other, and a symlink is never vouched for (its content is whatever it points at that day).
+
+With no asset directory at all the check passes: it costs a tree that vendors nothing nothing.
+
+Stdlib only, Python 3.10 floor. Extensionless on purpose (the gate calls it by path); the logic
+is all here and the tests drive it through the gate and as a subprocess, never by import.
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+
+MANIFEST = "MANIFEST.json"
+ASSET_DIRS = ("rust/crates/iris-js/assets",)
+_HEX = re.compile(r"\A[0-9a-f]{64}\Z")
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _normal(path):
+    """A manifest path is relative, forward-slashed, and already in normal form."""
+    if not isinstance(path, str) or not path:
+        return False
+    if path.startswith("/") or "\\" in path or "\0" in path:
+        return False
+    return os.path.normpath(path) == path and not path.startswith("..")
+
+
+def _present(vdir):
+    """Relative paths of everything under the vendor dir except the manifest, plus the problems
+    found while looking (a symlink, anything that is neither a file nor a directory)."""
+    files, problems = [], []
+    for here, dirs, names in os.walk(vdir, followlinks=False):
+        dirs.sort()
+        for name in sorted(names + [d for d in dirs if os.path.islink(os.path.join(here, d))]):
+            full = os.path.join(here, name)
+            rel = os.path.relpath(full, vdir)
+            if os.path.islink(full):
+                problems.append("%s: symlink (never vouched for)" % rel)
+            elif os.path.isfile(full):
+                if rel != MANIFEST:
+                    files.append(rel)
+            else:
+                problems.append("%s: not a regular file" % rel)
+    return files, problems
+
+
+def check_dir(tree, reldir):
+    """The list of problems with the pinned files under `reldir` of `tree`; empty means pass."""
+    vdir = os.path.join(tree, *reldir.split("/"))
+    if not os.path.lexists(vdir):
+        return []
+    if os.path.islink(vdir) or not os.path.isdir(vdir):
+        return ["%s: not a directory" % reldir]
+    mpath = os.path.join(vdir, MANIFEST)
+    if os.path.islink(mpath) or not os.path.isfile(mpath):
+        return ["%s/%s: no manifest (every vendored file must be pinned)" % (reldir, MANIFEST)]
+    try:
+        with open(mpath, encoding="utf-8") as fh:
+            manifest = json.load(fh)
+    except (OSError, ValueError) as exc:
+        return ["%s/%s: manifest is not valid JSON (%s)" % (reldir, MANIFEST, exc)]
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("files"), list):
+        return ['%s/%s: manifest must be an object with a "files" list' % (reldir, MANIFEST)]
+
+    problems = []
+    listed = {}
+    for i, entry in enumerate(manifest["files"]):
+        where = "manifest entry %d" % i
+        if not isinstance(entry, dict):
+            problems.append("%s: not an object" % where)
+            continue
+        path = entry.get("path")
+        if not _normal(path):
+            problems.append("%s: bad path %r (relative, normal form, inside %s/)"
+                            % (where, path, reldir))
+            continue
+        where = path
+        if path == MANIFEST:
+            problems.append("%s: the manifest cannot list itself" % where)
+            continue
+        if path in listed:
+            problems.append("%s: duplicate manifest entry" % where)
+            continue
+        sha = entry.get("sha256")
+        if not isinstance(sha, str) or not _HEX.match(sha):
+            problems.append("%s: sha256 must be 64 lowercase hex characters" % where)
+            continue
+        lic = entry.get("license")
+        if not isinstance(lic, str) or not lic.strip():
+            problems.append("%s: license must be a non-empty string" % where)
+            continue
+        listed[path] = sha
+
+    present, walk_problems = _present(vdir)
+    problems.extend(walk_problems)
+    for rel in present:
+        if rel not in listed:
+            problems.append("%s: not listed in the manifest" % rel)
+    for rel, sha in sorted(listed.items()):
+        full = os.path.join(vdir, rel)
+        if os.path.islink(full):
+            continue            # already reported by the walk
+        if not os.path.isfile(full):
+            problems.append("%s: listed but not present" % rel)
+            continue
+        got = _sha256(full)
+        if got != sha:
+            problems.append("%s: sha256 is %s, the manifest pins %s" % (rel, got, sha))
+    return problems
+
+
+def check(tree):
+    """The problems of every pinned directory (today the one): the Rust tree's pinned in-page JavaScript,
+    `rust/crates/iris-js/assets/`. Each line carries its directory first, so a reader can tell which manifest is meant."""
+    problems = []
+    for reldir in ASSET_DIRS:
+        problems.extend("%s: %s" % (reldir, line) for line in check_dir(tree, reldir))
+    return problems
+
+
+def main(argv):
+    if len(argv) != 2:
+        print("usage: bin/vendor-check TREE", file=sys.stderr)
+        return 2
+    problems = check(argv[1])
+    for line in problems:
+        print("vendor-provenance: " + line)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

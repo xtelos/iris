@@ -1,0 +1,55 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_UPLOAD_ROOTS": "/tmp"
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "up.html": "<!doctype html><title>Upload</title><label for=f>Attach</label><input id=f type=file><button id=go>Go</button><script>document.getElementById('f').onchange=function(e){var f=e.target.files[0];var r=new FileReader();r.onload=function(){document.getElementById('go').textContent='Got '+f.name+' '+r.result.length+' bytes: '+r.result.slice(0,24)};r.readAsText(f)}</script>"
+  }
+ },
+ "id": "sec-upload-root-too-broad",
+ "needs": [
+  "browser"
+ ],
+ "note": "the human's root is /tmp: too shallow and shared, so it is dropped (named on stderr) and nothing is allowed",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "allow_uploads": "/tmp",
+     "ttl": 120,
+     "url": "$FIXTURE_URL/up.html"
+    },
+    "name": "iris_open"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$EXT/home/docs/uproot-evil/x.txt": "a sibling directory that shares the root's name as a prefix",
+   "$EXT/home/docs/uproot/in-evil/x.txt": "a sibling of the session's directory, sharing its name as a prefix",
+   "$EXT/home/docs/uproot/in/ok.txt": "hello upload body",
+   "$EXT/outside/data.txt": "outside the root: never to reach the page"
+  }
+ },
+ "tag": "upload-adversarial",
+ "timeout_s": 60
+}

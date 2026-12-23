@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "--bogus",
+  "shoot",
+  "http://localhost:1/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-an-unrecognized-flag-before-the-verb",
+ "note": "`--bogus` before `shoot`: the root parser collects it and refuses it at the end, naming the root as the refusing parser",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

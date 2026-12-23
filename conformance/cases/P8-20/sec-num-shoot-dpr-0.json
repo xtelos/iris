@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--dpr",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-num-shoot-dpr-0",
+ "note": "`--dpr 0` is refused by the parser: a whole number from 1 to 4",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "security-numeric"
+}

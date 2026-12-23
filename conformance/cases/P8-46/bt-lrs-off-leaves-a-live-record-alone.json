@@ -1,0 +1,68 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "files": {
+  "forbid": [
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-lrs-off-leaves-a-live-record-alone",
+ "note": "with the switch unset, both tools called on the id of a LIVE record another process holds are `refused:live-recording-off`: the registry file is read back and is what was seeded (no lease, no deadline touched, no rewrite: the deadline is a literal in the seed), the whole root is as seeded, and the stranger is untouched",
+ "owner": "P8-46",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s4242"
+    },
+    "name": "iris_record_start"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s4242"
+    },
+    "name": "iris_record_stop"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-live\"\n  }\n }\n}",
+   "$TMP/tmp/iris-session-live/Default/Preferences": "{}"
+  }
+ },
+ "stranger": true,
+ "tag": "live-switch"
+}

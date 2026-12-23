@@ -1,0 +1,67 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650",
+  "--settle",
+  "6"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8>\n<style>\n body {margin:0; font-family: sans-serif; background:#fff}\n nav {background:#123c66; color:#fff; padding:10px 16px}\n nav a {color:#fff; margin-right:12px}\n #dim {position:fixed; top:44px; left:0; right:0; bottom:0;\n       background:linear-gradient(135deg,#1b4f82,#2a6fa8 40%,#1b4f82);}\n .loader span {display:inline-block; width:14px; height:14px; margin:4px;\n               border-radius:50%; background:#fff}\n footer {position:fixed; bottom:0; width:100%; text-align:center; color:#666}\n #app h1 {color:#123c66}\n</style>\n<nav><a href=\"#\">Home</a><a href=\"#\">Sign in</a>\n  <svg width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"#fff\"/></svg></nav>\n<div id=\"app\"></div>\n<div id=\"dim\"><div class=\"loader\"><span></span><span></span><span></span></div></div>\n<footer>&copy; 2026 fixture. All rights reserved.</footer>\n<script>\nsetTimeout(function () {\n  var dim = document.getElementById('dim');\n  if (dim) dim.remove();\n  document.getElementById('app').innerHTML =\n    '<h1>Your order summary</h1><p>Pick one to continue, or search the list.</p>' +\n    '<button>Browse</button> <button>View Cart</button>';\n}, 1500);\n</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-capture-settle-16",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestASpinnerCannotSatisfyAVerdict.test_the_same_page_with_a_settle_budget_shows_the_route): `ritual.verify` of `/` with `--window 900x650 --settle 6`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

@@ -1,0 +1,83 @@
+{
+ "case_sha256": "782563b94a37adf4d0423af0f14eddeb0404d7624fb3599962fc48b009398fdc",
+ "format": 1,
+ "id": "bt-obs-the-one-shot-composite-opens-observes-and-closes",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "sessions": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {},
+     "version": 1
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "budget": 2000,
+   "context": [],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 0,
+   "landmarks_shown": 0,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"Obs\"\n[e1]   button     \"Go\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); unchanged for 0.5s after watching 0.5s",
+   "nodes": [
+    {
+     "backend_node_id": 8,
+     "frame": null,
+     "generation": 1,
+     "name": "Go",
+     "name_chars": 2,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    }
+   ],
+   "observation": "observed",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 6,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 0,
+   "reason": "read the accessibility tree at generation 1",
+   "session": "s404870",
+   "settled": true,
+   "shown": 1,
+   "stable_for": 0.51,
+   "state": "observed",
+   "teardown": "closed",
+   "title": "Obs",
+   "total": 1,
+   "truncated": false,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+   "watched": 0.51
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

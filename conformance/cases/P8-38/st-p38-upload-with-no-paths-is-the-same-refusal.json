@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "upload",
+  "--session",
+  "s404",
+  "--ref",
+  "e1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p38-upload-with-no-paths-is-the-same-refusal",
+ "note": "`upload` with no `--path` on an unrecorded session: the registry refusal first, before the paths are read",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "upload"
+}

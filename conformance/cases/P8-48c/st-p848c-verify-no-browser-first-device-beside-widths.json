@@ -1,0 +1,49 @@
+{
+ "argv": [
+  "verify",
+  "demo",
+  "/",
+  "--json",
+  "--device",
+  "iphone-15",
+  "--widths",
+  "390,768"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "st-p848c-verify-no-browser-first-device-beside-widths",
+ "note": "`verify demo / --device iphone-15 --widths 390,768` with no browser: `refused:no-browser`, the clash of the two flags is not judged yet",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 8100,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "verify-device"
+}

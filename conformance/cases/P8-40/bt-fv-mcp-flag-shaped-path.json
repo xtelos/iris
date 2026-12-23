@@ -1,0 +1,35 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-fv-mcp-flag-shaped-path",
+ "note": "a path that is shaped like a flag is a TOOL ERROR naming `path`, never passed on to the CLI as an option",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "path": "--session=x"
+    },
+    "name": "iris_flow_validate"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

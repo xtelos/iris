@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/near.html",
+  "--json",
+  "--window",
+  "900x700",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/near.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>\n<body style=\"background:#fff\">\n<p id=lab style=\"padding:8px;font-size:18px;color:lab(92 0 0)\">Near-invisible by lab()</p>\n<p id=ghost style=\"padding:8px;font-size:18px;color:#f2f2f2\">Nearly invisible text <span\nstyle=\"background:#111111;color:#fff\">B</span></p>\n<p id=shadowed style=\"padding:8px;font-size:18px;color:#f2f2f2;text-shadow:0 0 2px #000\">Shadowed</p>\n<p id=same style=\"padding:8px;font-size:18px;color:#fefefe\">One step from the page</p>\n<div style=\"position:relative;height:40px;width:300px\"><p id=covered style=\"color:#000000;padding:8px;\nfont-size:18px\">Covered by a box</p><div style=\"position:absolute;left:0;top:0;width:300px;height:40px;\nbackground:#333333\"></div></div>\n</body>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-contrast-painted-04",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestNearInvisibleTextIsMeasuredWhenThePixelsShowIt.test_the_verdict_is_fail_contrast_not_unverified): `ritual.verify` of `/near.html` with `--window 900x700 --contrast`, which read `fail:contrast` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

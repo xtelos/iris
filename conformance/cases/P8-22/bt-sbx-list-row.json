@@ -1,0 +1,51 @@
+{
+ "argv": [
+  "profiles",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "forbid": [
+  "remote-demo-dev",
+  "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "sbx-ca.crt"
+ ],
+ "id": "bt-sbx-list-row",
+ "note": "a declared sandbox gets a row `remote-demo@p5` after the file profiles' rows, with the fixed key set, host, port 18443, scheme https, `login: true`, kind `sandbox`, remote, and no key material (no `remote-demo-dev`, no pinned key, no CA path)",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   },
+   "$CFG/iris/sandboxes.json": "{\"p5\": {\"base\": \"remote-demo\", \"port\": 18443, \"connect\": \"127.0.0.1\", \"ca_file\": \"$CFG/sbx-ca.crt\", \"spki\": \"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\"}}",
+   "$CFG/sbx-ca.crt": "not a real certificate, the profile layer only needs a file\n"
+  },
+  "modes": {
+   "$CFG/iris/profiles/remote-demo.json": "600"
+  }
+ },
+ "tag": "sandboxes"
+}

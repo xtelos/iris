@@ -1,0 +1,146 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Files</title><a href=\"/short.bin\">Short</a>"
+  },
+  "routes": {
+   "/short.bin": {
+    "body": "sixteen bytes!!!",
+    "content_type": "application/octet-stream",
+    "declared_length": 100000,
+    "headers": [
+     [
+      "Content-Disposition",
+      "attachment; filename=\"short.bin\""
+     ]
+    ]
+   }
+  }
+ },
+ "id": "st-mcp-download-cut-short-by-the-server",
+ "needs": [
+  "browser"
+ ],
+ "note": "a download whose server declares 100000 bytes (`Content-Length`), sends 16 and closes the connection, with the session's downloads opted in: Chrome reports the transfer cancelled and iris says `canceled`, never `completed` and never a file",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "allow_downloads": true,
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Short",
+     "role": "link",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "pause": 1.5
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "downloads",
+ "timeout_s": 180
+}

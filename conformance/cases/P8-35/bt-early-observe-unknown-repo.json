@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "observe",
+  "--repo",
+  "no-such-repo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-observe-unknown-repo",
+ "note": "an unknown repo is reported in the observe shape (nodes, session, state), not as a bare refusal",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe"
+}

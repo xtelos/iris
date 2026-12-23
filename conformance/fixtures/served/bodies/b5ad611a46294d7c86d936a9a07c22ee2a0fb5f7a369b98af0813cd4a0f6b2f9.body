@@ -1,0 +1,18 @@
+<!doctype html><title>marks</title>
+<style>html,body{margin:0;height:3000px;font:16px monospace}.abs{position:absolute;margin:0;left:100px}
+#late{top:140px;opacity:0;transition:none}#stream{top:0}</style>
+<p class=abs style="top:50px">Already here</p>
+<button id=late class=abs>Late button</button>
+<button id=fade class=abs style="top:180px;opacity:0">Fade button</button>
+<p class=abs style="top:260px">Twin line</p>
+<p class=abs style="top:290px">Twin line</p>
+<div id=stream style="margin:320px 0 0 100px;position:relative"><div id=spacer style="height:0"></div></div>
+<script>
+var later = window.setTimeout;
+later(function () {
+  var p = document.createElement('p'); p.style.margin = '0'; p.textContent = 'Streamed line';
+  document.getElementById('stream').appendChild(p);
+}, 300);
+later(function () { window.scrollTo(0, 100); }, 700);
+later(function () { document.getElementById('spacer').style.height = '60px'; }, 1000);
+</script>

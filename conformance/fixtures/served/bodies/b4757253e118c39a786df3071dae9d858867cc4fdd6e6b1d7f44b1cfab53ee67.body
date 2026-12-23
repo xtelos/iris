@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>kbd</title><style>body{margin:0;font:16px sans-serif}button,a,input,select,textarea{font:inherit}</style><h1>Removed</h1><button id=ok>ok</button><button id=neg tabindex=-1>Removed from the order</button><a href='#n' id=neglink tabindex=-1>Neg link</a><div tabindex=-1 id=scaffold>scaffold</div>

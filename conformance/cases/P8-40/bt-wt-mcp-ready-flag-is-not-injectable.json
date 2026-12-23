@@ -1,0 +1,72 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "messages[*].payload.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "messages[*].payload.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload.ready.waited_s": {
+   "max": 7,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "now.html": "<!doctype html><meta charset=utf-8><title>now</title><style>body{font-family:sans-serif;margin:24px}</style><h1>now</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><button>Go</button>"
+  }
+ },
+ "id": "bt-wt-mcp-ready-flag-is-not-injectable",
+ "needs": [
+  "browser"
+ ],
+ "note": "a ready name that looks like a flag is a name: the answer is `unverified` and `blackhole` stays true (it never switched the isolation off)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": {
+      "name": "--allow-all-hosts",
+      "role": "button"
+     },
+     "url": "$FIXTURE_URL/now.html"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

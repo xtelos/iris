@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "shoot",
+  "HTTPS://localhost:$FIXTURE_PORT/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>TLS fixture</title><h1>TLS fixture</h1><p>Real text, so the capture clears the blank floor.</p>"
+  },
+  "tls": "selfsigned"
+ },
+ "id": "tls-scheme-in-capitals",
+ "needs": [
+  "browser"
+ ],
+ "note": "HTTPS is the https scheme: the preflight handshakes, and the self-signed certificate is refused as it is with the scheme in lower case (the host's own capitals are held by the differential test, where a host name is not a port-bearing string the harness rewrites)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

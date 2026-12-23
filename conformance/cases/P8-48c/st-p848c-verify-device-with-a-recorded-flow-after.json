@@ -1,0 +1,90 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/a.html",
+  "--json",
+  "--device",
+  "iphone-15",
+  "--after",
+  "goes"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button onclick=\"document.getElementById('o').textContent='opened'\">Go</button><p id=o>closed</p><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p848c-verify-device-with-a-recorded-flow-after",
+ "needs": [
+  "browser"
+ ],
+ "note": "`verify --device iphone-15 --after goes`: the recorded flow opens a state on the phone before the capture and the `after` block says it ran (the flow's header names no device, so no drift is reported)",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/goes": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": null,
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "verify-device",
+ "timeout_s": 300
+}

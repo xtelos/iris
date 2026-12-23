@@ -1,0 +1,38 @@
+{
+ "case_sha256": "c9ca9bd4416e24e45e0214e0db2a5fa6783a9c0e5d5e6e4e7d3e82cf1b5e07f8",
+ "format": 1,
+ "id": "sessions-empty",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 0,
+   "sessions": [],
+   "slots": {
+    "arm": null,
+    "beyond_k": [],
+    "dir": "$TMP/slots",
+    "fix": null,
+    "free": 4,
+    "held_sessions": 0,
+    "holders": [],
+    "note": null,
+    "occupied": 0,
+    "reason": null,
+    "slots": 4,
+    "state": "not-created",
+    "unusable": {},
+    "wait": 30.0
+   },
+   "state_file": "$TMP/sessions.json"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "mcp",
+ "id": "bt-tab-device-refuses-keep-tabs",
+ "needs": [
+  "browser"
+ ],
+ "note": "`iris_open` with `keep_tabs` and a device is `refused:keep-tabs` with no session (a popup under a device runs as a desktop: the premise measured in the test's own class), and the registry holds none",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "device": "iphone-se",
+     "keep_tabs": true,
+     "url": "http://127.0.0.1:1/x"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_sessions"
+   }
+  }
+ ],
+ "tag": "tabs",
+ "timeout_s": 60
+}

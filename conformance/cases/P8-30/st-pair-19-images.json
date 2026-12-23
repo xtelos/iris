@@ -1,0 +1,54 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/images-overflow.html",
+  "--json",
+  "--settle",
+  "2"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "images-overflow.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML=\"<img src='/bad.png' width=100 height=100 alt='Logo'><div style='width:1800px;background:#fdd'>wide</div>\"},300)</script>"
+  }
+ },
+ "id": "st-pair-19-images",
+ "needs": [
+  "browser"
+ ],
+ "note": "pair 19, fail:images over fail:overflow: a broken image AND a sideways pan, watched: the missing content outranks the misplaced. The lower defect alone is `st-twin-overflow-settled`",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 180
+}

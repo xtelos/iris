@@ -1,0 +1,36 @@
+{
+ "case_sha256": "f6ec9051d907ebc272fb384bf03a873b30b28fe15abf0f7ba28bd7ea41c2f843",
+ "format": 1,
+ "id": "st-p833-baseline-viewport-width-nan",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:viewport",
+   "baseline": null,
+   "bbox": null,
+   "changed": 0,
+   "comparison": null,
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": null,
+   "out_error": null,
+   "reason": "width must be a finite number, got nan",
+   "session": null,
+   "state": "refused:viewport",
+   "teardown": null,
+   "tolerance": null,
+   "total": 0
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

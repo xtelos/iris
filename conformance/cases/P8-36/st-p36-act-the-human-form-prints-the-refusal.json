@@ -1,0 +1,24 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--ref",
+  "e1",
+  "--verb",
+  "type",
+  "--value",
+  "x"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p36-act-the-human-form-prints-the-refusal",
+ "note": "the human form (no `--json`): one `key   value` line per key of the step",
+ "owner": "P8-36",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "act-verbs"
+}

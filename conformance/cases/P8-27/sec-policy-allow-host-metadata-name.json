@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--allow-host",
+  "metadata.google.internal",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-allow-host-metadata-name",
+ "note": "`--allow-host metadata.google.internal` is refused (a cloud instance-metadata name) before a browser starts: refused:allow-host",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

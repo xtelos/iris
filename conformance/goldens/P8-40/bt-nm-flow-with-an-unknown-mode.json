@@ -1,0 +1,389 @@
+{
+ "case_sha256": "0335e6cbdee4cc3edcbdbda83f02f2e1d36733b2df26c78e739dcc91e61613d6",
+ "format": 1,
+ "id": "bt-nm-flow-with-an-unknown-mode",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "invalid",
+     "notes": [],
+     "pacing": [
+      {
+       "dwell": 0.0,
+       "dwell_source": "default",
+       "interval": null,
+       "n": 1,
+       "pace": 1.0,
+       "pace_source": "default"
+      }
+     ],
+     "path": "$TMP/config/iris/flows/fuzzy.flow.json",
+     "problems": [
+      "step 1: locator: name_mode fuzzy is not one iris has; known: exact, normalised, prefix, pattern"
+     ],
+     "reason": "1 problem(s): step 1: locator: name_mode fuzzy is not one iris has; known: exact, normalised, prefix, pattern",
+     "state": "invalid"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794805339.7872374,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 701615,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/names.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/names.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unverified:locator",
+     "artifacts": [],
+     "environment": [],
+     "failed_step": 1,
+     "header": null,
+     "reason": "1 step(s) replayed; verdict unverified:locator",
+     "state": "replayed",
+     "steps": [
+      {
+       "arm": "unverified:locator",
+       "kind": "act",
+       "locator": {
+        "name": "Approvals",
+        "name_mode": "fuzzy",
+        "nth": null,
+        "role": "button"
+       },
+       "n": 1,
+       "reason": "iris will not resolve button \"Approvals\": name_mode fuzzy is not one iris has; known: exact, normalised, prefix, pattern",
+       "state": "unverified:locator",
+       "verb": "click"
+      }
+     ],
+     "verdict": "unverified:locator"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "names",
+       "name_digest": "aeb24056810d3d1f",
+       "role": "heading"
+      },
+      {
+       "name": "Quarterly numbers numbers numbers numbers numbers numbers numbers numbers number...(+49 chars)",
+       "name_digest": "963b7c3ecc8c481f",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 2,
+     "landmarks_shown": 2,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/names.html   title: \"names\"\n[ctx]  heading    \"names\"\n[e1]   link       \"Top\"\n[e2]   button     \"Approvals 2\"\n[e3]   button     \"Approvals archive\"\n[e4]   link       \"Approvals 2\"\n[e5]   button     \"Review\"\n[e6]   link       \"Review all\"\n[e7]   button     \"Save draft\"\n[e8]   button     \"SAVE DRAFT now\"\n[e9]   button     \"Export (v2)\"\n[e10]  button     \"Zero\\x200bWidth\"\n[e11]  button     \"Long names start here and keep going and keep going and keep going and keep goin...(+61 chars)\"\n[e12]  textbox    \"Account password\"\n[ctx]  heading    \"Quarterly numbers numbers numbers numbers numbers numbers numbers numbers number...(+49 chars)\"\n12 actionable node(s), 12 shown, 0 omitted (char budget 2000); 2 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 11,
+       "frame": null,
+       "generation": 1,
+       "name": "Top",
+       "name_chars": 3,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "link"
+      },
+      {
+       "backend_node_id": 12,
+       "frame": null,
+       "generation": 1,
+       "name": "Approvals 2",
+       "name_chars": 11,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 13,
+       "frame": null,
+       "generation": 1,
+       "name": "Approvals archive",
+       "name_chars": 17,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 14,
+       "frame": null,
+       "generation": 1,
+       "name": "Approvals 2",
+       "name_chars": 11,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "link"
+      },
+      {
+       "backend_node_id": 15,
+       "frame": null,
+       "generation": 1,
+       "name": "Review",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e5",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 1,
+       "name": "Review all",
+       "name_chars": 10,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e6",
+       "role": "link"
+      },
+      {
+       "backend_node_id": 17,
+       "frame": null,
+       "generation": 1,
+       "name": "Save draft",
+       "name_chars": 10,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e7",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 18,
+       "frame": null,
+       "generation": 1,
+       "name": "SAVE DRAFT now",
+       "name_chars": 14,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e8",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 19,
+       "frame": null,
+       "generation": 1,
+       "name": "Export (v2)",
+       "name_chars": 11,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e9",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 20,
+       "frame": null,
+       "generation": 1,
+       "name": "Zero\\x200bWidth",
+       "name_chars": 10,
+       "name_digest": "6186d0d7ddfb87f7",
+       "offtree": null,
+       "pixel": null,
+       "ref": "e10",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 21,
+       "frame": null,
+       "generation": 1,
+       "name": "Long names start here and keep going and keep going and keep going and keep goin...(+61 chars)",
+       "name_chars": 141,
+       "name_digest": "b1899cfff1ad400e",
+       "offtree": null,
+       "pixel": null,
+       "ref": "e11",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 22,
+       "frame": null,
+       "generation": 1,
+       "name": "Account password",
+       "name_chars": 16,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e12",
+       "role": "textbox"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 21,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 12,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "names",
+     "total": 12,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/names.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/names.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

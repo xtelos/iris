@@ -1,0 +1,54 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/page.xhtml",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/page.xhtml": {
+    "body": "<?xml version='1.0'?><form xmlns='http://www.w3.org/1999/xhtml' style='display:block'><input type='hidden' name='scrollWidth'/><p>Real content that renders every time.</p><div style='width:3000px;height:10px;background:#eee'></div></form>",
+    "content_type": "application/xhtml+xml; charset=utf-8"
+   }
+  }
+ },
+ "id": "st-vt-formcontrol-xhtml-root-scrollwidth",
+ "needs": [
+  "browser"
+ ],
+ "note": "C-10 (T-13, 2026-12-03): the root's own `scrollWidth` is the control: the overflow was NaN, null, and the page passed. The golden is the REAL verdict, `unverified:overflow` (no settle budget), recorded from the fixed frozen Python; the unfixed one read `pass`. Owner P8-29: the overflow reading and its arm.",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

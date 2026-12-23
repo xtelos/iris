@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-host",
+  "*",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-session-allow-host-wildcard",
+ "note": "`session open --allow-host '*'` is refused by the same validator `shoot` uses",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

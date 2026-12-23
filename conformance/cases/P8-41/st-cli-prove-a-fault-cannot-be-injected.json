@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/a.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<p>Real content that renders every time.</p>'},300)</script>"
+  }
+ },
+ "id": "st-cli-prove-a-fault-cannot-be-injected",
+ "install": {
+  "edit": {
+   "iris/prove.py": [
+    [
+     "b.call(\"Page.addScriptToEvaluateOnNewDocument\",",
+     "b.call(\"Page.addScriptToEvaluateOnNewDocumentNo\","
+    ]
+   ]
+  },
+  "kind": "cdp-rename"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "SEAM. `prove` with the `Page.addScriptToEvaluateOnNewDocument` command (how a fault is injected into every new document) named something Chrome has no command for: each fault's row is `could-not-inject`, never `proven` and never `inert`",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 600
+}

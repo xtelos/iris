@@ -1,0 +1,139 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Rows</title><button id=save>Save</button><ul id=list><li><h3 class=label>Alpha</h3><button onclick=\"window.hit=this.previousSibling.textContent;document.getElementById('o').textContent='HIT-'+window.hit\">Delete</button></li><li><h3 class=label>Bravo</h3><button onclick=\"window.hit=this.previousSibling.textContent;document.getElementById('o').textContent='HIT-'+window.hit\">Delete</button></li><li><h3 class=label>Charlie</h3><button onclick=\"window.hit=this.previousSibling.textContent;document.getElementById('o').textContent='HIT-'+window.hit\">Delete</button></li></ul><button onmouseover=\"(function(){var l=document.querySelectorAll('.label');var t=[l[0].textContent,l[1].textContent,l[2].textContent];l[0].textContent=t[2];l[1].textContent=t[0];l[2].textContent=t[1]})()\">Rotate</button><button onmouseover=\"document.getElementById('list').innerHTML=document.getElementById('list').innerHTML\">Rebuild</button><button onmouseover=\"document.getElementById('list').innerHTML=document.getElementById('list').innerHTML\">Rebuild2</button><div id=o>HIT-none</div>"
+  }
+ },
+ "id": "bt-burn-check-before-any-observe-burns-no-generation",
+ "needs": [
+  "browser"
+ ],
+ "note": "a check before any observe burns no generation: the first observe is generation 1",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "visible",
+     "deadline": 0,
+     "name": "Save",
+     "role": "button",
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "check",
+ "timeout_s": 180
+}

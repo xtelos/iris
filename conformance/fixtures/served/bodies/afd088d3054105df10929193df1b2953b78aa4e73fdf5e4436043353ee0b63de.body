@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>
+<body style="background:#fff">
+<p id=lab style="padding:8px;font-size:18px;color:lab(92 0 0)">Near-invisible by lab()</p>
+<p id=ghost style="padding:8px;font-size:18px;color:#f2f2f2">Nearly invisible text <span
+style="background:#111111;color:#fff">B</span></p>
+<p id=shadowed style="padding:8px;font-size:18px;color:#f2f2f2;text-shadow:0 0 2px #000">Shadowed</p>
+<p id=same style="padding:8px;font-size:18px;color:#fefefe">One step from the page</p>
+<div style="position:relative;height:40px;width:300px"><p id=covered style="color:#000000;padding:8px;
+font-size:18px">Covered by a box</p><div style="position:absolute;left:0;top:0;width:300px;height:40px;
+background:#333333"></div></div>
+</body>

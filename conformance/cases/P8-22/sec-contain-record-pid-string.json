@@ -1,0 +1,33 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "sec-contain-record-pid-string",
+ "note": "a forged session record with a pid that is a string: the reaper at the entry of every command must neither raise nor signal the stranger",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": \"4242\",\n   \"pid\": \"4242\",\n   \"starttime\": $STRANGER_START_WRONG,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-forged\"\n  }\n }\n}"
+  }
+ },
+ "stranger": true,
+ "tag": "security-containment"
+}

@@ -1,0 +1,1 @@
+<!doctype html><title>o</title><h1>Orders</h1><button>Real</button><form id=f >Delete everything</form><input type=hidden form=f name=onclick><script>f.onclick=function(){window.hit=1}</script>

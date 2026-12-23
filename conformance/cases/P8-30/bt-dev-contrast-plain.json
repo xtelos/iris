@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/contrast",
+  "--json",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "device"
+ },
+ "id": "bt-dev-contrast-plain",
+ "needs": [
+  "browser"
+ ],
+ "note": "`shoot --contrast` on the low-contrast page: `fail:contrast`, exit 1, `div#lo` among the failing, the same page failing the same way with and without a device",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "device",
+ "timeout_s": 180
+}

@@ -1,0 +1,59 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/to-localhost",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/to-localhost": {
+    "body": "<!doctype html><meta charset=utf-8><title>An ordinary page</title><style>body{font-family:sans-serif;margin:24px}</style><h1>An ordinary page</h1><p>Real text, so the capture clears the blank floor.</p>",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-moved-07",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAgainstTheRealBinary.test_a_blackholed_dead_end_still_reads_unverified_exactly_as_before): `ritual.verify` of `/to-localhost` with `no flags`, which read `unverified` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

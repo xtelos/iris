@@ -1,0 +1,203 @@
+{
+ "case_sha256": "afe795b921e80b8a95910ba633395e625fcff109165daded3a03623fe39ffaeb",
+ "format": 1,
+ "id": "bt-lfs-a-sensitive-location-is-refused-even-with-consent",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "tree:root": [
+    "artifacts",
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794822676.7459085,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 2851051,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 240s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:out",
+     "calls": null,
+     "calls_total": null,
+     "camera": null,
+     "ended_by": null,
+     "film": null,
+     "filmed": false,
+     "frames_between_calls": null,
+     "out": null,
+     "outside_root": null,
+     "pump": null,
+     "reason": "persistence/execution location: not writable even with outside_root ($TMP/home/.ssh/authorized_keys is a dotfile or dot directory in the home directory). Nothing was written. Choose a destination that is not a startup, hook, key or system location, for example a PNG under a repo's docs or /tmp",
+     "seconds": null,
+     "session": "${session#1}",
+     "sidecar": null,
+     "started_at_step": null,
+     "state": "refused:out",
+     "steps": null,
+     "steps_total": null,
+     "truncated": null,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:out",
+     "calls": null,
+     "calls_total": null,
+     "camera": null,
+     "ended_by": null,
+     "film": null,
+     "filmed": false,
+     "frames_between_calls": null,
+     "out": null,
+     "outside_root": null,
+     "pump": null,
+     "reason": "persistence/execution location: not writable even with outside_root ($TMP/home/.bashrc is a dotfile or dot directory in the home directory). Nothing was written. Choose a destination that is not a startup, hook, key or system location, for example a PNG under a repo's docs or /tmp",
+     "seconds": null,
+     "session": "${session#1}",
+     "sidecar": null,
+     "started_at_step": null,
+     "state": "refused:out",
+     "steps": null,
+     "steps_total": null,
+     "truncated": null,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-46",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

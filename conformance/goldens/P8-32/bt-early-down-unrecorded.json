@@ -1,0 +1,26 @@
+{
+ "case_sha256": "2e2823f05fbdfba8dadf033701c0d5d82474223e466277a69b3807ccf526e554",
+ "format": 1,
+ "id": "bt-early-down-unrecorded",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "not-recorded",
+   "port": null,
+   "reason": "iris has no record of starting 'demo'; it will not go hunting for a process to kill",
+   "repo": "demo",
+   "state": "not-recorded"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the repo is the seeded file `demo`; the not-recorded sentence names `demo`. Some inputs are examples written by hand; their answers were recorded again and read field by field."
+ }
+}

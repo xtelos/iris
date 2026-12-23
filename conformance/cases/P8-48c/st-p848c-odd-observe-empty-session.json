@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "observe",
+  "--session",
+  "",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-observe-empty-session",
+ "note": "`observe --session ''`: an empty session is read as not given (`if args.session:`), so the run falls through to the profile lookup of a repo nobody named: `unknown-repo`, `unknown repo None`, exit 1, no browser",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe"
+}

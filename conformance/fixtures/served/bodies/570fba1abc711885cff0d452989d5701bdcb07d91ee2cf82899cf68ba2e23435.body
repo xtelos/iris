@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>text700</title><style>body{font-family:sans-serif;margin:24px}</style><h1>text700</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><script>setTimeout(function(){var p=document.createElement('p');p.textContent='Order confirmed';document.body.appendChild(p)},700)</script>

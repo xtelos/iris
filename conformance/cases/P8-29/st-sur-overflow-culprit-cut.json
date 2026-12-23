@@ -1,0 +1,61 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/page.html",
+  "--json",
+  "--window",
+  "1000x700"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><div style='width:3000px;height:30px;background:#eee'>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83c\udf89 wide</div>"
+  }
+ },
+ "id": "st-sur-overflow-culprit-cut",
+ "needs": [
+  "browser"
+ ],
+ "note": "a 3000px element whose text is 39 `a` and an emoji, in a 1000px window: the Python names it a culprit of the sideways scroll (an emoji across the 40-unit cut leaves a lone high surrogate in the probe's JSON)",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

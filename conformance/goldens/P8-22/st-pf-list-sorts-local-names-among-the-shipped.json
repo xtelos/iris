@@ -1,0 +1,106 @@
+{
+ "case_sha256": "464207751862d9b6d1056ca45936fda55baafcfbf79de9c20025bb36e658cbce",
+ "format": 1,
+ "id": "st-pf-list-sorts-local-names-among-the-shipped",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 3,
+   "profiles": [
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "localhost",
+     "kind": "local",
+     "landing": "http://localhost:43021/",
+     "login": false,
+     "name": "alpha",
+     "port": 43021,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": false,
+     "routes": [
+      "/",
+      "/about"
+     ],
+     "scheme": "http",
+     "settle": 0.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": false,
+     "urls": [
+      "http://localhost:43021/",
+      "http://localhost:43021/about"
+     ]
+    },
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "localhost",
+     "kind": "local",
+     "landing": "http://localhost:43023/x",
+     "login": false,
+     "name": "demo",
+     "port": 43023,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": false,
+     "routes": [
+      "/x"
+     ],
+     "scheme": "http",
+     "settle": 0.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": false,
+     "urls": [
+      "http://localhost:43023/x"
+     ]
+    },
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "localhost",
+     "kind": "local",
+     "landing": "http://localhost:43022/",
+     "login": false,
+     "name": "zeta",
+     "port": 43022,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": false,
+     "routes": [
+      "/",
+      "/about"
+     ],
+     "scheme": "http",
+     "settle": 0.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": false,
+     "urls": [
+      "http://localhost:43022/",
+      "http://localhost:43022/about"
+     ]
+    }
+   ]
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the listing is the three files `alpha`, `demo`, `zeta` in sorted order, all `local` with shadows false (a file shadowing a shipped name took that row's place before)."
+ }
+}

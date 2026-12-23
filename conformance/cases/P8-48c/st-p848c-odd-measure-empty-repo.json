@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "measure",
+  "--repo",
+  "",
+  "--ref",
+  "e1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-measure-empty-repo",
+ "note": "`measure --repo '' --ref e1`: an empty repo is the lookup of the name `''`: `unknown-repo`, `unknown repo ''`",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure"
+}

@@ -1,0 +1,584 @@
+{
+ "case_sha256": "c9d229a9b9920db6dd5a45704a1d8f74912210ebd9a43ab30210990fb1540cc6",
+ "format": 1,
+ "id": "st-mcp-flow-save-after-a-value-iris-never-read",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "flow": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.0.1",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "recorded_at": 1797958799.3242726,
+     "skipped": [
+      {
+       "n": 3,
+       "state": "refused:credential-step",
+       "verb": "type",
+       "why": "iris never read the field this step's value was meant for (the target was not found, was ambiguous or could not be measured), so it cannot know the value was not a password: the value was not kept and the step is NOT in this flow. Act on the field again once it resolves."
+      },
+      {
+       "n": 4,
+       "state": "refused:credential-step",
+       "verb": "attr",
+       "why": "iris never read the field this step's value was meant for (the target was not found, was ambiguous or could not be measured), so it cannot know the value was not a password: the value was not kept and the step is NOT in this flow. Act on the field again once it resolves."
+      }
+     ],
+     "steps": [
+      {
+       "at": 1797958799.3211534,
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "User",
+        "nth": 0,
+        "role": "textbox"
+       },
+       "value": "ordinary words",
+       "verb": "type"
+      }
+     ]
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "scan:_TMP": {
+    "enough": true
+   },
+   "tree:root": [
+    "artifacts",
+    "bin",
+    "bin/python3",
+    "config",
+    "config/iris",
+    "config/iris/flows",
+    "config/iris/flows/unread.flow.json",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1797958917.1767018,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 2333770,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/login.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/login.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 0,
+     "landmarks_shown": 0,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/login.html   title: \"Login\"\n[e1]   textbox    \"User\"\n[e2]   textbox    \"Password\"\n2 actionable node(s), 2 shown, 0 omitted (char budget 2000); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "User",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      },
+      {
+       "backend_node_id": 12,
+       "frame": null,
+       "generation": 1,
+       "name": "Password",
+       "name_chars": 8,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "textbox"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 9,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 2,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "Login",
+     "total": 2,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/login.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": "fail:locator",
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Passwrod",
+      "nth": null,
+      "role": "textbox"
+     },
+     "near": [
+      {
+       "addressable": false,
+       "frame": null,
+       "name": "Password",
+       "name_digest": null,
+       "ref": null,
+       "role": "textbox",
+       "why": "similar-name"
+      }
+     ],
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "textbox \"Passwrod\" is not on this page; iris saw 2 actionable node(s) with role(s) textbox; nearest on this page, NOT retargeted: textbox \"Password\" (similar-name)",
+     "ref": null,
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "fail:locator",
+     "session_worst_step": 3,
+     "state": "fail:locator",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": "absent",
+     "arm": "fail:assert",
+     "check": "attr",
+     "expected": "fk7a1c02-check-pw",
+     "locator": {
+      "name": "Pasword",
+      "nth": null,
+      "role": "textbox"
+     },
+     "near": [
+      {
+       "addressable": false,
+       "frame": null,
+       "name": "Password",
+       "name_digest": null,
+       "ref": null,
+       "role": "textbox",
+       "why": "similar-name"
+      }
+     ],
+     "polls": 1,
+     "reason": "textbox \"Pasword\" is not on this page; nearest on this page, NOT retargeted: textbox \"Password\" (similar-name)",
+     "sensitive": false,
+     "session_verdict": "fail:locator",
+     "session_worst_step": 3,
+     "state": "fail:assert",
+     "waited": 0.57
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        45,
+        8,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        134.5,
+        18.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#u",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       134.5,
+       18.5
+      ],
+      "reason": "textbox \"User\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "User",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 14,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "ordinary words",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "ordinary words",
+      "value_before": "",
+      "value_mid": null
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/login.html",
+      "Login",
+      9,
+      12
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/login.html",
+      "Login",
+      9,
+      12
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "User",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"User\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "User",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e3",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "User",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e3",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 5,
+     "session_verdict": "fail:locator",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": "textbox \"User\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/login.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/login.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.0.1",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "path": "$TMP/config/iris/flows/unread.flow.json",
+     "reason": "wrote 1 step(s) to $TMP/config/iris/flows/unread.flow.json; 2 step(s) could not be written (2 of them carried a credential and were refused on purpose; see `skipped`)",
+     "skipped": [
+      {
+       "arm": "refused:credential-step",
+       "n": 3,
+       "state": "refused:credential-step",
+       "verb": "type",
+       "why": "iris never read the field this step's value was meant for (the target was not found, was ambiguous or could not be measured), so it cannot know the value was not a password: the value was not kept and the step is NOT in this flow. Act on the field again once it resolves."
+      },
+      {
+       "arm": "refused:credential-step",
+       "n": 4,
+       "state": "refused:credential-step",
+       "verb": "attr",
+       "why": "iris never read the field this step's value was meant for (the target was not found, was ambiguous or could not be measured), so it cannot know the value was not a password: the value was not kept and the step is NOT in this flow. Act on the field again once it resolves."
+      }
+     ],
+     "state": "saved",
+     "steps": 1
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/login.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "reviewed_by": "Claude Opus 5.6: each golden read against the fix it pins"
+ }
+}

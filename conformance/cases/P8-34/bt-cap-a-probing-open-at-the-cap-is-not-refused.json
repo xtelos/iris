@@ -1,0 +1,76 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_SESSION_CAP": "1"
+ },
+ "expect": {
+  "stdout.age": {
+   "max": 60,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "stdout.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><h1>Sess</h1><button>Go</button><p>Real text, so the capture clears the floor.</p>"
+  }
+ },
+ "id": "bt-cap-a-probing-open-at-the-cap-is-not-refused",
+ "needs": [
+  "browser"
+ ],
+ "note": "a probing `session open` (no `--keep-open`) is not counted against the cap: with `IRIS_SESSION_CAP=1` it is `probed`, exit 0. The held half (one session already held by this process) has no CLI form: a CLI process holds nothing across calls",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-cap",
+ "timeout_s": 180
+}

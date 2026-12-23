@@ -1,0 +1,112 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.viewport.settle.looks": {
+   "max": 400,
+   "min": 8,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><html><head><meta charset=utf-8><title>plain</title><style>body{margin:0;font:16px sans-serif}#red{position:absolute;left:0;top:0;width:100px;height:100px;background:#f00}#b{position:absolute;left:20px;top:300px;width:120px;height:60px;background:#06c}</style></head><body><div id=red></div><div id=b></div><p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p></body></html>"
+  }
+ },
+ "id": "bt-vp-oneshot-says-launched-and-read-back",
+ "needs": [
+  "browser"
+ ],
+ "note": "a one-shot record at width 500 says `reached: launch`, `read_back` true, read 500x800 at 1, and carries no `settled` (a loaded page is not watched here)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "record",
+     "name": "oneshot-d",
+     "url": "$FIXTURE_URL/index.html",
+     "width": 500
+    },
+    "name": "iris_baseline"
+   }
+  }
+ ],
+ "tag": "snap",
+ "timeout_s": 180
+}

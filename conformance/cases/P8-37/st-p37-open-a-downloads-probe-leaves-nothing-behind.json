@@ -1,0 +1,94 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--allow-downloads",
+  "--keep-tabs",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.age": {
+   "max": 60,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.downloads.dir": {
+   "name": "dldir",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "stdout.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "tree": [
+   "$TMP/tmp",
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>held</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p37-open-a-downloads-probe-leaves-nothing-behind",
+ "needs": [
+  "browser"
+ ],
+ "note": "a probe of a downloads and tabs session: opened, closed again, and the artifact root holds nothing afterwards (the empty `downloads/` goes with the empty artifact directory)",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "downloads",
+ "timeout_s": 240
+}

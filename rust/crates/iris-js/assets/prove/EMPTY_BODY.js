@@ -1,0 +1,1 @@
+(function(){function wipe(){if (document.body && document.body.firstChild) document.body.textContent = '';}document.addEventListener('DOMContentLoaded', wipe);addEventListener('load', wipe);var n = 0, t = setInterval(function(){wipe(); if (++n > 100) clearInterval(t);}, 50);})();

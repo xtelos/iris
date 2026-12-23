@@ -1,0 +1,1 @@
+<!doctype html><title>h</title><body><div id=d onclick='window.hit=1'>go</div><script>EventTarget.prototype.dispatchEvent=function(){throw new Error('no')};</script>

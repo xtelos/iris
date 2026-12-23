@@ -1,0 +1,57 @@
+{
+ "argv": [
+  "look",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "inner.html": "<!doctype html><meta charset=utf-8><title>i</title><body><button>Pay now</button><a href='#x'>Terms</a></body>",
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Look</h1><button style='position:absolute;left:20px;top:100px;width:120px;height:40px'>Pay now</button><a href='#' style='position:absolute;left:300px;top:120px'>Terms</a><button style='position:absolute;left:20px;top:2400px'>Far below</button><iframe src='/inner.html' style='position:absolute;left:400px;top:300px;width:300px;height:100px'></iframe>"
+  }
+ },
+ "id": "st-p35-look-boxes-a-frame-and-the-far-below",
+ "needs": [
+  "browser"
+ ],
+ "note": "a capture with two boxed controls, one ref below the captured viewport (counted `outside_the_capture`) and two in a frame (counted `in_a_frame`, never boxed): the counts, the legend and the boxes in CSS pixels",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "look",
+ "timeout_s": 180
+}

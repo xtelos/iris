@@ -1,0 +1,51 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/page.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><body><h1>Dashboard</h1><p>Real content that renders every time.</p><form id=f><input type=hidden name=getAttribute><div style='width:3000px;height:10px;background:#eee'></div></form>"
+  }
+ },
+ "id": "st-vt-formshadow-overflow-getattribute",
+ "needs": [
+  "browser"
+ ],
+ "note": "C-10 (T-13): a control named `getAttribute` shadows the form's method; the overflow is still found. The golden is the REAL verdict, recorded from the fixed frozen Python; the unfixed one read `pass` (overflow) or lost the reading (contrast, the climbs). Owner P8-29: the page checks are its readings.",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

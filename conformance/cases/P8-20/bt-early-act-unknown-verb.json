@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s1",
+  "--ref",
+  "e1",
+  "--verb",
+  "teleport",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-act-unknown-verb",
+ "note": "an unknown verb is rejected by the PARSER: exit 2 and the usage signature",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

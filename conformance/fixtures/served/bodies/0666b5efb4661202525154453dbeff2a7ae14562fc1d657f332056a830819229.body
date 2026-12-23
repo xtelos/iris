@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><title>x</title>
+<label id=l1>Password</label>
+<div id=m1 contenteditable role=textbox aria-labelledby=l1
+  style="-webkit-text-security:disc">hunter2-ab\cdefg-tail</div>
+<label id=l2>Notes</label>
+<div id=m2 contenteditable role=textbox aria-labelledby=l2>hunter2-ab\cdefg-tail</div>
+<label id=l3>Pin</label>
+<div id=m3 contenteditable role=textbox aria-labelledby=l3 autocomplete=current-password>
+<span>hunter2-ab\cdefg-tail</span></div>
+<label id=l4>Wrapped</label>
+<div id=m4 contenteditable role=textbox aria-labelledby=l4 style="-webkit-text-security:disc">
+<span>hunter2-ab\cdefg-tail</span></div>

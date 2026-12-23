@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "act",
+  "--ref",
+  "e1",
+  "--verb",
+  "click",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-a-required-option-is-missing",
+ "note": "`act` without `--session`: the parser names every required argument still missing, in the order they were defined",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

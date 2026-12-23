@@ -1,0 +1,143 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--chunked"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.dropped_frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.end": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.film_seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.forwarded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_decoded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.movie_duration_s": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.recorder_span_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.size_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.stamp_jitter_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.start": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t0": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t1": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].held_seconds": {
+   "max": 600,
+   "min": 0.5,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Go</title><style>body{margin:0;font:16px sans-serif;background:#fff}#b{width:30vw;height:30vh;background:#c33}</style><h1>Dashboard</h1><div id=b></div><script>var n=0;setInterval(function(){n++;var b=document.getElementById('b');b.style.marginLeft=(n%40)+'vw';b.style.background=(n%2)?'#c33':'#33c'},100)</script>"
+  }
+ },
+ "id": "st-cli-record-chunked-with-no-out-films-and-keeps-nothing",
+ "needs": [
+  "browser"
+ ],
+ "note": "`record --chunked` with no `--out`: there is no file to append to, so there is no spool and no part file; the take is filmed and kept nowhere and reads `unverified:no-file` (exit 1), `chunked: true`, never `recorded`",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": "{\"format\": 2, \"header\": {\"route\": \"$FIXTURE_URL/index.html\", \"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"pause\", \"seconds\": 3.0}]}"
+  }
+ },
+ "tag": "chunked",
+ "timeout_s": 240
+}

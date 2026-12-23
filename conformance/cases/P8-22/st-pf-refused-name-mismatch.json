@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "mismatch",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-refused-name-mismatch",
+ "note": "a file is named for its profile: `mismatch.json` that says `other` is refused",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/mismatch.json": {
+    "json": {
+     "format": 1,
+     "name": "other",
+     "port": 43081,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/mismatch.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

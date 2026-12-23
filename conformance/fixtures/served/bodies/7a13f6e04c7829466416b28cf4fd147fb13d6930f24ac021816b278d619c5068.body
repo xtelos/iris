@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style>
+<h1>Home</h1><div id=host></div>
+<a href="/other.html">Other</a>
+<script>setTimeout(function(){
+  document.getElementById('host').innerHTML =
+    '<div style="background:#204020;height:400px;width:100%"></div>';
+}, 1200);</script>

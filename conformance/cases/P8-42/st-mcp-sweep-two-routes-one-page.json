@@ -1,0 +1,59 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>Same</title><h1>Dashboard</h1><p>Real content that renders every time.</p>",
+   "b.html": "<!doctype html><meta charset=utf-8><title>Same</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-mcp-sweep-two-routes-one-page",
+ "needs": [
+  "browser"
+ ],
+ "note": "`iris_sweep` of a profile whose two routes serve the same page: `unverified:indistinct` on the second route, the answer the CLI gives",
+ "owner": "P8-42",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "stfix"
+    },
+    "name": "iris_sweep"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\", \"/b.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 300
+}

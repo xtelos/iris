@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- iris planted-defect fixture, check `images`, must-fail. PLANTED DEFECT: an image whose bytes do not decode: complete, visible, naturalWidth 0 -->
+<meta charset="utf-8">
+<title>Planted defect: images (must-fail)</title>
+<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}</style>
+<h1>Checkout</h1>
+<div id="r"></div>
+<script>
+setTimeout(function () {
+  document.getElementById("r").innerHTML = "<p>Product</p><img alt=\"Product photo\" width=\"120\" height=\"60\" src=\"data:image/png;base64,zzzznotbase64\">";
+}, 300);
+</script>

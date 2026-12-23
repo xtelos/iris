@@ -1,0 +1,49 @@
+{
+ "case_sha256": "20100239be6244435d45125d7eebd6e6ea54e78d20c6770c8083f0812cc5f734",
+ "format": 1,
+ "id": "st-sur-argv-url-with-the-marker",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:scheme",
+   "blackhole": true,
+   "budget": null,
+   "context": [],
+   "frames": null,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": null,
+   "isolation": "default",
+   "landmarks": 0,
+   "landmarks_shown": 0,
+   "listing": null,
+   "nodes": [],
+   "observation": null,
+   "offtree": null,
+   "offtree_clickable": null,
+   "omitted": 0,
+   "reason": "refused:scheme: javascript: runs script in the page and is never allowed, with or without a flag. iris opens http and https urls by default",
+   "session": null,
+   "settled": null,
+   "shown": 0,
+   "stable_for": null,
+   "state": "refused:scheme",
+   "teardown": null,
+   "title": null,
+   "total": 0,
+   "truncated": false,
+   "unaddressable": 0,
+   "url": "javascript:\udbff\udfff\udb80\udc00",
+   "watched": null
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

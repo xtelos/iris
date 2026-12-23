@@ -1,0 +1,9 @@
+usage: iris tab close [-h] --session SESSION [--json] [tab]
+
+positional arguments:
+  tab
+
+options:
+  -h, --help         show this help message and exit
+  --session SESSION
+  --json

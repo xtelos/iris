@@ -1,0 +1,20 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-modern-tools-list",
+ "note": "a modern tools/list is complete, cacheable (ttlMs, cacheScope) and carries the same annotations as the legacy one",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    }
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

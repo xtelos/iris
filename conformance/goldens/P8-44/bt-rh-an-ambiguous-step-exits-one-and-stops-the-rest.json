@@ -1,0 +1,83 @@
+{
+ "case_sha256": "99740d9bd1bdc0d0a481883804703da8cb95e529eb7d35db32bb09f02383d9e4",
+ "format": 1,
+ "id": "bt-rh-an-ambiguous-step-exits-one-and-stops-the-rest",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "unverified:ambiguous",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": 2,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 2 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does); 1 later step(s) were not attempted. Ledger: unverified:ambiguous. This is not a verification of the app",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Query",
+      "role": "textbox"
+     },
+     "n": 1,
+     "reason": "type on textbox \"Query\"",
+     "resolution": "resolved",
+     "state": "acted",
+     "verb": "type"
+    },
+    {
+     "arm": "unverified:ambiguous",
+     "kind": "act",
+     "locator": {
+      "name": "Dup",
+      "role": "button"
+     },
+     "n": 2,
+     "reason": "button \"Dup\" matches 2 nodes on this page: button \"Dup\" (1st), button \"Dup\" (2nd) and the locator carries no nth, so iris cannot tell which was meant and will not guess",
+     "resolution": "ambiguous",
+     "state": "unverified:ambiguous",
+     "verb": "click"
+    },
+    {
+     "arm": "not-attempted",
+     "kind": "act",
+     "n": 3,
+     "reason": "an earlier step was not resolved, so this one was not run",
+     "resolution": "not-attempted",
+     "state": "not-attempted"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "unverified:ambiguous",
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

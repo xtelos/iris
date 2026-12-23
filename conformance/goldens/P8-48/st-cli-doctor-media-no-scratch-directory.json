@@ -1,0 +1,52 @@
+{
+ "case_sha256": "d5ee2d398343ef14e46a4577d9519993da170d11d449b064e2bf5d483004b6e6",
+ "format": 1,
+ "id": "st-cli-doctor-media-no-scratch-directory",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "browser": {
+    "chrome_version": null,
+    "error": "chrome-headless-shell is not installed (run: npx playwright install chromium), so WebCodecs could not be checked",
+    "media_recorder": null,
+    "media_recorder_present": null,
+    "secure_context": null,
+    "state": "absent",
+    "video_encoder": null,
+    "webcodecs": null
+   },
+   "ffmpeg": {
+    "available": true,
+    "capabilities": {
+     "aac": true,
+     "loudnorm": true,
+     "remux": true
+    },
+    "identity": {
+     "dev": 2096,
+     "ino": 6882331,
+     "mtime_ns": 1795363265453670106,
+     "size": 1742
+    },
+    "missing": {},
+    "path": "$TMP/ffmpeg-stub",
+    "reason": null,
+    "source": "env",
+    "state": "ok",
+    "version": "9.9.9-stub",
+    "version_line": "ffmpeg version 9.9.9-stub Copyright (c) the stub authors"
+   },
+   "note": "the browser media check could not run: chrome-headless-shell is not installed (run: npx playwright install chromium), so WebCodecs could not be checked; ffmpeg (optional) is usable for: remux, loudnorm, aac",
+   "ok": false
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--repo",
+  "demo-serve",
+  "--json",
+  "--rehearse"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "fixture": {
+  "port": 4321,
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><title>Dev</title><style>body{margin:0;background:#fff;font:5vw sans-serif}</style><h1>Dev server</h1><button>Go</button><p>Served by the profile's own start.</p>",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-cli-record-start-a-server-already-up-is-left-alone",
+ "lane": "serial",
+ "needs": [
+  "browser"
+ ],
+ "note": "`record --rehearse --repo demo-serve` while something already answers on the profile's port (the fixture, bound on 4321): iris starts nothing (the planted `npm` would have written `started.marker`; it is absent), records nothing and stops nothing, and the rehearsal runs against the server that was already up",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$HOME/demo-serve"
+  ],
+  "files": {
+   "$CFG/iris/profiles/demo-serve.json": {
+    "json": {
+     "format": 2,
+     "name": "demo-serve",
+     "port": 4321,
+     "routes": [
+      "/"
+     ],
+     "start": "npm run dev"
+    }
+   },
+   "$HOME/demo-serve/index.html": "<!doctype html><meta charset=utf-8><title>Dev</title><style>body{margin:0;background:#fff;font:5vw sans-serif}</style><h1>Dev server</h1><button>Go</button><p>Served by the profile's own start.</p>",
+   "$TMP/bin/npm": "#!/bin/sh\n: > started.marker\nexec python3 -m http.server 4321 --bind 127.0.0.1\n",
+   "$TMP/sp.json": "{\"format\": 3, \"header\": {\"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"pause\", \"seconds\": 0.5}]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-serve.json": "600",
+   "$TMP/bin/npm": "755"
+  }
+ },
+ "tag": "record-start",
+ "timeout_s": 300
+}

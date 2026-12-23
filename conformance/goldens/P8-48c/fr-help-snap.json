@@ -1,0 +1,18 @@
+{
+ "case_sha256": "e3e3adef5a954d69cc361b6ed1a589c928e41e96db1b693f979a49e18fe73f83",
+ "format": 1,
+ "id": "fr-help-snap",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris snap [-h] --session SESSION [--out OUT] [--width PX] [--height PX]\n                 [--dpr RATIO] [--outside-root] [--json]\n\noptions:\n  -h, --help         show this help message and exit\n  --session SESSION\n  --out OUT          where to write the PNG; defaults to the session's own\n                     artifact directory\n  --width PX         for this call only, a viewport this many CSS pixels wide\n                     (200 to 4000); the picture is width x dpr pixels, taken\n                     once the page has held still at that size (else\n                     unverified:unsettled), and the next call is the session's\n                     own size. A one-shot baseline loads at it instead\n                     (stamped applied: launch, never compared with a resize)\n  --height PX        for this call only, this many CSS pixels tall (200 to\n                     8000); omitted, the session's own\n  --dpr RATIO        for this call only, this device pixel ratio (1 to 4, may\n                     be fractional); omitted, the session's own\n  --outside-root     allow the output path (--out, --film, --dir, a flow's\n                     path) to sit OUTSIDE iris's artifact root, which is\n                     refused by default. The root is $IRIS_ARTIFACT_ROOT, else\n                     the artifacts directory beside the session state (see\n                     `iris doctor`); a RELATIVE output path resolves inside\n                     the root unless this is given, and then it resolves\n                     against the cwd. It is consent to the place, not to\n                     replacing a file that is not an artifact. The result says\n                     `outside_root: true` when a write left the root\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

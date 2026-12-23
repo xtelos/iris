@@ -1,0 +1,52 @@
+{
+ "case_sha256": "5c87f5b3f895e77705df639c9e626225439fa8dd61ab8da3711bad82398be15a",
+ "format": 1,
+ "id": "st-pf-refused-files-are-not-listed",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "profiles": [
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "localhost",
+     "kind": "local",
+     "landing": "http://localhost:43111/",
+     "login": false,
+     "name": "good",
+     "port": 43111,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": false,
+     "routes": [
+      "/",
+      "/about"
+     ],
+     "scheme": "http",
+     "settle": 0.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": false,
+     "urls": [
+      "http://localhost:43111/",
+      "http://localhost:43111/about"
+     ]
+    }
+   ]
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the listing is the one good file now (count 1); the refused files are still not rows."
+ }
+}

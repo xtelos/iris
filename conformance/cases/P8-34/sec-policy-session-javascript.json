@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "javascript:alert(1)",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-session-javascript",
+ "note": "`session open` refuses `javascript:` as `shoot` does",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

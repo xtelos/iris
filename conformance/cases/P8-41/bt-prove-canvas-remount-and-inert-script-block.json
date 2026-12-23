@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--bounce"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}</style><h1>Scene</h1><p>Real text so the capture clears the floor.</p><canvas id=c width=200 height=150></canvas><script>var g=document.getElementById('c').getContext('2d');function d(){if(!g)return;g.fillStyle='#3e3';g.fillRect(10,10,180,130);requestAnimationFrame(d);}d();</script>"
+  }
+ },
+ "id": "bt-prove-canvas-remount-and-inert-script-block",
+ "needs": [
+  "browser"
+ ],
+ "note": "on a canvas route with `--bounce`, dead-canvas is proven (`fail:remount`), and blocked-scripts is `inert` (the script is inline: `*.js` blocks nothing), which leaves the run `unverified`, never proven",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

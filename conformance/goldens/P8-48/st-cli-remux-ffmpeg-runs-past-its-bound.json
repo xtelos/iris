@@ -1,0 +1,30 @@
+{
+ "case_sha256": "55fc40280e1e6cd3e05ea731957aceba297c1dee97353e7b40faa9b6318fa9b6",
+ "format": 1,
+ "id": "st-cli-remux-ffmpeg-runs-past-its-bound",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "a.mp4"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "unverified:ffmpeg-timeout",
+   "out": null,
+   "reason": "ffmpeg did not finish within 2s and its process group was taken; nothing was written",
+   "sidecar": null,
+   "state": "unverified:ffmpeg-timeout",
+   "use": "remux"
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

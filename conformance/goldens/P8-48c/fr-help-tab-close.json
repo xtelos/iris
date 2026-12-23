@@ -1,0 +1,18 @@
+{
+ "case_sha256": "c0d0fe9456afc3408e157496d8ea9bb3d64b4def01f3dc3ca2692e72c29e2c76",
+ "format": 1,
+ "id": "fr-help-tab-close",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris tab close [-h] --session SESSION [--json] [tab]\n\npositional arguments:\n  tab\n\noptions:\n  -h, --help         show this help message and exit\n  --session SESSION\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><title>Upload form</title>
+<h1>Upload form</h1>
+<p><label>Single <input type=file id=single></label></p>
+<p><label>Many <input type=file id=multi multiple></label></p>
+<p><label>Off <input type=file id=off disabled></label></p>
+<p><label>Clearing <input type=file id=clearing></label></p>
+<p><label>Removing <input type=file id=removing></label></p>
+<p><button id=plain onclick="document.title='clicked'">Plain</button></p>
+<script>
+window.__events = [];
+function send(file){ return fetch('/sink?name=' + encodeURIComponent(file.name), {method: 'POST', body: file}); }
+['single', 'multi'].forEach(function(id){
+  var el = document.getElementById(id);
+  ['input', 'change'].forEach(function(kind){
+    el.addEventListener(kind, function(e){
+      window.__events.push(id + ':' + kind + ':trusted=' + e.isTrusted);
+      if (kind === 'change') for (var i = 0; i < e.target.files.length; i++) send(e.target.files[i]);
+    });
+  });
+});
+document.getElementById('clearing').addEventListener('change', function(e){ e.target.value = ''; });
+document.getElementById('removing').addEventListener('change', function(e){ e.target.remove(); });
+</script>

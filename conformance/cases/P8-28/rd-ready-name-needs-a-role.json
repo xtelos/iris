@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/",
+  "--ready-name",
+  "Save",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "rd-ready-name-needs-a-role",
+ "note": "a name with no role is refused with the same sentence",
+ "owner": "P8-28",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "ready"
+}

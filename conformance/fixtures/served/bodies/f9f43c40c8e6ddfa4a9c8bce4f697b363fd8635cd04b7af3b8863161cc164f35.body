@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Two Hosts Shop</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #111; }
+  #hero { height: 200px; background: #d8d8d8 center/cover no-repeat url("http://localhost:44881/hero.png"); }
+  .status { font-weight: 700; }
+</style>
+<img id="logo" width="240" height="72" src="http://localhost:44881/logo.png" alt="Two Hosts Shop Logo">
+<h1>Two Hosts Shop</h1>
+<div id="hero"></div>
+<p>Hours: <span class="status"></span></p>
+<p>Body copy that renders whatever happens, so a missing asset is the only variable.</p>
+<script src="http://localhost:44881/lib.js"></script>
+<script>
+  // the page's own code, assuming its vendor script loaded
+  window.fixtureFillHours();
+</script>

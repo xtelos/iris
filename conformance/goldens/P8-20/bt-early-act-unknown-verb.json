@@ -1,0 +1,18 @@
+{
+ "case_sha256": "d727cb6d762bcc01db3dc2e637020fa017a557cc160d5dbc5345584402ee6524",
+ "format": 1,
+ "id": "bt-early-act-unknown-verb",
+ "observed": {
+  "exit": 2,
+  "stderr": "usage: iris act [-h] --session SESSION [--ref REF] [--role ROLE] [--name NAME]\n                [--nth NTH] [--name-mode MODE] [--steps STEPS]\n                [--offtree OFFTREE] [--offtree-text OFFTREE_TEXT]\n                [--offtree-nth OFFTREE_NTH] [--effect] [--at AT]\n                [--verb {click,dblclick,hover,type,press,clear,select,check,scroll,contextmenu,wheel,drag,dialog}]\n                [--value VALUE] [--text TEXT] [--to TO] [--cadence CADENCE]\n                [--hold SECONDS] [--humanize] [--speed SPEED] [--fast]\n                [--deadline DEADLINE] [--json]\niris act: error: argument --verb: invalid choice: 'teleport' (choose from 'click', 'dblclick', 'hover', 'type', 'press', 'clear', 'select', 'check', 'scroll', 'contextmenu', 'wheel', 'drag', 'dialog')\n",
+  "stdout": ""
+ },
+ "owner": "P8-20",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

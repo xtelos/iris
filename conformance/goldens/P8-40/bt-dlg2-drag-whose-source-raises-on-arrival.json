@@ -1,0 +1,469 @@
+{
+ "case_sha256": "19b31639699ef3d8dbe1f4db499513589509f60f9b4b93bd2acb1f2b3a8ae29f",
+ "format": 1,
+ "id": "bt-dlg2-drag-whose-source-raises-on-arrival",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794805062.5140154,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 687209,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/before.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/before.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "Before",
+       "name_digest": "9bb725005055412c",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/before.html   title: \"Before\"\n[ctx]  heading    \"Before\"\n[e1]   button     \"Buy\"\n[e2]   button     \"Twice\"\n[e3]   button     \"Menu\"\n[e4]   checkbox   \"Agree\"\n[e5]   button     \"Spin\"\n[e6]   button     \"Carry\"\n[e7]   button     \"Drop\"\n7 actionable node(s), 7 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 10,
+       "frame": null,
+       "generation": 1,
+       "name": "Buy",
+       "name_chars": 3,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 11,
+       "frame": null,
+       "generation": 1,
+       "name": "Twice",
+       "name_chars": 5,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 12,
+       "frame": null,
+       "generation": 1,
+       "name": "Menu",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 13,
+       "frame": null,
+       "generation": 1,
+       "name": "Agree",
+       "name_chars": 5,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "checkbox"
+      },
+      {
+       "backend_node_id": 14,
+       "frame": null,
+       "generation": 1,
+       "name": "Spin",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e5",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 15,
+       "frame": null,
+       "generation": 1,
+       "name": "Carry",
+       "name_chars": 5,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e6",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 1,
+       "name": "Drop",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e7",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 14,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 7,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "Before",
+     "total": 7,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/before.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        241,
+        116.875,
+        51,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        266.5,
+        127.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       266.5,
+       127.375
+      ],
+      "reason": "button \"Carry\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 15,
+       "frame": null,
+       "generation": 1,
+       "name": "Carry",
+       "name_chars": 5,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e6",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": "unverified:dialog",
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "interrupted": true,
+      "press_confirmed": false,
+      "receipt": null,
+      "received_by": null
+     },
+     "dialog_open": {
+      "message": "Hover drag?",
+      "type": "confirm"
+     },
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Carry",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "drag on button \"Carry\" raised a confirm dialog ('Hover drag?') that is OPEN now, and the press is NOT confirmed delivered: no page listener had reported anything when the dialog opened (it opened before the press was sent, or this verb has no receipt to read). The page may never have received the drag (a dialog raised before the release blocks the page, and nothing after it was sent), so this step is not an action iris can vouch for. Answer the dialog with the `dialog` verb (accept or dismiss), then look at the page",
+     "ref": {
+      "backend_node_id": 15,
+      "frame": null,
+      "generation": 1,
+      "name": "Carry",
+      "name_chars": 5,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e6",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the reading after the act: a JavaScript dialog is open, so the page cannot be listed until it is answered (the `dialog` verb)",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "unverified:dialog",
+     "session_worst_step": 3,
+     "state": "unverified:dialog",
+     "target": "button \"Carry\"",
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "drag"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "answered": "dismiss",
+      "message": "Hover drag?",
+      "type": "confirm"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "dismissed the confirm dialog ('Hover drag?')",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 4,
+     "session_verdict": "unverified:dialog",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dialog"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": 42,
+     "arm": null,
+     "check": "text",
+     "expected": "idle",
+     "locator": null,
+     "near": [],
+     "polls": 1,
+     "reason": "the page's visible text (42 chars) contains 'idle'",
+     "sensitive": false,
+     "session_verdict": "unverified:dialog",
+     "session_worst_step": 3,
+     "state": "assert-ok",
+     "waited": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/before.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

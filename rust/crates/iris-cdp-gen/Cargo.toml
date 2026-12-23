@@ -1,0 +1,16 @@
+[package]
+name = "iris-cdp-gen"
+description = "Generates the Chrome DevTools Protocol types used by iris-cdp from the pinned protocol description files."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# No crates.io dependency (P8-19). The protocol files are read with the JSON reader `iris-state` already carries (which keeps
+# the generator's input and the registries' on one parser), and the SHA-256 that checks them against the pin is the 60 lines
+# in `sha256.rs`, tested against the FIPS 180-4 vectors, because `std` has none and a hash crate for one file is a
+# dependency the gate would have to audit for a job this small.
+[dependencies]
+iris-verdict = { path = "../iris-verdict" }
+iris-state = { path = "../iris-state" }

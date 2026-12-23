@@ -1,0 +1,80 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-enum-not-a-string",
+ "note": "a non-string where a vocabulary word belongs is refused, never stringified, and the refusal names `verb`",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s",
+     "verb": 5
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s",
+     "verb": null
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s",
+     "verb": [
+      "click"
+     ]
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s",
+     "verb": {
+      "v": 1
+     }
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s",
+     "verb": true
+    },
+    "name": "iris_act"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

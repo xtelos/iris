@@ -1,0 +1,18 @@
+{
+ "case_sha256": "c1c764be1eefc3a04fe1d695d7b377d4995f7a3d031d04d89f9de4eebfb4ff4b",
+ "format": 1,
+ "id": "fr-a-number-that-is-not-a-number",
+ "observed": {
+  "exit": 2,
+  "stderr": "usage: iris observe [-h] (--session SESSION | --url URL | --repo REPO)\n                    [--route ROUTE] [--allow-scheme SCHEME] [--budget BUDGET]\n                    [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json]\niris observe: error: argument --budget: invalid int value: 'abc'\n",
+  "stdout": ""
+ },
+ "owner": "P8-20",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,1 @@
+<!doctype html><title>Scroll</title><style>html{scroll-behavior:smooth}body{margin:0;height:6000px}</style><button id=b style='position:fixed;left:20px;top:20px'>Top</button>

@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><h1>Hello</h1>"
+  }
+ },
+ "id": "st-cli-session-open-state-file-unwritable",
+ "needs": [
+  "browser"
+ ],
+ "note": "the session registry cannot be written (a directory stands where the file goes): the browser is closed rather than held unaccounted for, `refused:unrecordable`",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$SESSIONS"
+  ]
+ },
+ "tag": "session-open-close",
+ "timeout_s": 120
+}

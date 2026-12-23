@@ -1,0 +1,46 @@
+{
+ "case_sha256": "e2b84e3f50d4c8e169ee2a66b54e141ce285968a712c00db83e7c2af705fa3a9",
+ "format": 1,
+ "id": "st-p36-look-what-is-under-a-point",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "boxes": [
+    {
+     "addressable": true,
+     "frame": false,
+     "under": "button#b text \"Buy\"",
+     "x": 150,
+     "y": 120
+    }
+   ],
+   "counts": {},
+   "dpr": 1.0,
+   "drawn": 1,
+   "grid": 100,
+   "isolation": "default",
+   "legend": null,
+   "observation": null,
+   "omitted": 0,
+   "out": null,
+   "reason": "button#b text \"Buy\"",
+   "state": "looked",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": [
+    1280,
+    800
+   ]
+  }
+ },
+ "owner": "P8-36",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

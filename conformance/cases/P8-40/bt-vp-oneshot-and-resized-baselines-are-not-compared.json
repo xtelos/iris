@@ -1,0 +1,206 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.viewport.settle.looks": {
+   "max": 400,
+   "min": 8,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "stamp-oneshot-b",
+    "path": "$TMP/baselines/oneshot-b.json"
+   },
+   {
+    "kind": "json",
+    "name": "stamp-oneshot-c",
+    "path": "$TMP/baselines/oneshot-c.json"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "loadonly.html": "<!doctype html><meta charset=utf-8><title>loadonly</title><style>html,body{margin:0}#c{position:fixed;left:0;top:0;right:0;bottom:0}</style><div id=c></div><p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p><script>var c=document.getElementById('c');c.style.background=innerWidth<=400?'#f00':'#0a0'</script>"
+  }
+ },
+ "id": "bt-vp-oneshot-and-resized-baselines-are-not-compared",
+ "needs": [
+  "browser"
+ ],
+ "note": "a launched baseline compared in a resized session, and a resized baseline compared in a session born at that size, are each `unverified:baseline-env` naming `applied` (launch against resize, resize against launch)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "wide": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/loadonly.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "bind": {
+    "born": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/loadonly.html",
+     "window": "390x800"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "record",
+     "name": "oneshot-b",
+     "url": "$FIXTURE_URL/loadonly.html",
+     "width": 390
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "compare",
+     "name": "oneshot-b",
+     "session": "$wide",
+     "width": 390
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "record",
+     "name": "oneshot-c",
+     "session": "$wide",
+     "width": 390
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "compare",
+     "name": "oneshot-c",
+     "session": "$born"
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$wide"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$born"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "snap",
+ "timeout_s": 180
+}

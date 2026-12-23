@@ -1,0 +1,1 @@
+<script>throw new Error('died on remount')</script>

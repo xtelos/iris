@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--steps",
+  "[{\"verb\": \"dialog\", \"value\": \"accept\"}]",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-act-steps-dialog-no-such-session",
+ "note": "a batch whose first step is a `dialog` step on a session nobody recorded: `no-such-session` with the verb `steps`, exit 1",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-steps"
+}

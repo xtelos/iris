@@ -1,0 +1,37 @@
+usage: iris learn [-h] [--allow-scheme SCHEME] [--name NAME] [--depth DEPTH]
+                  [--max-routes MAX_ROUTES] [--max-seconds MAX_SECONDS]
+                  [--samples SAMPLES] [--film-seconds FILM_SECONDS]
+                  [--route PATH] [--write] [--force] [--json]
+                  url
+
+positional arguments:
+  url                   a running app's start url
+
+options:
+  -h, --help            show this help message and exit
+  --allow-scheme SCHEME
+                        also open a non-web: target (repeatable; allowable:
+                        file, view-source). By default iris opens http, https,
+                        data: and about:blank only, and `javascript:` is never
+                        allowed
+  --name NAME           profile name for the stanza (default: the hostname)
+  --depth DEPTH
+  --max-routes MAX_ROUTES
+  --max-seconds MAX_SECONDS
+                        wall-clock ceiling for the WHOLE crawl
+  --samples SAMPLES     films per route; one cannot show variance
+  --film-seconds FILM_SECONDS
+  --route PATH          a route to measure that the crawl cannot find.
+                        Repeatable. A link crawl is structurally blind to an
+                        app that routes by BUTTON rather than by <a href> (an
+                        SPA is one), and iris will not click unknown controls
+                        to discover routes
+  --write               also WRITE the learned profile as
+                        ~/.config/iris/profiles/<name>.json (needs --name; a
+                        file is always local http, atomic, mode 0600, and
+                        never replaces a file or shadows a shipped profile
+                        without --force)
+  --force               with --write: replace an existing file, and allow a
+                        name that SHADOWS a shipped profile (the output says
+                        SHADOWS)
+  --json

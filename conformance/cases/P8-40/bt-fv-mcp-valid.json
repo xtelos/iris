@@ -1,0 +1,57 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-fv-mcp-valid",
+ "note": "over MCP `iris_flow_validate` needs no session and says `valid`: the payload has arm null and no `session`",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "path": "$TMP/f.json"
+    },
+    "name": "iris_flow_validate"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$TMP/f.json": {
+    "json": {
+     "format": 2,
+     "header": {
+      "iris_version": "x"
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "mcp-face"
+}

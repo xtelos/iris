@@ -1,0 +1,105 @@
+{
+ "case_sha256": "cda41df18a17d22e7010928391942a041b3da529c1496d2e72c46c76a45beb3f",
+ "format": 1,
+ "id": "st-p35-measure-a-selector-with-styles",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "closed_roots": {
+    "blind": null,
+    "found": 0,
+    "read": 0,
+    "unread": 0,
+    "why": null
+   },
+   "count": 1,
+   "dpr": 1.0,
+   "isolation": "default",
+   "measured": 1,
+   "measures": [
+    {
+     "arm": null,
+     "class": "primary big",
+     "clip_rect": {
+      "height": 21.0,
+      "width": 34.0,
+      "x": 0.0,
+      "y": 80.88
+     },
+     "clip_unknown": null,
+     "clipped": false,
+     "fractions": [
+      0.0,
+      0.101094,
+      0.026562,
+      0.02625
+     ],
+     "frame": null,
+     "id": "go",
+     "in_viewport": true,
+     "quads": [
+      [
+       0.0,
+       80.88,
+       34.0,
+       80.88,
+       34.0,
+       101.88,
+       0.0,
+       101.88
+      ]
+     ],
+     "quads_total": 1,
+     "reason": null,
+     "rect": {
+      "height": 21.0,
+      "width": 34.0,
+      "x": 0.0,
+      "y": 80.88
+     },
+     "scroll": {
+      "container": null,
+      "frame": null
+     },
+     "state": "measured",
+     "style_unknown": [],
+     "styles": {
+      "--no-such-var": "",
+      "color": "rgb(10, 20, 30)",
+      "display": "inline-block"
+     },
+     "tag": "button",
+     "target": {
+      "index": 0,
+      "selector": "#go"
+     },
+     "visible": true
+    }
+   ],
+   "notes": [],
+   "reason": "1 target(s) measured; this is a reading, not a verdict",
+   "scroll": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "session": null,
+   "state": "measured",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": {
+    "height": 800.0,
+    "width": 1280.0
+   }
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/dialog.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "dialog.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><script>alert('hello')</script><p>text</p>"
+  }
+ },
+ "id": "st-twin-dialog",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page that opens an alert on load: `unverified:dialog` (the control of the arm-pair table: the arm is real on this kind of page)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "settle-twins",
+ "timeout_s": 180
+}

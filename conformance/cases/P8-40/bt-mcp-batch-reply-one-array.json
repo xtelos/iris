@@ -1,0 +1,19 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-batch-reply-one-array",
+ "note": "a batch of two pings is answered with ONE array line",
+ "owner": "P8-40",
+ "script": [
+  {
+   "raw": "[{\"jsonrpc\":\"2.0\",\"id\":11,\"method\":\"ping\"},{\"jsonrpc\":\"2.0\",\"id\":12,\"method\":\"ping\"}]",
+   "reply": "any"
+  },
+  {
+   "method": "ping"
+  }
+ ],
+ "tag": "mcp-protocol"
+}

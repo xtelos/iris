@@ -1,0 +1,25 @@
+{
+ "argv": [
+  "cut",
+  "--aspect",
+  "16:9",
+  "--gif",
+  "--gif-fps",
+  "15",
+  "--out",
+  "$TMP/out/cut.gif",
+  "$TMP/nothing.mp4",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-cut-gif-fps",
+ "note": "a GIF frame rate that is not one of 5, 8, 10, 20, 25, 50: `refused:gif-fps` (no browser, decided before anything is launched)",
+ "owner": "P8-47",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "cut-gif"
+}

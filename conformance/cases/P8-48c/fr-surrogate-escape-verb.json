@@ -1,0 +1,16 @@
+{
+ "argv": [
+  "f\udcff"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-surrogate-escape-verb",
+ "note": "an argument that is NOT UTF-8 (`f` then the byte 0xff) as the verb: the Python reads it as the surrogate escape `\\udcff` (`os.fsdecode`) and `repr` spells it so; the front decodes the same way before it parses",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "argv-text"
+}

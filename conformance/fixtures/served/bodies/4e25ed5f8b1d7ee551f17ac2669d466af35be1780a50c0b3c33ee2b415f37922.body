@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Throws</title><h1>Throws</h1><script>console.error('LOADBOOM'); throw new Error('LOADTHROW')</script>

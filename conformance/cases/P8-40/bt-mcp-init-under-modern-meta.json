@@ -1,0 +1,21 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-init-under-modern-meta",
+ "note": "initialize is never decorated, even under modern _meta: it answers 2025-06-18 with no resultType",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

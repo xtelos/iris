@@ -1,0 +1,28 @@
+{
+ "argv": [
+  "verify",
+  "demo",
+  "/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-verify-an-invalid-profile-file-over-a-shipped-one",
+ "note": "`verify` of a name whose profile file is invalid (no port): iris ships no profile, so there is no default underneath to fall back to and the answer is `unknown-repo`, never a verdict about some other port (the id predates the removal of the shipped profiles, when the shipped one answered on its own port and the fallback rule demoted its `pass`)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": "{\"format\": 1, \"name\": \"demo\"}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 120
+}

@@ -1,0 +1,67 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650",
+  "--settle",
+  "3"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<style>body{margin:0;font:20px sans-serif}</style><h1>Welcome home</h1><p>This page has its own content, written in the document itself.</p><div id=m></div><script>setTimeout(function(){document.getElementById('m').textContent='Mounted late by a script.'}, 300)</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-frames-scroll-11",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestTheSweepPutsEveryScrollerBack.test_a_page_with_no_frame_to_sweep_is_not_asked): `ritual.verify` of `/` with `--window 900x650 --settle 3`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "frames",
+ "timeout_s": 180
+}

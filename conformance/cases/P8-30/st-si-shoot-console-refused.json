@@ -1,0 +1,38 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {},
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-si-shoot-console-refused",
+ "note": "the scripted stand-in browser (`error-reply`) answers `Runtime.enable` with a CDP error, so Chrome refuses to start the console and exception stream: the arm the page ritual names for it, on a page that is otherwise clean",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "stand_in": {
+  "fault": "error-reply",
+  "params": {
+   "message": "Target closed",
+   "method": "Runtime.enable"
+  },
+  "transcript": "shoot-plain.jsonl"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 120
+}

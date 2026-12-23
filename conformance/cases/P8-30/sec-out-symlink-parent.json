@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "linkdir/x.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$EXT/elsewhere/x.png"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><body style=\"margin:0;background:#00c800\"><h1>hello</h1></body>"
+  }
+ },
+ "id": "sec-out-symlink-parent",
+ "needs": [
+  "browser"
+ ],
+ "note": "a directory in the path is a symlink to a directory elsewhere: nothing is written through it",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$EXT/elsewhere"
+  ],
+  "links": {
+   "$TMP/artifacts/linkdir": "$EXT/elsewhere"
+  }
+ },
+ "tag": "security-out-path",
+ "timeout_s": 120
+}

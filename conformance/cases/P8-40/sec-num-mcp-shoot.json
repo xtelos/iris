@@ -1,0 +1,148 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><body style=\"margin:0;background:#00c800\"><h1>hello</h1><label for=n>Name</label><input id=n></body>"
+  }
+ },
+ "id": "sec-num-mcp-shoot",
+ "needs": [
+  "browser"
+ ],
+ "note": "iris_shoot: 15 calls put NaN, Infinity, a negative, zero, 1e999 (and a non-integer, or past the schema's range) ON THE WIRE into dpr, repeat, settle; each answer is a refusal, a clamp the answer names, or a plain result, never a hang or a crash",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"dpr\":NaN}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"dpr\":Infinity}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"dpr\":-1}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"dpr\":0}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"dpr\":1e999}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"dpr\":1.5}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"dpr\":5}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"repeat\":NaN}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"repeat\":Infinity}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"repeat\":-1}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"repeat\":0}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"repeat\":1e999}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"settle\":NaN}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"settle\":Infinity}}}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\": \"$FIXTURE_URL/index.html\",\"settle\":1e999}}}"
+  }
+ ],
+ "tag": "security-numeric",
+ "timeout_s": 300
+}

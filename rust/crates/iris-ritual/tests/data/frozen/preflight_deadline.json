@@ -1,0 +1,29 @@
+{
+ "_about": "What the frozen Python's `iris.preflight.check(url, timeout)` answered (ok, reason) for each server `preflight_deadline.rs` serves, keyed `<test name>#<nth call>` (recorded at the cutover); `$PORT` is the run's own port. No Python runs here. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "answers": {
+  "a_handshake_that_stalls_late_is_cut_at_the_deadline_not_a_full_timeout_after_the_stall#1": {
+   "ok": false,
+   "reason": "nothing listening on :$PORT (TimeoutError: _ssl.c:992: The handshake operation timed out)"
+  },
+  "a_tls_handshake_dripped_a_byte_at_a_time_ends_at_the_timeout_in_the_pythons_words#1": {
+   "ok": false,
+   "reason": "nothing listening on :$PORT (TimeoutError: _ssl.c:992: The handshake operation timed out)"
+  },
+  "an_answer_whose_second_piece_is_late_is_a_timeout_as_in_the_python#1": {
+   "ok": false,
+   "reason": "nothing listening on :$PORT (TimeoutError: timed out)"
+  },
+  "a_server_that_answers_slowly_in_two_pieces_is_judged_as_before#1": {
+   "ok": true,
+   "reason": null
+  },
+  "a_slow_https_server_whose_answer_is_in_one_piece_is_judged_as_before#1": {
+   "ok": true,
+   "reason": null
+  },
+  "an_encrypted_answer_dripped_a_byte_at_a_time_ends_at_the_overall_deadline_in_the_pythons_words#1": {
+   "ok": false,
+   "reason": "nothing listening on :$PORT (TimeoutError: The read operation timed out)"
+  }
+ }
+}

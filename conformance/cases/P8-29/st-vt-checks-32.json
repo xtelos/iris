@@ -1,0 +1,67 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/unlabeled.must-pass.html",
+  "--json",
+  "--settle",
+  "3",
+  "--contrast",
+  "--a11y"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/unlabeled.must-pass.html": {
+    "body": "<!doctype html>\n<!-- iris planted-defect fixture, check `unlabeled`, must-pass. the same page WITHOUT either defect: a labelled button AND a labelled text field, where the two must-fail pages each leave one of them unlabeled -->\n<meta charset=\"utf-8\">\n<title>Planted defect: unlabeled (must-pass)</title>\n<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}</style>\n<h1>Checkout</h1>\n<div id=\"r\"></div>\n<script>\nsetTimeout(function () {\n  document.getElementById(\"r\").innerHTML = \"<p>Contact details</p><button>Save</button><label for=\\\"n\\\">Full name</label> <input id=\\\"n\\\" type=\\\"text\\\">\";\n}, 300);\n</script>\n",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-checks-32",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAgainstTheRealBinary.test_with_every_check_switched_on_no_fixture_trips_another_check): `ritual.verify` of `/unlabeled.must-pass.html` with `--settle 3 --contrast --a11y`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

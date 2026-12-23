@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- iris planted-defect fixture, check `images`, must-pass. the same page WITHOUT the defect: an image whose bytes do not decode: complete, visible, naturalWidth 0 -->
+<meta charset="utf-8">
+<title>Planted defect: images (must-pass)</title>
+<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}</style>
+<h1>Checkout</h1>
+<div id="r"></div>
+<script>
+setTimeout(function () {
+  document.getElementById("r").innerHTML = "<p>Product</p><img alt=\"Product photo\" width=\"120\" height=\"60\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mNk+M9QzzCKR8EoHgUAAIB0Cf5nWkYaAAAAAElFTkSuQmCC\">";
+}, 300);
+</script>
+<script>
+      Object.defineProperty(HTMLImageElement.prototype, 'naturalWidth',
+          {get: function () { return 64; }, configurable: true});
+      Object.defineProperty(HTMLImageElement.prototype, 'naturalHeight',
+          {get: function () { return 64; }, configurable: true});</script>

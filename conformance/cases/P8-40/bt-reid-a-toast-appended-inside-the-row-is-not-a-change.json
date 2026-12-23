@@ -1,0 +1,164 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Rows</title><button id=save>Save</button><ul id=list><li><span class=label>Alpha</span><button onclick=\"pick(this)\">Delete</button></li><li><span class=label>Bravo</span><button onclick=\"pick(this)\">Delete</button></li><li><span class=label>Charlie</span><button onclick=\"pick(this)\">Delete</button></li></ul><div id=tips>tips=0</div><div id=o>HIT-none</div><button onmouseover=\"document.querySelector('#list li').insertAdjacentHTML('beforeend','<span>Saved!</span>')\">Toast</button><button onmouseover=\"document.querySelector('#list li').insertAdjacentHTML('beforeend','<span>Saved!</span>');document.querySelector('.label').textContent='Zed'\">ToastZed</button><script>var o=document.getElementById('o');\nfunction pick(b,p){var l=b.closest('li,tr,.card,x-item');window.hit=(p||'')+l.querySelector('.label').textContent;o.textContent='HIT-'+window.hit}\nfunction li(n,x){return '<li><span class=label>'+n+'</span>'+(x||'')+'<button onclick=\"pick(this)\">Delete</button></li>'}\nfunction rot(){var l=document.querySelectorAll('.label'),t=[l[0].textContent,l[1].textContent,l[2].textContent];l[0].textContent=t[2];l[1].textContent=t[0];l[2].textContent=t[1]}\ndocument.querySelectorAll('#list li').forEach(function(l){l.querySelector('button').addEventListener('mouseenter',function(){if(!l.querySelector('.tip')){var s=document.createElement('span');s.className='tip';s.textContent=' Remove this item permanently';l.appendChild(s)}document.getElementById('tips').textContent='tips='+document.querySelectorAll('.tip').length})})</script>"
+  }
+ },
+ "id": "bt-reid-a-toast-appended-inside-the-row-is-not-a-change",
+ "needs": [
+  "browser"
+ ],
+ "note": "a toast appended inside the first row: the ref still acts and clicks Alpha",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "bind": {
+    "a": "payload.nodes[1].ref"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Toast",
+     "role": "button",
+     "session": "$sid",
+     "verb": "hover"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ref": "$a",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 0,
+     "expected": "HIT-Alpha",
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "reidentify",
+ "timeout_s": 180
+}

@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "about:blank",
+  "--json",
+  "--out",
+  "film.mp4"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {},
+ "face": "cli",
+ "files": {
+  "must": [],
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "id": "st-cli-record-card-seconds-below-zero-is-refused",
+ "note": "`card_seconds: -5` is refused before a browser opens",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "record": {
+       "card_seconds": -5,
+       "height": 400,
+       "title": "T",
+       "width": 640
+      }
+     },
+     "steps": [
+      {
+       "kind": "pause",
+       "seconds": 0.6
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "timeline",
+ "timeout_s": 60
+}

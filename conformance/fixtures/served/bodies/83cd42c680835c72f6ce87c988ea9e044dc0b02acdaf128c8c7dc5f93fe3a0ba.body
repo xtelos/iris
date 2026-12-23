@@ -1,0 +1,1 @@
+<style>body{margin:0;font:20px sans-serif}</style><h1>Welcome home</h1><p>This page has its own content, written in the document itself.</p><iframe src='http://127.0.0.1:45353/x.html?token=SECRET123#frag' style='position:absolute;left:0px;top:0px;width:900px;height:400px;border:0;'></iframe>

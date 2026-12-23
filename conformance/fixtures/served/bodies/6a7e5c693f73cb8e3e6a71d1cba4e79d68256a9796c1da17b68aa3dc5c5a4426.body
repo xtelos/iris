@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>
+<body style="background:#555"><div style="transform:translateX(0);overflow:hidden;height:20px;width:100px">
+<dialog id=d style="width:300px;padding:10px;border:0;background:#fff"><p id=pale style="color:#aaaaaa">Pale in the top layer</p></dialog></div>
+<script>document.getElementById('d').showModal();</script></body>

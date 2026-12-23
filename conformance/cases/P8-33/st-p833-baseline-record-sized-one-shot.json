@@ -1,0 +1,38 @@
+{
+ "argv": [
+  "baseline",
+  "record",
+  "sized",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--width",
+  "390",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>t</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p833-baseline-record-sized-one-shot",
+ "needs": [
+  "browser"
+ ],
+ "note": "`baseline record --width 390` of a one-shot: the viewport block is the launch record's ten keys (`reached: launch`, no `settled`, no `restored`), the picture is stored",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "baseline",
+ "timeout_s": 240
+}

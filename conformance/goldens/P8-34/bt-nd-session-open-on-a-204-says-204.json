@@ -1,0 +1,45 @@
+{
+ "case_sha256": "84c103505049b903b7511ea5b5698fcf528ff1761ba7d975592c850223cc8e50",
+ "format": 1,
+ "id": "bt-nd-session-open-on-a-204-says-204",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": "refused:no-document",
+   "artifact_dir": null,
+   "blackhole": true,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "Chrome loaded no document from http://127.0.0.1:$FIXTURE_PORT/nocontent (net::ERR_ABORTED) and it is not a download: a 204 No Content answers this way, and so does a URL scheme Chrome hands to another application, so there is no page to look at; no session was opened",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": null,
+   "state": "refused:no-document",
+   "uploads": null,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/nocontent"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

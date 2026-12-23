@@ -1,0 +1,9 @@
+usage: iris tab switch [-h] --session SESSION [--json] tab
+
+positional arguments:
+  tab                a tab id from `iris tabs` (t1, t2, ...)
+
+options:
+  -h, --help         show this help message and exit
+  --session SESSION
+  --json

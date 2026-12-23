@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>p.w{width:600px;margin:20px;padding:0;line-height:26px}.tip{display:none;position:absolute}</style><style>.m:hover .tip{display:block}</style><p class=w>The documentation for this module is described in the section on <a class=m href="#x">Abstract Equality<span class=tip>tip</span></a> thanks and done.</p><script>(function(){
+  var rs = document.querySelector('.m').getClientRects();
+  for (var i = 0; i < rs.length; i++) {
+    var d = document.createElement('div'), r = rs[i];
+    d.style.cssText = 'position:absolute;z-index:5;background:#c00;left:' + (r.left - 2) +
+      'px;top:' + (r.top - 2) + 'px;width:' + (r.width + 4) + 'px;height:' + (r.height + 4) + 'px';
+    document.body.appendChild(d);
+  }
+})();</script>

@@ -1,0 +1,64 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-up-mcp-inputs-are-closed",
+ "note": "the MCP inputs are closed: a string for `paths`, a number inside it and an unknown key are each an `isError` answer before any session is looked up",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "paths": "a.txt",
+     "ref": "e1",
+     "session": "s1"
+    },
+    "name": "iris_upload"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "paths": [
+      5
+     ],
+     "ref": "e1",
+     "session": "s1"
+    },
+    "name": "iris_upload"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "extra": 1,
+     "paths": [
+      "a"
+     ],
+     "ref": "e1",
+     "session": "s1"
+    },
+    "name": "iris_upload"
+   }
+  }
+ ],
+ "tag": "uploads"
+}

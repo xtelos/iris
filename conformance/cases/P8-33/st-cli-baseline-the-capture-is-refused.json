@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "baseline",
+  "record",
+  "st4-visual",
+  "--url",
+  "$FIXTURE_URL/a.html",
+  "--dir",
+  "$TMP/artifacts/baselines",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>Same</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-baseline-the-capture-is-refused",
+ "install": {
+  "edit": {
+   "iris/browser.py": [
+    [
+     "self.call(\"Page.captureScreenshot\", {\"format\": \"png\"}, timeout=timeout)",
+     "self.call(\"Page.captureScreenshotNo\", {\"format\": \"png\"}, timeout=timeout)"
+    ]
+   ]
+  },
+  "kind": "cdp-rename"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "SEAM. `baseline record` with the `Page.captureScreenshot` command named something Chrome has no command for: iris could not capture the page, `unverified:visual` (blindness, not a match), nothing recorded",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "baseline",
+ "timeout_s": 240
+}

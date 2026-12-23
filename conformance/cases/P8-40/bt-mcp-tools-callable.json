@@ -1,0 +1,71 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-tools-callable",
+ "note": "each tool answers a client's minimal arguments through tools/call with no isError: the doctor, ports, a shoot of a dead port (not a pass), a verify of an unknown repo (unverified), and a shoot with the dpr its schema advertises",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_doctor"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "port": 59997
+    },
+    "name": "iris_ports"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "url": "http://localhost:59997/nope"
+    },
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "no-such-repo"
+    },
+    "name": "iris_verify"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "dpr": 2,
+     "url": "http://localhost:59997/nope"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

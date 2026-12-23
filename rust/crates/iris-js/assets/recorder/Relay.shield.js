@@ -1,0 +1,1 @@
+__iris.setShield(%s)

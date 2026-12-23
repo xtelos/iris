@@ -1,0 +1,31 @@
+<!doctype html><title>Timeline</title>
+<style>
+html,body{margin:0;height:2400px;font:16px system-ui;background:#0d1117;color:#e6edf3}
+.abs{position:absolute;margin:0;box-sizing:border-box}
+button.abs{font-size:16px;background:#238636;color:#fff;border:0;padding:0}
+#go{left:400px;top:100px;width:120px;height:40px}
+#down{left:600px;top:100px;width:120px;height:40px}
+#low{left:100px;top:560px;width:300px;height:100px}
+#far{left:100px;top:2000px;width:100px;height:40px}
+#mid{left:600px;top:500px;width:100px;height:50px}
+p.abs{font:20px monospace;color:#e6edf3}
+#approved{left:100px;top:400px;width:600px}
+#omar1{left:100px;top:440px}
+#omar2{left:100px;top:470px}
+#ghost{left:100px;top:520px;display:none}
+#out{left:100px;top:200px;font-size:20px;color:#7ee787}
+</style>
+<button id=go class=abs>Search</button>
+<button id=down class=abs>Scroll down</button>
+<button id=low class=abs>Low card</button>
+<button id=far class=abs>Far card</button>
+<button id=mid class=abs>Mid card</button>
+<p id=approved class=abs>Approved by Anna</p>
+<p id=omar1 class=abs>Omar said yes</p>
+<p id=omar2 class=abs>Omar said no</p>
+<p id=ghost class=abs>Ghost words</p>
+<div id=out class=abs>ready</div>
+<script>
+document.getElementById('go').onclick=function(){document.getElementById('out').textContent='searched';};
+document.getElementById('down').onclick=function(){window.scrollTo(0,300);};
+</script>

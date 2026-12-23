@@ -1,0 +1,53 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-modern-call-doors",
+ "note": "under modern _meta EVERY tools/call result carries resultType `complete`, isError replies included: success, unknown tool, missing required argument, non-object arguments",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/call",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    },
+    "arguments": {},
+    "name": "iris_doctor"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    },
+    "arguments": {},
+    "name": "nope"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    },
+    "arguments": {},
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    },
+    "arguments": "x",
+    "name": "iris_doctor"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

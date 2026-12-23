@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/doc.pdf",
+  "--json",
+  "--film-seconds",
+  "0.5",
+  "--samples",
+  "1"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "nodoc"
+ },
+ "id": "bt-nd-learn-refuses-a-file-start-url",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` of a PDF start url: `refused:no-document`, exit 1, `stanza` null (no profile is emitted for a file) and the reason says download",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 240
+}

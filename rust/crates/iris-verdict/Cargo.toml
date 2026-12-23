@@ -1,0 +1,11 @@
+[package]
+name = "iris-verdict"
+description = "The verdict and state types, the table of check arms, and the escaping, credential scrubbing and number checks that keep iris's answers honest, with no I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# No dependencies, runtime or dev, on purpose (P8-16): every crate in Cargo.lock is inside the trust boundary, and the
+# five Python modules this carries are pure stdlib. The test-only JSON reader is written in tests/common/mod.rs.

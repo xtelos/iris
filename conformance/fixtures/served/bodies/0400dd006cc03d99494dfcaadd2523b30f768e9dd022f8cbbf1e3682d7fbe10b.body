@@ -1,0 +1,1 @@
+<!doctype html><title>h</title><body><div id=attr onclick="window.x=1">a</div><div id=prop>p</div><div id=add>d</div><div id=none>n</div><script>document.getElementById('prop').onclick=function(){};document.getElementById('add').addEventListener('click',function(){});</script>

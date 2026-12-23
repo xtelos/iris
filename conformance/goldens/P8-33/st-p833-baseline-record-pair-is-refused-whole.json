@@ -1,0 +1,46 @@
+{
+ "case_sha256": "322c76ff6500abb0e062f23647a1f2a9f99f5ae6b840eb83117f96f192c19b0d",
+ "format": 1,
+ "id": "st-p833-baseline-record-pair-is-refused-whole",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "forbid:home_png": {
+    "present": false
+   },
+   "foreign": {
+    "present": true,
+    "size_ok": true,
+    "text": "{\"project\": \"not an iris artifact\"}"
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:out",
+   "baseline": null,
+   "bbox": null,
+   "changed": 0,
+   "comparison": "refused:out",
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": "home",
+   "out_error": "$EXT/vis/home.json already exists and is not an artifact iris wrote (iris was about to write a json-baseline), and --outside-root is consent to the place, not to replacing a file: remove it or choose another name",
+   "reason": "iris captured 'home' and could not store the baseline: $EXT/vis/home.json already exists and is not an artifact iris wrote (iris was about to write a json-baseline), and --outside-root is consent to the place, not to replacing a file: remove it or choose another name",
+   "session": "s1686276",
+   "state": "refused:out",
+   "teardown": "closed",
+   "tolerance": null,
+   "total": 0
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

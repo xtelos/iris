@@ -1,0 +1,59 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/late.html",
+  "--depth",
+  "0",
+  "--route",
+  "/doc.pdf",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "late.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Home</h1><a href=\"/other.html\">Other</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>"
+  },
+  "routes": {
+   "/doc.pdf": {
+    "body": "%PDF-1.4\n%%EOF\n",
+    "content_type": "application/pdf",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-cli-learn-a-file-among-the-seeded-routes-is-not-emitted",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn --route /doc.pdf` with a PDF the server serves: the start page is measured, the PDF is a navigation that produces no document, so it is `samples: 0` with a note that says download, it is not a route of the stanza (it is named under `skipped`) and `learned` still ends at exit 0",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

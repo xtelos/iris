@@ -1,0 +1,18 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-init-legacy-asks-modern",
+ "note": "a legacy initialize that names the modern version is NOT negotiated up: the answer is the server's legacy version",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2026-07-28"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

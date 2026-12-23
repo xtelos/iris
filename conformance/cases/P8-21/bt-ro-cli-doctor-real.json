@@ -1,0 +1,35 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$SESSIONS",
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-ro-cli-doctor-real",
+ "needs": [
+  "browser"
+ ],
+ "note": "iris doctor run with the real browser, so the `--version` exec happens: the whole root listed afterwards holds nothing the call made, and no sessions file, servers file, slot directory or artifact root exists",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "doctor"
+}

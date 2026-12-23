@@ -1,0 +1,51 @@
+{
+ "argv": [
+  "record",
+  "cred.json",
+  "--url",
+  "http://127.0.0.1:9/x",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-record-placeholder-left",
+ "note": "a screenplay still carrying a credential placeholder in a typed value is refused before anything opens: iris never types `{{pass}}` literally",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/cred.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Notes",
+        "role": "textbox"
+       },
+       "value": "{{pass}}",
+       "verb": "type"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "record"
+}

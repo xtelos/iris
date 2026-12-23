@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--at",
+  "10,20",
+  "--verb",
+  "hover",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p36-act-no-such-session-a-point",
+ "note": "a pixel act (`--at`) on a session nobody recorded: `no-such-session`, whatever the target and before any argument is read",
+ "owner": "P8-36",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-verbs"
+}

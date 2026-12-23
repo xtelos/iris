@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--dp",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-abbreviation-with-a-bad-value",
+ "note": "`--dp` is read as `--dpr` (allow_abbrev) and then `0` is refused by the flag's own type: the message names `--dpr`, not what was typed",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "exit-2"
+}

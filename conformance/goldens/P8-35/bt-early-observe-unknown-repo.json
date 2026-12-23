@@ -1,0 +1,51 @@
+{
+ "case_sha256": "880af91341bbbc4393e7f13fea0688096984057cd5eed86bb7be727c486ce056",
+ "format": 1,
+ "id": "bt-early-observe-unknown-repo",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unknown-repo",
+   "blackhole": true,
+   "budget": null,
+   "context": [],
+   "frames": null,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": null,
+   "isolation": "default",
+   "landmarks": 0,
+   "landmarks_shown": 0,
+   "listing": null,
+   "nodes": [],
+   "observation": null,
+   "offtree": null,
+   "offtree_clickable": null,
+   "omitted": 0,
+   "reason": "unknown repo 'no-such-repo'; known: ",
+   "session": null,
+   "settled": null,
+   "shown": 0,
+   "stable_for": null,
+   "state": "unknown-repo",
+   "teardown": null,
+   "title": null,
+   "total": 0,
+   "truncated": false,
+   "unaddressable": 0,
+   "url": null,
+   "watched": null
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the unknown-repo sentence ends `known: ` (no profile is shipped, so no name is known)."
+ }
+}

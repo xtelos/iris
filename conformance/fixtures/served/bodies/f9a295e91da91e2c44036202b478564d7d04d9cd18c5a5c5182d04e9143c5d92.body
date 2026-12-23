@@ -1,0 +1,23 @@
+<!doctype html><title>Stills</title>
+<style>
+html,body{margin:0;overflow:hidden}
+body{background:rgb(200,0,0);font:16px system-ui}
+#go{position:absolute;left:10px;top:10px;width:90px;height:30px}
+#box{position:absolute;left:100px;top:150px;width:120px;height:80px;background:rgb(0,0,255);color:#fff;border:0;padding:0}
+</style>
+<button id=go>Go</button><button id=box>Box</button>
+<script>
+window.__log = [];
+function note(w){ window.__log.push(w + ' ' + innerWidth + 'x' + innerHeight + ' dpr' + devicePixelRatio); }
+addEventListener('resize', function(){ note('resize'); });
+if (window.visualViewport) visualViewport.addEventListener('resize', function(){ note('vvresize'); });
+['(resolution: 1dppx)', '(min-resolution: 1.5dppx)', '(min-width: 1000px)'].forEach(function(q){
+  matchMedia(q).addEventListener('change', function(){ note('mq ' + q); }); });
+new ResizeObserver(function(){ note('ro'); }).observe(document.documentElement);
+document.getElementById('go').onclick = function(){
+  setTimeout(function(){
+    document.body.style.background = 'rgb(0,160,0)';
+    document.getElementById('box').style.left = '400px';
+  }, 1000);
+};
+</script>

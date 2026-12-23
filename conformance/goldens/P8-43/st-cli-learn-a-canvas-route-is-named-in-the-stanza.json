@@ -1,0 +1,57 @@
+{
+ "case_sha256": "3b227c613bd9b74cf56fed3fa3fccbfdd787c2d2a2351729e3faf187fd50bf0a",
+ "format": 1,
+ "id": "st-cli-learn-a-canvas-route-is-named-in-the-stanza",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": null,
+   "budget_check": {
+    "budget": 2.0,
+    "reason": null,
+    "route": "/canvas.html",
+    "settled": true,
+    "watched": 1.8386555440083612
+   },
+   "evidence": [
+    {
+     "canvases": 1,
+     "census": {
+      "embeds": 0,
+      "frames": 0,
+      "readable": 1,
+      "shadow_canvases": 0,
+      "total": 1,
+      "visible": 1
+     },
+     "mounts": [
+      0.725
+     ],
+     "notes": [],
+     "route": "/canvas.html",
+     "samples": 1,
+     "worst_mount": 0.725
+    }
+   ],
+   "reason": "1 route(s) measured, worst mount 0.72s, settle 2.0",
+   "routes": [
+    "/canvas.html"
+   ],
+   "skipped": [],
+   "stanza": "    \"127\": Profile(\n        \"127\", 45975,\n        routes=(\n            '/canvas.html',\n        ),\n        canvas_routes=(\n            '/canvas.html',\n        ),\n        settle=2.0,\n    ),",
+   "start": "http://127.0.0.1:$FIXTURE_PORT/canvas.html",
+   "state": "learned",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

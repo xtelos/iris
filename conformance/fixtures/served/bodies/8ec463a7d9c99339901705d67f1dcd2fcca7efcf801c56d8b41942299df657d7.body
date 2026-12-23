@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style>
+<style>.row{cursor:pointer}</style>
+<h1>Who gets the order?</h1>
+<div class=list>
+ <div class="card row top-outlined-card">Gift boxes</div>
+ <div class="card row card-bundle-item">Stationery</div>
+ <a class=card href="/home-office">Home Office</a></div>

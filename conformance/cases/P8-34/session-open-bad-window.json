@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--window",
+  "abc",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "session-open-bad-window",
+ "note": "refused:window, exit 2, printed as a JSON result",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close"
+}

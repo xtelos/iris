@@ -1,0 +1,60 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style>\n<h1>Who gets the order?</h1>\n<div class=\"card card-outlined\" role=\"button\" tabindex=\"0\"\n     onclick=\"pick('gift')\">Gift boxes</div>\n<div class=\"card card-item\" role=\"button\" tabindex=\"0\"\n     onclick=\"pick('desk')\">Stationery</div>\n<a class=\"card\" href=\"/home-office\">Home Office</a>"
+  }
+ },
+ "id": "st-p35-observe-the-fixed-twin-is-observed",
+ "needs": [
+  "browser"
+ ],
+ "note": "owed from `tests.test_reach` (P8-30's ledger, C-16): the same page with `role=button tabindex=0` on the two cards: `observed`, `offtree_clickable` 0, no off-tree sentence, and the three cards ARE in the listing (the other half of what the app fix buys)",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

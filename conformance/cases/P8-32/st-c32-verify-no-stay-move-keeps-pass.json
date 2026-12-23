@@ -1,0 +1,90 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/old",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "new.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r><p>Real content that renders every time.</p></div>"
+  },
+  "routes": {
+   "/old": {
+    "body": "",
+    "headers": [
+     [
+      "Location",
+      "/new.html"
+     ]
+    ],
+    "status": 302
+   }
+  }
+ },
+ "id": "st-c32-verify-no-stay-move-keeps-pass",
+ "needs": [
+  "browser"
+ ],
+ "note": "the control: the same run without `--stay` and without the field judges the page it ended on, `pass`, and says the document moved (the page it ends on holds its content from the start, with no timer: the point is the move and the verdict, and a late paragraph would be counted by a slow run and not by a fast one)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/old\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 300
+}

@@ -1,0 +1,47 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$TMP/stub/chrome-headless-shell"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$SESSIONS",
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "text",
+    "name": "stub",
+    "path": "$TMP/stub/chrome-headless-shell"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-ro-cli-doctor-stub",
+ "note": "iris doctor against a stub `chrome-headless-shell` script that prints a version: the probe is exec'd (the answer reads the stub's version), and the whole root afterwards holds only the seeded script",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/stub/chrome-headless-shell": "#!/bin/sh\necho 'Chromium 120.0.0.0 stub'\n"
+  },
+  "modes": {
+   "$TMP/stub/chrome-headless-shell": "755"
+  }
+ },
+ "tag": "doctor"
+}

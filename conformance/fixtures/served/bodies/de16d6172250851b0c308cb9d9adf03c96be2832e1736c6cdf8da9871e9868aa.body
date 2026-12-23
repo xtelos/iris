@@ -1,0 +1,4 @@
+<!doctype html><title>Spam</title><style>#b{width:200px;height:200px;background:#393}</style><div id=b></div>
+<script>var n = 0, t = 0; setInterval(function () { console.log(n++); }, 3);
+(function f() { t++; document.getElementById('b').style.transform = 'translateX(' + (t % 500) + 'px)';
+requestAnimationFrame(f); })();</script>

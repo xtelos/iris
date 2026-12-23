@@ -1,0 +1,56 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/a.html",
+  "--settle",
+  "3",
+  "--recurrence",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 1000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<p>Real content that renders every time.</p>'},300)</script>"
+  }
+ },
+ "id": "st-cli-shoot-recurrence-static-page",
+ "needs": [
+  "browser"
+ ],
+ "note": "`shoot --recurrence` of a page that settles and then never repaints: the film holds too few frames to look for a period in, `unverified:recurrence`, never a claim either way",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "recurrence",
+ "timeout_s": 300
+}

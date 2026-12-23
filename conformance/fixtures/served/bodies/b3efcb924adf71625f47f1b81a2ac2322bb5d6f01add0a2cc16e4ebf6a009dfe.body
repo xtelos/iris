@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- iris planted-defect fixture, check `occluded`, must-fail. PLANTED DEFECT: a cookie notice sits on top of the Pay button, so no point of the button reaches it -->
+<meta charset="utf-8">
+<title>Planted defect: occluded (must-fail)</title>
+<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}.cover{position:absolute;left:0;top:130px;width:400px;height:80px;background:#fde;z-index:5}</style>
+<h1>Checkout</h1>
+<div id="r"></div>
+<script>
+setTimeout(function () {
+  document.getElementById("r").innerHTML = "<p>Order summary</p><button style=\"position:absolute;left:20px;top:140px;width:160px;height:40px\">Pay now</button><div class=\"cover\">Cookie notice</div>";
+}, 300);
+</script>

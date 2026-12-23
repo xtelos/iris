@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style>
+<style>.hovonly{color:#777}.hovonly:hover{color:#0af}</style>
+<h1>Top</h1><a class=hovonly href="#x">Hover me</a>
+<div style="height:2400px"></div>
+<button id=open>Open details</button>
+<div id=host></div>
+<script>
+document.getElementById('open').addEventListener('click', function(){
+  document.getElementById('host').innerHTML = '<p id=panel>Panel is open</p>';
+});
+</script>

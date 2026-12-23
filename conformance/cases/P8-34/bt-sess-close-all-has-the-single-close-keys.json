@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "--all",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-sess-close-all-has-the-single-close-keys",
+ "note": "`session close --all` with nothing held carries the same keys as a single close (`state`, `session`, `url`, `reason`)",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sessions"
+}

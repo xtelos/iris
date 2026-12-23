@@ -1,0 +1,1383 @@
+{
+ "case_sha256": "ebc71ed4cf84a29be4370ec16448dcb50c0740af7a9d2673c6f38e834f7d7311",
+ "format": 1,
+ "id": "bt-clip-under-a-window-and-a-device-the-same-reading",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": "unverified:occluded",
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 2,
+       "non_scrolling": 1,
+       "scroller": 1
+      },
+      "controls_total": 11,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "non_scrolling",
+        "name": "Hidden by clip",
+        "rect": [
+         0,
+         141,
+         130,
+         25
+        ],
+        "role": "button",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "scroller",
+        "name": "Down the scroller",
+        "rect": [
+         0,
+         231,
+         140,
+         19
+        ],
+        "role": "link",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "ul"
+        },
+        "clipped": "fully",
+        "kind": "collapsed",
+        "name": "Collapsed menu item",
+        "rect": [
+         0,
+         151,
+         170,
+         19
+        ],
+        "role": "link",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "collapsed",
+        "name": "Zero wide",
+        "rect": [
+         0,
+         151,
+         54,
+         44
+        ],
+        "role": "button",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "partly",
+        "kind": "non_scrolling",
+        "name": "Half cut",
+        "rect": [
+         0,
+         195,
+         78,
+         40
+        ],
+        "role": "button",
+        "visible": [
+         0,
+         195,
+         78,
+         20
+        ]
+       }
+      ],
+      "fully_clipped": 4,
+      "measured": true,
+      "not_rendered": 2,
+      "partly_clipped": 1,
+      "reason": "4 of 11 rendered control(s) fully clipped by an ancestor (1 by a non-scrolling one, 1 inside a scroller's hidden part, 2 in a collapsed box), 1 partly clipped; 1 control(s) of 1.5px or less were set aside",
+      "scanned": 13,
+      "tiny_skipped": 1,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 14,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 6,
+      "measured": 6,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 8,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/clip.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 1,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.014068,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 1,
+      "controls": 13,
+      "hit_testable": 10,
+      "in_view": 5,
+      "not_interactive": 0,
+      "occluded": [
+       {
+        "cover": "",
+        "covered_by": "body",
+        "name": "a#collapsed",
+        "text": "Collapsed menu item"
+       },
+       {
+        "cover": "",
+        "covered_by": "body",
+        "name": "button#collapsedw",
+        "text": "Zero wide"
+       }
+      ],
+      "occluded_total": 2,
+      "scroll_clears": [
+       {
+        "cover": "",
+        "covered_by": "button#nonscroll",
+        "name": "button#nonscroll",
+        "text": "Hidden by clip"
+       },
+       {
+        "cover": "",
+        "covered_by": "a#scroller",
+        "name": "a#scroller",
+        "text": "Down the scroller"
+       }
+      ],
+      "scroll_clears_total": 2,
+      "tested": 10,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 1,
+      "examined": 12,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 10,
+      "sr_only": 1,
+      "truncated": false,
+      "viewport": [
+       1265,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 1265,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 1265,
+      "scrollbar_width": 15,
+      "truncated": false,
+      "viewport_width": 1280
+     },
+     "png_bytes": 15401,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 46637,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "2 of 10 control(s) on this page cannot be clicked at any scroll position: a#collapsed ('Collapsed menu item') covered by body, button#collapsedw ('Zero wide') covered by body; a further 2 WERE in the viewport, were covered where they sat, and became clickable once scrolled to, which is what a sticky header does and is not a defect. iris was NOT asked to watch this page settle, so it cannot tell a cover that is part of the app from a loading overlay that was about to go away. Give it a settle budget and this becomes a verdict either way",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": null,
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/clip.html",
+     "verdict": "unverified",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": "unverified:occluded",
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 2,
+       "non_scrolling": 1,
+       "scroller": 1
+      },
+      "controls_total": 11,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "non_scrolling",
+        "name": "Hidden by clip",
+        "rect": [
+         0,
+         141,
+         130,
+         25
+        ],
+        "role": "button",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "scroller",
+        "name": "Down the scroller",
+        "rect": [
+         0,
+         231,
+         140,
+         19
+        ],
+        "role": "link",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "ul"
+        },
+        "clipped": "fully",
+        "kind": "collapsed",
+        "name": "Collapsed menu item",
+        "rect": [
+         0,
+         151,
+         170,
+         19
+        ],
+        "role": "link",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "collapsed",
+        "name": "Zero wide",
+        "rect": [
+         0,
+         151,
+         54,
+         44
+        ],
+        "role": "button",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "partly",
+        "kind": "non_scrolling",
+        "name": "Half cut",
+        "rect": [
+         0,
+         195,
+         78,
+         40
+        ],
+        "role": "button",
+        "visible": [
+         0,
+         195,
+         78,
+         20
+        ]
+       }
+      ],
+      "fully_clipped": 4,
+      "measured": true,
+      "not_rendered": 2,
+      "partly_clipped": 1,
+      "reason": "4 of 11 rendered control(s) fully clipped by an ancestor (1 by a non-scrolling one, 1 inside a scroller's hidden part, 2 in a collapsed box), 1 partly clipped; 1 control(s) of 1.5px or less were set aside",
+      "scanned": 13,
+      "tiny_skipped": 1,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 14,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 6,
+      "measured": 6,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 8,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/clip.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 1,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.047457,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 1,
+      "controls": 13,
+      "hit_testable": 10,
+      "in_view": 5,
+      "not_interactive": 0,
+      "occluded": [
+       {
+        "cover": "",
+        "covered_by": "body",
+        "name": "a#collapsed",
+        "text": "Collapsed menu item"
+       },
+       {
+        "cover": "",
+        "covered_by": "body",
+        "name": "button#collapsedw",
+        "text": "Zero wide"
+       }
+      ],
+      "occluded_total": 2,
+      "scroll_clears": [
+       {
+        "cover": "",
+        "covered_by": "button#nonscroll",
+        "name": "button#nonscroll",
+        "text": "Hidden by clip"
+       },
+       {
+        "cover": "",
+        "covered_by": "a#scroller",
+        "name": "a#scroller",
+        "text": "Down the scroller"
+       }
+      ],
+      "scroll_clears_total": 2,
+      "tested": 10,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 1,
+      "examined": 12,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 10,
+      "sr_only": 1,
+      "truncated": false,
+      "viewport": [
+       375,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 375,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 375,
+      "scrollbar_width": 15,
+      "truncated": false,
+      "viewport_width": 390
+     },
+     "png_bytes": 12466,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 46637,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "2 of 10 control(s) on this page cannot be clicked at any scroll position: a#collapsed ('Collapsed menu item') covered by body, button#collapsedw ('Zero wide') covered by body; a further 2 WERE in the viewport, were covered where they sat, and became clickable once scrolled to, which is what a sticky header does and is not a defect. iris was NOT asked to watch this page settle, so it cannot tell a cover that is part of the app from a loading overlay that was about to go away. Give it a settle budget and this becomes a verdict either way",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": null,
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/clip.html",
+     "verdict": "unverified",
+     "viewport": [
+      390,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": "unverified:occluded",
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 2,
+       "non_scrolling": 1,
+       "scroller": 1
+      },
+      "controls_total": 11,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "non_scrolling",
+        "name": "Hidden by clip",
+        "rect": [
+         0,
+         140,
+         130,
+         25
+        ],
+        "role": "button",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "scroller",
+        "name": "Down the scroller",
+        "rect": [
+         0,
+         230,
+         140,
+         19
+        ],
+        "role": "link",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "ul"
+        },
+        "clipped": "fully",
+        "kind": "collapsed",
+        "name": "Collapsed menu item",
+        "rect": [
+         0,
+         150,
+         170,
+         19
+        ],
+        "role": "link",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "collapsed",
+        "name": "Zero wide",
+        "rect": [
+         0,
+         150,
+         54,
+         43
+        ],
+        "role": "button",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "partly",
+        "kind": "non_scrolling",
+        "name": "Half cut",
+        "rect": [
+         0,
+         194,
+         78,
+         40
+        ],
+        "role": "button",
+        "visible": [
+         0,
+         194,
+         78,
+         20
+        ]
+       }
+      ],
+      "fully_clipped": 4,
+      "measured": true,
+      "not_rendered": 2,
+      "partly_clipped": 1,
+      "reason": "4 of 11 rendered control(s) fully clipped by an ancestor (1 by a non-scrolling one, 1 inside a scroller's hidden part, 2 in a collapsed box), 1 partly clipped; 1 control(s) of 1.5px or less were set aside",
+      "scanned": 13,
+      "tiny_skipped": 1,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 14,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 6,
+      "measured": 6,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 8,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "device": {
+      "applied": true,
+      "asked": {
+       "dpr": 3,
+       "height": 852,
+       "mobile": true,
+       "name": "iphone-15",
+       "platform": "iPhone",
+       "touch_points": 5,
+       "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+       "width": 393
+      },
+      "checks_skipped": [],
+      "error": null,
+      "note": "read_back means the browser reported this device's size, pixel ratio, user agent, platform and touch to the document; the mobile viewport behaviour (a page with no viewport meta laid out at 980, overlay scrollbars) is measured on this binary, not read per document, and whether the site's own styles or server treat it as a phone is the site's",
+      "read": {
+       "client_hints_mobile": null,
+       "dpr": 3,
+       "height": 852,
+       "platform_is_asked": true,
+       "pointer_coarse": true,
+       "touch_points": 5,
+       "user_agent_is_asked": true,
+       "width": 393
+      },
+      "read_back": true,
+      "reason": null
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/clip.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 1,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.01318,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 1,
+      "controls": 13,
+      "hit_testable": 10,
+      "in_view": 5,
+      "not_interactive": 0,
+      "occluded": [
+       {
+        "cover": "",
+        "covered_by": "body",
+        "name": "a#collapsed",
+        "text": "Collapsed menu item"
+       },
+       {
+        "cover": "",
+        "covered_by": "body",
+        "name": "button#collapsedw",
+        "text": "Zero wide"
+       }
+      ],
+      "occluded_total": 2,
+      "scroll_clears": [
+       {
+        "cover": "",
+        "covered_by": "button#nonscroll",
+        "name": "button#nonscroll",
+        "text": "Hidden by clip"
+       },
+       {
+        "cover": "",
+        "covered_by": "a#scroller",
+        "name": "a#scroller",
+        "text": "Down the scroller"
+       }
+      ],
+      "scroll_clears_total": 2,
+      "tested": 10,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 1,
+      "examined": 12,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 10,
+      "sr_only": 1,
+      "truncated": false,
+      "viewport": [
+       980,
+       2125
+      ]
+     },
+     "overflow": {
+      "client_width": 980,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 980,
+      "scrollbar_width": 0,
+      "truncated": false,
+      "viewport_width": 393
+     },
+     "png_bytes": 28798,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 46637,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "2 of 10 control(s) on this page cannot be clicked at any scroll position: a#collapsed ('Collapsed menu item') covered by body, button#collapsedw ('Zero wide') covered by body; a further 2 WERE in the viewport, were covered where they sat, and became clickable once scrolled to, which is what a sticky header does and is not a defect. iris was NOT asked to watch this page settle, so it cannot tell a cover that is part of the app from a loading overlay that was about to go away. Give it a settle budget and this becomes a verdict either way",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": null,
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/clip.html",
+     "verdict": "unverified",
+     "viewport": [
+      393,
+      852
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": "unverified:occluded",
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 2,
+       "non_scrolling": 1,
+       "scroller": 1
+      },
+      "controls_total": 11,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "non_scrolling",
+        "name": "Hidden by clip",
+        "rect": [
+         0,
+         141,
+         130,
+         25
+        ],
+        "role": "button",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "scroller",
+        "name": "Down the scroller",
+        "rect": [
+         0,
+         231,
+         140,
+         19
+        ],
+        "role": "link",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "ul"
+        },
+        "clipped": "fully",
+        "kind": "collapsed",
+        "name": "Collapsed menu item",
+        "rect": [
+         0,
+         151,
+         170,
+         19
+        ],
+        "role": "link",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "fully",
+        "kind": "collapsed",
+        "name": "Zero wide",
+        "rect": [
+         0,
+         151,
+         54,
+         44
+        ],
+        "role": "button",
+        "visible": null
+       },
+       {
+        "by": {
+         "role": "",
+         "tag": "div"
+        },
+        "clipped": "partly",
+        "kind": "non_scrolling",
+        "name": "Half cut",
+        "rect": [
+         0,
+         195,
+         78,
+         40
+        ],
+        "role": "button",
+        "visible": [
+         0,
+         195,
+         78,
+         20
+        ]
+       }
+      ],
+      "fully_clipped": 4,
+      "measured": true,
+      "not_rendered": 2,
+      "partly_clipped": 1,
+      "reason": "4 of 11 rendered control(s) fully clipped by an ancestor (1 by a non-scrolling one, 1 inside a scroller's hidden part, 2 in a collapsed box), 1 partly clipped; 1 control(s) of 1.5px or less were set aside",
+      "scanned": 13,
+      "tiny_skipped": 1,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 14,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 6,
+      "measured": 6,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 8,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/clip.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 1,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.047457,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 1,
+      "controls": 13,
+      "hit_testable": 10,
+      "in_view": 5,
+      "not_interactive": 0,
+      "occluded": [
+       {
+        "cover": "",
+        "covered_by": "body",
+        "name": "a#collapsed",
+        "text": "Collapsed menu item"
+       },
+       {
+        "cover": "",
+        "covered_by": "body",
+        "name": "button#collapsedw",
+        "text": "Zero wide"
+       }
+      ],
+      "occluded_total": 2,
+      "scroll_clears": [
+       {
+        "cover": "",
+        "covered_by": "button#nonscroll",
+        "name": "button#nonscroll",
+        "text": "Hidden by clip"
+       },
+       {
+        "cover": "",
+        "covered_by": "a#scroller",
+        "name": "a#scroller",
+        "text": "Down the scroller"
+       }
+      ],
+      "scroll_clears_total": 2,
+      "tested": 10,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 1,
+      "examined": 12,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 10,
+      "sr_only": 1,
+      "truncated": false,
+      "viewport": [
+       375,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 375,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 375,
+      "scrollbar_width": 15,
+      "truncated": false,
+      "viewport_width": 390
+     },
+     "png_bytes": 12466,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 46637,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "2 of 10 control(s) on this page cannot be clicked at any scroll position: a#collapsed ('Collapsed menu item') covered by body, button#collapsedw ('Zero wide') covered by body; a further 2 WERE in the viewport, were covered where they sat, and became clickable once scrolled to, which is what a sticky header does and is not a defect. iris was NOT asked to watch this page settle, so it cannot tell a cover that is part of the app from a loading overlay that was about to go away. Give it a settle budget and this becomes a verdict either way [at 390px of 390, 1280: 390 -> unverified; 1280 -> unverified]",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": null,
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/clip.html",
+     "verdict": "unverified",
+     "viewport": [
+      390,
+      800
+     ],
+     "watched": 0.3,
+     "widths": {
+      "agreed": true,
+      "arm": "unknown",
+      "height": 800,
+      "per_width": [
+       {
+        "arm": "unknown",
+        "clipped": 4,
+        "overflow": 0,
+        "verdict": "unverified",
+        "width": 390
+       },
+       {
+        "arm": "unknown",
+        "clipped": 4,
+        "overflow": 0,
+        "verdict": "unverified",
+        "width": 1280
+       }
+      ],
+      "tried": [
+       390,
+       1280
+      ],
+      "verdict": "unverified"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><title>Opener</title>
+<style>body{font-family:sans-serif;margin:24px} a,button{display:inline-block;margin:6px;padding:6px}</style>
+<h1>Opener</h1>
+<p>
+<a id=blank target=_blank href="/target.html">Open in a new tab</a>
+<a id=same href="/target.html">Same tab</a>
+<a id=noopener target=_blank rel=noopener href="/target.html">New tab, noopener</a>
+<a id=dl target=_blank href="/attach">Download in a new tab</a>
+<a id=evil target=_blank href="/hostile.html">Hostile popup</a>
+<a id=evildl target=_blank href="/attach-evil">Download with a path in its name</a>
+<span id=off style="cursor:pointer;padding:8px;border:1px solid #888" onclick="window.open('/target.html')">Off tree opener</span>
+</p>
+<p>
+<button id=winopen onclick="window.open('/target.html')">window.open</button>
+<button id=winopen-noopener onclick="window.open('/target.html','_blank','noopener')">window.open noopener</button>
+<button id=nested onclick="window.open('/nest.html')">Nested</button>
+<button id=loop onclick="for (var i = 0; i < 20; i++) window.open('/target.html?i=' + i)">Twenty</button>
+<button id=hang onclick="window.open('/hang')">Never loads</button>
+<button id=silent onclick="window.open('/hang-silent')">Never answers</button>
+<button id=blob onclick="window.open(window.URL.createObjectURL(new Blob(['<title>BLOBMARK</title><h1>BLOBMARK</h1>'],{type:'text/html'})))">Blob</button>
+<button id=timer onclick="setTimeout(function(){window.open('/target.html?late=1')}, 150)">Opens later</button>
+<button id=js onclick="window.open('javascript:document.title=1')">javascript</button>
+<button id=file onclick="window.open('file:///etc/hostname')">file</button>
+<button id=chrome onclick="window.open('chrome://version')">chrome</button>
+<button id=selfclose onclick="window.open('/selfclose.html')">Self-closing</button>
+<button id=plain onclick="document.title='clicked'">Plain</button>
+<button id=bomb onclick="window.open('/bomb.html?d=0')">Bomb</button>
+<button id=threehundred onclick="for (var i = 0; i < 300; i++) window.open('/target.html?i=' + i)">Three hundred</button>
+<button id=confirmopen onclick="if (confirm('Open the report?')) window.open('/target.html?after=confirm')">Confirm then open</button>
+</p>

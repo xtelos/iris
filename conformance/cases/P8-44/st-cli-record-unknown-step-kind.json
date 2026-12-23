@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "record",
+  "odd.json",
+  "--url",
+  "http://127.0.0.1:9/x",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-record-unknown-step-kind",
+ "note": "a screenplay with a step kind iris cannot replay is refused before the take (`refused:screenplay`, the known kinds named), never skipped",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/odd.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "teleport"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "record"
+}

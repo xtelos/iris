@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><button id=pay style="position:absolute;top:100px;left:40px;width:160px;height:44px">Pay now</button>
+<div id=m role=dialog aria-modal="true" style="position:absolute;top:0;left:0;width:400px;
+  height:400px;background:#fff">Hello</div>

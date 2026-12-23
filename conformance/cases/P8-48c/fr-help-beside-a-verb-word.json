@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "-h",
+  "shoot"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-help-beside-a-verb-word",
+ "note": "`-h shoot`: the root parser sees `-h` first and exits with ITS help, before it reads the verb that follows",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "help"
+}

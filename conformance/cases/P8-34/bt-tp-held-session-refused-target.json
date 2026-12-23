@@ -1,0 +1,30 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "chrome://version",
+  "--keep-open",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$SESSIONS",
+   "$TMP/slots"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-tp-held-session-refused-target",
+ "note": "a held session on a refused target is never opened: `refused:scheme`, and no sessions file, slot or profile directory is left",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close"
+}

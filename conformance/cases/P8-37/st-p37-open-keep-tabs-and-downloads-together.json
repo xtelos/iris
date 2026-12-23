@@ -1,0 +1,54 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--keep-tabs",
+  "--allow-downloads",
+  "--keep-open",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.downloads.dir": {
+   "name": "dldir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>held</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p37-open-keep-tabs-and-downloads-together",
+ "needs": [
+  "browser"
+ ],
+ "note": "both opt-ins at once: both sentences ride the reason, in that order",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "downloads",
+ "timeout_s": 240
+}

@@ -1,0 +1,62 @@
+{
+ "case_sha256": "0f5a470ff9a1030e4bcfacfd53433f3b54a46f94dfca97441d6ffe69f14eb176",
+ "format": 1,
+ "id": "st-mcp-sweep-an-unknown-repo-is-refused",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:no-profile",
+     "declared_aliases": [],
+     "indistinct": [],
+     "out_error": null,
+     "profile_source": null,
+     "reason": "unknown repo 'nosuchrepo'; known: ",
+     "repo": "nosuchrepo",
+     "routes": [],
+     "state": "refused:no-profile",
+     "states": [],
+     "unchanged_states": [],
+     "unfinished": []
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-42",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the unknown-repo sentence ends `known: ` (no profile is shipped, so no name is known); `serverInfo.version` is the Rust build's (masked by the `mcp-server-version` entry)."
+ }
+}

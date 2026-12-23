@@ -1,0 +1,235 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "film.mp4",
+  "--chunked"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "files.film.frames": {
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout**.bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.dropped_frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.end": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.film_seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.forwarded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_decoded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.movie_duration_s": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.recorder_span_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.size_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.stamp_jitter_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.start": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t0": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t1": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.container.duration_from_samples_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.container.fps_from_samples": {
+   "max": 240,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.container.fragments": {
+   "max": 61,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.container.samples": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.quality.achieved_bits_per_second": {
+   "max": 2500000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].held_seconds": {
+   "max": 600,
+   "min": 0.5,
+   "rule": "range"
+  },
+  "stdout.timeline.clock.span_check.container_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.clock.span_check.diff_s": {
+   "max": 0.25,
+   "min": -0.25,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.clicks[*].t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.clicks[*].window[*]": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.samples[*][0]": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.film.sha256": {
+   "rule": "any-string"
+  },
+  "stdout.timeline.steps[*].t_acted": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.steps[*].t_action": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.steps[*].target.t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "colours": [
+     {
+      "colour": "#ffffff",
+      "expect": "present",
+      "min_frames": 3,
+      "name": "white",
+      "tolerance": 30
+     }
+    ],
+    "kind": "film",
+    "min_frames": 20,
+    "name": "film",
+    "path": "$TMP/artifacts/film.mp4"
+   }
+  ],
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Go</title><style>body{margin:0;font:16px sans-serif;background:#fff}#b{width:30vw;height:30vh;background:#c33}</style><h1>Dashboard</h1><div id=b></div><script>var n=0;setInterval(function(){n++;var b=document.getElementById('b');b.style.marginLeft=(n%40)+'vw';b.style.background=(n%2)?'#c33':'#33c'},100)</script>"
+  }
+ },
+ "id": "st-cli-record-chunked-a-take-completes",
+ "needs": [
+  "browser",
+  "ffmpeg"
+ ],
+ "note": "`record --chunked --out film.mp4` of a one-pause take: the chunks are appended to the part file while the take runs and the write-out carries on from the next one, so the film is whole and the take is `recorded` with `chunked: true`. The container's header carries no duration (`mvhd` 0, the trade-off `--chunked` buys), which is not damage; the file decodes",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": "{\"format\": 2, \"header\": {\"route\": \"$FIXTURE_URL/index.html\", \"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"pause\", \"seconds\": 3.0}]}"
+  }
+ },
+ "tag": "chunked",
+ "timeout_s": 240
+}

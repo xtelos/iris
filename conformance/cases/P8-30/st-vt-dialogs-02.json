@@ -1,0 +1,63 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/hover.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/hover.html": {
+    "body": "<!doctype html><meta charset=utf-8><title>Hover</title><style>.m .d{display:none}.m:hover .d{display:block}.m{padding:20px;width:200px;border:1px solid #888}</style><h1>Menu</h1><div class=m onmouseover=\"alert('hover dialog')\">Menu<div class=d>Hidden item</div></div>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-dialogs-02",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAnAlertOnLoadIsNotAThirtyThreeSecondHang.test_a_dialog_a_hover_handler_raises_is_answered_and_named): `ritual.verify` of `/hover.html` with `no flags`, which read `unverified` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "dialog-arms",
+ "timeout_s": 180
+}

@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "SSL_CERT_FILE": "$FIXTURE_CA"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>TLS fixture</title><h1>TLS fixture</h1><p>Real text, so the capture clears the blank floor.</p>"
+  },
+  "tls": "healthy"
+ },
+ "id": "tls-healthy-chain-trusted-by-the-environment",
+ "needs": [
+  "browser"
+ ],
+ "note": "a certificate signed by a CA that SSL_CERT_FILE names: the preflight passes (status 200); Chrome does not trust that CA and refuses the certificate, which the verdict says in its own words",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

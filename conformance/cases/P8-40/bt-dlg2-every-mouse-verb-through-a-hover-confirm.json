@@ -1,0 +1,389 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "before.html": "<!doctype html><meta charset=utf-8><title>Before</title><h1>Before</h1><p role=status id=out>idle</p><button onmouseover=\"window.h = confirm('Hover first?')\" onclick=\"window.c = 1;document.getElementById('out').textContent='c'\">Buy</button> <button onmouseover=\"window.h = confirm('Hover twice?')\" ondblclick=\"window.d = 1;document.getElementById('out').textContent='d'\">Twice</button> <button onmouseover=\"window.h = confirm('Hover menu?')\" oncontextmenu=\"window.x = 1;document.getElementById('out').textContent='x'\">Menu</button> <input type=checkbox aria-label=Agree onmouseover=\"window.h = confirm('Hover agree?')\" onchange=\"window.a = 1;document.getElementById('out').textContent='a'\"> <button onmouseover=\"window.h = confirm('Hover wheel?')\" onwheel=\"window.w = 1;document.getElementById('out').textContent='w'\">Spin</button> <button onmouseover=\"window.h = confirm('Hover drag?')\" ondragstart=\"window.g = 1;document.getElementById('out').textContent='g'\" draggable=true>Carry</button> <button>Drop</button>"
+  }
+ },
+ "id": "bt-dlg2-every-mouse-verb-through-a-hover-confirm",
+ "needs": [
+  "browser"
+ ],
+ "note": "click, dblclick, contextmenu, check and wheel on controls that raise a confirm on mouseover are each `unverified:dialog` with a confirm open, and the verb's own event never fired (the page reads `idle` after each); a fresh session per verb",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "s0": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/before.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Buy",
+     "role": "button",
+     "session": "$s0",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s0",
+     "value": "dismiss",
+     "verb": "dialog"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 1,
+     "expected": "idle",
+     "session": "$s0"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s0"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "bind": {
+    "s1": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/before.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Twice",
+     "role": "button",
+     "session": "$s1",
+     "verb": "dblclick"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s1",
+     "value": "dismiss",
+     "verb": "dialog"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 1,
+     "expected": "idle",
+     "session": "$s1"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s1"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "bind": {
+    "s2": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/before.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Menu",
+     "role": "button",
+     "session": "$s2",
+     "verb": "contextmenu"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s2",
+     "value": "dismiss",
+     "verb": "dialog"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 1,
+     "expected": "idle",
+     "session": "$s2"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s2"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "bind": {
+    "s3": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/before.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Agree",
+     "role": "checkbox",
+     "session": "$s3",
+     "verb": "check"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s3",
+     "value": "dismiss",
+     "verb": "dialog"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 1,
+     "expected": "idle",
+     "session": "$s3"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s3"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "bind": {
+    "s4": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/before.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Spin",
+     "role": "button",
+     "session": "$s4",
+     "value": "240",
+     "verb": "wheel"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s4",
+     "value": "dismiss",
+     "verb": "dialog"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 1,
+     "expected": "idle",
+     "session": "$s4"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$s4"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "dialog",
+ "timeout_s": 240
+}

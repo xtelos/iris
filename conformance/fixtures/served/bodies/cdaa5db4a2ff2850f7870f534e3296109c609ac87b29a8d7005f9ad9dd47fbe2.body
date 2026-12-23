@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>hang-load</title><style>body{font-family:sans-serif;margin:24px}</style><h1>hang-load</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><img src='/slow?ms=60000'>

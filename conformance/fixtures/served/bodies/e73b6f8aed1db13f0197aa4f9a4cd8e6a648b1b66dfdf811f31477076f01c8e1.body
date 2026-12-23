@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>shadow-closed</title><style>body{font-family:sans-serif;margin:24px}</style><h1>shadow-closed</h1><p>Real text, so the capture clears the blank floor.</p><div id=h></div><script>document.getElementById('h').attachShadow({mode:'closed'}).innerHTML='<button>Save</button>'</script>

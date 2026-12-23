@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>A pending frame</title><style>body{font-family:sans-serif;margin:24px}</style><h1>A pending frame</h1><p>Real text, so the capture clears the blank floor.</p><script>addEventListener('load', function(){ setTimeout(function(){var f = document.createElement('iframe'); f.src = '/hang';document.body.appendChild(f); }, 100); });</script>

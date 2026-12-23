@@ -1,0 +1,35 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "sec-policy-mcp-scheme-file",
+ "note": "iris_shoot refuses `file:`: over MCP the flag has no door",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "url": "file:///etc/passwd"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "security-policy"
+}

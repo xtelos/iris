@@ -1,0 +1,6 @@
+rust/crates/iris-js/assets/** -text
+rust/crates/iris-ritual/assets/** -text
+rust/crates/iris-cdp/protocol/** -text
+rust/crates/iris-verdict/src/unicode_tables.rs -text
+rust/crates/iris-verdict/src/states.rs -text
+rust/crates/iris-verdict/tests/data/differential.json -text

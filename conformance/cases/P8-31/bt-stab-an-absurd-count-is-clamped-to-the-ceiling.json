@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--repeat",
+  "1e9"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "bt-stab-an-absurd-count-is-clamped-to-the-ceiling",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--repeat 1e9` is clamped to the ceiling (`stability.MAX_RUNS`, 50) and iris RUNS all 50: `runs` 50 and the note says `above the ceiling of 50`",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "repeat",
+ "timeout_s": 400
+}

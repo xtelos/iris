@@ -1,0 +1,48 @@
+{
+ "case_sha256": "6a1f9ddfbe020482c540d54cb166e2efe7b53a292bf4c903fc056bf01a970102",
+ "format": 1,
+ "id": "st-cli-record-target-scheme-refused",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "refused:scheme",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": null,
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": null,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "refused:scheme: file: is not a web target; pass --allow-scheme file (or set IRIS_ALLOW_SCHEMES=file in the environment of whoever launched iris) to allow it. iris opens http and https urls by default",
+   "screenplay": "$TMP/config/iris/flows/ok.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "refused:scheme",
+   "steps": [],
+   "stills": null,
+   "teardown": null,
+   "timeline": null,
+   "variant": null,
+   "verdict": null,
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

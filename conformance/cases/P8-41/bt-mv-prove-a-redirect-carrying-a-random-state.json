@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/state-login",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "redirect"
+ },
+ "id": "bt-mv-prove-a-redirect-carrying-a-random-state",
+ "needs": [
+  "browser"
+ ],
+ "note": "`/state-login` redirects to `/login.html?state=<new hex>` each time: only the origin and path are compared, so thrown-error and emptied-body are `proven`, blocked-scripts is `inert` (the login page has no script) and no row is `blind`",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

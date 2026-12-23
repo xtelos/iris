@@ -1,0 +1,32 @@
+{
+ "argv": [
+  "shoot",
+  "view-source:https://[::1/",
+  "--allow-scheme",
+  "view-source",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "tls-unparsable-view-source-target",
+ "needs": [
+  "browser"
+ ],
+ "note": "the same refusal through `view-source:`: an unterminated bracket in an https host",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

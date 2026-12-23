@@ -1,0 +1,49 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--rehearse"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Confirm</title><style>body{margin:0;font:16px system-ui}button{font-size:18px;padding:10px;margin:8px}</style><div><button id=del>Delete</button> <button id=keep>Keep</button></div><div id=o>ready</div><script>document.getElementById('del').onclick=function(){document.getElementById('o').textContent = confirm('Delete?') ? 'deleted' : 'kept';};document.getElementById('keep').onclick=function(){document.getElementById('o').textContent='keep clicked';};</script>"
+  }
+ },
+ "id": "bt-rh-a-ledger-whose-only-event-is-a-dismissed-dialog",
+ "needs": [
+  "browser"
+ ],
+ "note": "every step resolves but iris pressed Cancel on the page's behalf: verdict `acted`, one dialog, `failed_step` null, the reason names the dialog, and the exit is 1, not 0",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": "{\"format\": 2, \"header\": {\"route\": \"$FIXTURE_URL/index.html\", \"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"act\", \"verb\": \"click\", \"locator\": {\"role\": \"button\", \"name\": \"Delete\"}}, {\"kind\": \"act\", \"verb\": \"click\", \"locator\": {\"role\": \"button\", \"name\": \"Keep\"}}]}"
+  }
+ },
+ "tag": "rehearse",
+ "timeout_s": 180
+}

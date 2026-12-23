@@ -1,0 +1,24 @@
+[package]
+name = "iris-state"
+description = "The session and server registries iris keeps on disk, with file locking, process identity, safe deletion and per-OS directories."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# One dependency, a workspace sibling (P8-17): `iris-verdict` for `Value` (the JSON-shaped tree a record is), the finite
+# number door and the Python float and string reprs. No crate from crates.io, on purpose: every crate in Cargo.lock is
+# inside the trust boundary, and the registry reader has to agree with the frozen Python's `json` module about what a file
+# means (C-5), which a general-purpose JSON crate does not (it refuses `NaN`, caps depth differently and rounds a big
+# integer to a float). The file lock is `std`'s `File::lock` (P8-02 found it there), so there is no lock crate either.
+#
+# P8-18 adds a second workspace sibling, `iris-proc` (the supervisor: one bracketed read of a process, the pidfd a signal goes
+# through, the slot pool). It is the lower crate: `iris-state` depends on it so that the reaper's test binary can send a real signal,
+# and `iris-proc` knows nothing of registries. Still no crate from crates.io in THIS crate (`libc` comes in through `iris-proc`).
+[dependencies]
+iris-verdict = { path = "../iris-verdict" }
+iris-proc = { path = "../iris-proc" }
+# P8-30: the out-path door opens with `O_NOFOLLOW` and `O_NONBLOCK` and clears the second (`fcntl`). `libc` is already in Cargo.lock through `iris-proc`, so
+# the lock file gains this crate's dependency edge and no package.
+libc = "0.2"

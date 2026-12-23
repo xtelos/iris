@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "verify",
+  "demo",
+  "#/graph",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-lp-a-refused-file-for-a-shipped-name-falls-back",
+ "note": "a REFUSED file (`{`) named `demo`: iris ships no profile, so there is nothing to fall back to and the answer is `unknown-repo` naming the skipped file, never a verdict about another port (the id predates the removal of the shipped profiles, when the shipped one still verified and said `local-invalid-fell-back`; no browser here)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": "{"
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "verify"
+}

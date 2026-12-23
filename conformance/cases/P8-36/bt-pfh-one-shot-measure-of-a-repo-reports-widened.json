@@ -1,0 +1,78 @@
+{
+ "argv": [
+  "measure",
+  "--repo",
+  "wideapp",
+  "--route",
+  "/now",
+  "--role",
+  "button",
+  "--name",
+  "Save",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "now": "<!doctype html><meta charset=utf-8><title>now</title><h1>Now</h1><button>Save</button><p>Real text, so the capture clears the blank floor.</p>"
+  }
+ },
+ "id": "bt-pfh-one-shot-measure-of-a-repo-reports-widened",
+ "needs": [
+  "browser"
+ ],
+ "note": "`measure --repo wideapp --route /now` on a file that widens: `isolation` `widened`",
+ "owner": "P8-36",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/wideapp.json": "{\"format\": 1, \"name\": \"wideapp\", \"port\": $FIXTURE_PORT, \"routes\": [\"/now\"], \"allow_hosts\": [\"cdn.example.invalid\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/wideapp.json": "600"
+  }
+ },
+ "tag": "act-locators",
+ "timeout_s": 180
+}

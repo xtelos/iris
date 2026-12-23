@@ -1,0 +1,25 @@
+{
+ "case_sha256": "72e8778063e0b96f58bff69cbfb3567f4dbf9707102cca9422ff454a0fff0971",
+ "format": 1,
+ "id": "bt-sbx-refuse-sweep",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:sandbox",
+   "reason": "sandbox profile refused: no sandboxes are declared ('$TMP/config/iris/sandboxes.json' does not exist), so 'remote-demo@p5' cannot resolve",
+   "state": "refused:sandbox",
+   "verdict": "unverified"
+  }
+ },
+ "owner": "P8-42",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the app, host and route names are the profile file's (remote-demo, remote-demo.example.test, /signin/, remote-demo-login.json, remote-demo-dev, demo, demo-serve)."
+ }
+}

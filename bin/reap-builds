@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""bin/reap-builds: remove the build output nobody is using, so iris builds cannot fill the disk.
+
+`bin/gate` and `bin/sweep-copy` run it before they start. It looks in two places, TMPDIR and this
+repository's `.claude/worktrees`, and removes three things:
+
+  * a cargo target directory holding an iris build (a throwaway copy's `rust/target`, a CARGO_TARGET_DIR
+    under /tmp, a worktree's `rust/target`), once nothing in it has changed for the idle age. The build
+    folder only: sources, copies and worktrees stay;
+  * the work dir of a `bin/gate` that was killed (`iris-gate.*`; a failed gate's kept logs are marked and stay);
+  * what an interrupted removal of either left behind.
+
+It never touches the main checkout's build (~/.local/bin/iris is a symlink into it), a directory a process is
+using (cargo's lock, cwd, executable, open and mapped files, arguments, CARGO_TARGET_DIR), anything reached
+through a symlink, anything of another user, or anything it cannot positively identify. When space is low the
+idle age drops, and every other rule stays. Exit status is 0 whatever it found: cleaning is best effort and
+must never change a gate's verdict.
+
+    IRIS_REAP_IDLE_SECONDS      idle age (default 7200)
+    IRIS_REAP_LOW_IDLE_SECONDS  idle age when space is low (default 600)
+    IRIS_REAP_LOW_FREE_GB       "low" is less than this many GiB free (default 80)
+    IRIS_HOST_DRIVE             the Windows drive holding the WSL disk (default /mnt/c on WSL; empty: none)
+"""
+import fcntl
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import time
+
+#: The first line of every CACHEDIR.TAG (https://bford.info/cachedir/), and cargo's own second line.
+TAG_SIGNATURE = b"Signature: 8a477f597d28d172789f06886806bc55"
+TAG_MAKER = b"created by cargo"
+GATE_DIR = re.compile(r"^iris-gate\.[A-Za-z0-9]{6}$")
+#: Something every gate work dir has from the moment it has anything worth removing.
+GATE_MARKS = (".live", "tracked", "head.tar", "tree")
+TOMBSTONE = re.compile(r"\.iris-reap-[0-9a-f]{8}$")
+HASHED = re.compile(r"^(.+)-[0-9a-f]{16}$")
+CARGO_LOCK = re.compile(r"^\.cargo(-[a-z]+)*-lock$")
+MAX_DEPTH = 10
+GIB = 2 ** 30
+
+
+def say(line):
+    print("reap-builds: " + line, flush=True)
+
+
+def setting(name, default):
+    value = os.environ.get(name, "")
+    if not value:
+        return default
+    if value.isdigit():
+        return int(value)
+    say("%s=%r is not a whole number, using %d" % (name, value, default))
+    return default
+
+
+def under(path, top):
+    return path == top or path.startswith(top.rstrip(os.sep) + os.sep)
+
+
+def names(word, path):
+    """True when `word` (an argument, an environment value) mentions `path` or something inside it."""
+    at = word.find(path)
+    while at >= 0:
+        after = word[at + len(path):at + len(path) + 1]
+        if after in ("", os.sep, " ", "\t", "\n", ":", ";", "'", '"'):
+            return True
+        at = word.find(path, at + 1)
+    return False
+
+
+def subdirs(path):
+    try:
+        with os.scandir(path) as entries:
+            return [e for e in entries if e.is_dir(follow_symlinks=False)]
+    except OSError:
+        return []
+
+
+# ---------------------------------------------------------------- what is in use
+
+
+class Processes:
+    """One reading of /proc: where each process is, what it has open, what it was told."""
+
+    def __init__(self):
+        self.cwds, self.files, self.words = set(), set(), set()
+        for pid in os.listdir("/proc"):
+            if pid.isdigit() and int(pid) != os.getpid():
+                self._read("/proc/" + pid)
+
+    def _read(self, base):
+        # Each source is read on its own: another user's process hides some and not others.
+        try:
+            self.cwds.add(os.readlink(base + "/cwd"))
+        except OSError:
+            pass
+        try:
+            self.files.add(os.readlink(base + "/exe"))
+        except OSError:
+            pass
+        try:
+            for fd in os.listdir(base + "/fd"):
+                try:
+                    self.files.add(os.readlink(base + "/fd/" + fd))
+                except OSError:
+                    pass
+        except OSError:
+            pass
+        try:
+            with open(base + "/maps", "rb") as fh:
+                for line in fh:
+                    parts = line.rstrip(b"\n").split(None, 5)
+                    if len(parts) == 6 and parts[5].startswith(b"/"):
+                        self.files.add(os.fsdecode(parts[5]))
+        except OSError:
+            pass
+        try:
+            with open(base + "/cmdline", "rb") as fh:
+                self.words.update(os.fsdecode(w) for w in fh.read().split(b"\0") if w)
+        except OSError:
+            pass
+        try:
+            with open(base + "/environ", "rb") as fh:
+                for pair in fh.read().split(b"\0"):
+                    if pair.startswith(b"CARGO_TARGET_DIR="):
+                        self.words.add(os.fsdecode(pair.split(b"=", 1)[1]))
+        except OSError:
+            pass
+
+    def using(self, path, checkout=None):
+        """A process is using `path`, or is working somewhere in the `checkout` that owns it."""
+        return (any(under(c, path) or (checkout and under(c, checkout)) for c in self.cwds)
+                or any(under(f, path) for f in self.files)
+                or any(names(w, path) for w in self.words))
+
+
+# ---------------------------------------------------------------- what a directory is
+
+
+def is_cargo_target(path):
+    tag = os.path.join(path, "CACHEDIR.TAG")
+    try:
+        if not stat.S_ISREG(os.lstat(tag).st_mode):
+            return False
+        with open(tag, "rb") as fh:
+            head = fh.read(400)
+    except OSError:
+        return False
+    return head.startswith(TAG_SIGNATURE) and TAG_MAKER in head
+
+
+def is_iris_build(target, members):
+    """A profile (`<target>/<profile>`, or under a triple) holds output of one of this workspace's `iris-*`
+    crates: `build/<crate>/` (cargo 1.100) or `build/` and `.fingerprint/<crate>-<hash>/` (before)."""
+    profiles = subdirs(target)
+    profiles += [inner for outer in profiles for inner in subdirs(outer.path)]
+    for profile in profiles:
+        for kind in ("build", ".fingerprint"):
+            for entry in subdirs(os.path.join(profile.path, kind)):
+                hashed = HASHED.match(entry.name)
+                if (hashed.group(1) if hashed else entry.name) in members:
+                    return True
+    return False
+
+
+def owning_checkout(target):
+    """`<checkout>/rust/target` belongs to `<checkout>`; a target directory anywhere else to nobody."""
+    parent = os.path.dirname(target)
+    if os.path.basename(parent) == "rust" and os.path.isfile(os.path.join(parent, "Cargo.toml")):
+        return os.path.dirname(parent)
+    return None
+
+
+def survey(top):
+    """(the latest change anywhere in the tree, the bytes it takes), following no link. An unreadable part
+    raises: a tree that cannot be looked at is not known to be idle."""
+    first = os.lstat(top)
+    newest, size, seen, stack = max(first.st_mtime, first.st_ctime), first.st_blocks * 512, set(), [top]
+    while stack:
+        with os.scandir(stack.pop()) as entries:
+            for entry in entries:
+                st = entry.stat(follow_symlinks=False)
+                newest = max(newest, st.st_mtime, st.st_ctime)
+                if stat.S_ISDIR(st.st_mode):
+                    stack.append(entry.path)
+                elif st.st_nlink > 1:
+                    if (st.st_dev, st.st_ino) in seen:
+                        continue
+                    seen.add((st.st_dev, st.st_ino))
+                size += st.st_blocks * 512
+    return newest, size
+
+
+def candidates(top, members):
+    """(kind, path) of every leftover, gate work dir and iris build folder under `top`. No link is followed
+    and no other filesystem is entered."""
+    try:
+        device = os.lstat(top).st_dev
+    except OSError:
+        return
+    stack = [(top, 0)]
+    while stack:
+        here, depth = stack.pop()
+        for entry in subdirs(here):
+            try:
+                if entry.stat(follow_symlinks=False).st_dev != device:
+                    continue
+            except OSError:
+                continue
+            if entry.name in (".git", "node_modules"):
+                continue
+            if TOMBSTONE.search(entry.name):
+                yield "leftover", entry.path
+            elif GATE_DIR.match(entry.name) and any(os.path.lexists(os.path.join(entry.path, m)) for m in GATE_MARKS):
+                yield "gate work dir", entry.path
+            elif is_cargo_target(entry.path):
+                if is_iris_build(entry.path, members):
+                    yield "build folder", entry.path
+            elif depth + 1 < MAX_DEPTH:
+                stack.append((entry.path, depth + 1))
+
+
+# ---------------------------------------------------------------- removing
+
+
+def take_locks(paths):
+    """Every lock in `paths` held by us, or None when somebody else holds one."""
+    held = []
+    try:
+        for path in paths:
+            held.append(os.open(path, os.O_RDONLY | os.O_NOFOLLOW))
+            fcntl.flock(held[-1], fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        for fd in held:
+            os.close(fd)
+        return None
+    return held
+
+
+def cargo_locks(target):
+    """The lock files cargo holds while it builds: at the target, its profiles and its triples' profiles."""
+    found, level = [], [target]
+    for _ in range(3):
+        for path in level:
+            try:
+                found.extend(os.path.join(path, n) for n in os.listdir(path) if CARGO_LOCK.match(n))
+            except OSError:
+                pass
+        level = [e.path for path in level for e in subdirs(path)]
+    return found
+
+
+def remove(path):
+    """Delete the tree at `path`. It is renamed first, so a build that starts now gets a fresh directory and
+    a removal cut short is recognised and finished by a later run."""
+    if not TOMBSTONE.search(path):
+        tombstone = "%s.iris-reap-%s" % (path, os.urandom(4).hex())
+        os.rename(path, tombstone)
+        path = tombstone
+
+    def writable(func, failed, _exc):
+        # A test may leave a read-only directory behind. A second failure is reported by the check below.
+        try:
+            os.chmod(os.path.dirname(failed), stat.S_IRWXU)
+            func(failed)
+        except (OSError, TypeError):   # TypeError: rmtree can report a failed os.open, which needs its flags
+            pass
+
+    shutil.rmtree(path, onerror=writable)
+    if os.path.lexists(path):
+        raise OSError("something in %s could not be deleted" % path)
+
+
+class Reaper:
+    def __init__(self):
+        here = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+        self.main, self.worktrees = here, None
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}   # a hook's GIT_DIR
+        try:
+            git = subprocess.run(["git", "-C", here, "rev-parse", "--git-common-dir"], env=env,
+                                 capture_output=True, text=True, timeout=30)
+            common = os.path.realpath(os.path.join(here, git.stdout.strip())) if git.returncode == 0 else ""
+        except (OSError, subprocess.SubprocessError):
+            common = ""
+        if os.path.basename(common) == ".git":
+            self.main = os.path.dirname(common)
+            self.worktrees = os.path.join(self.main, ".claude", "worktrees")
+        crates = subdirs(os.path.join(here, "rust", "crates"))
+        self.members = {e.name for e in crates if e.name.startswith("iris-")}
+        installed = (shutil.which("iris"), os.path.expanduser("~/.local/bin/iris"))
+        self.installed = [os.path.realpath(p) for p in installed if p and os.path.lexists(p)]
+        self.tmp = os.path.realpath(os.environ.get("TMPDIR") or "/tmp")
+        self.idle = self._idle_age()
+
+    def _idle_age(self):
+        host = os.environ.get("IRIS_HOST_DRIVE")
+        if host is None:
+            try:
+                with open("/proc/sys/kernel/osrelease") as fh:
+                    host = "/mnt/c" if "microsoft" in fh.read().lower() else ""
+            except OSError:
+                host = ""
+        low_free = setting("IRIS_REAP_LOW_FREE_GB", 80)
+        for path in (self.tmp, host):
+            try:
+                st = os.statvfs(path) if path and os.path.isdir(path) else None
+            except OSError:
+                st = None
+            if st is not None and st.f_bavail * st.f_frsize < low_free * GIB:
+                age = setting("IRIS_REAP_LOW_IDLE_SECONDS", 600)
+                say("%s has %.0f GiB free, under %d, so the idle age drops to %d s"
+                    % (path, st.f_bavail * st.f_frsize / GIB, low_free, age))
+                return age
+        return setting("IRIS_REAP_IDLE_SECONDS", 7200)
+
+    def protected(self, path):
+        """The main checkout's builds, and whatever the installed iris points into."""
+        if under(self.main, path):
+            return True
+        if under(path, self.main) and not (self.worktrees and under(path, self.worktrees)):
+            return True
+        return any(under(binary, path) for binary in self.installed)
+
+    def roots(self):
+        home = os.path.realpath(os.path.expanduser("~"))
+        if under(home, self.tmp):
+            say("TMPDIR (%s) holds the home directory, so it is not searched" % self.tmp)
+        else:
+            yield self.tmp
+        # Only when `.claude` and `worktrees` are real directories: a link there leads somewhere else.
+        if self.worktrees and os.path.realpath(self.worktrees) == self.worktrees and os.path.isdir(self.worktrees):
+            yield self.worktrees
+
+    def consider(self, kind, path):
+        if os.lstat(path).st_uid != os.getuid() or self.protected(path):
+            return
+        checkout, locks = None, []
+        if kind == "gate work dir":
+            if os.path.lexists(os.path.join(path, ".kept")):
+                return
+            live = os.path.join(path, ".live")
+            at_once = os.path.isfile(live) and not os.path.islink(live)
+            # The gate holds `.live` for as long as it or anything it started lives, so a free one is
+            # a dead gate, whatever its age. A dir from before the marker has to be idle instead.
+            locks = [live] if at_once else []
+        else:
+            at_once = kind == "leftover"
+            if kind == "build folder":
+                checkout = owning_checkout(path)
+                locks = cargo_locks(path)
+        # The locks come first and are held to the end: a live gate or a running build is left before
+        # anything in it is read, and none can start while it is being judged.
+        held = take_locks(locks)
+        if held is None:
+            return
+        try:
+            newest, size = survey(path)
+            idle = time.time() - newest
+            if (not at_once and idle < self.idle) or Processes().using(path, checkout):
+                return
+            remove(path)
+        finally:
+            for fd in held:
+                os.close(fd)
+        say("removed %s %s (%.1f MiB, idle %d min)" % (kind, path, size / 2 ** 20, max(0, idle) // 60))
+
+    def run(self):
+        seen = set()
+        for root in self.roots():
+            for kind, path in candidates(root, self.members):
+                if path in seen:
+                    continue
+                seen.add(path)
+                try:
+                    self.consider(kind, path)
+                except OSError as exc:
+                    say("left %s %s: %s" % (kind, path, exc))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        sys.exit("usage: bin/reap-builds (it takes no argument; see the header for its settings)")
+    Reaper().run()

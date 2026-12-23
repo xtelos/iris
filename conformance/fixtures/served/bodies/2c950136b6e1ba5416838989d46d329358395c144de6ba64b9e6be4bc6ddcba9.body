@@ -1,0 +1,1 @@
+<!doctype html><title>two hosts</title><body style="background:#fff"><h1>second host</h1><img src="http://localhost:$FIXTURE_PORT/pixel.png" width=8 height=8 alt="">

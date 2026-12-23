@@ -1,0 +1,2251 @@
+{
+ "case_sha256": "4747fbde237fd70051d79683de41ecfecfd9c2277868e47156b801e371905c3e",
+ "format": 1,
+ "id": "sec-num-mcp-open",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_open failed: ValueError: bad arguments: usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]                          [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]                          [--window WxH] [--device NAME] [--allow-all-hosts]                          [--allow-host HOST] [--allow-internal-hosts] [--hold]                          [--keep-open] [--login] [--settle SETTLE]                          [--keep-tabs] [--allow-downloads]                          [--max-download-mb MB] [--allow-uploads DIR]                          [--max-upload-mb MB] [--owner TAG] [--json] iris session open: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [],
+     "owner": null,
+     "reason": "closed 0 session(s)",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [],
+     "sessions_closed": 0,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_open failed: ValueError: bad arguments: usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]                          [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]                          [--window WxH] [--device NAME] [--allow-all-hosts]                          [--allow-host HOST] [--allow-internal-hosts] [--hold]                          [--keep-open] [--login] [--settle SETTLE]                          [--keep-tabs] [--allow-downloads]                          [--max-download-mb MB] [--allow-uploads DIR]                          [--max-upload-mb MB] [--owner TAG] [--json] iris session open: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [],
+     "owner": null,
+     "reason": "closed 0 session(s)",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [],
+     "sessions_closed": 0,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_open failed: ValueError: bad arguments: usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]                          [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]                          [--window WxH] [--device NAME] [--allow-all-hosts]                          [--allow-host HOST] [--allow-internal-hosts] [--hold]                          [--keep-open] [--login] [--settle SETTLE]                          [--keep-tabs] [--allow-downloads]                          [--max-download-mb MB] [--allow-uploads DIR]                          [--max-upload-mb MB] [--owner TAG] [--json] iris session open: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '-1'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [],
+     "owner": null,
+     "reason": "closed 0 session(s)",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [],
+     "sessions_closed": 0,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_open failed: ValueError: bad arguments: usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]                          [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]                          [--window WxH] [--device NAME] [--allow-all-hosts]                          [--allow-host HOST] [--allow-internal-hosts] [--hold]                          [--keep-open] [--login] [--settle SETTLE]                          [--keep-tabs] [--allow-downloads]                          [--max-download-mb MB] [--allow-uploads DIR]                          [--max-upload-mb MB] [--owner TAG] [--json] iris session open: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '0'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [],
+     "owner": null,
+     "reason": "closed 0 session(s)",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [],
+     "sessions_closed": 0,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_open failed: ValueError: bad arguments: usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]                          [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]                          [--window WxH] [--device NAME] [--allow-all-hosts]                          [--allow-host HOST] [--allow-internal-hosts] [--hold]                          [--keep-open] [--login] [--settle SETTLE]                          [--keep-tabs] [--allow-downloads]                          [--max-download-mb MB] [--allow-uploads DIR]                          [--max-upload-mb MB] [--owner TAG] [--json] iris session open: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [],
+     "owner": null,
+     "reason": "closed 0 session(s)",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [],
+     "sessions_closed": 0,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_open failed: ValueError: bad arguments: usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]                          [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]                          [--window WxH] [--device NAME] [--allow-all-hosts]                          [--allow-host HOST] [--allow-internal-hosts] [--hold]                          [--keep-open] [--login] [--settle SETTLE]                          [--keep-tabs] [--allow-downloads]                          [--max-download-mb MB] [--allow-uploads DIR]                          [--max-upload-mb MB] [--owner TAG] [--json] iris session open: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '1.5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [],
+     "owner": null,
+     "reason": "closed 0 session(s)",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [],
+     "sessions_closed": 0,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_open failed: ValueError: bad arguments: usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]                          [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]                          [--window WxH] [--device NAME] [--allow-all-hosts]                          [--allow-host HOST] [--allow-internal-hosts] [--hold]                          [--keep-open] [--login] [--settle SETTLE]                          [--keep-tabs] [--allow-downloads]                          [--max-download-mb MB] [--allow-uploads DIR]                          [--max-upload-mb MB] [--owner TAG] [--json] iris session open: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [],
+     "owner": null,
+     "reason": "closed 0 session(s)",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [],
+     "sessions_closed": 0,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839319.7164512,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#1}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 940088,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#1}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run (max_download_mb was not finite, using 25); uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#1}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#2}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839320.68111,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#2}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 940526,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#2}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run (max_download_mb was not finite, using 25); uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#2}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#3}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839321.3138678,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#3}/downloads",
+      "max_files": 16,
+      "max_mb": 1,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 940929,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#3}/downloads, at most 1 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run (max_download_mb -1.0 was below 1, clamped); uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#3}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#3}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#4}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839321.876593,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#4}/downloads",
+      "max_files": 16,
+      "max_mb": 1,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 941273,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#4}/downloads, at most 1 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run (max_download_mb 0.0 was below 1, clamped); uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#4}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#4}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#5}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839322.4402792,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#5}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 941547,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#5}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run (max_download_mb was not finite, using 25); uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#5}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#5}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#6}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839323.1551852,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#6}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 941903,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#6}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given (max_upload_mb was not finite, using 25)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#6}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#6}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#7}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839323.9111588,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#7}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 942477,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#7}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given (max_upload_mb was not finite, using 25)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#7}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#7}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#8}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839324.5831242,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#8}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 942690,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#8}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 1 MiB and 8 files each time, and the PAGE can then read what it was given (max_upload_mb -1.0 was below 1, clamped)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#8}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 1,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#8}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#9}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839325.50469,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#9}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 943096,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#9}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 1 MiB and 8 files each time, and the PAGE can then read what it was given (max_upload_mb 0.0 was below 1, clamped)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#9}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 1,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#9}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#10}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839326.1973,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#10}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 943669,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#10}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given (max_upload_mb was not finite, using 25)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#10}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#10}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#11}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839326.6289642,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#11}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 944001,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#11}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#11}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#11}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#12}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839327.3464084,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#12}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 944206,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#12}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#12}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#12}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#13}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839328.51363,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#13}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 944628,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 180s; downloads are SAVED (opted in) into $TMP/artifacts/${session#13}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#13}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#13}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#14}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839749.7450387,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#14}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 944882,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 600s (ttl was not finite, using 600.0); downloads are SAVED (opted in) into $TMP/artifacts/${session#14}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#14}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#14}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#15}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839750.8501656,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#15}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 945179,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 600s (ttl was not finite, using 600.0); downloads are SAVED (opted in) into $TMP/artifacts/${session#15}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#15}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#15}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#16}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839153.0579002,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#16}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 945445,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 1s (ttl -1.0 was below 1, clamped); downloads are SAVED (opted in) into $TMP/artifacts/${session#16}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#16}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#16}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#17}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839154.4034443,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#17}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 945749,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 1s (ttl 0.0 was below 1, clamped); downloads are SAVED (opted in) into $TMP/artifacts/${session#17}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#17}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#17}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#18}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839754.1562629,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#18}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 946103,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 600s (ttl was not finite, using 600.0); downloads are SAVED (opted in) into $TMP/artifacts/${session#18}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#18}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": true,
+      "max_files": 8,
+      "max_mb": 25,
+      "root": "$EXT/home/docs/uproot/in"
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "holders": [
+      "iris mcp pid $MCP_PID"
+     ],
+     "owner": null,
+     "reason": "closed 1 session(s) held by iris mcp pid $MCP_PID",
+     "scope": "this process's untagged sessions",
+     "session": null,
+     "sessions": [
+      {
+       "allow_host_sources": null,
+       "allow_hosts": null,
+       "arm": null,
+       "artifact_dir": null,
+       "blackhole": null,
+       "busy": null,
+       "deadline": null,
+       "device": null,
+       "dialog_open": null,
+       "downloads": null,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": null,
+       "keep_tabs": null,
+       "live_take": null,
+       "login": null,
+       "moved": null,
+       "open_sessions": null,
+       "owner": null,
+       "pid": null,
+       "reason": "closed the session this process opened",
+       "resolver_rule": null,
+       "session": "${session#18}",
+       "slots_unavailable": null,
+       "state": "closed",
+       "uploads": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+      }
+     ],
+     "sessions_closed": 1,
+     "skipped": [],
+     "skipped_count": 0,
+     "state": "closed",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

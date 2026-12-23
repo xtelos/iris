@@ -1,0 +1,40 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "forbid": [
+  {
+   "regex": "[\\x1b\u202e]"
+  }
+ ],
+ "id": "bt-fv-mcp-hostile-path",
+ "note": "a hostile path over MCP: the answer carries it escaped, never raw",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "path": "no\u001b[2Jfile\u202e.json"
+    },
+    "name": "iris_flow_validate"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "SSL_CERT_FILE": "$FIXTURE_CA"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>TLS fixture</title><h1>TLS fixture</h1><p>Real text, so the capture clears the blank floor.</p>"
+  },
+  "tls": "selfsigned"
+ },
+ "id": "tls-self-signed-pinned-by-the-environment",
+ "needs": [
+  "browser"
+ ],
+ "note": "the same self-signed certificate named by SSL_CERT_FILE: OpenSSL takes a self-signed certificate it is told to trust as its own anchor even when it is marked CA:TRUE (webpki refuses that), so the preflight passes; Chrome, which reads no SSL_CERT_FILE, then refuses the certificate and the page is not looked at",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

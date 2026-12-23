@@ -1,0 +1,26 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-doctor-state-dir-unwritable",
+ "note": "the state directory (one root for both registries here) cannot be written: the answer says so with the path, and the note says sessions cannot be opened and is not `ready`",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/impl.log": ""
+  },
+  "modes": {
+   "$TMP": "500"
+  }
+ },
+ "tag": "doctor"
+}

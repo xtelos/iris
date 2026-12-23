@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.row .act{opacity:0}.row.sel .act{opacity:1}
+.row:hover .act{opacity:1}.r2 .act{opacity:0 !important}</style>
+<p>Row one shows its action at rest, row two's reveal is broken for good.</p>
+<div class="row sel">Row one <span class=act>Edit</span></div>
+<div class="row r2">Row two <span class=act>Edit</span></div>

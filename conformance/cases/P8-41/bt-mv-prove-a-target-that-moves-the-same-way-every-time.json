@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/app",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "redirect"
+ },
+ "id": "bt-mv-prove-a-target-that-moves-the-same-way-every-time",
+ "needs": [
+  "browser"
+ ],
+ "note": "`/app` always redirects to `/login.html`: the baseline moved too, so nothing differs: thrown-error `proven`, emptied-body `fail:blank`, and no reason says another page",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

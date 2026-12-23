@@ -1,0 +1,31 @@
+{
+ "case_sha256": "5b8f813ff15605456181644a9d010333162a040a57dae40f5baf2593bb6b7c37",
+ "format": 1,
+ "id": "st-cli-cut-chrome-pass-outlasts-its-limit",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "cut 0.0 / 3.5 s\ncut 0.9 / 3.5 s\n",
+  "stdout": {
+   "arm": "unverified:cut-timeout",
+   "evidence": false,
+   "out": null,
+   "reason": "the pass did not finish within 1 s (film 3.5 s)",
+   "sidecar": null,
+   "state": "unverified:cut-timeout"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

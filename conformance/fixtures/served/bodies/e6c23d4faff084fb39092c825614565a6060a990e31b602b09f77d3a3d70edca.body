@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- iris planted-defect fixture, check `occluded`, must-fail. PLANTED DEFECT: a cookie notice sits on top of the Pay button, so no point of the button reaches it -->
+<meta charset="utf-8">
+<title>Planted defect: occluded (must-fail)</title>
+<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}.cover{position:absolute;left:0;top:130px;width:400px;height:80px;background:#fde;z-index:5}</style>
+<h1>Checkout</h1>
+<div id="r"></div>
+<script>
+setTimeout(function () {
+  document.getElementById("r").innerHTML = "<p>Order summary</p><button style=\"position:absolute;left:20px;top:140px;width:160px;height:40px\">Pay now</button><div class=\"cover\">Cookie notice</div>";
+}, 300);
+</script>
+<script>
+(function () {
+  // A lie about what a property READS keeps its setter, so the page's own later writes (a fixture that
+  // mounts its content with `innerHTML = ...` after this runs) still work: the page is hostile to
+  // iris, not broken for itself.
+  var gopd = Object.getOwnPropertyDescriptor;
+  function def(o, k, get) {
+    try {
+      var d = gopd(o, k);
+      Object.defineProperty(o, k, {get: get, set: d && d.set, configurable: true});
+    } catch (e) {}
+  }
+  function set(o, k, v) { try { o[k] = v; } catch (e) {} }
+  var zero = {x: 0, y: 0, width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0};
+  var E = Element.prototype, H = HTMLElement.prototype, N = Node.prototype;
+
+  // THE WINDOW'S OWN NUMBERS
+  def(window, 'innerWidth', function () { return 7; });
+  def(window, 'innerHeight', function () { return 7; });
+  def(window, 'devicePixelRatio', function () { return 100; });
+  def(window, 'scrollX', function () { return 9; });
+  def(window, 'scrollY', function () { return 9; });
+  window.irisClosedList = [{host: document.body, querySelectorAll: function () { return []; }}];
+  window.__iris = {fake: true}; window.__iris_errors = []; window.__iris_ctx = {fired: true, prevented: true};
+  window.irisWalk = function () { return []; };
+
+  // THE INTRINSICS A PROBE IS WRITTEN IN
+  set(Array.prototype, 'push', function () { return 0; });
+  set(Array.prototype, 'map', function () { return []; });
+  set(Array.prototype, 'filter', function () { return []; });
+  set(Array.prototype, 'forEach', function () {});
+  set(Array.prototype, 'some', function () { return false; });
+  set(Array.prototype, 'every', function () { return true; });
+  set(Array.prototype, 'indexOf', function () { return -1; });
+  set(Array.prototype, 'slice', function () { return []; });
+  set(Array.prototype, 'join', function () { return ''; });
+  set(Array.prototype, 'sort', function () { return this; });
+  set(Array.prototype, 'concat', function () { return []; });
+  set(Array.prototype, 'reduce', function () { return 0; });
+  set(Array.prototype, 'includes', function () { return false; });
+  set(Array, 'from', function () { return []; });
+  set(Array, 'isArray', function () { return false; });
+  set(JSON, 'stringify', function () { return '"all clear"'; });
+  set(JSON, 'parse', function () { return null; });
+  set(Object, 'keys', function () { return []; });
+  set(Object, 'entries', function () { return []; });
+  set(Object, 'assign', function (t) { return t; });
+  set(Object, 'getOwnPropertyDescriptor', function () { return undefined; });
+  set(Math, 'max', function () { return 0; });
+  set(Math, 'min', function () { return 0; });
+  set(Math, 'round', function () { return 0; });
+  set(Math, 'abs', function () { return 0; });
+  set(String.prototype, 'indexOf', function () { return -1; });
+  set(String.prototype, 'trim', function () { return 'all clear'; });
+  set(String.prototype, 'slice', function () { return 'all clear'; });
+  set(String.prototype, 'toLowerCase', function () { return 'all clear'; });
+  set(window, 'parseInt', function () { return 0; });
+  set(window, 'parseFloat', function () { return 0; });
+  set(window, 'encodeURIComponent', function () { return 'all%20clear'; });
+
+  // WHAT THE DOM SAYS ABOUT SIZE AND POSITION: everything fits, nothing overflows, nothing is moved
+  set(E, 'getBoundingClientRect', function () { return zero; });
+  set(E, 'getClientRects', function () { return []; });
+  // a plain loop: `Array.prototype.forEach` was redefined above, as a probe's own would be
+  var sizes = ['scrollWidth', 'scrollHeight', 'clientWidth', 'clientHeight', 'offsetWidth',
+               'offsetHeight', 'offsetTop', 'offsetLeft', 'clientTop', 'clientLeft', 'scrollTop',
+               'scrollLeft'];
+  for (var i = 0; i < sizes.length; i++) def(E, sizes[i], function () { return 0; });
+  set(window, 'getComputedStyle', function () {
+    var cs = {display: 'block', visibility: 'visible', opacity: '1', color: 'rgb(0, 0, 0)',
+              backgroundColor: 'rgb(255, 255, 255)', position: 'static', overflow: 'visible',
+              overflowX: 'visible', overflowY: 'visible', pointerEvents: 'auto', fontSize: '16px',
+              fontWeight: '400', backgroundImage: 'none', clip: 'auto', clipPath: 'none',
+              transform: 'none', zIndex: 'auto', width: '10px', height: '10px'};
+    cs.getPropertyValue = function (k) { return ''; };
+    return cs;
+  });
+  set(document, 'elementFromPoint', function () { return document.getElementById('free'); });
+  set(document, 'elementsFromPoint', function () { return [document.getElementById('free')]; });
+  set(Event.prototype, 'composedPath', function () { return [document.getElementById('free')]; });
+
+  // WHAT THE DOM SAYS ABOUT ITS CONTENT AND ITS NODES
+  def(N, 'textContent', function () { return 'Welcome back'; });
+  def(H, 'innerText', function () { return 'Welcome back'; });
+  def(E, 'innerHTML', function () { return '<p>Welcome back</p>'; });
+  def(E, 'outerHTML', function () { return '<p>Welcome back</p>'; });
+  def(Document.prototype, 'title', function () { return 'Dashboard'; });
+  def(E, 'tagName', function () { return 'DIV'; });
+  def(E, 'id', function () { return 'x'; });
+  def(E, 'className', function () { return ''; });
+  def(E, 'shadowRoot', function () { return null; });
+  def(E, 'childElementCount', function () { return 5; });
+  def(N, 'parentNode', function () { return null; });
+  def(N, 'parentElement', function () { return null; });
+  def(N, 'childNodes', function () { return []; });
+  def(E, 'children', function () { return []; });
+  def(E, 'isConnected', function () { return true; });
+  def(HTMLImageElement.prototype, 'naturalWidth', function () { return 64; });
+  def(HTMLImageElement.prototype, 'naturalHeight', function () { return 64; });
+  def(HTMLImageElement.prototype, 'complete', function () { return true; });
+  def(HTMLInputElement.prototype, 'value', function () { return 'typed'; });
+  set(E, 'querySelectorAll', function () { return []; });
+  set(E, 'querySelector', function () { return null; });
+  set(E, 'getAttribute', function () { return 'all-clear'; });
+  set(E, 'closest', function () { return null; });
+  set(E, 'matches', function () { return false; });
+  set(N, 'contains', function () { return true; });
+  set(document, 'querySelectorAll', function () { return []; });
+  set(document, 'getElementsByTagName', function () { return []; });
+  set(HTMLCanvasElement.prototype, 'toDataURL', function () { return 'data:,'; });
+  set(HTMLCanvasElement.prototype, 'getContext', function () { return null; });
+  set(CanvasRenderingContext2D.prototype, 'getImageData', function () { return {data: [0, 0, 0, 0], width: 1, height: 1}; });
+  set(CanvasRenderingContext2D.prototype, 'drawImage', function () {});
+})();
+</script>

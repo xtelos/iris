@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# bin/sweep-copy [REV]       make a fresh /tmp `git archive` copy of REV (default HEAD), print its path
+# bin/sweep-copy --rm PATH   delete a copy this script made, and nothing else
+#
+# A mutation sweep rewrites source files and restores them. Run in a worktree, that is the SHARED
+# tree: a committed mutant survives `git status` and a re-run, and a same-size reordering mutant
+# survives in `__pycache__` with the source correct (docs/gotchas/testing-and-gate.md). So a sweep
+# runs in a throwaway copy of a COMMIT, never the checkout, and never with bytecode written:
+#
+#     copy="$(bin/sweep-copy)" && cd "$copy" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest ...
+#     bin/sweep-copy --rm "$copy"
+#
+# The copy is what `git archive` produces, so dirty and untracked files in the checkout do not
+# travel, and it refuses a TMPDIR inside a git worktree (a copy there is the shared tree again).
+# stdout is exactly the path; the instructions go to stderr. (P7-01, runner rule 10)
+# Before it makes a copy it runs bin/reap-builds, which removes the idle build folders of earlier ones.
+set -u
+tmp="${TMPDIR:-/tmp}"
+root="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+
+if [ "${1:-}" = "--rm" ]; then
+  path="${2:-}"
+  [ -n "$path" ] || { echo "usage: bin/sweep-copy --rm PATH" >&2; exit 2; }
+  # Directly under TMPDIR, named iris-sweep.*, a real directory: nothing else is ours to delete.
+  if [ -L "$path" ] || [ ! -d "$path" ]; then echo "sweep-copy: $path is not a sweep copy" >&2; exit 2; fi
+  real="$(readlink -f "$path")"
+  case "$(basename "$real")" in iris-sweep.*) ;; *) echo "sweep-copy: $path is not a sweep copy" >&2; exit 2 ;; esac
+  [ "$(dirname "$real")" = "$(readlink -f "$tmp")" ] || { echo "sweep-copy: $path is not directly under $tmp" >&2; exit 2; }
+  rm -rf "$real"
+  exit $?
+fi
+
+rev="${1:-HEAD}"
+[ "$#" -le 1 ] || { echo "usage: bin/sweep-copy [REV] | --rm PATH" >&2; exit 2; }
+if git -C "$tmp" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "sweep-copy: $tmp is inside a git worktree; a sweep copy must be outside every checkout" >&2
+  exit 2
+fi
+sha="$(git -C "$root" rev-parse --verify --quiet "$rev^{commit}")" || { echo "sweep-copy: $rev is not a commit in $root" >&2; exit 2; }
+# Best effort: a failure to clean never stops the copy. Its report goes to stderr, stdout is the path alone.
+[ ! -f "$root/bin/reap-builds" ] || "${PYTHON:-python3}" "$root/bin/reap-builds" >&2 || echo "sweep-copy: reap-builds failed, going on" >&2
+dest="$(mktemp -d "$tmp/iris-sweep.XXXXXX")" || exit 2
+# Two steps, never a pipe (a pipeline reports tar's status and hides git's).
+if ! git -C "$root" archive -o "$dest.tar" "$sha" || ! tar -xf "$dest.tar" -C "$dest"; then
+  rm -rf "$dest" "$dest.tar"
+  echo "sweep-copy: archive of $rev failed" >&2
+  exit 2
+fi
+rm -f "$dest.tar"
+echo "sweep-copy: $rev ($(git -C "$root" rev-parse --short "$sha")) is in $dest" >&2
+echo "sweep-copy: run the sweep THERE with PYTHONDONTWRITEBYTECODE=1, then: bin/sweep-copy --rm $dest" >&2
+echo "$dest"

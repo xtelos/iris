@@ -1,0 +1,16 @@
+{
+ "argv": [
+  "caf\u00e9"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-non-ascii-verb",
+ "note": "`caf\u00e9` as a verb: the usage error repeats it in `repr` (printable, so as it is) and is written in UTF-8, where the front used to hand a message outside ASCII to the Python",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "argv-text"
+}

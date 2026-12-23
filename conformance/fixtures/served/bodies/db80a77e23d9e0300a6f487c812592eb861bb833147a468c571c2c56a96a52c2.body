@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>Member Area</title>
+<nav><a href="/">Home</a></nav>
+<main>
+<h1>Member Area</h1>
+<p>Signed in. This text exists only behind the login.</p>
+<button type="button">Sign out</button>
+</main><link rel="stylesheet" href="/missing.css">

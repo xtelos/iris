@@ -1,0 +1,58 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/network.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "network.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML=\"<p>Real content that renders every time.</p>\"},300);fetch('/api/data')</script>"
+  },
+  "routes": {
+   "/api/data": {
+    "body": "server error",
+    "status": 500
+   }
+  }
+ },
+ "id": "st-twin-network",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page whose own data request answers 500: `fail:network` (the control of the arm-pair table: the arm is real on this kind of page)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "settle-twins",
+ "timeout_s": 180
+}

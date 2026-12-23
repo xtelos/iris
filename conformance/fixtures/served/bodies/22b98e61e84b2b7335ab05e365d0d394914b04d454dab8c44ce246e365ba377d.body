@@ -1,0 +1,1 @@
+<!doctype html><title>Bare</title><div id=d onclick="window.hit=1" style='cursor:pointer;width:80px;height:30px'>Tap</div>

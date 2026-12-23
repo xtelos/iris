@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "record",
+  "nowhere.json",
+  "--url",
+  "http://127.0.0.1:9/x",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-record-missing-screenplay",
+ "note": "a screenplay that does not exist is refused before the take (`refused:screenplay`), the lookup roots never guessed at",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "record"
+}

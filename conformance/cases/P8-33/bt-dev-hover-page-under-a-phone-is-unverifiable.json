@@ -1,0 +1,51 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/hover",
+  "--json",
+  "--device",
+  "iphone-15"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "device"
+ },
+ "id": "bt-dev-hover-page-under-a-phone-is-unverifiable",
+ "needs": [
+  "browser"
+ ],
+ "note": "a hover-menu page under `--device iphone-15` is `unverifiable:hover` and `device.checks_skipped` names `hover-reveal` (the same device on `/responsive` skips nothing: the first case)",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "device",
+ "timeout_s": 180
+}

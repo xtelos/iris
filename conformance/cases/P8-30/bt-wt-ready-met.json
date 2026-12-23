@@ -1,0 +1,57 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/mount700.html",
+  "--json",
+  "--ready-role",
+  "button",
+  "--ready-name",
+  "Go",
+  "--ready-timeout",
+  "5"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 7,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "mount700.html": "<!doctype html><meta charset=utf-8><title>mount700</title><style>body{font-family:sans-serif;margin:24px}</style><h1>mount700</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><script>setTimeout(function(){var b=document.createElement('button');b.textContent='Go';document.body.appendChild(b)},700)</script>"
+  }
+ },
+ "id": "bt-wt-ready-met",
+ "needs": [
+  "browser"
+ ],
+ "note": "a button that mounts at 700 ms and a `--ready-role button --ready-name Go` wait of 5 s: `pass`, `ready.met` true and `ready.asked` says what it waited for",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

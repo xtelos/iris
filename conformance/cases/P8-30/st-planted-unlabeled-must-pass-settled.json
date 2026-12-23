@@ -1,0 +1,55 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/unlabeled.must-pass.html",
+  "--json",
+  "--a11y",
+  "--settle",
+  "3"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "broken.png": "this is not a png",
+   "unlabeled.must-pass.html": "<!doctype html>\n<!-- iris planted-defect fixture, check `unlabeled`, must-pass. the same page WITHOUT either defect: a labelled button AND a labelled text field, where the two must-fail pages each leave one of them unlabeled -->\n<meta charset=\"utf-8\">\n<title>Planted defect: unlabeled (must-pass)</title>\n<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}</style>\n<h1>Checkout</h1>\n<div id=\"r\"></div>\n<script>\nsetTimeout(function () {\n  document.getElementById(\"r\").innerHTML = \"<p>Contact details</p><button>Save</button><label for=\\\"n\\\">Full name</label> <input id=\\\"n\\\" type=\\\"text\\\">\";\n}, 300);\n</script>\n"
+  }
+ },
+ "id": "st-planted-unlabeled-must-pass-settled",
+ "needs": [
+  "browser"
+ ],
+ "note": "iris/planted/unlabeled.must-pass.html with a settle budget of 3 s (--a11y --settle 3): the planted page as it is, the verdict R6 measured to depend on the flags",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "planted-pages",
+ "timeout_s": 180
+}

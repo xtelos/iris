@@ -1,0 +1,51 @@
+{
+ "case_sha256": "6675e808209a67a55ac27766fc8f3f7ad23814698a2f01419a60980b9cc067c1",
+ "format": 1,
+ "id": "st-cli-session-open-every-slot-is-held",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": "refused:busy",
+   "artifact_dir": null,
+   "blackhole": true,
+   "busy": {
+    "holders": [],
+    "slots": 2,
+    "unusable": 0,
+    "wait": 0.0,
+    "waited": 0.0
+   },
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "refused:busy: iris already runs 2 browser(s) at once on this box; waited 0.0s for a free slot. A slot frees when its browser closes or its process dies; retry, or raise IRIS_BROWSER_SLOTS",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": null,
+   "state": "refused:busy",
+   "uploads": null,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/a.html"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

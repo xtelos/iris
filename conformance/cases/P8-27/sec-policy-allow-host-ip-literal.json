@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--allow-host",
+  "10.0.0.1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-allow-host-ip-literal",
+ "note": "`--allow-host 10.0.0.1` is refused (an IP literal) before a browser starts: refused:allow-host",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

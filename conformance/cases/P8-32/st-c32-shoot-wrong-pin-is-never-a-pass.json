@@ -1,0 +1,99 @@
+{
+ "argv": [
+  "shoot",
+  "https://remote-demo.example.test:$FIXTURE_PORT/p.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "p.html": "<!doctype html><meta charset=utf-8><title>Same</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  },
+  "tls": "devhost"
+ },
+ "id": "st-c32-shoot-wrong-pin-is-never-a-pass",
+ "needs": [
+  "browser"
+ ],
+ "note": "the control: the same page and the same certificate file, but the sandbox pins ANOTHER key (an all-zero SPKI hash): the preflight, which trusts the file, still answers, and Chrome, which is told to accept only the pinned key, refuses the certificate: the document is not the page, and the verdict is not a pass",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   },
+   "$CFG/iris/sandboxes.json": "{\"p5\": {\"base\": \"remote-demo\", \"port\": $FIXTURE_PORT, \"connect\": \"127.0.0.1\", \"ca_file\": \"$FIXTURE_CA\", \"spki\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"}}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/remote-demo.json": "600",
+   "$CFG/iris/sandboxes.json": "600"
+  }
+ },
+ "tag": "preflight",
+ "timeout_s": 300
+}

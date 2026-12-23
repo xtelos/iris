@@ -1,0 +1,2036 @@
+{
+ "case_sha256": "d279efe36720ab24aa8809028e18678cbfe37e9d05ded49ea5f4408029c6876c",
+ "format": 1,
+ "id": "bt-sp2-twenty-step-batch-over-mcp",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794792675.8327532,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 2294811,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "elapsed": 18.65,
+     "problems": [],
+     "reason": "20 step(s) run and every one was acted",
+     "session_steps": 21,
+     "session_verdict": "acted",
+     "session_worst_step": 21,
+     "state": "acted",
+     "steps": [
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 1,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e1",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e2",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e3",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e4",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e5",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e6",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e1",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 2,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e32",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e2",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e3",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e4",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e5",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e6",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e7",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e8",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e9",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e10",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e11",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e32",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 3,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e33",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e34",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e35",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e36",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e37",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e38",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e33",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 4,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e64",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e34",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e35",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e36",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e37",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e38",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e39",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e40",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e41",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e42",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e43",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e64",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 5,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e65",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e66",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e67",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e68",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e69",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e70",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e65",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 6,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e96",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e66",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e67",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e68",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e69",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e70",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e71",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e72",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e73",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e74",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e75",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e96",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 7,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e97",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e98",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e99",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e100",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e101",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e102",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e97",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 8,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e128",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e98",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e99",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e100",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e101",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e102",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e103",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e104",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e105",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e106",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e107",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e128",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 9,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e129",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e130",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e131",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e132",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e133",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e134",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e129",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 10,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e160",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e130",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e131",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e132",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e133",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e134",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e135",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e136",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e137",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e138",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e139",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e160",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 11,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e161",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e162",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e163",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e164",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e165",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e166",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e161",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 12,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e192",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e162",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e163",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e164",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e165",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e166",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e167",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e168",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e169",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e170",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e171",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e192",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 13,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e193",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e194",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e195",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e196",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e197",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e198",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e193",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 14,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e224",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e194",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e195",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e196",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e197",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e198",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e199",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e200",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e201",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e202",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e203",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e224",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 15,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e225",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e226",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e227",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e228",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e229",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e230",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e225",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 16,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e256",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e226",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e227",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e228",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e229",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e230",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e231",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e232",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e233",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e234",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e235",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e256",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 17,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e257",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e258",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e259",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e260",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e261",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e262",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e257",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 18,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e288",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e258",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e259",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e260",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e261",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e262",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e263",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e264",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e265",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e266",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e267",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e288",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 19,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e289",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [
+        {
+         "name": "Entry number 0",
+         "ref": "e290",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e291",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e292",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e293",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e294",
+         "role": "button"
+        }
+       ],
+       "refs_added_total": 30,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e289",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#t"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Toggle",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 20,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Toggle\"",
+       "ref": {
+        "frame": null,
+        "name": "Toggle",
+        "ref": "e320",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [
+        {
+         "name": "Entry number 0",
+         "ref": "e290",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 1",
+         "ref": "e291",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 2",
+         "ref": "e292",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 3",
+         "ref": "e293",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 4",
+         "ref": "e294",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 5",
+         "ref": "e295",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 6",
+         "ref": "e296",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 7",
+         "ref": "e297",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 8",
+         "ref": "e298",
+         "role": "button"
+        },
+        {
+         "name": "Entry number 9",
+         "ref": "e299",
+         "role": "button"
+        }
+       ],
+       "refs_removed_total": 30,
+       "resolved": {
+        "matches": 1,
+        "name": "Toggle",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e320",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Toggle\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+       "url_changed": false,
+       "verb": "click"
+      }
+     ],
+     "steps_run": 20,
+     "steps_total": 20,
+     "stopped_at": null,
+     "verb": "steps"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

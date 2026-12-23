@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "serve",
+  "r\udbff\udfff\udb80\udc00",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-sur-argv-echo-serve-repo",
+ "note": "caller text is encoded where it is printed and nowhere else: the repo a `serve` of an unknown name echoes, in the key and in the `repr` of the reason",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "serve",
+ "timeout_s": 60
+}

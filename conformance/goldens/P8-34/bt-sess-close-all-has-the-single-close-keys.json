@@ -1,0 +1,31 @@
+{
+ "case_sha256": "fb17745170afa3e0cecbc77e4f93a9b8fbbd1d1001136c3100f2898126309065",
+ "format": 1,
+ "id": "bt-sess-close-all-has-the-single-close-keys",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "holders": [],
+   "owner": null,
+   "reason": "closed 0 session(s)",
+   "scope": "this process's untagged sessions",
+   "session": null,
+   "sessions": [],
+   "sessions_closed": 0,
+   "skipped": [],
+   "skipped_count": 0,
+   "state": "closed",
+   "url": null
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

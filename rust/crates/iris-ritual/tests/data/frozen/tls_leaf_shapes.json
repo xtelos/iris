@@ -1,0 +1,50 @@
+{
+ "_about": "What the frozen Python's `iris.preflight.check(url, timeout=5.0)` answered (ok, status, reason) for each handshake `tls_leaf_shapes.rs` serves, keyed `<test name>#<nth call>` (recorded at the cutover); `$PORT` is the run's own port. No Python judges here. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "answers": {
+  "a_p521_server_is_refused_where_openssl_accepts_it#1": {
+   "ok": true,
+   "status": 200,
+   "reason": null
+  },
+  "a_proxy_certificate_as_the_leaf_is_refused_as_openssl_refuses_it#1": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :$PORT (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unspecified certificate verification error (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence."
+  },
+  "a_proxy_certificate_as_the_leaf_is_refused_as_openssl_refuses_it#2": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :$PORT (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: invalid CA certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence."
+  },
+  "a_tls13_handshake_signed_with_pkcs1_is_wrong_signature_type_as_openssl_says#1": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :$PORT (SSLError: [SSL: WRONG_SIGNATURE_TYPE] wrong signature type (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence."
+  },
+  "a_handshake_scheme_that_is_not_the_leaf_keys_type_is_refused_by_both#1": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :$PORT (SSLError: [SSL: WRONG_SIGNATURE_TYPE] wrong signature type (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence."
+  },
+  "a_tls13_handshake_signed_with_pkcs1_is_wrong_signature_type_as_openssl_says#2": {
+   "ok": true,
+   "status": 200,
+   "reason": null
+  },
+  "a_handshake_scheme_that_is_not_the_leaf_keys_type_is_refused_by_both#2": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :$PORT (SSLError: [SSL: WRONG_CURVE] wrong curve (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence."
+  },
+  "a_tls13_handshake_signed_with_pkcs1_is_wrong_signature_type_as_openssl_says#3": {
+   "ok": true,
+   "status": 200,
+   "reason": null
+  },
+  "a_handshake_scheme_that_is_not_the_leaf_keys_type_is_refused_by_both#3": {
+   "ok": true,
+   "status": 200,
+   "reason": null
+  }
+ }
+}

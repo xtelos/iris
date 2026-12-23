@@ -1,0 +1,43 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/file",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/file": {
+    "body": "not a page",
+    "content_type": "application/octet-stream",
+    "headers": [
+     [
+      "Content-Disposition",
+      "attachment; filename=report.bin"
+     ]
+    ],
+    "status": 200
+   }
+  }
+ },
+ "id": "st-cli-shoot-an-attachment",
+ "needs": [
+  "browser"
+ ],
+ "note": "`shoot` of a url the server answers as a download (200 with `Content-Disposition: attachment`): there is no document to look at, `unverified:no-document`",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 180
+}

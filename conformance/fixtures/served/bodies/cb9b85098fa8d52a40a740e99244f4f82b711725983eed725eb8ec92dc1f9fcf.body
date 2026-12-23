@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>
+<body style="background:#fff;color:#666">
+<div style="width:420px;height:90px;background:#1e293b">
+<svg width="420" height="90"><text id=opus x="10" y="55" font-size="28" fill="#ffffff">OPUS</text>
+<text id=fable x="210" y="55" font-size="28" fill="#fde68a">FABLE</text></svg></div>
+<svg width="300" height="60" style="color:#999"><text id=black x="10" y="40" font-size="28"
+fill="#000000">Black label</text></svg>
+</body>

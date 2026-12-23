@@ -1,0 +1,42 @@
+{
+ "argv": [
+  "shoot",
+  "view-source:$FIXTURE_URL/index.html",
+  "--allow-scheme",
+  "view-source",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>TLS fixture</title><h1>TLS fixture</h1><p>Real text, so the capture clears the blank floor.</p>"
+  },
+  "tls": "selfsigned"
+ },
+ "id": "tls-view-source-is-peeled",
+ "needs": [
+  "browser"
+ ],
+ "note": "`view-source:https://...` is a request to the https target, so the preflight handshakes with it, names the wrapper (`via`) and refuses the self-signed certificate",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

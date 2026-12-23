@@ -1,0 +1,146 @@
+{
+ "case_sha256": "04b4282042fdb1b47a0d517ec825ab03d2d7150cb67235efa9e31d530053091c",
+ "format": 1,
+ "id": "sec-num-mcp-ports",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_ports failed: ValueError: bad arguments: usage: iris ports [-h] [--json] port iris ports: error: argument port: invalid int value: 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_ports failed: ValueError: bad arguments: usage: iris ports [-h] [--json] port iris ports: error: argument port: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_ports failed: ValueError: port must not start with '-': it would be read as a flag, not a value (got -1)",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_ports failed: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_ports failed: ValueError: bad arguments: usage: iris ports [-h] [--json] port iris ports: error: argument port: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_ports failed: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_ports failed: ValueError: bad arguments: usage: iris ports [-h] [--json] port iris ports: error: argument port: invalid int value: '1.5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unknown",
+     "listeners": null,
+     "port": 80,
+     "reason": "`lsof` could not be read (it is absent, could not be started, was killed at its five-second bound, or ended with a status other than listed or none found), so whether anything holds :80 is not known",
+     "state": "unknown"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "iris: the port is out of range: a port is a whole number from 1 to 65535\niris: the port is out of range: a port is a whole number from 1 to 65535\n",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "implementer (lsof-unreadable-is-not-free, 2026-12-18): read this golden against the frozen one (origin/main) key by key. Over MCP, iris_ports with port 0 and port 65536 (messages 4 and 6) is now a tool error (isError true, iris_ports failed: JSONDecodeError, because the CLI refuses a port outside 1 to 65535 on stderr with nothing on stdout) where the frozen Python answered state free; the server's stderr carries that refusal. Port 80 (message 8) is the unreadable-lsof answer (state unknown, listeners null, a reason, arm unknown) where the frozen Python said free. Also moved: serverInfo.version moved from 0.3.0.dev0 to 0.0.1 (this build's: the recorder stores the raw answer, and the allowed-differences row mcp-server-version forgives it on replay). The NaN, Infinity, -1, 1e999 and non-integer calls did not move."
+ }
+}

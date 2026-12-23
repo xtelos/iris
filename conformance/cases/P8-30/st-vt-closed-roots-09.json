@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><style>html,body{margin:0}body{font:16px sans-serif;background:#fff}</style><x-void></x-void><script>customElements.define(\"x-void\", class extends HTMLElement{constructor(){super();var root = this.attachShadow({mode:\"closed\"}); root.innerHTML = \"<div><\\/div><span> <\\/span>\"; window.__roots = window.__roots || {}; window.__roots[\"x-void\"] = root;}});</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-closed-roots-09",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestNestedAndEmptyAndFramed.test_a_genuinely_empty_closed_root_is_still_fail_blank): `ritual.verify` of `/` with `--window 900x650`, which read `fail:blank` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shadow",
+ "timeout_s": 180
+}

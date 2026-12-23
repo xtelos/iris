@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "observe",
+  "--session",
+  "s999999",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-observe-unheld-session",
+ "note": "a session this process does not hold is refused by name (`no-such-session`) in the observe shape",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe"
+}

@@ -1,0 +1,30 @@
+{
+ "case_sha256": "f60253b24d881ce7f5c5dc09d934d2b27913c5cbb7331d6ad0e38d992ae5e66f",
+ "format": 1,
+ "id": "st-cli-prove-state-a-shipped-profile-names-its-states",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:no-state",
+   "baseline": null,
+   "faults": [],
+   "profile_source": "local",
+   "proved_state": null,
+   "reason": "profile 'demo-states' declares no state 'nope'; known: contact-filled",
+   "state": "refused:no-state",
+   "unproven": [],
+   "url": ""
+  }
+ },
+ "owner": "P8-41",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the id predates the removal: the profile is the seeded file `demo-states` (one state `contact-filled`), `known: contact-filled` and `profile_source: local`. Some inputs are examples written by hand; their answers were recorded again and read field by field."
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sessions-empty",
+ "note": "no sessions, slot pool not created; paths are the private root",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sessions-list"
+}

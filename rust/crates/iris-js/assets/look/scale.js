@@ -1,0 +1,1 @@
+[document.documentElement.clientWidth,document.documentElement.clientHeight]

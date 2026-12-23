@@ -1,0 +1,1 @@
+<!doctype html><title>moving</title><style>html,body{margin:0}#m{position:absolute;left:100px;top:100px;margin:0}</style><p id=m>Moving words</p><script>var y = 100;setInterval(function () { y += 3; document.getElementById('m').style.top = y + 'px'; }, 25);</script>

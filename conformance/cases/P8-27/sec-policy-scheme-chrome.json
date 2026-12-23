@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "chrome://version",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-scheme-chrome",
+ "note": "the target `chrome://version` is not a web target and cannot be allowed: refused:scheme before any browser starts",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

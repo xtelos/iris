@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>clip</title><style>body{margin:0;font:16px sans-serif}button,a{font:inherit}</style>
+<h1>Clipping shapes</h1>
+<div style="width:200px;height:30px;overflow:hidden"><div style="margin-top:60px"><button id=nonscroll>Hidden by clip</button></div></div>
+<div style="width:200px;height:40px;overflow:auto"><div style="height:120px"></div><a id=scroller href="#s">Down the scroller</a></div>
+<ul style="height:0;overflow:hidden;margin:0;padding:0"><li><a id=collapsed href="#m">Collapsed menu item</a></li></ul>
+<div style="width:0;overflow:hidden"><button id=collapsedw>Zero wide</button></div>
+<div style="width:200px;height:20px;overflow:hidden"><button id=partly style="height:40px">Half cut</button></div>
+<div style="width:300px;height:100px;overflow:hidden"><button id=inside>Inside the box</button></div>
+<button id=plain>Plain</button>
+<div style="position:relative"><div style="width:100px;height:10px;overflow:hidden"><button id=abs style="position:absolute;top:50px;left:0">Escapes</button></div></div>
+<button id=gone style="display:none">Not rendered</button>
+<button id=invisible style="visibility:hidden">Invisible</button>
+<button id=selfclip style="overflow:hidden;border:6px solid #888;padding:0;width:80px;height:30px">Self box</button>
+<a id=sr href="#main" style="position:absolute;width:1px;height:1px;overflow:hidden">Skip to content</a>
+<div style="height:3000px"></div>
+<a id=far href="#far">Far below the fold</a>

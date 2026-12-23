@@ -1,0 +1,56 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/old",
+  "--allow-host",
+  "localhost",
+  "--allow-internal-hosts",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/file": {
+    "body": "not a page",
+    "content_type": "application/octet-stream",
+    "headers": [
+     [
+      "Content-Disposition",
+      "attachment; filename=report.bin"
+     ]
+    ],
+    "status": 200
+   },
+   "/old": {
+    "body": "",
+    "headers": [
+     [
+      "Location",
+      "http://localhost:$FIXTURE_PORT/file"
+     ]
+    ],
+    "status": 302
+   }
+  }
+ },
+ "id": "st-pair-02-no-document",
+ "needs": [
+  "browser"
+ ],
+ "note": "pair 2, no-document over elsewhere: the url redirects to another origin AND that origin answers a download: no document is stated before the origin",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 180
+}

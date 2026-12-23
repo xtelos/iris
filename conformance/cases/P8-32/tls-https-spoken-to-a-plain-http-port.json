@@ -1,0 +1,39 @@
+{
+ "argv": [
+  "shoot",
+  "https://127.0.0.1:$FIXTURE_PORT/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>TLS fixture</title><h1>TLS fixture</h1><p>Real text, so the capture clears the blank floor.</p>"
+  }
+ },
+ "id": "tls-https-spoken-to-a-plain-http-port",
+ "needs": [
+  "browser"
+ ],
+ "note": "an https target at a port that speaks plain http: OpenSSL cannot read the answer as a TLS record (`wrong version number`), so the preflight says the scheme or the certificate is the problem and that the port is answering",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

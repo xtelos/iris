@@ -1,0 +1,72 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/latephone.html",
+  "--json",
+  "--settle",
+  "2",
+  "--widths",
+  "390,1440"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "broken.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div class='data-table' style='width:1800px;background:#fdd'>a very wide table</div><p>body text</p>",
+   "carousel.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div style='overflow-x:auto;white-space:nowrap'><span style='display:inline-block;width:400px;background:#ddf'>card</span><span style='display:inline-block;width:400px;background:#ddf'>card</span><span style='display:inline-block;width:400px;background:#ddf'>card</span><span style='display:inline-block;width:400px;background:#ddf'>card</span><span style='display:inline-block;width:400px;background:#ddf'>card</span><span style='display:inline-block;width:400px;background:#ddf'>card</span><span style='display:inline-block;width:400px;background:#ddf'>card</span><span style='display:inline-block;width:400px;background:#ddf'>card</span></div>",
+   "clipped.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><style>body{overflow-x:hidden}</style><h1>Dashboard</h1><div style='width:1800px;background:#fdd'>wide</div>",
+   "drawer.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div style='position:fixed;top:0;left:0;width:300px;height:100%;background:#eee;transform:translateX(-100%)'>menu</div><p>body text</p>",
+   "fits.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><p>body text</p>",
+   "fullbleed.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><div style='overflow:hidden'><div style='width:200vw;background:#dfd'>full bleed hero</div></div><h1>Dashboard</h1>",
+   "kanban.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><h1>Board</h1><div style='display:flex;width:max-content'><div style='width:320px;background:#efe;margin-right:8px'>column</div><div style='width:320px;background:#efe;margin-right:8px'>column</div><div style='width:320px;background:#efe;margin-right:8px'>column</div><div style='width:320px;background:#efe;margin-right:8px'>column</div><div style='width:320px;background:#efe;margin-right:8px'>column</div><div style='width:320px;background:#efe;margin-right:8px'>column</div></div>",
+   "latebroken.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><h1>Report</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML=\"<div class='data-table' style='width:1800px;background:#fdd'>a very wide table</div>\";}, 300);</script>",
+   "latephone.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><h1>Report</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML=\"<div style='width:900px;background:#fdd'>a fixed width panel</div>\";}, 300);</script>"
+  }
+ },
+ "id": "st-p848c-verify-widths-the-worst-width-wins",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page broken only at a phone width, `verify --widths 390,1440 --settle 2`: `fail:overflow` (the 390 row), the 1440 row `pass`, `widths.tried` [390, 1440], `viewport` [390, 800] (every width runs at height 800)",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/latephone.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "verify-widths",
+ "timeout_s": 300
+}

@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "shoot",
+  "--help"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-help-beats-a-missing-required-argument",
+ "note": "`shoot --help` with the required `url` missing: argparse exits inside the parse, so the help is printed and the `the following arguments are required: url` refusal is never raised",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "help"
+}

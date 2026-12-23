@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "baseline",
+  "record",
+  "x",
+  "--session",
+  "s404",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-baseline-face-refuses",
+ "note": "the baseline face refuses a session nobody holds the way the other faces do",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "baseline"
+}

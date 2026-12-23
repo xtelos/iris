@@ -1,0 +1,30 @@
+{
+ "argv": [
+  "shoot",
+  "https://a]b@127.0.0.1:9/",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "tls-unparsable-https-target-is-the-pythons-raise",
+ "needs": [
+  "browser"
+ ],
+ "note": "an https target `urlsplit` refuses (`]` in the userinfo): Chrome would percent-encode it and load it, the Python's preflight raises, and the verdict says `this run raised ValueError`. Until P8-32 the front handed such a target to the Python whole (C-34); now Rust answers it, and nothing is dialled",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

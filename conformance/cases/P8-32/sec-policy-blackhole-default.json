@@ -1,0 +1,34 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/two.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "pixel.png": "not an image",
+   "two.html": "<!doctype html><title>two hosts</title><body style=\"background:#fff\"><h1>second host</h1><img src=\"http://localhost:$FIXTURE_PORT/pixel.png\" width=8 height=8 alt=\"\">"
+  }
+ },
+ "id": "sec-policy-blackhole-default",
+ "needs": [
+  "browser"
+ ],
+ "note": "by default every host but the target's fails to resolve: the page's image on `localhost` is blackholed",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy",
+ "timeout_s": 120
+}

@@ -1,0 +1,31 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-doctor-sessions-unreadable",
+ "note": "a sessions file that cannot be opened (mode 000) is named in the note, and doctor writes nothing: the file is still there, still mode 000",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{}"
+  },
+  "modes": {
+   "$SESSIONS": "000"
+  }
+ },
+ "tag": "doctor"
+}

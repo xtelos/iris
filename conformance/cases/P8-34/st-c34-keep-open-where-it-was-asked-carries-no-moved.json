@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--keep-open",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "alert.html": "<!doctype html><meta charset=utf-8><title>d</title><h1>Dashboard</h1><p>Real content that renders every time.</p><script>alert('hello from the page');</script>",
+   "confirm.html": "<!doctype html><meta charset=utf-8><title>d</title><h1>Dashboard</h1><script>window.answer = confirm('Delete everything?');</script>",
+   "index.html": "<!doctype html><meta charset=utf-8><title>held</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-c34-keep-open-where-it-was-asked-carries-no-moved",
+ "needs": [
+  "browser"
+ ],
+ "note": "a held open where it was asked: `moved` is null and the reason carries no note",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close",
+ "timeout_s": 240
+}

@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.row .act{opacity:0;transition:opacity .25s}
+.row:hover .act{opacity:1}</style>
+<p>The reveal is a quarter-second fade.</p>
+<div class=row>Row one <span class=act>Edit</span></div>

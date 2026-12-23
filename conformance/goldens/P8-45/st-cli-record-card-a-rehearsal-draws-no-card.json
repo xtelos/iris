@@ -1,0 +1,62 @@
+{
+ "case_sha256": "18f432c210aea6762388822a8c9084c7c2ce726faea1308ca3ba4f33e4ab6caa",
+ "format": 1,
+ "id": "st-cli-record-card-a-rehearsal-draws-no-card",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": []
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "rehearsed",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 1 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does). Ledger: unverified. This is not a verification of the app",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": null,
+     "held_seconds": 0.6,
+     "kind": "pause",
+     "n": 1,
+     "reason": "held for 0.600s",
+     "resolution": "resolved",
+     "seconds": 0.6,
+     "state": "paused"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "unverified",
+   "vtt": null
+  }
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

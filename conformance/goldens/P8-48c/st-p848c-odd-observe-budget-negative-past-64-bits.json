@@ -1,0 +1,66 @@
+{
+ "case_sha256": "cc1f0a6cebbd63e9794dc1dfda532e7085fc5644c6b04399a15d6bac230772ed",
+ "format": 1,
+ "id": "st-p848c-odd-observe-budget-negative-past-64-bits",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": -99999999999999999999,
+   "context": [
+    {
+     "name": "Dashboard",
+     "name_digest": "67b696468610b879",
+     "role": "heading"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 1,
+   "landmarks_shown": 0,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"t\"\n2 actionable node(s), 0 shown, 2 omitted (char budget -99999999999999999999); 1 landmark(s), 0 shown; PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 10,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 2,
+   "reason": "iris looked but cannot claim it saw everything: the char budget of -99999999999999999999 cut the listing short (2 actionable and 1 landmark row(s) omitted); the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s3812087",
+   "settled": false,
+   "shown": 0,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "t",
+   "total": 2,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "case_sha256": "b8e5ddba396c99a827339cbd2b5c6040fe6908cbc89e208350fb67005db239d7",
+ "format": 1,
+ "id": "bt-early-serve-unknown-repo",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unknown-repo",
+   "port": null,
+   "reason": "unknown repo 'no-such-repo'; known: ",
+   "repo": "no-such-repo",
+   "state": "unknown-repo"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the unknown-repo sentence ends `known: ` (no profile is shipped, so no name is known)."
+ }
+}

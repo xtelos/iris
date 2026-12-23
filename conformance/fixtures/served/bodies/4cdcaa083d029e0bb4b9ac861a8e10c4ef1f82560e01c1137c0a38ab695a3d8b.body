@@ -1,0 +1,17 @@
+<!doctype html><title>Login</title>
+<style>body{margin:0;background:#fff;font:22px sans-serif}label{font-size:26px;margin:8px;display:block}
+#f{font-size:90px;width:1200px;background:#000;color:#000;border:0;outline:none;caret-color:transparent}
+#f.shown{color:#00ffff}button,a{font-size:30px;margin:10px;display:inline-block}#c{font-size:60px;color:#ff00ff}</style>
+<label for=f>Password</label><div><input id=f type=password autocomplete="current-password"></div>
+<div><button id=show>Show it</button> <button id=bump>Bump</button> <span id=c>0</span> </div>
+<script>
+var n = 0;
+document.getElementById('bump').onclick = function () { document.getElementById('c').textContent = String(++n); };
+document.getElementById('show').onclick = function () {
+  var f = document.getElementById('f'); f.className = 'shown'; if (f.type === 'password') f.type = 'text'; };
+var pw = document.getElementById('f');
+pw.oninput = function () { history.replaceState(null, '', '#k' + pw.value.length); history.pushState(null, '', '#p'); };
+var shownAt = 0;
+setInterval(function () { if (pw.value && !shownAt) shownAt = Date.now();
+  if (shownAt && Date.now() - shownAt > 2500) { pw.type = 'text'; pw.className = 'shown'; } }, 100);
+</script>

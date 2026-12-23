@@ -1,0 +1,18 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-init-unknown-version",
+ "note": "an unrecognised handshake version falls back to the server's own",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "1900-01-01"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

@@ -1,0 +1,48 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/old",
+  "--allow-host",
+  "localhost",
+  "--allow-internal-hosts",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "new.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<p>Real content that renders every time.</p>'},300)</script>"
+  },
+  "routes": {
+   "/old": {
+    "body": "",
+    "headers": [
+     [
+      "Location",
+      "http://localhost:$FIXTURE_PORT/new.html"
+     ]
+    ],
+    "status": 302
+   }
+  }
+ },
+ "id": "st-cli-shoot-a-redirect-to-another-origin",
+ "needs": [
+  "browser"
+ ],
+ "note": "`shoot` of a url that redirects to the same server under another host name (`localhost` for `127.0.0.1`, another origin) with that host allowed: the page is a different origin than the one asked for, `unverified:elsewhere`",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 180
+}

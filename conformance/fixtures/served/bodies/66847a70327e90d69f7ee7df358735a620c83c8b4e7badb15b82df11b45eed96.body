@@ -1,0 +1,1 @@
+<!doctype html><title>d</title><body><div id=h onclick='1'>click</div><script>var real=JSON.stringify;JSON.stringify=function(v){if(v&&typeof v==='object'&&'sent' in v){return '['.repeat(50000)+']'.repeat(50000);}return real.apply(this,arguments)};</script>

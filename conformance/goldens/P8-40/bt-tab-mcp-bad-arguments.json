@@ -1,0 +1,86 @@
+{
+ "case_sha256": "5242012448a514cea2a2fd3095db77791739c77b28f5b8a13963964a85109e99",
+ "format": 1,
+ "id": "bt-tab-mcp-bad-arguments",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_tabs: 'open' is not a known action (the vocabulary is closed); choose one of: list, switch, close",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_tabs failed: ValueError: iris_tabs takes no argument frame",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_tabs failed: ValueError: tab must not start with '-': it would be read as a flag, not a value (got --json)",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_tabs failed: ValueError: iris_tabs switch needs a `tab` (an id from the list, like t2)",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "learn",
+  "http://[::1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-learn-url-urlsplit-raises-no-browser",
+ "note": "`learn http://[::1` with no browser: the browser check comes BEFORE the preflight that parses the url, so the frozen verb answers `unverified` and never reaches the `ValueError` its traceback names",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn"
+}

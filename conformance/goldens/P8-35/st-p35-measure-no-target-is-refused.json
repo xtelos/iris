@@ -1,0 +1,34 @@
+{
+ "case_sha256": "c3f59aef0aee5c536ff65a66da878557bc9f69889b3cf412f4ba67b29053c0e5",
+ "format": 1,
+ "id": "st-p35-measure-no-target-is-refused",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:target",
+   "blackhole": null,
+   "closed_roots": null,
+   "count": 0,
+   "dpr": null,
+   "isolation": null,
+   "measured": 0,
+   "measures": [],
+   "notes": [],
+   "reason": "name at least one target: a ref, a role/name locator or a CSS selector",
+   "scroll": null,
+   "session": null,
+   "state": "refused:target",
+   "url": null,
+   "viewport": null
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

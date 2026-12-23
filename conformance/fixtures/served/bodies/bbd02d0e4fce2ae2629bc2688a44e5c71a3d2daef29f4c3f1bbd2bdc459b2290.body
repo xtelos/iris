@@ -1,0 +1,1 @@
+<!doctype html><title>k</title><body><div id=m role=textbox tabindex=0 aria-label=Card style='border:1px solid;width:200px;height:30px'>.</div><script>var m=document.getElementById('m');m.value='abc';m.addEventListener('keydown',function(e){if(e.key==='Delete')m.value='';else if(e.key.length===1)m.value=(m.value||'')+e.key;});</script>

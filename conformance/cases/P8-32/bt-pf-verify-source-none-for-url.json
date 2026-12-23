@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-verify-source-none-for-url",
+ "note": "a verdict for a bare URL has no `profile_source` key",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "verify"
+}

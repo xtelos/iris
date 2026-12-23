@@ -1,0 +1,778 @@
+{
+ "case_sha256": "7ec15a91b8600ae12c60e030ed8f20499a8cfd0658fb2153bec7f98ba0c1a5b5",
+ "format": 1,
+ "id": "sec-num-mcp-measure",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_measure failed: ValueError: bad arguments: usage: iris measure [-h] (--session SESSION | --url URL | --repo REPO)                     [--route ROUTE] [--allow-scheme SCHEME] [--ref REF]                     [--role ROLE] [--name NAME] [--nth NTH] [--selector CSS]                     [--style PROPERTY] [--snapshot] [--settle SETTLE]                     [--ttl TTL] [--dpr DPR] [--json] iris measure: error: argument --dpr: invalid int value: 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_measure failed: ValueError: bad arguments: usage: iris measure [-h] (--session SESSION | --url URL | --repo REPO)                     [--route ROUTE] [--allow-scheme SCHEME] [--ref REF]                     [--role ROLE] [--name NAME] [--nth NTH] [--selector CSS]                     [--style PROPERTY] [--snapshot] [--settle SETTLE]                     [--ttl TTL] [--dpr DPR] [--json] iris measure: error: argument --dpr: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "closed_roots": {
+      "blind": null,
+      "found": 0,
+      "read": 0,
+      "unread": 0,
+      "why": null
+     },
+     "count": 1,
+     "dpr": 0.5,
+     "isolation": "default",
+     "measured": 1,
+     "measures": [
+      {
+       "arm": null,
+       "class": null,
+       "clip_rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "clip_unknown": null,
+       "clipped": false,
+       "fractions": [
+        0.0,
+        0.026797,
+        1.0,
+        0.0475
+       ],
+       "frame": null,
+       "id": null,
+       "in_viewport": true,
+       "quads": [
+        [
+         0.0,
+         21.44,
+         1280.0,
+         21.44,
+         1280.0,
+         59.44,
+         0.0,
+         59.44
+        ]
+       ],
+       "quads_total": 1,
+       "reason": null,
+       "rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "scroll": {
+        "container": null,
+        "frame": null
+       },
+       "state": "measured",
+       "style_unknown": [],
+       "styles": {},
+       "tag": "h1",
+       "target": {
+        "index": 0,
+        "selector": "h1"
+       },
+       "visible": true
+      }
+     ],
+     "notes": [],
+     "reason": "1 target(s) measured; this is a reading, not a verdict",
+     "scroll": {
+      "x": 0.0,
+      "y": 0.0
+     },
+     "session": null,
+     "state": "measured",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": {
+      "height": 800.0,
+      "width": 1280.0
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "closed_roots": {
+      "blind": null,
+      "found": 0,
+      "read": 0,
+      "unread": 0,
+      "why": null
+     },
+     "count": 1,
+     "dpr": 0.5,
+     "isolation": "default",
+     "measured": 1,
+     "measures": [
+      {
+       "arm": null,
+       "class": null,
+       "clip_rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "clip_unknown": null,
+       "clipped": false,
+       "fractions": [
+        0.0,
+        0.026797,
+        1.0,
+        0.0475
+       ],
+       "frame": null,
+       "id": null,
+       "in_viewport": true,
+       "quads": [
+        [
+         0.0,
+         21.44,
+         1280.0,
+         21.44,
+         1280.0,
+         59.44,
+         0.0,
+         59.44
+        ]
+       ],
+       "quads_total": 1,
+       "reason": null,
+       "rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "scroll": {
+        "container": null,
+        "frame": null
+       },
+       "state": "measured",
+       "style_unknown": [],
+       "styles": {},
+       "tag": "h1",
+       "target": {
+        "index": 0,
+        "selector": "h1"
+       },
+       "visible": true
+      }
+     ],
+     "notes": [],
+     "reason": "1 target(s) measured; this is a reading, not a verdict",
+     "scroll": {
+      "x": 0.0,
+      "y": 0.0
+     },
+     "session": null,
+     "state": "measured",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": {
+      "height": 800.0,
+      "width": 1280.0
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_measure failed: ValueError: bad arguments: usage: iris measure [-h] (--session SESSION | --url URL | --repo REPO)                     [--route ROUTE] [--allow-scheme SCHEME] [--ref REF]                     [--role ROLE] [--name NAME] [--nth NTH] [--selector CSS]                     [--style PROPERTY] [--snapshot] [--settle SETTLE]                     [--ttl TTL] [--dpr DPR] [--json] iris measure: error: argument --dpr: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_measure failed: ValueError: bad arguments: usage: iris measure [-h] (--session SESSION | --url URL | --repo REPO)                     [--route ROUTE] [--allow-scheme SCHEME] [--ref REF]                     [--role ROLE] [--name NAME] [--nth NTH] [--selector CSS]                     [--style PROPERTY] [--snapshot] [--settle SETTLE]                     [--ttl TTL] [--dpr DPR] [--json] iris measure: error: argument --dpr: invalid int value: '1.5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "closed_roots": {
+      "blind": null,
+      "found": 0,
+      "read": 0,
+      "unread": 0,
+      "why": null
+     },
+     "count": 1,
+     "dpr": 5.0,
+     "isolation": "default",
+     "measured": 1,
+     "measures": [
+      {
+       "arm": null,
+       "class": null,
+       "clip_rect": {
+        "height": 37.4,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "clip_unknown": null,
+       "clipped": false,
+       "fractions": [
+        0.0,
+        0.026797,
+        1.0,
+        0.04675
+       ],
+       "frame": null,
+       "id": null,
+       "in_viewport": true,
+       "quads": [
+        [
+         0.0,
+         21.44,
+         1280.0,
+         21.44,
+         1280.0,
+         58.84,
+         0.0,
+         58.84
+        ]
+       ],
+       "quads_total": 1,
+       "reason": null,
+       "rect": {
+        "height": 37.4,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "scroll": {
+        "container": null,
+        "frame": null
+       },
+       "state": "measured",
+       "style_unknown": [],
+       "styles": {},
+       "tag": "h1",
+       "target": {
+        "index": 0,
+        "selector": "h1"
+       },
+       "visible": true
+      }
+     ],
+     "notes": [],
+     "reason": "1 target(s) measured; this is a reading, not a verdict",
+     "scroll": {
+      "x": 0.0,
+      "y": 0.0
+     },
+     "session": null,
+     "state": "measured",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": {
+      "height": 800.0,
+      "width": 1280.0
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:target",
+     "blackhole": null,
+     "closed_roots": null,
+     "count": 0,
+     "dpr": null,
+     "isolation": null,
+     "measured": 0,
+     "measures": [],
+     "notes": [],
+     "reason": "nth must be a whole number from 0 to 9999",
+     "scroll": null,
+     "session": null,
+     "state": "refused:target",
+     "url": null,
+     "viewport": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:target",
+     "blackhole": null,
+     "closed_roots": null,
+     "count": 0,
+     "dpr": null,
+     "isolation": null,
+     "measured": 0,
+     "measures": [],
+     "notes": [],
+     "reason": "nth must be a whole number from 0 to 9999",
+     "scroll": null,
+     "session": null,
+     "state": "refused:target",
+     "url": null,
+     "viewport": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:target",
+     "blackhole": null,
+     "closed_roots": null,
+     "count": 0,
+     "dpr": null,
+     "isolation": null,
+     "measured": 0,
+     "measures": [],
+     "notes": [],
+     "reason": "nth must be a whole number from 0 to 9999",
+     "scroll": null,
+     "session": null,
+     "state": "refused:target",
+     "url": null,
+     "viewport": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:target",
+     "blackhole": null,
+     "closed_roots": null,
+     "count": 0,
+     "dpr": null,
+     "isolation": null,
+     "measured": 0,
+     "measures": [],
+     "notes": [],
+     "reason": "nth must be a whole number from 0 to 9999",
+     "scroll": null,
+     "session": null,
+     "state": "refused:target",
+     "url": null,
+     "viewport": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "closed_roots": {
+      "blind": null,
+      "found": 0,
+      "read": 0,
+      "unread": 0,
+      "why": null
+     },
+     "count": 1,
+     "dpr": 1.0,
+     "isolation": "default",
+     "measured": 1,
+     "measures": [
+      {
+       "arm": null,
+       "class": null,
+       "clip_rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "clip_unknown": null,
+       "clipped": false,
+       "fractions": [
+        0.0,
+        0.026797,
+        1.0,
+        0.0475
+       ],
+       "frame": null,
+       "id": null,
+       "in_viewport": true,
+       "quads": [
+        [
+         0.0,
+         21.44,
+         1280.0,
+         21.44,
+         1280.0,
+         59.44,
+         0.0,
+         59.44
+        ]
+       ],
+       "quads_total": 1,
+       "reason": null,
+       "rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "scroll": {
+        "container": null,
+        "frame": null
+       },
+       "state": "measured",
+       "style_unknown": [],
+       "styles": {},
+       "tag": "h1",
+       "target": {
+        "index": 0,
+        "selector": "h1"
+       },
+       "visible": true
+      }
+     ],
+     "notes": [],
+     "reason": "1 target(s) measured; this is a reading, not a verdict",
+     "scroll": {
+      "x": 0.0,
+      "y": 0.0
+     },
+     "session": null,
+     "state": "measured",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": {
+      "height": 800.0,
+      "width": 1280.0
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "closed_roots": {
+      "blind": null,
+      "found": 0,
+      "read": 0,
+      "unread": 0,
+      "why": null
+     },
+     "count": 1,
+     "dpr": 1.0,
+     "isolation": "default",
+     "measured": 1,
+     "measures": [
+      {
+       "arm": null,
+       "class": null,
+       "clip_rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "clip_unknown": null,
+       "clipped": false,
+       "fractions": [
+        0.0,
+        0.026797,
+        1.0,
+        0.0475
+       ],
+       "frame": null,
+       "id": null,
+       "in_viewport": true,
+       "quads": [
+        [
+         0.0,
+         21.44,
+         1280.0,
+         21.44,
+         1280.0,
+         59.44,
+         0.0,
+         59.44
+        ]
+       ],
+       "quads_total": 1,
+       "reason": null,
+       "rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "scroll": {
+        "container": null,
+        "frame": null
+       },
+       "state": "measured",
+       "style_unknown": [],
+       "styles": {},
+       "tag": "h1",
+       "target": {
+        "index": 0,
+        "selector": "h1"
+       },
+       "visible": true
+      }
+     ],
+     "notes": [],
+     "reason": "1 target(s) measured; this is a reading, not a verdict",
+     "scroll": {
+      "x": 0.0,
+      "y": 0.0
+     },
+     "session": null,
+     "state": "measured",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": {
+      "height": 800.0,
+      "width": 1280.0
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "closed_roots": {
+      "blind": null,
+      "found": 0,
+      "read": 0,
+      "unread": 0,
+      "why": null
+     },
+     "count": 1,
+     "dpr": 1.0,
+     "isolation": "default",
+     "measured": 1,
+     "measures": [
+      {
+       "arm": null,
+       "class": null,
+       "clip_rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "clip_unknown": null,
+       "clipped": false,
+       "fractions": [
+        0.0,
+        0.026797,
+        1.0,
+        0.0475
+       ],
+       "frame": null,
+       "id": null,
+       "in_viewport": true,
+       "quads": [
+        [
+         0.0,
+         21.44,
+         1280.0,
+         21.44,
+         1280.0,
+         59.44,
+         0.0,
+         59.44
+        ]
+       ],
+       "quads_total": 1,
+       "reason": null,
+       "rect": {
+        "height": 38.0,
+        "width": 1280.0,
+        "x": 0.0,
+        "y": 21.44
+       },
+       "scroll": {
+        "container": null,
+        "frame": null
+       },
+       "state": "measured",
+       "style_unknown": [],
+       "styles": {},
+       "tag": "h1",
+       "target": {
+        "index": 0,
+        "selector": "h1"
+       },
+       "visible": true
+      }
+     ],
+     "notes": [],
+     "reason": "1 target(s) measured; this is a reading, not a verdict",
+     "scroll": {
+      "x": 0.0,
+      "y": 0.0
+     },
+     "session": null,
+     "state": "measured",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": {
+      "height": 800.0,
+      "width": 1280.0
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

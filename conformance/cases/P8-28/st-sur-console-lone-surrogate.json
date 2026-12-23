@@ -1,0 +1,61 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/page.html",
+  "--json",
+  "--window",
+  "1000x700"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>c</h1><script>console.error('x'.repeat(39) + String.fromCharCode(0xd83c))</script>"
+  }
+ },
+ "id": "st-sur-console-lone-surrogate",
+ "needs": [
+  "browser"
+ ],
+ "note": "a console error whose text ends in a lone high surrogate: the CDP event carries it and the arm reports it",
+ "owner": "P8-28",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "console",
+ "timeout_s": 180
+}

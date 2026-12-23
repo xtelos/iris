@@ -1,0 +1,1667 @@
+{
+ "_about": "What the frozen Python's `iris.preflight.check` answered for each scenario of `tests/data/tls_scenarios.py` (recorded at the cutover). `dir` is the run's certificate directory and `ports` each scenario's own ports, in the order the url then the sandbox names them: the test swaps both for this run's. No Python judges here. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "_note": "Some inputs are examples written by hand, as are the host names these answers quote from them; they were not re-run on the recorder.",
+ "dir": "/tmp/iris-tls-diff-_qnkuift",
+ "ports": {
+  "healthy": [
+   46599
+  ],
+  "healthy-ip": [
+   46397
+  ],
+  "healthy-ipv6": [
+   46283
+  ],
+  "healthy-rsa": [
+   45645
+  ],
+  "healthy-uppercase-scheme-and-host": [
+   46481
+  ],
+  "healthy-view-source": [
+   45191
+  ],
+  "healthy-path-and-query": [
+   44989
+  ],
+  "healthy-via-intermediate": [
+   46465
+  ],
+  "healthy-intermediate-and-root-sent": [
+   45561
+  ],
+  "healthy-trusted-root-sent-extra-junk-first": [
+   44729
+  ],
+  "503": [
+   45941
+  ],
+  "100-continue": [
+   44743
+  ],
+  "no-trust-at-all": [
+   45045
+  ],
+  "system-store-default-env-unset": [
+   46257
+  ],
+  "trust-by-file-only-dir-unset-still-reads-system-dir": [
+   45093
+  ],
+  "trust-by-hashed-dir": [
+   45575
+  ],
+  "trust-by-dir-list-second-entry": [
+   44745
+  ],
+  "trust-by-dir-two-certs-one-hash-name": [
+   45601
+  ],
+  "trust-by-unhashed-dir-is-no-trust": [
+   45427
+  ],
+  "trust-file-with-two-certs": [
+   44969
+  ],
+  "trust-file-with-a-key-after-the-cert": [
+   45549
+  ],
+  "trust-file-is-junk": [
+   45365
+  ],
+  "trust-file-has-a-bad-block": [
+   45999
+  ],
+  "trust-file-env-empty-means-no-file": [
+   45553
+  ],
+  "trust-wrong-ca": [
+   46487
+  ],
+  "trust-the-leaf-itself-signed-by-an-untrusted-ca": [
+   44771
+  ],
+  "trust-the-leaf-and-the-ca": [
+   44701
+  ],
+  "trust-ca-with-same-name-other-key": [
+   44733
+  ],
+  "intermediate-not-sent": [
+   45517
+  ],
+  "intermediate-sent-root-unknown": [
+   44821
+  ],
+  "intermediate-and-root-sent-root-unknown": [
+   45051
+  ],
+  "only-the-intermediate-is-trusted": [
+   44645
+  ],
+  "only-the-intermediate-is-trusted-not-sent": [
+   45839
+  ],
+  "self-signed-ca-true": [
+   44681
+  ],
+  "self-signed-ca-false": [
+   46483
+  ],
+  "self-signed-ca-true-pinned": [
+   45727
+  ],
+  "self-signed-ca-false-pinned": [
+   45379
+  ],
+  "self-signed-ku-no-certsign-pinned": [
+   45199
+  ],
+  "self-signed-ku-certsign-pinned": [
+   46623
+  ],
+  "self-signed-pinned-other-self-signed": [
+   45415
+  ],
+  "self-signed-pinned-same-name-other-key": [
+   45649
+  ],
+  "self-signed-expired": [
+   45375
+  ],
+  "self-signed-expired-pinned": [
+   45991
+  ],
+  "self-signed-not-yet-valid-pinned": [
+   45955
+  ],
+  "expired": [
+   46001
+  ],
+  "not-yet-valid": [
+   46167
+  ],
+  "wrong-name": [
+   45161
+  ],
+  "wrong-name-ip": [
+   45995
+  ],
+  "expired-and-wrong-name-name-wins": [
+   46111
+  ],
+  "expired-intermediate": [
+   44677
+  ],
+  "expired-root": [
+   46513
+  ],
+  "client-auth-only-eku": [
+   45355
+  ],
+  "any-eku-is-not-server-auth": [
+   45797
+  ],
+  "server-and-client-eku": [
+   46503
+  ],
+  "key-usage-certsign-only": [
+   44925
+  ],
+  "intermediate-is-not-a-ca": [
+   45467
+  ],
+  "intermediate-has-no-basic-constraints": [
+   46095
+  ],
+  "path-length-exceeded": [
+   46603
+  ],
+  "no-san-cn-matches": [
+   46215
+  ],
+  "no-san-cn-matches-ip-host-is-a-mismatch": [
+   44763
+  ],
+  "no-san-cn-differs": [
+   44845
+  ],
+  "ip-only-san-dns-host-falls-back-to-cn": [
+   44927
+  ],
+  "dns-san-only-ip-host": [
+   44769
+  ],
+  "rsa-1024-leaf": [
+   46061
+  ],
+  "sha1-signed-leaf": [
+   46563
+  ],
+  "name-constraints-excluding-the-host": [
+   44665
+  ],
+  "name-constraints-permitting-the-host": [
+   45847
+  ],
+  "unknown-critical-extension": [
+   45143
+  ],
+  "name-constraints-cn-with-dots-and-san-dns": [
+   44719
+  ],
+  "name-constraints-cn-only-matching-host": [
+   44953
+  ],
+  "name-constraints-cn-only-outside-permitted": [
+   45395
+  ],
+  "name-constraints-excluding-the-ip": [
+   46493
+  ],
+  "name-constraints-excluding-the-dns-name": [
+   46547
+  ],
+  "name-constraints-and-expired": [
+   45409
+  ],
+  "name-constraints-email-only-leaf-has-none": [
+   46611
+  ],
+  "name-constraints-email-only-leaf-has-one": [
+   45187
+  ],
+  "name-constraints-subdomain-only": [
+   46531
+  ],
+  "a-dns-name-in-the-san-means-the-cn-is-not-consulted": [
+   46315
+  ],
+  "signature-by-another-key-of-the-same-name": [
+   46461
+  ],
+  "intermediate-signature-by-another-key-of-the-same-name": [
+   44773
+  ],
+  "outer-signature-algorithm-is-not-the-one-that-signed": [
+   45373
+  ],
+  "ca-without-keycertsign-is-an-invalid-ca": [
+   46279
+  ],
+  "two-trusted-certificates-for-one-key-the-expired-one-first": [
+   45753
+  ],
+  "two-trusted-certificates-for-one-key-the-valid-one-first": [
+   45637
+  ],
+  "the-only-trusted-certificate-for-the-key-is-expired": [
+   46403
+  ],
+  "name-constraints-excluding-another-ip-range": [
+   44793
+  ],
+  "name-constraints-permitting-another-ip-range": [
+   45215
+  ],
+  "name-constraints-self-issued-intermediate-is-exempt": [
+   46391
+  ],
+  "name-constraints-uri-inside-permitted": [
+   45059
+  ],
+  "name-constraints-dirname-inside-permitted": [
+   45967
+  ],
+  "trusted-certificate-block-rejecting-serverauth": [
+   44795
+  ],
+  "trusted-certificate-block-rejecting-any-eku": [
+   45349
+  ],
+  "trusted-certificate-block-rejecting-another-purpose": [
+   45757
+  ],
+  "trusted-certificate-block-trusting-clientauth-only": [
+   46149
+  ],
+  "trusted-certificate-block-trusting-serverauth": [
+   46229
+  ],
+  "trusted-certificate-block-trusting-any-eku": [
+   45957
+  ],
+  "trusted-certificate-block-trusting-and-rejecting-serverauth": [
+   46429
+  ],
+  "trusted-certificate-block-with-no-settings": [
+   46273
+  ],
+  "trusted-certificate-block-in-a-hashed-dir-rejecting-serverauth": [
+   44625
+  ],
+  "trusted-certificate-block-of-an-intermediate-trusting-serverauth": [
+   46113
+  ],
+  "leaf-with-explicit-ec-parameters": [
+   44775
+  ],
+  "inner-and-outer-signature-algorithms-differ": [
+   44679
+  ],
+  "proxy-certificate-as-an-intermediate": [
+   45257
+  ],
+  "name-constraints-email-in-the-subject-outside-permitted": [
+   45695
+  ],
+  "name-constraints-email-in-the-subject-inside-permitted": [
+   46343
+  ],
+  "self-issued-anchor-signed-by-a-key-of-another-type": [
+   46129
+  ],
+  "certificate-label-with-a-reject-list-in-a-hashed-dir": [
+   46617
+  ],
+  "certificate-label-with-a-reject-list-in-a-file": [
+   45055
+  ],
+  "trusted-certificate-block-whose-trust-list-holds-an-integer": [
+   46497
+  ],
+  "trusted-certificate-block-with-an-unknown-setting": [
+   45825
+  ],
+  "trusted-certificate-block-with-a-good-trust-list-after-a-plain-block": [
+   44629
+  ],
+  "name-constraints-email-in-the-subject-is-not-an-ia5string": [
+   44931
+  ],
+  "self-issued-anchor-signed-with-rsa-pss": [
+   44725
+  ],
+  "self-issued-anchor-signed-with-ed25519": [
+   45677
+  ],
+  "sandbox-healthy-ca": [
+   45273,
+   45273
+  ],
+  "sandbox-system-store-is-never-read": [
+   46627,
+   46627
+  ],
+  "sandbox-pinned-self-signed-ca-true": [
+   45149,
+   45149
+  ],
+  "sandbox-pinned-self-signed-ca-false": [
+   44749,
+   44749
+  ],
+  "sandbox-pinned-wrong-file": [
+   46007,
+   46007
+  ],
+  "sandbox-pinned-same-name-other-key": [
+   45313,
+   45313
+  ],
+  "sandbox-wrong-name": [
+   45369,
+   45369
+  ],
+  "sandbox-wildcard-covers-the-host": [
+   45201,
+   45201
+  ],
+  "sandbox-wildcard-of-another-domain": [
+   45105,
+   45105
+  ],
+  "sandbox-partial-wildcard-is-refused": [
+   45817,
+   45817
+  ],
+  "sandbox-two-label-wildcard-is-a-literal": [
+   45513,
+   45513
+  ],
+  "sandbox-exact-name-in-capitals": [
+   45155,
+   45155
+  ],
+  "sandbox-cn-fallback": [
+   44905,
+   44905
+  ],
+  "sandbox-cn-wildcard-fallback": [
+   44735,
+   44735
+  ],
+  "sandbox-name-constraints-cn-only-dotted-outside-permitted": [
+   45095,
+   45095
+  ],
+  "sandbox-expired": [
+   45749,
+   45749
+  ],
+  "sandbox-ca-file-is-junk": [
+   46269,
+   46269
+  ],
+  "sandbox-ca-file-has-a-bad-block": [
+   44911,
+   44911
+  ],
+  "sandbox-ca-file-holds-the-cert-and-a-key": [
+   45377,
+   45377
+  ],
+  "sandbox-trust-file-with-two-certs": [
+   44867,
+   44867
+  ],
+  "sandbox-pinned-self-signed-expired": [
+   45405,
+   45405
+  ],
+  "handshake-dropped": [
+   44683
+  ],
+  "handshake-reset": [
+   45833
+  ],
+  "plain-http-answer-on-the-https-port": [
+   45577
+  ],
+  "garbage-on-the-https-port": [
+   46091
+  ],
+  "plain-http-200-on-the-https-port": [
+   44971
+  ],
+  "handshake-silent-times-out": [
+   45571
+  ],
+  "tls-then-silent-times-out": [
+   44849
+  ],
+  "tls-then-close": [
+   45851
+  ],
+  "tls-then-garbage-status": [
+   46629
+  ],
+  "no-shared-cipher": [
+   44651
+  ],
+  "tls-1-1-only-server": [
+   46485
+  ],
+  "client-certificate-required-tls13": [
+   45003
+  ],
+  "client-certificate-required-tls12": [
+   46361
+  ],
+  "http-spoken-to-a-tls-port": [
+   45939
+  ],
+  "http-spoken-to-a-tls-port-that-drops": [
+   44751
+  ],
+  "http-spoken-to-a-plain-server": [
+   46633
+  ],
+  "http-spoken-to-a-server-that-answers-garbage": [
+   45973
+  ],
+  "http-spoken-to-a-silent-server-times-out": [
+   46655
+  ],
+  "connection-refused": [
+   45471
+  ],
+  "connection-refused-http": [
+   45471
+  ],
+  "name-does-not-resolve": [
+   443
+  ],
+  "no-host": [],
+  "malformed-port": [
+   99999
+  ],
+  "control-character-in-the-host": [],
+  "control-character-in-the-path": [
+   45471
+  ],
+  "non-ascii-in-the-path": [
+   45471
+  ],
+  "view-source-of-a-file": [],
+  "https-at-a-real-plain-http-server": [
+   45499
+  ],
+  "http-at-a-real-plain-http-server": [
+   45499
+  ]
+ },
+ "results": {
+  "healthy": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46599
+  },
+  "healthy-ip": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "127.0.0.1",
+   "port": 46397
+  },
+  "healthy-ipv6": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "::1",
+   "port": 46283
+  },
+  "healthy-rsa": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45645
+  },
+  "healthy-uppercase-scheme-and-host": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46481
+  },
+  "healthy-view-source": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45191,
+   "via": "view-source"
+  },
+  "healthy-path-and-query": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44989
+  },
+  "healthy-via-intermediate": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46465
+  },
+  "healthy-intermediate-and-root-sent": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45561
+  },
+  "healthy-trusted-root-sent-extra-junk-first": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44729
+  },
+  "503": {
+   "ok": false,
+   "status": 503,
+   "reason": "server on :45941 answered 503",
+   "host": "localhost",
+   "port": 45941
+  },
+  "100-continue": {
+   "ok": true,
+   "status": 404,
+   "reason": null,
+   "host": "localhost",
+   "port": 44743
+  },
+  "no-trust-at-all": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45045 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45045
+  },
+  "system-store-default-env-unset": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46257 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46257
+  },
+  "trust-by-file-only-dir-unset-still-reads-system-dir": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45093
+  },
+  "trust-by-hashed-dir": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45575
+  },
+  "trust-by-dir-list-second-entry": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44745
+  },
+  "trust-by-dir-two-certs-one-hash-name": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45601
+  },
+  "trust-by-unhashed-dir-is-no-trust": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45427 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45427
+  },
+  "trust-file-with-two-certs": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44969
+  },
+  "trust-file-with-a-key-after-the-cert": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45549
+  },
+  "trust-file-is-junk": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45365 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45365
+  },
+  "trust-file-has-a-bad-block": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45999 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45999
+  },
+  "trust-file-env-empty-means-no-file": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45553 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45553
+  },
+  "trust-wrong-ca": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46487 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46487
+  },
+  "trust-the-leaf-itself-signed-by-an-untrusted-ca": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44771 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44771
+  },
+  "trust-the-leaf-and-the-ca": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44701
+  },
+  "trust-ca-with-same-name-other-key": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44733 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: authority and subject key identifier mismatch (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44733
+  },
+  "intermediate-not-sent": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45517 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45517
+  },
+  "intermediate-sent-root-unknown": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44821 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44821
+  },
+  "intermediate-and-root-sent-root-unknown": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45051 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45051
+  },
+  "only-the-intermediate-is-trusted": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44645 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44645
+  },
+  "only-the-intermediate-is-trusted-not-sent": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45839 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45839
+  },
+  "self-signed-ca-true": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44681 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44681
+  },
+  "self-signed-ca-false": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46483 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46483
+  },
+  "self-signed-ca-true-pinned": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45727
+  },
+  "self-signed-ca-false-pinned": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45379
+  },
+  "self-signed-ku-no-certsign-pinned": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45199
+  },
+  "self-signed-ku-certsign-pinned": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46623
+  },
+  "self-signed-pinned-other-self-signed": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45415 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45415
+  },
+  "self-signed-pinned-same-name-other-key": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45649 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45649
+  },
+  "self-signed-expired": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45375 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45375
+  },
+  "self-signed-expired-pinned": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45991 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45991
+  },
+  "self-signed-not-yet-valid-pinned": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45955 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45955
+  },
+  "expired": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46001 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46001
+  },
+  "not-yet-valid": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46167 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46167
+  },
+  "wrong-name": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45161 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'localhost'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45161
+  },
+  "wrong-name-ip": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45995 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '127.0.0.1'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "127.0.0.1",
+   "port": 45995
+  },
+  "expired-and-wrong-name-name-wins": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46111 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'localhost'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46111
+  },
+  "expired-intermediate": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44677 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44677
+  },
+  "expired-root": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46513 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46513
+  },
+  "client-auth-only-eku": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45355 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unsupported certificate purpose (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45355
+  },
+  "any-eku-is-not-server-auth": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45797 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unsupported certificate purpose (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45797
+  },
+  "server-and-client-eku": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46503
+  },
+  "key-usage-certsign-only": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44925 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unsupported certificate purpose (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44925
+  },
+  "intermediate-is-not-a-ca": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45467 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: invalid CA certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45467
+  },
+  "intermediate-has-no-basic-constraints": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46095 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: invalid CA certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46095
+  },
+  "path-length-exceeded": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46603 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: path length constraint exceeded (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46603
+  },
+  "no-san-cn-matches": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46215
+  },
+  "no-san-cn-matches-ip-host-is-a-mismatch": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44763 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '127.0.0.1'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "127.0.0.1",
+   "port": 44763
+  },
+  "no-san-cn-differs": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44845 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'localhost'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44845
+  },
+  "ip-only-san-dns-host-falls-back-to-cn": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44927
+  },
+  "dns-san-only-ip-host": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44769 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '127.0.0.1'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "127.0.0.1",
+   "port": 44769
+  },
+  "rsa-1024-leaf": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46061 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: EE certificate key too weak (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46061
+  },
+  "sha1-signed-leaf": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46563 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: CA signature digest algorithm too weak (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46563
+  },
+  "name-constraints-excluding-the-host": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44665 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: permitted subtree violation (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44665
+  },
+  "name-constraints-permitting-the-host": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45847
+  },
+  "unknown-critical-extension": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45143 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unhandled critical extension (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45143
+  },
+  "name-constraints-cn-with-dots-and-san-dns": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44719
+  },
+  "name-constraints-cn-only-matching-host": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44953
+  },
+  "name-constraints-cn-only-outside-permitted": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45395
+  },
+  "name-constraints-excluding-the-ip": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46493 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: excluded subtree violation (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "127.0.0.1",
+   "port": 46493
+  },
+  "name-constraints-excluding-the-dns-name": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46547 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: excluded subtree violation (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46547
+  },
+  "name-constraints-and-expired": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45409 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45409
+  },
+  "name-constraints-email-only-leaf-has-none": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46611
+  },
+  "name-constraints-email-only-leaf-has-one": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45187 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: permitted subtree violation (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45187
+  },
+  "name-constraints-subdomain-only": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46531 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: permitted subtree violation (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46531
+  },
+  "a-dns-name-in-the-san-means-the-cn-is-not-consulted": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46315 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'localhost'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46315
+  },
+  "signature-by-another-key-of-the-same-name": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46461 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate signature failure (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46461
+  },
+  "intermediate-signature-by-another-key-of-the-same-name": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44773 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate signature failure (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44773
+  },
+  "outer-signature-algorithm-is-not-the-one-that-signed": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45373 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate signature failure (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45373
+  },
+  "ca-without-keycertsign-is-an-invalid-ca": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46279 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: invalid CA certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46279
+  },
+  "two-trusted-certificates-for-one-key-the-expired-one-first": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45753
+  },
+  "two-trusted-certificates-for-one-key-the-valid-one-first": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45637
+  },
+  "the-only-trusted-certificate-for-the-key-is-expired": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46403 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46403
+  },
+  "name-constraints-excluding-another-ip-range": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "127.0.0.1",
+   "port": 44793
+  },
+  "name-constraints-permitting-another-ip-range": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45215 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: permitted subtree violation (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "127.0.0.1",
+   "port": 45215
+  },
+  "name-constraints-self-issued-intermediate-is-exempt": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46391
+  },
+  "name-constraints-uri-inside-permitted": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45059
+  },
+  "name-constraints-dirname-inside-permitted": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45967
+  },
+  "trusted-certificate-block-rejecting-serverauth": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44795 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate rejected (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44795
+  },
+  "trusted-certificate-block-rejecting-any-eku": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45349 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate rejected (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45349
+  },
+  "trusted-certificate-block-rejecting-another-purpose": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45757
+  },
+  "trusted-certificate-block-trusting-clientauth-only": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46149 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate rejected (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46149
+  },
+  "trusted-certificate-block-trusting-serverauth": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46229
+  },
+  "trusted-certificate-block-trusting-any-eku": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45957
+  },
+  "trusted-certificate-block-trusting-and-rejecting-serverauth": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46429 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate rejected (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46429
+  },
+  "trusted-certificate-block-with-no-settings": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46273
+  },
+  "trusted-certificate-block-in-a-hashed-dir-rejecting-serverauth": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44625 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate rejected (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44625
+  },
+  "trusted-certificate-block-of-an-intermediate-trusting-serverauth": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46113
+  },
+  "leaf-with-explicit-ec-parameters": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44775 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Certificate public key has explicit ECC parameters (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44775
+  },
+  "inner-and-outer-signature-algorithms-differ": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44679 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate signature failure (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44679
+  },
+  "proxy-certificate-as-an-intermediate": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45257 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unspecified certificate verification error (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45257
+  },
+  "name-constraints-email-in-the-subject-outside-permitted": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45695 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: permitted subtree violation (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45695
+  },
+  "name-constraints-email-in-the-subject-inside-permitted": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46343
+  },
+  "self-issued-anchor-signed-by-a-key-of-another-type": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46129 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: subject signature algorithm and issuer public key algorithm mismatch (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46129
+  },
+  "certificate-label-with-a-reject-list-in-a-hashed-dir": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46617 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate rejected (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46617
+  },
+  "certificate-label-with-a-reject-list-in-a-file": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45055
+  },
+  "trusted-certificate-block-whose-trust-list-holds-an-integer": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46497 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46497
+  },
+  "trusted-certificate-block-with-an-unknown-setting": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45825 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45825
+  },
+  "trusted-certificate-block-with-a-good-trust-list-after-a-plain-block": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44629
+  },
+  "name-constraints-email-in-the-subject-is-not-an-ia5string": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44931 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unsupported or invalid name syntax (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44931
+  },
+  "self-issued-anchor-signed-with-rsa-pss": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 44725
+  },
+  "self-issued-anchor-signed-with-ed25519": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 45677
+  },
+  "sandbox-healthy-ca": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45273
+  },
+  "sandbox-system-store-is-never-read": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46627 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 46627
+  },
+  "sandbox-pinned-self-signed-ca-true": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45149
+  },
+  "sandbox-pinned-self-signed-ca-false": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 44749
+  },
+  "sandbox-pinned-wrong-file": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46007 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 46007
+  },
+  "sandbox-pinned-same-name-other-key": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45313 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45313
+  },
+  "sandbox-wrong-name": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45369 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'remote-demo-dev.example-domains.test'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45369
+  },
+  "sandbox-wildcard-covers-the-host": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45201
+  },
+  "sandbox-wildcard-of-another-domain": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45105 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'remote-demo-dev.example-domains.test'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45105
+  },
+  "sandbox-partial-wildcard-is-refused": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45817 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'remote-demo-dev.example-domains.test'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45817
+  },
+  "sandbox-two-label-wildcard-is-a-literal": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45513 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'remote-demo-dev.example-domains.test'. (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45513
+  },
+  "sandbox-exact-name-in-capitals": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45155
+  },
+  "sandbox-cn-fallback": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 44905
+  },
+  "sandbox-cn-wildcard-fallback": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 44735
+  },
+  "sandbox-name-constraints-cn-only-dotted-outside-permitted": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45095 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: permitted subtree violation (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45095
+  },
+  "sandbox-expired": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45749 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45749
+  },
+  "sandbox-ca-file-is-junk": {
+   "ok": false,
+   "status": null,
+   "reason": "sandbox refused: sandbox 'sbx130': ca_file '/tmp/iris-tls-diff-_qnkuift/junk.pem' is not a usable certificate file (SSLError); nothing was dialled",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 46269
+  },
+  "sandbox-ca-file-has-a-bad-block": {
+   "ok": false,
+   "status": null,
+   "reason": "sandbox refused: sandbox 'sbx131': ca_file '/tmp/iris-tls-diff-_qnkuift/badblock.pem' is not a usable certificate file (SSLError); nothing was dialled",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 44911
+  },
+  "sandbox-ca-file-holds-the-cert-and-a-key": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45377
+  },
+  "sandbox-trust-file-with-two-certs": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 44867
+  },
+  "sandbox-pinned-self-signed-expired": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45405 (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "remote-demo-dev.example-domains.test",
+   "port": 45405
+  },
+  "handshake-dropped": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44683 (SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44683
+  },
+  "handshake-reset": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :45833 (ConnectionResetError: [Errno 104] Connection reset by peer)",
+   "host": "localhost",
+   "port": 45833
+  },
+  "plain-http-answer-on-the-https-port": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45577 (SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45577
+  },
+  "garbage-on-the-https-port": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46091 (SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46091
+  },
+  "plain-http-200-on-the-https-port": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44971 (SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44971
+  },
+  "handshake-silent-times-out": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :45571 (TimeoutError: _ssl.c:992: The handshake operation timed out)",
+   "host": "localhost",
+   "port": 45571
+  },
+  "tls-then-silent-times-out": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :44849 (TimeoutError: The read operation timed out)",
+   "host": "localhost",
+   "port": 44849
+  },
+  "tls-then-close": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :45851 (RemoteDisconnected: Remote end closed connection without response)",
+   "host": "localhost",
+   "port": 45851
+  },
+  "tls-then-garbage-status": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :46629 (BadStatusLine: garbage no newline)",
+   "host": "localhost",
+   "port": 46629
+  },
+  "no-shared-cipher": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :44651 (SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 44651
+  },
+  "tls-1-1-only-server": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46485 (SSLError: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46485
+  },
+  "client-certificate-required-tls13": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45003 (SSLError: [SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required (_ssl.c:2591)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 45003
+  },
+  "client-certificate-required-tls12": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :46361 (SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "localhost",
+   "port": 46361
+  },
+  "http-spoken-to-a-tls-port": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :45939 (ConnectionResetError: [Errno 104] Connection reset by peer)",
+   "host": "localhost",
+   "port": 45939
+  },
+  "http-spoken-to-a-tls-port-that-drops": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :44751 (RemoteDisconnected: Remote end closed connection without response)",
+   "host": "localhost",
+   "port": 44751
+  },
+  "http-spoken-to-a-plain-server": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "localhost",
+   "port": 46633
+  },
+  "http-spoken-to-a-server-that-answers-garbage": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :45973 (BadStatusLine: \u0000\u0001\u0002garbage)",
+   "host": "localhost",
+   "port": 45973
+  },
+  "http-spoken-to-a-silent-server-times-out": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :46655 (TimeoutError: timed out)",
+   "host": "localhost",
+   "port": 46655
+  },
+  "connection-refused": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :45471 (ConnectionRefusedError: [Errno 111] Connection refused)",
+   "host": "127.0.0.1",
+   "port": 45471
+  },
+  "connection-refused-http": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :45471 (ConnectionRefusedError: [Errno 111] Connection refused)",
+   "host": "127.0.0.1",
+   "port": 45471
+  },
+  "name-does-not-resolve": {
+   "ok": false,
+   "status": null,
+   "reason": "no-such-host.invalid did not resolve (gaierror: [Errno -2] Name or service not known)",
+   "host": "no-such-host.invalid",
+   "port": 443
+  },
+  "no-host": {
+   "ok": false,
+   "status": null,
+   "reason": "no host in url 'https:///x'",
+   "host": null,
+   "port": 443
+  },
+  "malformed-port": {
+   "ok": false,
+   "status": null,
+   "reason": "malformed port in url 'https://localhost:99999/'",
+   "host": "localhost",
+   "port": null
+  },
+  "control-character-in-the-host": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :443 (InvalidURL: URL can't contain control characters. 'ev il,host' (found at least ' '))",
+   "host": "ev il,host",
+   "port": 443
+  },
+  "control-character-in-the-path": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :45471 (InvalidURL: URL can't contain control characters. '/a\\x01b' (found at least '\\x01'))",
+   "host": "localhost",
+   "port": 45471
+  },
+  "non-ascii-in-the-path": {
+   "ok": false,
+   "status": null,
+   "reason": "nothing listening on :45471 (UnicodeEncodeError: 'ascii' codec can't encode character '\\xe9' in position 8: ordinal not in range(128))",
+   "host": "localhost",
+   "port": 45471
+  },
+  "view-source-of-a-file": {
+   "ok": true,
+   "status": null,
+   "reason": "file:// target, nothing to preflight",
+   "host": null,
+   "port": 80,
+   "via": "view-source",
+   "skipped_for_scheme": "file"
+  },
+  "https-at-a-real-plain-http-server": {
+   "ok": false,
+   "status": null,
+   "reason": "TLS handshake failed on :45499 (SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1009)). The port is answering; the scheme or the certificate is the problem, not the server's absence.",
+   "host": "127.0.0.1",
+   "port": 45499
+  },
+  "http-at-a-real-plain-http-server": {
+   "ok": true,
+   "status": 200,
+   "reason": null,
+   "host": "127.0.0.1",
+   "port": 45499
+  }
+ }
+}

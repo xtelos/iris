@@ -1,0 +1,18 @@
+{
+ "case_sha256": "d06fecd0fb17ac2864251b2e9168cda79d225e4a6bdd92946debbdc40a86c10f",
+ "format": 1,
+ "id": "fr-help-wait",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris wait [-h] --session SESSION --until\n                 {visible,hidden,enabled,disabled,present,absent,url,url-prefix,network-idle}\n                 [--role ROLE] [--name NAME] [--nth NTH] [--name-mode MODE]\n                 [--text TEXT] [--url URL] [--idle-ms IDLE_MS]\n                 [--timeout TIMEOUT] [--json]\n\noptions:\n  -h, --help            show this help message and exit\n  --session SESSION\n  --until {visible,hidden,enabled,disabled,present,absent,url,url-prefix,network-idle}\n  --role ROLE\n  --name NAME\n  --nth NTH\n  --name-mode MODE      how --name is compared: exact (the default),\n                        normalised (case, whitespace, zero-width folded),\n                        prefix (the name starts with it) or pattern (a glob: *\n                        any run, ? one character, at most 64 characters).\n                        Ambiguity is still REFUSED in every mode. --role may\n                        list up to 5 roles, comma separated (button,link),\n                        matched as any-of.\n  --text TEXT           the page's painted text, with --until present or\n                        absent\n  --url URL             an exact url (--until url) or a prefix (--until url-\n                        prefix), never a pattern\n  --idle-ms IDLE_MS     network-idle: how long no request may be in flight, 50\n                        to 5000 ms (default 500)\n  --timeout TIMEOUT     seconds to wait before unverified:wait-timeout\n                        (default 5.0, at most 120.0); this step's own\n                        deadline, not the flow's\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

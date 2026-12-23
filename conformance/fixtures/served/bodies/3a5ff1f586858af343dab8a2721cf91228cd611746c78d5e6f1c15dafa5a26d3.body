@@ -1,0 +1,5 @@
+<!doctype html><title>Confirm</title><p id=s>idle</p>
+<button id=ask>Ask</button><button id=bump>Bump</button>
+<script>document.getElementById('ask').onclick = function () {
+  var ok = confirm('proceed?'); document.getElementById('s').textContent = ok ? 'yes' : 'no'; };
+document.getElementById('bump').onclick = function () { document.getElementById('s').textContent = 'bumped'; };</script>

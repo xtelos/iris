@@ -1,0 +1,26 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$TMP/stub/chrome-headless-shell"
+ },
+ "face": "cli",
+ "id": "bt-doctor-version-on-stderr",
+ "note": "a version printed on stderr still counts, so a build that uses the other stream is not a false red",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/stub/chrome-headless-shell": "#!/bin/sh\necho 'Weird Chrome 9.9' >&2\n"
+  },
+  "modes": {
+   "$TMP/stub/chrome-headless-shell": "755"
+  }
+ },
+ "tag": "doctor"
+}

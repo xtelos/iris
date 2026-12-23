@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "",
+  "--steps",
+  "[]",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-act-empty-session-steps",
+ "note": "`act --session '' --steps []`: the same refusal with the verb `steps`, decided before the batch is read",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act"
+}

@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "record",
+  "x.json",
+  "--repo",
+  "nope",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-record-unknown-repo",
+ "note": "a repo with no profile: `refused:screenplay`, naming the known ones",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "record"
+}

@@ -1,0 +1,49 @@
+{
+ "case_sha256": "a48b0292f6f6f2f8cd3369355cec383340a629162afa5c16651ac366f8778fef",
+ "format": 1,
+ "id": "st-c34-keep-open-an-alert-on-load-is-dismissed-and-said",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": null,
+   "artifact_dir": "$TMP/artifacts/s2002812",
+   "blackhole": true,
+   "busy": null,
+   "deadline": 1796369710.4940593,
+   "device": null,
+   "dialog_open": null,
+   "downloads": {
+    "allowed": false
+   },
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": false,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": 2002812,
+   "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/alert.html; idle TTL 600s; the page opened alert('hello from the page') on load and iris dismissed it",
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "session": "s2002812",
+   "slots_unavailable": null,
+   "state": "opened",
+   "uploads": {
+    "allowed": false
+   },
+   "url": "http://127.0.0.1:$FIXTURE_PORT/alert.html"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

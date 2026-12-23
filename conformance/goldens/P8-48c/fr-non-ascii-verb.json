@@ -1,0 +1,20 @@
+{
+ "case_sha256": "bd28dd0d2610e5d0695b5cd9224f4ab4bd60f16e1f1db8015bf46b196212c116",
+ "format": 1,
+ "id": "fr-non-ascii-verb",
+ "observed": {
+  "exit": 2,
+  "stderr": "usage: iris [-h] [--version]\n            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}\n            ...\niris: error: argument cmd: invalid choice: 'caf\u00e9' (choose from 'doctor', 'media', 'cut', 'profiles', 'sessions', 'ports', 'shoot', 'prove', 'sweep', 'verify', 'serve', 'down', 'session', 'snap', 'observe', 'measure', 'pause', 'look', 'act', 'check', 'wait', 'tabs', 'tab', 'upload', 'downloads', 'record', 'flow', 'baseline', 'learn', 'mcp')\n",
+  "stdout": ""
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

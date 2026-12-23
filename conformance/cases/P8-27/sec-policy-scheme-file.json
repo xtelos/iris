@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "file:///etc/passwd",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-scheme-file",
+ "note": "the target `file:///etc/passwd` is not a web target: allowable only by flag: refused:scheme before any browser starts",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

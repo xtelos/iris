@@ -1,0 +1,20 @@
+<!doctype html><title>Window</title>
+<style>body{margin:8px;font:16px system-ui}button{font-size:18px;padding:10px 20px;margin:8px}
+#slot{padding:18px;height:80px}#out{padding:18px}</style>
+<div><button id=open>Open</button></div><div id=slot></div><div id=out>waiting</div>
+<div><label>Name <input id=n aria-label="Name"></label></div>
+<script>
+var armed = false;
+document.addEventListener('mousemove', function (e) {
+  if (armed && e.clientX < 5 && e.clientY < 5) {
+    document.getElementById('slot').innerHTML = '<p>withdrawn</p>'; }
+});
+document.getElementById('open').onclick = function () {
+  armed = true;
+  var slot = document.getElementById('slot');
+  slot.innerHTML = '<button id=confirm>Confirm</button>';
+  document.getElementById('confirm').onclick = function () {
+    document.getElementById('out').textContent = 'confirmed'; };
+  setTimeout(function () { slot.innerHTML = '<p>the window closed</p>'; }, 6000);
+};
+</script>

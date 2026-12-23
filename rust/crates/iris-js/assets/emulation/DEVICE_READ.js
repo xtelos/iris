@@ -1,0 +1,1 @@
+(function () { var ud = navigator.userAgentData; return {sw: screen.width, sh: screen.height, dpr: devicePixelRatio, ua: navigator.userAgent, platform: navigator.platform, touch: navigator.maxTouchPoints, coarse: matchMedia('(pointer: coarse)').matches, uaMobile: ud ? ud.mobile : null}; })()

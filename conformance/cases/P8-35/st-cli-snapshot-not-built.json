@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "http://127.0.0.1:9/",
+  "--snapshot",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-snapshot-not-built",
+ "note": "the whole-document snapshot form of `measure` is refused by name before any browser starts: `refused:snapshot-not-built` (no browser, decided before anything is launched)",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure"
+}

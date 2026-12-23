@@ -1,0 +1,18 @@
+{
+ "case_sha256": "d1b34ddcfdd1baf8c4087641f1a7d2b518437afd188188d1abdd33066b489403",
+ "format": 1,
+ "id": "st-cli-tl-plant-good-timeline-steps-1-regions-0-30",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 4 problem(s)\n  steps[1].regions[0]: name None is not a usable name\n  steps[1].regions[0]: source None is none of ('locator', 'text-range', 'unresolved')\n  steps[1].regions[0]: moment None is none of after-act, after-dwell, gate\n  steps[1].regions[0]: a rect that could not be read is null WITH a reason\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

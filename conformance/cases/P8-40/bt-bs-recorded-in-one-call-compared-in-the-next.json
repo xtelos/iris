@@ -1,0 +1,206 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "stamp-home",
+    "path": "$TMP/baselines/home.json"
+   },
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "img-home",
+    "path": "$TMP/baselines/home.png"
+   },
+   {
+    "kind": "png",
+    "min_size": 100,
+    "name": "diff",
+    "path": "$TMP/artifacts/diff.png"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>home</title><h1>home</h1><p>Real text so the capture clears the floor.</p>",
+   "other.html": "<html><body style='background:#00f'><h1>other</h1></body></html>"
+  }
+ },
+ "id": "bt-bs-recorded-in-one-call-compared-in-the-next",
+ "needs": [
+  "browser"
+ ],
+ "note": "a baseline is a file that outlives the call: a compare before any record is `unverified:no-baseline`, a record writes it, a later compare of the same page is `visual-match` with 0 changed, and a compare from a SECOND session on `other.html` is `fail:visual` with changed above 0, the default tolerance and the diff PNG written (read back, with the recorded image and its stamp)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "bind": {
+    "sid2": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/other.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "compare",
+     "name": "home",
+     "session": "$sid"
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "record",
+     "name": "home",
+     "session": "$sid"
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "compare",
+     "name": "home",
+     "session": "$sid"
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "compare",
+     "name": "home",
+     "out": "$TMP/artifacts/diff.png",
+     "session": "$sid2"
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid2"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "baseline-surface",
+ "timeout_s": 180
+}

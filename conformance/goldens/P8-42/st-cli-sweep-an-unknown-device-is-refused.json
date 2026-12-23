@@ -1,0 +1,31 @@
+{
+ "case_sha256": "535c99b02ff80c21bfee8efe05234c6817d6fe47d30de0cca4a4fb1ad5f15c7b",
+ "format": 1,
+ "id": "st-cli-sweep-an-unknown-device-is-refused",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:device",
+   "declared_aliases": [],
+   "indistinct": [],
+   "out_error": null,
+   "profile_source": "local",
+   "reason": "invalid --device: device must be one of iphone-se, iphone-15, pixel-8, ipad-mini, got 'nokia-3310'",
+   "repo": "stfix",
+   "routes": [],
+   "state": "refused:device",
+   "states": [],
+   "unchanged_states": [],
+   "unfinished": []
+  }
+ },
+ "owner": "P8-42",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--ready-text",
+  "hello",
+  "--ready-timeout",
+  "nan",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.ready.waited_s": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><body style=\"margin:0;background:#00c800\"><h1>hello</h1><label for=n>Name</label><input id=n></body>"
+  }
+ },
+ "id": "sec-num-shoot-ready-timeout-nan",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--ready-timeout nan` beside a readiness condition on a page that is already ready",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-numeric",
+ "timeout_s": 120
+}

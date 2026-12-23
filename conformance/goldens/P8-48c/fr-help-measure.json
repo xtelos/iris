@@ -1,0 +1,18 @@
+{
+ "case_sha256": "ded4dc4a0081b3e6db76d853ed457dfa0f4e101cbd4999df788ef64b91c981d6",
+ "format": 1,
+ "id": "fr-help-measure",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris measure [-h] (--session SESSION | --url URL | --repo REPO)\n                    [--route ROUTE] [--allow-scheme SCHEME] [--ref REF]\n                    [--role ROLE] [--name NAME] [--nth NTH] [--selector CSS]\n                    [--style PROPERTY] [--snapshot] [--settle SETTLE]\n                    [--ttl TTL] [--dpr DPR] [--json]\n\noptions:\n  -h, --help            show this help message and exit\n  --session SESSION     a session THIS process holds (MCP, not a shell)\n  --url URL             one-shot: open, measure, close\n  --repo REPO           one-shot against a known profile's route\n  --route ROUTE\n  --allow-scheme SCHEME\n                        also open a non-web: target (repeatable; allowable:\n                        file, view-source). By default iris opens http, https,\n                        data: and about:blank only, and `javascript:` is never\n                        allowed\n  --ref REF             a ref from iris observe (repeatable, at most 16\n                        targets in all)\n  --role ROLE           a locator: the role (with --name and --nth)\n  --name NAME           a locator: the accessible name\n  --nth NTH             a locator: which of several matches (0 to 9999)\n  --selector CSS        a CSS selector over the document and its open and\n                        closed shadow roots (repeatable; up to 20 matches\n                        each; not a frame's document)\n  --style PROPERTY      a computed-style property to read (repeatable, lower-\n                        case letters and hyphens, at most 24)\n  --snapshot            the whole-document form: refused:snapshot-not-built\n  --settle SETTLE       seconds a locator waits for the page to stop changing\n                        before it resolves (default 0: measure the page as it\n                        is)\n  --ttl TTL\n  --dpr DPR\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "case_sha256": "0daeec89fb2d281a783b7beec4ee7c98bb52da7748c4e72af9980e65f72a599a",
+ "format": 1,
+ "id": "bt-vp-close-with-a-stale-override",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794803861.205217,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 647598,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/resizeask.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/resizeask.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unverified:viewport",
+     "blackhole": true,
+     "bytes": null,
+     "isolation": "default",
+     "out": null,
+     "reason": "the viewport (width 390, height 800, dpr 1) was asked and NOT read back (the viewport could not be read back from the document (a confirm dialog is open on the page ('resized?') and every page-level call blocks until it is answered: answer it with the `dialog` verb (accept or dismiss))), so no picture of it was kept; the viewport override could NOT be taken out (a dialog is open, so the browser would not answer the command), so it is cleared before the next call and until then the session reads 390x800 at dpr 1",
+     "session": "${session#1}",
+     "state": "unverified:viewport",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/resizeask.html",
+     "viewport": {
+      "applied": true,
+      "asked": {
+       "dpr": 1,
+       "height": 800,
+       "width": 390
+      },
+      "capture": null,
+      "error": null,
+      "mobile": false,
+      "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+      "reached": "resize",
+      "read": null,
+      "read_back": false,
+      "reason": "the viewport could not be read back from the document (a confirm dialog is open on the page ('resized?') and every page-level call blocks until it is answered: answer it with the `dialog` verb (accept or dismiss))",
+      "restore_error": "a dialog is open, so the browser would not answer the command",
+      "restore_note": null,
+      "restored": false,
+      "settle": null,
+      "settled": null,
+      "will_retry": true
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/resizeask.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "argv": [
+  "record",
+  "ok.json",
+  "--url",
+  "http://127.0.0.1:9/x",
+  "--rehearse",
+  "--color-scheme",
+  "dark",
+  "--reduced-motion",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-record-rehearse-with-variant",
+ "note": "a variant is how a film looks and a rehearsal has no film: refused by name beside `--rehearse`",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/ok.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "record"
+}

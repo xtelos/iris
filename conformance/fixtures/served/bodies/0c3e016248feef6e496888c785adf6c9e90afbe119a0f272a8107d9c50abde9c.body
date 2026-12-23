@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><body><script>document.body.attachShadow({mode: 'closed'}).innerHTML = '<h1>Whole page in the body root</h1><p>Every word of it is painted inside one open shadow root attached to the body.</p>';</script>

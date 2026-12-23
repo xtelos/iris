@@ -1,0 +1,5 @@
+<!doctype html><title>Two</title>
+<style>html,body{margin:0;height:600px;overflow:hidden;background:#101820}
+button{position:absolute;width:64px;height:64px;background:#ff00ff;border:0;padding:0;left:448px}
+#hi{top:70px}#lo{top:450px}</style>
+<button id=hi aria-label="High"></button><button id=lo aria-label="Low"></button>

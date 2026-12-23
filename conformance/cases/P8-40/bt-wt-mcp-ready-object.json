@@ -1,0 +1,102 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "messages[*].payload.ready.polls": {
+   "max": 11,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload.ready.waited_s": {
+   "max": 3,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[1].payload.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "messages[2].payload.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "mount5000.html": "<!doctype html><meta charset=utf-8><title>mount5000</title><style>body{font-family:sans-serif;margin:24px}</style><h1>mount5000</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><script>setTimeout(function(){var b=document.createElement('button');b.textContent='Go';document.body.appendChild(b)},5000)</script>"
+  }
+ },
+ "id": "bt-wt-mcp-ready-object",
+ "needs": [
+  "browser"
+ ],
+ "note": "the MCP `ready` object is the same door: an unmet wait is `unverified:not-ready`, a met text wait is `pass`, a role with no name is `unverified` and says `invalid --ready-`",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": {
+      "name": "Go",
+      "role": "button",
+      "timeout": 1
+     },
+     "url": "$FIXTURE_URL/mount5000.html"
+    },
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": {
+      "text": "Real text",
+      "timeout": 1
+     },
+     "url": "$FIXTURE_URL/mount5000.html"
+    },
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": {
+      "role": "button"
+     },
+     "url": "$FIXTURE_URL/mount5000.html"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

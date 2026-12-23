@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "verify",
+  "widened",
+  "/now",
+  "--allow-host",
+  "fonts.example.invalid",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "now": "<!doctype html><meta charset=utf-8><title>now</title><h1>Now</h1><p>Real text, so the capture clears the blank floor.</p>"
+  }
+ },
+ "id": "bt-lp-a-per-call-flag-unions-with-the-files-list",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--allow-host` unions with the file's list: both are in `allow_hosts` and the resolver rule, the reason says `allowed by --allow-host: fonts.example.invalid` and `local profile file`",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/widened.json": "{\"format\": 1, \"name\": \"widened\", \"port\": $FIXTURE_PORT, \"routes\": [\"/now\"], \"allow_hosts\": [\"cdn.example.invalid\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/widened.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 240
+}

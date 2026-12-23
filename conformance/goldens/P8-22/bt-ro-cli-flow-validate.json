@@ -1,0 +1,74 @@
+{
+ "case_sha256": "cc6b6ab3ccc7cf00348ada4d2ee1d37fbd52174dd42e493eb53ca453ad9ff69e",
+ "format": 1,
+ "id": "bt-ro-cli-flow-validate",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "flow": {
+    "present": true,
+    "size_ok": true,
+    "text": "{\"format\": 3, \"header\": {}, \"steps\": [{\"kind\": \"pause\", \"seconds\": 0.1}]}"
+   },
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:servers_json": {
+    "present": false
+   },
+   "forbid:sessions_json": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "snapshot:root": {
+    "added": [],
+    "changed": [],
+    "entries": 12,
+    "removed": [],
+    "same": true
+   },
+   "tree:root": [
+    "bin",
+    "bin/python3",
+    "config",
+    "config/iris",
+    "config/iris/flows",
+    "config/iris/flows/ro.json",
+    "cwd",
+    "home",
+    "out",
+    "state",
+    "tmp"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "notes": [],
+   "pacing": [
+    {
+     "dwell": 0.0,
+     "dwell_source": "default",
+     "interval": null,
+     "n": 1,
+     "pace": 1.0,
+     "pace_source": "default"
+    }
+   ],
+   "path": "$TMP/config/iris/flows/ro.json",
+   "problems": [],
+   "reason": "the screenplay is valid",
+   "state": "valid"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

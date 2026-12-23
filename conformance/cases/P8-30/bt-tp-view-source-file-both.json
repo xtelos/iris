@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "shoot",
+  "view-source:file://$TMP/page.html",
+  "--json",
+  "--allow-scheme",
+  "view-source",
+  "--allow-scheme",
+  "file"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.png_bytes": {
+   "min": 200,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "bt-tp-view-source-file-both",
+ "needs": [
+  "browser"
+ ],
+ "note": "with both schemes allowed it is read: `pass`, the probe skipped for `file`, via view-source",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/page.html": "<!doctype html><meta charset=utf-8><title>local</title><h1>A local page</h1><p>Enough ordinary text that the capture clears the blank floor easily.</p>"
+  }
+ },
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

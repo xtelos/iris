@@ -1,0 +1,68 @@
+{
+ "argv": [
+  "sweep",
+  "stfix",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><a href=\"b.html\">Next</a><p>Real content that renders every time.</p>",
+   "b.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Second page</h1><p>Different words, a different picture.</p>"
+  }
+ },
+ "id": "st-cli-sweep-a-state-whose-flow-navigates-is-not-compared",
+ "needs": [
+  "browser"
+ ],
+ "note": "`sweep` of a profile with one state whose flow follows a link to another route: the page under the state's label IS that other route, so iris declines to compare it (`state_navigated: true`, the row's reason says where the flow ended) and banks no digest for it",
+ "owner": "P8-42",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/leaves": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": null,
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Next",
+        "role": "link"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"], \"states\": [{\"name\": \"next\", \"route\": \"/a.html\", \"flow\": \"leaves\"}]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "sweep-state",
+ "timeout_s": 300
+}

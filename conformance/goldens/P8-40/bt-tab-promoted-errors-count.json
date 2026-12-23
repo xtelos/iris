@@ -1,0 +1,559 @@
+{
+ "case_sha256": "7c4cd5cc2ed2fa81cc0f94a1600b96d6d7c12ef56a78e452d4534a06b0f28140",
+ "format": 1,
+ "id": "bt-tab-promoted-errors-count",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794794497.8239043,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": true,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 2750380,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/tabs.html; idle TTL 120s; keep_tabs: a popup the page opens stays open as a TAB (at most 8, this page included; `tabs` lists them, `tab switch` drives one)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/tabs.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        594,
+        101.875,
+        125,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        656.5,
+        112.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button#dlg-errconfirm",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       656.5,
+       112.375
+      ],
+      "reason": "button \"Error confirm tab\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 29,
+       "frame": null,
+       "generation": 0,
+       "name": "Error confirm tab",
+       "name_chars": 17,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       656.5,
+       112.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button#dlg-errconfirm",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button#dlg-errconfirm",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button#dlg-errconfirm",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button#dlg-errconfirm"
+      },
+      "received_by": "button#dlg-errconfirm"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+      "Tabs",
+      32,
+      291
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Error confirm tab",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": [
+      {
+       "can_access_opener": true,
+       "closed_by_iris": false,
+       "dialog": {
+        "answer": "held",
+        "message": "LOADASK",
+        "type": "confirm"
+       },
+       "nested": false,
+       "scheme": null,
+       "scheme_ok": true,
+       "state": "open",
+       "tab": "t2",
+       "target": "D015CCF4DCEC415BB556BAE3C17E353D",
+       "title": "dlg-errconfirm",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dlg.html?kind=errconfirm"
+      }
+     ],
+     "opened_pages_total": 1,
+     "reason": "click on button \"Error confirm tab\"; it opened 1 new page(s) (the first: http://127.0.0.1:$FIXTURE_PORT/dlg.html?kind=errconfirm), iris kept 1 as tab(s) (`tabs` lists them), none became the session's page; 1 of them raised a confirm dialog ('LOADASK'): the page is BLOCKED on it and iris answered nothing (`tab switch` to it, then answer with the dialog verb, or `tab close` it)",
+     "ref": {
+      "backend_node_id": 29,
+      "frame": null,
+      "generation": 0,
+      "name": "Error confirm tab",
+      "name_chars": 17,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the reading after the act: iris could not read the page (the browser stopped answering, or a dialog is open)",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": {
+      "matches": 1,
+      "name": "Error confirm tab",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Error confirm tab\"",
+     "url_after": null,
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/tabs.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "active": "t2",
+     "arm": null,
+     "closed": null,
+     "count": 2,
+     "loaded": null,
+     "reason": "the session now drives t2; refs from the former tab are stale (observe again), and the former tab is still open; the tab is BLOCKED on a confirm dialog ('LOADASK') that iris answered nothing: answer it with the `dialog` verb (accept or dismiss), every other verb is refused until you do",
+     "session": "${session#1}",
+     "state": "switched",
+     "switched_to": null,
+     "tab": "t2",
+     "tabs": [
+      {
+       "active": false,
+       "dialog_message": null,
+       "dialog_type": null,
+       "id": "t1",
+       "index": 1,
+       "opener": null,
+       "scheme_ok": true,
+       "title": "Tabs",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/tabs.html"
+      },
+      {
+       "active": true,
+       "dialog_message": "LOADASK",
+       "dialog_type": "confirm",
+       "id": "t2",
+       "index": 2,
+       "opener": "t1",
+       "scheme_ok": true,
+       "title": "dlg-errconfirm",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dlg.html?kind=errconfirm"
+      }
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "answered": "accept",
+      "message": "LOADASK",
+      "type": "confirm"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "accepted the confirm dialog ('LOADASK')",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 4,
+     "session_verdict": "acted",
+     "session_worst_step": 4,
+     "state": "acted",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dialog"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": 1,
+     "arm": "fail:assert",
+     "check": "console_clean",
+     "expected": null,
+     "locator": null,
+     "near": [],
+     "polls": 1,
+     "reason": "1 console error(s): console.error: LOADX [source: http://127.0.0.1:$FIXTURE_PORT/dlg.html?kind=errconfirm]",
+     "sensitive": false,
+     "session_verdict": "fail:assert",
+     "session_worst_step": 5,
+     "state": "fail:assert",
+     "waited": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "active": "t1",
+     "arm": null,
+     "closed": null,
+     "count": 2,
+     "loaded": true,
+     "reason": "the session now drives t1; refs from the former tab are stale (observe again), and the former tab is still open",
+     "session": "${session#1}",
+     "state": "switched",
+     "switched_to": null,
+     "tab": "t1",
+     "tabs": [
+      {
+       "active": true,
+       "dialog_message": null,
+       "dialog_type": null,
+       "id": "t1",
+       "index": 1,
+       "opener": null,
+       "scheme_ok": true,
+       "title": "answered:true",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/tabs.html"
+      },
+      {
+       "active": false,
+       "dialog_message": null,
+       "dialog_type": null,
+       "id": "t2",
+       "index": 2,
+       "opener": "t1",
+       "scheme_ok": true,
+       "title": "dlg-errconfirm-true",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dlg.html?kind=errconfirm"
+      }
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "active": "t2",
+     "arm": null,
+     "closed": null,
+     "count": 2,
+     "loaded": true,
+     "reason": "the session now drives t2; refs from the former tab are stale (observe again), and the former tab is still open",
+     "session": "${session#1}",
+     "state": "switched",
+     "switched_to": null,
+     "tab": "t2",
+     "tabs": [
+      {
+       "active": false,
+       "dialog_message": null,
+       "dialog_type": null,
+       "id": "t1",
+       "index": 1,
+       "opener": null,
+       "scheme_ok": true,
+       "title": "answered:true",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/tabs.html"
+      },
+      {
+       "active": true,
+       "dialog_message": null,
+       "dialog_type": null,
+       "id": "t2",
+       "index": 2,
+       "opener": "t1",
+       "scheme_ok": true,
+       "title": "dlg-errconfirm-true",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dlg.html?kind=errconfirm"
+      }
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": 1,
+     "arm": "fail:assert",
+     "check": "console_clean",
+     "expected": null,
+     "locator": null,
+     "near": [],
+     "polls": 1,
+     "reason": "1 console error(s): console.error: LOADX [source: http://127.0.0.1:$FIXTURE_PORT/dlg.html?kind=errconfirm]",
+     "sensitive": false,
+     "session_verdict": "fail:assert",
+     "session_worst_step": 5,
+     "state": "fail:assert",
+     "waited": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/tabs.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

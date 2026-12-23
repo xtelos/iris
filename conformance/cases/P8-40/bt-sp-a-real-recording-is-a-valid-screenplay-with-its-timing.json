@@ -1,0 +1,215 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "files.rec.json.header.iris_version": {
+   "rule": "any-string"
+  },
+  "files.rec.json.recorded_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "files.rec.json.skipped[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "files.rec.json.steps[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[7].payload.pacing[*].dwell": {
+   "max": 4.0,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[7].payload.pacing[*].interval": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "rec",
+    "path": "$CFG/iris/flows/recorded.json"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Screenplay</title><input id=q aria-label=\"Search\"><button id=go>Go</button>"
+  }
+ },
+ "id": "bt-sp-a-real-recording-is-a-valid-screenplay-with-its-timing",
+ "needs": [
+  "browser"
+ ],
+ "note": "a flow recorded from real calls (observe, a type, a 0.3 s pause, a click) is a valid screenplay (`iris_flow_validate` says `valid`) and every step carries `at` (the timing a derived pacing needs: read from the saved file); the pacing's own numbers are `screenplay.pacing`, which no boundary prints",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Search",
+     "role": "textbox",
+     "session": "$sid",
+     "value": "P505",
+     "verb": "type"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 0.3,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Go",
+     "role": "button",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "save",
+     "path": "recorded.json",
+     "session": "$sid"
+    },
+    "name": "iris_flow"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "path": "recorded.json"
+    },
+    "name": "iris_flow_validate"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "screenplay",
+ "timeout_s": 240
+}

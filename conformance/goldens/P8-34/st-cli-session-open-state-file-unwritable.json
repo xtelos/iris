@@ -1,0 +1,45 @@
+{
+ "case_sha256": "7346472a8203248ad9a9d9841f0d7778ae32df70883140456a6acf1c4c36c453",
+ "format": 1,
+ "id": "st-cli-session-open-state-file-unwritable",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": "refused:unrecordable",
+   "artifact_dir": null,
+   "blackhole": true,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "the session state file could not be written (the state file $TMP/sessions.json is unreadable, and iris will not write over a file it cannot read (that would forget every record in it). Fix its contents or permissions, or move it aside yourself (iris never deletes it); moving it forgets the records it held, so close those browsers or servers first if you can), so nothing could age this browser out or kill it; iris closed it rather than hold a process it cannot account for",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": null,
+   "state": "refused:unrecordable",
+   "uploads": null,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

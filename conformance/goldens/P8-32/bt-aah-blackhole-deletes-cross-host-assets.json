@@ -1,0 +1,255 @@
+{
+ "case_sha256": "c96aa9e9fe3305c546c2f03da15a4aa76164d725ad59c645fef6a1199ffb2d3a",
+ "format": 1,
+ "id": "bt-aah-blackhole-deletes-cross-host-assets",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "shot": {
+    "decoded": true,
+    "dominant": "#d8d8d8",
+    "height": 800,
+    "png": true,
+    "present": true,
+    "size_ok": true,
+    "width": 1280
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "a11y": {
+    "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+    "read": false
+   },
+   "after": null,
+   "allow_hosts": [],
+   "arm": "fail:console",
+   "blackhole": true,
+   "blackholed": [
+    {
+     "count": 3,
+     "host": "localhost",
+     "types": {
+      "image": 2,
+      "script": 1
+     }
+    }
+   ],
+   "bounce_tested": false,
+   "busy": null,
+   "canvas_unread_scopes": 0,
+   "canvases": 0,
+   "clipping": {
+    "by_kind": {
+     "collapsed": 0,
+     "non_scrolling": 0,
+     "scroller": 0
+    },
+    "controls_total": 0,
+    "document": {
+     "overflow": 0,
+     "reachable": true
+    },
+    "examples": [],
+    "fully_clipped": 0,
+    "measured": true,
+    "not_rendered": 0,
+    "partly_clipped": 0,
+    "reason": "0 of 0 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+    "scanned": 0,
+    "tiny_skipped": 0,
+    "truncated": false,
+    "unknown_clip": 0,
+    "unread_frames": 0,
+    "unscanned": 0,
+    "unscanned_at_least": false
+   },
+   "console_errors": [
+    "exception: TypeError: window.fixtureFillHours is not a function\\n    at http://127.0.0.1:$FIXTURE_PORT/index.html:1:721 [source: http://127.0.0.1:$FIXTURE_PORT/index.html]"
+   ],
+   "console_events": [
+    {
+     "kind": "exception",
+     "text": "exception: TypeError: window.fixtureFillHours is not a function\\n    at http://127.0.0.1:$FIXTURE_PORT/index.html:1:721",
+     "third_party": false,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    }
+   ],
+   "contrast": {
+    "candidates": 3,
+    "failing": [],
+    "failing_total": 0,
+    "harvested": 3,
+    "measured": 2,
+    "minimum_large": 3.0,
+    "minimum_normal": 4.5,
+    "not_measured": 0,
+    "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+    "truncated": false,
+    "unexamined": 0,
+    "unmeasured": 1,
+    "unmeasured_nodes": [
+     {
+      "name": "p",
+      "text": "Body copy that renders whatever happens,",
+      "why": "nothing is painted where this text should be: no pixel in the area of its letters differs from the backdrop rgb(255, 255, 255) by more than 3 per channel, so the pixels cannot show the colour the page claims (rgb(17, 17, 17))"
+     }
+    ],
+    "walk_truncated": false
+   },
+   "dialogs": [],
+   "film": null,
+   "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+   "frames": {
+    "capped": false,
+    "checks_asked": [],
+    "count": 0,
+    "dominates": false,
+    "frames": [],
+    "inside_unread": 0,
+    "measured": true,
+    "not_shown": 0,
+    "read": 0,
+    "reason": null,
+    "shown": 0,
+    "threshold": 0.25,
+    "unexamined": 0,
+    "union": null,
+    "unplaced": 0,
+    "unread": 0,
+    "viewport": null
+   },
+   "hover": {
+    "gated": 0,
+    "hover_media_matches": false,
+    "media": [],
+    "not_gated": [],
+    "plain": [],
+    "sampled": {},
+    "samples": [],
+    "sheets_read": 1,
+    "sheets_unreadable": 0,
+    "still_hidden": [],
+    "verified": [],
+    "why": {}
+   },
+   "images": {
+    "broken": [],
+    "broken_total": 0,
+    "hidden": 0,
+    "loading": 0,
+    "sourceless": 0,
+    "third_party": [
+     {
+      "alt": "Two Hosts Shop Logo",
+      "i": 0,
+      "src": "http://localhost:$FIXTURE_PORT/logo.svg",
+      "third_party": true
+     }
+    ],
+    "third_party_total": 1,
+    "third_party_truncated": false,
+    "total": 1,
+    "truncated": false,
+    "unread_scopes": 0
+   },
+   "ink": 0.278334,
+   "isolation": "default",
+   "login": null,
+   "moved": null,
+   "navigation": null,
+   "network": {
+    "arm": null,
+    "blocked": [],
+    "counted": 1,
+    "dropped": 0,
+    "excused": [],
+    "failures": [],
+    "navigated_away": [],
+    "origin": "127.0.0.1",
+    "policy": "target",
+    "reason": "1 in-scope request(s), none failed",
+    "state": "network-clean",
+    "total": 4
+   },
+   "occlusion": {
+    "below_fold": 0,
+    "controls": 0,
+    "hit_testable": 0,
+    "in_view": 0,
+    "not_interactive": 0,
+    "occluded": [],
+    "occluded_total": 0,
+    "scroll_clears": [],
+    "scroll_clears_total": 0,
+    "tested": 0,
+    "truncated": false,
+    "unmeasured": 0,
+    "unreached": 0,
+    "unread_scopes": 0
+   },
+   "offscreen": {
+    "above": [],
+    "below_fold": 0,
+    "examined": 3,
+    "n_above": 0,
+    "n_off_left": 0,
+    "n_off_right": 0,
+    "off_canvas": 0,
+    "off_left": [],
+    "off_right": [],
+    "on_screen": 3,
+    "sr_only": 0,
+    "truncated": false,
+    "viewport": [
+     1265,
+     800
+    ]
+   },
+   "out": "$TMP/artifacts/shot.png",
+   "overflow": {
+    "client_width": 1265,
+    "culprits": [],
+    "overflow": 0,
+    "reachable": true,
+    "scanned": 0,
+    "scroll_width": 1265,
+    "scrollbar_width": 15,
+    "truncated": false,
+    "viewport_width": 1280
+   },
+   "png_bytes": 13618,
+   "preflight": {
+    "host": "127.0.0.1",
+    "ok": true,
+    "port": 46435,
+    "reason": null,
+    "status": 200
+   },
+   "ready": null,
+   "reason": "1 console error(s): exception: TypeError: window.fixtureFillHours is not a function\\n    at http://127.0.0.1:$FIXTURE_PORT/index.html:1:721 [source: http://127.0.0.1:$FIXTURE_PORT/index.html] (1 image(s) from OTHER hosts produced nothing (localhost); under the default resolver policy iris killed those itself, so this verdict says nothing about them) (blackholed localhost (script, image): iris killed these itself, so the page may look degraded and this verdict does not say how it looks to a visitor; pass --allow-host HOST for a host the page needs, or --allow-all-hosts)",
+   "recurrence": null,
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "settled": null,
+   "slots_unavailable": null,
+   "stability": null,
+   "status_withdrawn": null,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+   "verdict": "fail:console",
+   "viewport": [
+    1280,
+    800
+   ],
+   "watched": 0.3,
+   "widths": null
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

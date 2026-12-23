@@ -1,0 +1,22 @@
+{
+ "case_sha256": "0b8ab884cb3933ff0060ca36644655947d75960e21445bf1466185ade60fa6f1",
+ "format": 1,
+ "id": "down-nothing-asked",
+ "observed": {
+  "exit": 2,
+  "stderr": "",
+  "stdout": {
+   "arm": "nothing-asked-for",
+   "reason": "name a repo, or pass --sessions, or both",
+   "state": "nothing-asked-for"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

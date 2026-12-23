@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:$FIXTURE_PORT/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>TLS fixture</title><h1>TLS fixture</h1><p>Real text, so the capture clears the blank floor.</p>"
+  },
+  "tls": "healthy"
+ },
+ "id": "tls-http-spoken-to-a-tls-port",
+ "needs": [
+  "browser"
+ ],
+ "note": "the reverse mistake: an http target at a port that speaks TLS. The server cannot read a plain request and drops the connection; the preflight says what the connection did, not that the certificate was wrong",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

@@ -1,0 +1,2 @@
+<!doctype html><title>fc</title><input id=f aria-label=Nickname>
+<iframe srcdoc="<div id=h></div><script>document.getElementById('h').attachShadow({mode:'closed'}).innerHTML='<p>x</p>'</script>"></iframe>

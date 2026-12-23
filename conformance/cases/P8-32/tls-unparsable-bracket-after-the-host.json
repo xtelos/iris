@@ -1,0 +1,30 @@
+{
+ "argv": [
+  "shoot",
+  "https://host]/",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "tls-unparsable-bracket-after-the-host",
+ "needs": [
+  "browser"
+ ],
+ "note": "a bracket after an https host name",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

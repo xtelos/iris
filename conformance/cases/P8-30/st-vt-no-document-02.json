@@ -1,0 +1,68 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/page.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/doc.pdf": {
+    "body": "%PDF-1.1\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n",
+    "content_type": "application/pdf",
+    "status": 200
+   },
+   "/page.html": {
+    "body": "<!doctype html><meta charset=utf-8><title>An ordinary page</title><style>body{font-family:sans-serif;margin:24px}</style><h1>An ordinary page</h1><p>Real text, so the capture clears the blank floor.</p><p><a href='/doc.pdf'>the report</a></p>",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-no-document-02",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 3 verb-shaped test(s) (TestAStaleDocumentIsNeverAPass.test_a_pdf_navigated_to_from_a_healthy_page_is_not_a_pass_of_that_page; TestVerifyAgainstRealPages.test_an_ordinary_page_still_passes; TestVerifyAgainstRealPages.test_every_path_carries_the_same_keys): `ritual.verify` of `/page.html` with `no flags`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "no-document",
+ "timeout_s": 180
+}

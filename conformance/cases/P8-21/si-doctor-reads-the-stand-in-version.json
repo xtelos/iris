@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4"
+ },
+ "expect": {},
+ "face": "cli",
+ "id": "si-doctor-reads-the-stand-in-version",
+ "note": "stand-in: doctor probes the binary IRIS_CHROME names with --version and reads the stand-in's fixed line (never launched on the pipe)",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "stand_in": {
+  "launch": "version"
+ },
+ "tag": "doctor",
+ "timeout_s": 60
+}

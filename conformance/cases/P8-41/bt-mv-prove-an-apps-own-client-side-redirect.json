@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/spa",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "redirect"
+ },
+ "id": "bt-mv-prove-an-apps-own-client-side-redirect",
+ "needs": [
+  "browser"
+ ],
+ "note": "`/spa` is an empty shell whose script `replaceState`s to /dashboard; blocking the script ends the fault run on `/spa` but the baseline on `/dashboard`: blocked-scripts is not `blind`, no reason says another page, the headline is `proven` at exit 0",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

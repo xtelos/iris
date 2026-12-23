@@ -1,0 +1,1 @@
+<!doctype html><title>Menu</title><button id=t onclick="var m=document.getElementById('m');if(m){m.remove()}else{m=document.createElement('div');m.id='m';for(var i=0;i<30;i++){var b=document.createElement('button');b.textContent='Entry number '+i;m.appendChild(b)}document.body.appendChild(m)}">Toggle</button>

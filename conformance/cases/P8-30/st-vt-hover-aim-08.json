@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/r04.html",
+  "--json",
+  "--window",
+  "900x700"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/r04.html": {
+    "body": "<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.m{position:relative;width:300px;height:60px;background:#dde}\n.m .d{display:none;position:absolute;left:0;top:60px;width:300px;height:200px;\n background:#222;z-index:10}.m:hover .d{display:block}\n#pay{position:absolute;left:20px;top:120px;width:120px;height:40px}</style>\n<div class=m>Menu<div class=d>panel</div></div>\n<button id=pay>Pay now</button>\n<p style=\"margin-top:300px\">After the menu.</p>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-hover-aim-08",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestTheHoverFixtures.test_R04_occlusion_does_not_read_the_panel_iris_opened): `ritual.verify` of `/r04.html` with `--window 900x700`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "hover",
+ "timeout_s": 180
+}

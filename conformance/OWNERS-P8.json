@@ -1,0 +1,550 @@
+{
+ "format": 1,
+ "about": "The owner rows of the Rust port and the case tags each lists, frozen from the port's session map when that map left the repository: `conformance/tools/coverage_report.py` (`map_rows`) reads this file, so the tag report, the verb ledger's owner check and the harness's tag tests hold every case's (owner, tag) to a row that lists it. `glyph` is `x` for a closed row. A new row or tag is added HERE, by hand, in the change that adds the cases.",
+ "rows": {
+  "P7-47": {
+   "glyph": "?",
+   "title": "WebCodecs and a vendored muxer for faster-than-real-time cuts.",
+   "tags": []
+  },
+  "P7-48": {
+   "glyph": "?",
+   "title": "Downstream hand-off.",
+   "tags": []
+  },
+  "P8-00": {
+   "glyph": "x",
+   "title": "The freeze, and the rules the port rewrites.",
+   "tags": []
+  },
+  "P8-01": {
+   "glyph": "x",
+   "title": "Toolchain, workspace skeleton and the gate's Rust leg.",
+   "tags": []
+  },
+  "P8-02": {
+   "glyph": "x",
+   "title": "Crates and SDKs.",
+   "tags": []
+  },
+  "P8-03": {
+   "glyph": "x",
+   "title": "Does the MCP client overlap calls?",
+   "tags": []
+  },
+  "P8-04": {
+   "glyph": " ",
+   "title": "Chrome's pipe on Windows.",
+   "tags": []
+  },
+  "P8-05": {
+   "glyph": "?",
+   "title": "Chrome's pipe on macOS.",
+   "tags": []
+  },
+  "P8-06": {
+   "glyph": "x",
+   "title": "Extract the declared contract.",
+   "tags": []
+  },
+  "P8-07": {
+   "glyph": "x",
+   "title": "The harness: record, replay, compare.",
+   "tags": []
+  },
+  "P8-08": {
+   "glyph": "x",
+   "title": "Fixtures as language-neutral assets.",
+   "tags": []
+  },
+  "P8-09": {
+   "glyph": "x",
+   "title": "Security rows first.",
+   "tags": []
+  },
+  "P8-10": {
+   "glyph": "x",
+   "title": "The boundary tests become cases.",
+   "tags": []
+  },
+  "P8-11": {
+   "glyph": "x",
+   "title": "A stand-in browser that injects faults.",
+   "tags": []
+  },
+  "P8-12": {
+   "glyph": "x",
+   "title": "Every state, every arm pair, every case owned.",
+   "tags": []
+  },
+  "P8-13": {
+   "glyph": "x",
+   "title": "The two port-support changes D-9 allows.",
+   "tags": [
+    "clock-seam",
+    "registry-version"
+   ]
+  },
+  "P8-14": {
+   "glyph": "x",
+   "title": "The soak: the oracle is trusted.",
+   "tags": []
+  },
+  "P8-15": {
+   "glyph": "x",
+   "title": "The in-page JavaScript as pinned assets.",
+   "tags": []
+  },
+  "P8-16": {
+   "glyph": "x",
+   "title": "`iris-verdict`.",
+   "tags": []
+  },
+  "P8-17": {
+   "glyph": "x",
+   "title": "`iris-state`.",
+   "tags": []
+  },
+  "P8-18": {
+   "glyph": "x",
+   "title": "`iris-proc` on Linux.",
+   "tags": []
+  },
+  "P8-19": {
+   "glyph": "x",
+   "title": "`iris-cdp` on Linux.",
+   "tags": []
+  },
+  "P8-20": {
+   "glyph": "x",
+   "title": "The front binary, the routing table and the stamp.",
+   "tags": [
+    "exit-2",
+    "security-numeric",
+    "security-policy",
+    "uploads",
+    "usage"
+   ]
+  },
+  "P8-21": {
+   "glyph": "x",
+   "title": "`iris doctor` and `iris browser install`.",
+   "tags": [
+    "browser-install",
+    "doctor"
+   ]
+  },
+  "P8-22": {
+   "glyph": "x",
+   "title": "The verbs that need no browser.",
+   "tags": [
+    "credential-adversarial",
+    "flow-validate",
+    "ports",
+    "profile-files",
+    "profiles",
+    "remote",
+    "sandboxes",
+    "security-containment",
+    "security-numeric",
+    "sessions",
+    "sessions-list"
+   ]
+  },
+  "P8-23": {
+   "glyph": "?",
+   "title": "The core on macOS.",
+   "tags": []
+  },
+  "P8-24": {
+   "glyph": " ",
+   "title": "The core on Windows: spawn, job, transport.",
+   "tags": []
+  },
+  "P8-25": {
+   "glyph": " ",
+   "title": "The core on Windows: locks, paths, the state root.",
+   "tags": []
+  },
+  "P8-26a": {
+   "glyph": "?",
+   "title": "Sensitive locations on macOS.",
+   "tags": []
+  },
+  "P8-26b": {
+   "glyph": " ",
+   "title": "Sensitive locations on Windows.",
+   "tags": []
+  },
+  "P8-27": {
+   "glyph": "x",
+   "title": "`shoot`: launch, navigate, capture, the early exits.",
+   "tags": [
+    "security-numeric",
+    "security-policy",
+    "shoot-early",
+    "unreachable"
+   ]
+  },
+  "P8-28": {
+   "glyph": "x",
+   "title": "Settle, stability, console, network, readiness.",
+   "tags": [
+    "console",
+    "network",
+    "ready",
+    "settle"
+   ]
+  },
+  "P8-29": {
+   "glyph": "x",
+   "title": "The page checks, the planted proof, graduation.",
+   "tags": [
+    "checks",
+    "graduation",
+    "planted",
+    "side-checks",
+    "side-graduation"
+   ]
+  },
+  "P8-30": {
+   "glyph": "x",
+   "title": "Frames, shadow roots, dialogs, canvas, hover. Flips `shoot`.",
+   "tags": [
+    "arm-pairs",
+    "bounce",
+    "canvas",
+    "device",
+    "dialog-arms",
+    "film",
+    "frames",
+    "host-policy",
+    "hover",
+    "no-document",
+    "overflow-widths",
+    "planted-pages",
+    "preflight",
+    "security-hostile",
+    "security-numeric",
+    "security-out-path",
+    "settle-twins",
+    "shadow",
+    "shoot-default",
+    "shoot-window",
+    "stability",
+    "target-policy",
+    "withdrawal"
+   ]
+  },
+  "P8-31": {
+   "glyph": " ",
+   "title": "The contact sheet and `--repeat`.",
+   "tags": [
+    "film",
+    "recurrence",
+    "repeat",
+    "security-numeric"
+   ]
+  },
+  "P8-32": {
+   "glyph": " ",
+   "title": "`verify`, `serve`, `down`, preflight, host policy.",
+   "tags": [
+    "down",
+    "host-policy",
+    "preflight",
+    "remote",
+    "security-containment",
+    "security-policy",
+    "serve",
+    "sessions",
+    "verify"
+   ]
+  },
+  "P8-33": {
+   "glyph": " ",
+   "title": "Device, viewport, `snap`, `baseline`.",
+   "tags": [
+    "baseline",
+    "device",
+    "security-numeric",
+    "sessions",
+    "snap",
+    "viewport"
+   ]
+  },
+  "P8-34": {
+   "glyph": " ",
+   "title": "Sessions.",
+   "tags": [
+    "downloads",
+    "exit-2",
+    "keyboard",
+    "owner-scope",
+    "remote",
+    "security-containment",
+    "security-numeric",
+    "security-policy",
+    "session-cap",
+    "session-open-close",
+    "session-reaper",
+    "session-scope",
+    "sessions",
+    "tabs",
+    "uploads"
+   ]
+  },
+  "P8-35": {
+   "glyph": " ",
+   "title": "Perceiving: `observe`, refs, `measure`, `look`.",
+   "tags": [
+    "dialog-arms",
+    "host-policy",
+    "look",
+    "measure",
+    "observe",
+    "refs",
+    "remote",
+    "security-hostile"
+   ]
+  },
+  "P8-36": {
+   "glyph": " ",
+   "title": "Acting, one verb at a time.",
+   "tags": [
+    "act-at",
+    "act-hold",
+    "act-locators",
+    "act-verbs",
+    "keyboard"
+   ]
+  },
+  "P8-37": {
+   "glyph": " ",
+   "title": "`check`, `wait`, `pause`, tabs, dialogs, downloads, then `act --steps`.",
+   "tags": [
+    "act-steps",
+    "check",
+    "dialog",
+    "downloads",
+    "pause",
+    "tabs",
+    "wait"
+   ]
+  },
+  "P8-38": {
+   "glyph": " ",
+   "title": "The upload door.",
+   "tags": [
+    "act-steps-upload",
+    "upload",
+    "upload-adversarial"
+   ]
+  },
+  "P8-39": {
+   "glyph": " ",
+   "title": "Flows, sign-in, credentials.",
+   "tags": [
+    "act-steps-signin",
+    "credential-adversarial",
+    "credentials",
+    "flow-run",
+    "flow-save",
+    "signin",
+    "signin-on-open"
+   ]
+  },
+  "P8-40": {
+   "glyph": " ",
+   "title": "The MCP server.",
+   "tags": [
+    "act",
+    "act-locators",
+    "act-steps",
+    "argv-positional",
+    "baseline-surface",
+    "check",
+    "clipping",
+    "credential-adversarial",
+    "device",
+    "dialog",
+    "downloads",
+    "exit-2",
+    "flow-save",
+    "host-policy",
+    "keyboard",
+    "mcp-face",
+    "mcp-protocol",
+    "name-modes",
+    "near",
+    "observe",
+    "overflow",
+    "owner-scope",
+    "pixel",
+    "refs",
+    "reidentify",
+    "screenplay",
+    "security-numeric",
+    "security-policy",
+    "security-readonly",
+    "session-cap",
+    "sessions",
+    "shoot-default",
+    "snap",
+    "tabs",
+    "ttl-tick",
+    "upload-adversarial",
+    "uploads",
+    "wait"
+   ]
+  },
+  "P8-41": {
+   "glyph": " ",
+   "title": "`prove`.",
+   "tags": [
+    "prove",
+    "prove-state"
+   ]
+  },
+  "P8-42": {
+   "glyph": " ",
+   "title": "`sweep`.",
+   "tags": [
+    "remote",
+    "sweep",
+    "sweep-state"
+   ]
+  },
+  "P8-43": {
+   "glyph": " ",
+   "title": "`learn`.",
+   "tags": [
+    "learn"
+   ]
+  },
+  "P8-44": {
+   "glyph": " ",
+   "title": "`record`: the scripted take.",
+   "tags": [
+    "chunked",
+    "record",
+    "record-start",
+    "rehearse",
+    "shield-film"
+   ]
+  },
+  "P8-45": {
+   "glyph": " ",
+   "title": "Direction, the timeline, stills, captions.",
+   "tags": [
+    "captions",
+    "side-timeline",
+    "stills",
+    "timeline"
+   ]
+  },
+  "P8-46": {
+   "glyph": " ",
+   "title": "The live take.",
+   "tags": [
+    "live-files",
+    "live-shield",
+    "live-switch",
+    "live-tabs",
+    "live-take",
+    "shield-live"
+   ]
+  },
+  "P8-47": {
+   "glyph": " ",
+   "title": "`cut`.",
+   "tags": [
+    "cut",
+    "cut-audio",
+    "cut-gif"
+   ]
+  },
+  "P8-48": {
+   "glyph": " ",
+   "title": "`media remux`, `doctor --media`, ffmpeg on Linux.",
+   "tags": [
+    "doctor-media",
+    "media-remux"
+   ]
+  },
+  "P8-48b": {
+   "glyph": " ",
+   "title": "The ffmpeg output cap on Windows.",
+   "tags": []
+  },
+  "P8-48c": {
+   "glyph": " ",
+   "title": "The last Python entries.",
+   "tags": [
+    "act",
+    "argv-text",
+    "baseline",
+    "help",
+    "learn",
+    "look",
+    "measure",
+    "observe",
+    "prove",
+    "session-open",
+    "sweep",
+    "verify-device",
+    "verify-widths"
+   ]
+  },
+  "P8-49": {
+   "glyph": " ",
+   "title": "Linux x64 parity.",
+   "tags": []
+  },
+  "P8-49b": {
+   "glyph": "?",
+   "title": "Linux arm64 conformance.",
+   "tags": []
+  },
+  "P8-50": {
+   "glyph": "?",
+   "title": "macOS conformance.",
+   "tags": []
+  },
+  "P8-51": {
+   "glyph": " ",
+   "title": "Windows conformance.",
+   "tags": []
+  },
+  "P8-52": {
+   "glyph": " ",
+   "title": "Releases.",
+   "tags": []
+  },
+  "P8-53": {
+   "glyph": "?",
+   "title": "A warm browser for one-shots, the settle windows, a parallel sweep.",
+   "tags": []
+  },
+  "P8-54": {
+   "glyph": " ",
+   "title": "Consumers leave the Python import.",
+   "tags": []
+  },
+  "P8-55": {
+   "glyph": " ",
+   "title": "The gotcha census.",
+   "tags": []
+  },
+  "P8-56": {
+   "glyph": " ",
+   "title": "Python leaves the tree.",
+   "tags": []
+  },
+  "P8-57": {
+   "glyph": " ",
+   "title": "Revisit the mirror.",
+   "tags": []
+  }
+ }
+}

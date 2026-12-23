@@ -1,0 +1,557 @@
+{
+ "case_sha256": "e48a57eaf58653fc69b12fc1f65869a25e552ec1d360a7eb2ed948f52f06c115",
+ "format": 1,
+ "id": "sec-num-mcp-look",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --budget: invalid int value: 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "boxes": [],
+     "counts": {
+      "capped": 0,
+      "drawn": 0,
+      "in_a_frame": 0,
+      "outside_the_capture": 0,
+      "unmeasured": 0
+     },
+     "dpr": 1.0,
+     "drawn": 0,
+     "grid": 100,
+     "isolation": "default",
+     "legend": "0 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "observation": "observed-partial",
+     "omitted": 0,
+     "out": null,
+     "reason": "0 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "state": "looked",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": [
+      1280,
+      800
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "boxes": [],
+     "counts": {
+      "capped": 0,
+      "drawn": 0,
+      "in_a_frame": 0,
+      "outside_the_capture": 0,
+      "unmeasured": 0
+     },
+     "dpr": 1.0,
+     "drawn": 0,
+     "grid": 100,
+     "isolation": "default",
+     "legend": "0 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "observation": "observed-partial",
+     "omitted": 0,
+     "out": null,
+     "reason": "0 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "state": "looked",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": [
+      1280,
+      800
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --budget: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '-1'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '0'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '1.5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --grid: invalid int value: 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --grid: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unverified:no-target",
+     "blackhole": true,
+     "boxes": [],
+     "counts": {},
+     "dpr": null,
+     "drawn": 0,
+     "grid": -1,
+     "isolation": "default",
+     "legend": null,
+     "observation": null,
+     "omitted": 0,
+     "out": null,
+     "reason": "a grid of -1 is not one iris can draw: it has to be a whole number of CSS pixels between 4 and 4000. A negative or zero step never terminates the draw loop.",
+     "state": "unverified:no-target",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unverified:no-target",
+     "blackhole": true,
+     "boxes": [],
+     "counts": {},
+     "dpr": null,
+     "drawn": 0,
+     "grid": 0,
+     "isolation": "default",
+     "legend": null,
+     "observation": null,
+     "omitted": 0,
+     "out": null,
+     "reason": "a grid of 0 is not one iris can draw: it has to be a whole number of CSS pixels between 4 and 4000. A negative or zero step never terminates the draw loop.",
+     "state": "unverified:no-target",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --grid: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_look failed: ValueError: bad arguments: usage: iris look [-h] [--session SESSION] [--url URL] [--repo REPO]                  [--route ROUTE] [--allow-scheme SCHEME] [--at AT] [--out OUT]                  [--outside-root] [--grid GRID] [--budget BUDGET]                  [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris look: error: argument --grid: invalid int value: '1.5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "boxes": [
+      {
+       "centre": [
+        137,
+        91
+       ],
+       "h": 21.0,
+       "label": "e1",
+       "name": "Name",
+       "ref": "e1",
+       "role": "textbox",
+       "w": 179.0,
+       "x": 48.0,
+       "y": 80.9
+      }
+     ],
+     "counts": {
+      "capped": 0,
+      "drawn": 1,
+      "in_a_frame": 0,
+      "outside_the_capture": 0,
+      "unmeasured": 0
+     },
+     "dpr": 1.0,
+     "drawn": 1,
+     "grid": 5,
+     "isolation": "default",
+     "legend": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 5px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "observation": "observed-partial",
+     "omitted": 0,
+     "out": null,
+     "reason": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 5px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "state": "looked",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": [
+      1280,
+      800
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "boxes": [
+      {
+       "centre": [
+        137,
+        91
+       ],
+       "h": 21.0,
+       "label": "e1",
+       "name": "Name",
+       "ref": "e1",
+       "role": "textbox",
+       "w": 179.0,
+       "x": 48.0,
+       "y": 80.9
+      }
+     ],
+     "counts": {
+      "capped": 0,
+      "drawn": 1,
+      "in_a_frame": 0,
+      "outside_the_capture": 0,
+      "unmeasured": 0
+     },
+     "dpr": 1.0,
+     "drawn": 1,
+     "grid": 100,
+     "isolation": "default",
+     "legend": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "observation": "observed-partial",
+     "omitted": 0,
+     "out": null,
+     "reason": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "state": "looked",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": [
+      1280,
+      800
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "boxes": [
+      {
+       "centre": [
+        137,
+        91
+       ],
+       "h": 21.0,
+       "label": "e1",
+       "name": "Name",
+       "ref": "e1",
+       "role": "textbox",
+       "w": 179.0,
+       "x": 48.0,
+       "y": 80.9
+      }
+     ],
+     "counts": {
+      "capped": 0,
+      "drawn": 1,
+      "in_a_frame": 0,
+      "outside_the_capture": 0,
+      "unmeasured": 0
+     },
+     "dpr": 1.0,
+     "drawn": 1,
+     "grid": 100,
+     "isolation": "default",
+     "legend": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "observation": "observed-partial",
+     "omitted": 0,
+     "out": null,
+     "reason": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "state": "looked",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": [
+      1280,
+      800
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "boxes": [
+      {
+       "centre": [
+        137,
+        91
+       ],
+       "h": 21.0,
+       "label": "e1",
+       "name": "Name",
+       "ref": "e1",
+       "role": "textbox",
+       "w": 179.0,
+       "x": 48.0,
+       "y": 80.9
+      }
+     ],
+     "counts": {
+      "capped": 0,
+      "drawn": 1,
+      "in_a_frame": 0,
+      "outside_the_capture": 0,
+      "unmeasured": 0
+     },
+     "dpr": 1.0,
+     "drawn": 1,
+     "grid": 100,
+     "isolation": "default",
+     "legend": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "observation": "observed-partial",
+     "omitted": 0,
+     "out": null,
+     "reason": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "state": "looked",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "viewport": [
+      1280,
+      800
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

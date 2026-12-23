@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>dlg-confirm</title><h1>dlg</h1><script>var a = confirm("LOADASK"); try { window.opener.document.title = 'answered:' + a } catch (e) {}; document.title = 'dlg-answered-' + a;</script>

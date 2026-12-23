@@ -1,0 +1,20 @@
+{
+ "case_sha256": "935302707df81d24a16edfa1d62759b451571ab78f0faea7347e76539edff6ef",
+ "format": 1,
+ "id": "sec-num-ports-huge",
+ "observed": {
+  "exit": 1,
+  "stderr": "iris: the port is out of range: a port is a whole number from 1 to 65535\n",
+  "stdout": ""
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "implementer (lsof-unreadable-is-not-free, 2026-12-18): read the answer against the frozen golden. A port outside 1 to 65535 is now refused before lsof is asked (exit 1, the refusal on stderr, nothing on stdout) where the frozen Python handed it to lsof, which rejects it with status 1, and answered state free. Exit, stdout and stderr moved; nothing else did."
+ }
+}

@@ -1,0 +1,5 @@
+<!doctype html><title>Burst</title><style>#b{width:200px;height:200px;background:#393}</style><div id=b></div>
+<script>var t = 0; (function f() { t++; document.getElementById('b').style.transform = 'translateX(' + (t % 500) + 'px)';
+requestAnimationFrame(f); })();
+window.burst = function () { var n = 0, h = setInterval(function () { console.log('x' + n++ + ' ' + 'pad'.repeat(30));
+if (n > 1500) clearInterval(h); }, 2); };</script>

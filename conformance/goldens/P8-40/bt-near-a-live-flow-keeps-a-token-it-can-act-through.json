@@ -1,0 +1,322 @@
+{
+ "case_sha256": "bd6130fa29d0bcf1559ad90db2b7db72298d387cc13c18e21265e42c5b665422",
+ "format": 1,
+ "id": "bt-near-a-live-flow-keeps-a-token-it-can-act-through",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1797954955.1668649,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 3190981,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "fail:locator",
+     "artifacts": [],
+     "environment": [],
+     "failed_step": 1,
+     "header": {
+      "browser_build": null,
+      "dpr": 1,
+      "iris_version": null,
+      "network_policy": "target",
+      "profile": null,
+      "route": "/",
+      "swiftshader": null,
+      "viewport": null
+     },
+     "reason": "1 step(s) replayed; verdict fail:locator",
+     "state": "replayed",
+     "steps": [
+      {
+       "arm": "fail:locator",
+       "kind": "act",
+       "locator": {
+        "name": "Ask Anna for something",
+        "nth": 0,
+        "role": "textbox"
+       },
+       "n": 1,
+       "near": [
+        {
+         "addressable": true,
+         "frame": null,
+         "name": "Ask Anna for something",
+         "name_digest": null,
+         "ref": "e1",
+         "role": "combobox",
+         "why": "other-role"
+        }
+       ],
+       "reason": "textbox \"Ask Anna for something\" (nth=0) is not on this page; iris saw 2 actionable node(s) with role(s) button, combobox; nearest on this page, NOT retargeted: combobox \"Ask Anna for something\" (other-role)",
+       "state": "fail:locator",
+       "verb": "click"
+      }
+     ],
+     "verdict": "fail:locator"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        8,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        97.5,
+        18.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       97.5,
+       18.5
+      ],
+      "reason": "combobox \"Ask Anna for something\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 8,
+       "frame": null,
+       "generation": 1,
+       "name": "Ask Anna for something",
+       "name_chars": 22,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "combobox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "point": [
+       97.5,
+       18.5
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "input",
+         "hit": true,
+         "type": "mousemove"
+        }
+       ],
+       "judged": [
+        "mousemove"
+       ],
+       "on_target": true,
+       "pressed": [
+        "mousemove"
+       ],
+       "received_by": "input"
+      },
+      "received_by": "input"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "R",
+      7,
+      3
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "R",
+      7,
+      3
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "hover on combobox \"Ask Anna for something\"",
+     "ref": {
+      "backend_node_id": 8,
+      "frame": null,
+      "generation": 1,
+      "name": "Ask Anna for something",
+      "name_chars": 22,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "combobox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "combobox \"Ask Anna for something\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "hover"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

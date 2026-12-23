@@ -1,0 +1,46 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/app",
+  "--keep-open",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "redirect"
+ },
+ "id": "st-c34-keep-open-a-redirect-carries-moved-and-the-note",
+ "needs": [
+  "browser"
+ ],
+ "note": "a held open on a route a server redirected to a sign-in path: `moved` is `{asked, ended}` and the reason says the session is on the page it ended on",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close",
+ "timeout_s": 240
+}

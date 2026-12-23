@@ -1,0 +1,60 @@
+{
+ "argv": [
+  "prove",
+  "--repo",
+  "myapp",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "port": 3000,
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><h1>x</h1><p>text</p><script>throw new Error('already broken');</script>",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-cli-prove-a-local-profile-on-a-shipped-port-own-hosts",
+ "needs": [
+  "browser"
+ ],
+ "note": "`prove --repo myapp` where `myapp.json` declares port 3000 (a common dev port) and `allow_hosts: [cdn.example.com]`, over a page that throws: the baseline is `fail:console` and the run `refused:not-passing`, and the baseline reports the hosts of `myapp` (`allow_hosts: [cdn.example.com]`), never another profile's third-party hosts",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/myapp.json": "{\"format\": 1, \"name\": \"myapp\", \"port\": 3000, \"routes\": [\"/\"], \"allow_hosts\": [\"cdn.example.com\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/myapp.json": "600"
+  }
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

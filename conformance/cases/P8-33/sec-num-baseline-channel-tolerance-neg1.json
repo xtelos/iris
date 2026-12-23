@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "baseline",
+  "record",
+  "nm",
+  "--url",
+  "http://localhost:1/",
+  "--channel-tolerance",
+  "-1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-num-baseline-channel-tolerance-neg1",
+ "note": "`baseline record --channel-tolerance -1` with no browser: `refused:no-browser`, before the capture and before any tolerance is read (a record has none; the compare's are held by `st-p833-baseline-compare-tolerance-*`, which has a browser)",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-numeric"
+}

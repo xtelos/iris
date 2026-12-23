@@ -1,0 +1,44 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/a.html",
+  "--json",
+  "--widths",
+  "-5"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p848c-verify-widths-refused-negative",
+ "needs": [
+  "browser"
+ ],
+ "note": "`verify --widths '-5'` (a negative width): `unverified` with `invalid --widths`, before any browser starts, `viewport` [1280, 800], exit 1",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "verify-widths",
+ "timeout_s": 300
+}

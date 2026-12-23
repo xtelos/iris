@@ -1,0 +1,1 @@
+(function(){ try { window.scrollTo({left: 0, top: 0, behavior: 'instant'}); return String(window.scrollY); } catch (e) { return 'err'; } })()

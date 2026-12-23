@@ -1,0 +1,1 @@
+  function bareOf(sel) {    return sel.replace(/(^|[\s>+~,(])(:hover)/g, '$1*').replace(/:hover/g, '');  }

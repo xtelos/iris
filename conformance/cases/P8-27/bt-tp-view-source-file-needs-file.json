@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "shoot",
+  "view-source:file://$TMP/page.html",
+  "--json",
+  "--allow-scheme",
+  "view-source"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {},
+ "face": "cli",
+ "id": "bt-tp-view-source-file-needs-file",
+ "note": "`view-source:` of a LOCAL file needs `file` allowed too: `refused:scheme` naming `--allow-scheme file`, and the page's text is nowhere in the answer",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/page.html": "<!doctype html><meta charset=utf-8><title>local</title><h1>A local page</h1><p>Enough ordinary text that the capture clears the blank floor easily.</p>"
+  }
+ },
+ "tag": "shoot-early",
+ "timeout_s": 120
+}

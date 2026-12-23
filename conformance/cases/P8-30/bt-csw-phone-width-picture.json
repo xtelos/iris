@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--window",
+  "390x844",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "shot",
+    "path": "$TMP/artifacts/shot.png"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "bt-csw-phone-width-picture",
+ "needs": [
+  "browser"
+ ],
+ "note": "a phone-width request is a phone-width picture: `pass`, `viewport` [390, 844] and the PNG is 390 by 844",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-window",
+ "timeout_s": 180
+}

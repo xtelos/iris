@@ -1,0 +1,42 @@
+{
+ "argv": [
+  "timeline",
+  "validate",
+  "$TMP/sidecar.json"
+ ],
+ "env": {},
+ "face": "cli",
+ "id": "st-cli-tl-bytes-unhashable-mark-n",
+ "note": "`iris timeline validate` of the corpus document `bytes-unhashable-mark-n` (is refused (exit 1)): the module's own sentences and exit code, byte for byte",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "text"
+ },
+ "side": "timeline",
+ "state": {
+  "files": {
+   "$TMP/sidecar.json": {
+    "json": {
+     "timeline": {
+      "clock": {
+       "basis": "compositor",
+       "unit": "seconds"
+      },
+      "derived_from": "x",
+      "marks": [
+       {
+        "n": {
+         "a": 1
+        },
+        "name": "m"
+       }
+      ],
+      "steps": [],
+      "version": 1
+     }
+    }
+   }
+  }
+ },
+ "tag": "side-timeline"
+}

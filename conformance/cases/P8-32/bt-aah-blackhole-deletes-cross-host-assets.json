@@ -1,0 +1,77 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "shot",
+    "path": "$TMP/artifacts/shot.png"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Two Hosts Shop</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:24px;color:#111}#hero{height:600px;background:#d8d8d8 center/cover no-repeat}.status{font-weight:700}</style><img id=logo width=240 height=72 alt=\"Two Hosts Shop Logo\"><h1>Two Hosts Shop</h1><div id=hero></div><p>Hours: <span class=status></span></p><p>Body copy that renders whatever happens, so a missing asset is the only variable.</p><script>var A='http://localhost:'+location.port;document.getElementById('logo').src=A+'/logo.svg';document.getElementById('hero').style.backgroundImage='url('+A+'/hero.svg)';document.write('<script src=\"'+A+'/lib.js\"><\\/script>');</script><script>window.fixtureFillHours();</script>"
+  },
+  "routes": {
+   "/hero.svg": {
+    "body": "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='200'><rect width='600' height='200' fill='#1e5494'/></svg>",
+    "content_type": "image/svg+xml"
+   },
+   "/lib.js": {
+    "body": "window.fixtureFillHours=function(){document.querySelector('.status').textContent='Open, Closes 5:00 pm';};\n",
+    "content_type": "application/javascript"
+   },
+   "/logo.svg": {
+    "body": "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='72'><rect width='240' height='72' fill='#d65d22'/></svg>",
+    "content_type": "image/svg+xml"
+   }
+  }
+ },
+ "id": "bt-aah-blackhole-deletes-cross-host-assets",
+ "needs": [
+  "browser"
+ ],
+ "note": "the default run on a page whose vendor script is on another host: `fail:console` (the page called into a script that never loaded), `blackhole` true, and the damage is invisible in `network.failures` (empty); the picture is read (a grey hero, no logo)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "host-policy",
+ "timeout_s": 180
+}

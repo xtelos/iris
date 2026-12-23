@@ -1,0 +1,3 @@
+window.fixtureFillHours = function () {
+  document.querySelector(".status").textContent = "Open, Closes 5:00 pm";
+};

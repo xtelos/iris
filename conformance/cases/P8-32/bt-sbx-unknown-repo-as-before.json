@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "verify",
+  "no-such-repo",
+  "/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-sbx-unknown-repo-as-before",
+ "note": "an ordinary unknown repo still reads `unknown repo 'no-such-repo'; known: ...`",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "remote"
+}

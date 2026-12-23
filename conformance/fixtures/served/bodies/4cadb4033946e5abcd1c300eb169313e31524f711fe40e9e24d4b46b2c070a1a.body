@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>Shop</title>
+<style>body{margin:0;font:16px system-ui;background:#fff;color:#111}</style>
+<h1>Everything here is fine</h1>
+<button id=b>Add to basket</button><div id=out></div>
+<p><img src="http://vendor.localhost:46987/logo.png" alt="vendor logo" width=40 height=40></p>
+<script>b.onclick=function(){out.textContent='in your basket';};</script>
+<script src="http://vendor.localhost:46987/tracker.js"></script>

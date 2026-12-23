@@ -1,0 +1,48 @@
+{
+ "argv": [
+  "look",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--at",
+  "1;2",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><button id=b style='position:absolute;left:100px;top:100px;width:120px;height:40px'>Buy</button><div id=card style='position:absolute;left:300px;top:100px;width:100px;height:40px;cursor:pointer' onclick='x=1'>Card</div>"
+  }
+ },
+ "id": "st-p36-look-not-a-point",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--at 1;2`: refused after the open as the Python does, `unverified:no-target` and the sentence naming x,y",
+ "owner": "P8-36",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-at",
+ "timeout_s": 180
+}

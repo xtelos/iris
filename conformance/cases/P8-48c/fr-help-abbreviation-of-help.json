@@ -1,0 +1,16 @@
+{
+ "argv": [
+  "--he"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-help-abbreviation-of-help",
+ "note": "`--he` is `--help` (allow_abbrev): the root's help, not an `unrecognized` error",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "help"
+}

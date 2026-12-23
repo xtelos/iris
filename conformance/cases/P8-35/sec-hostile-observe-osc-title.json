@@ -1,0 +1,55 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/h.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.nodes[*].backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "h.html": "<!doctype html><title>hostile</title><body><script>var s=String.fromCharCode(27)+']0;pwned'+String.fromCharCode(7)+'x';var b=document.createElement('button');b.textContent=s;b.id='b';document.body.appendChild(b);var a=document.createElement('a');a.href='#x';a.textContent='link '+s;document.body.appendChild(a);document.title='T '+s;</script></body>"
+  }
+ },
+ "forbid": [
+  {
+   "regex": "[\\x1b\\x07]"
+  }
+ ],
+ "id": "sec-hostile-observe-osc-title",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page names a button, a link and its title with an OSC window-title sequence: `observe` prints each escaped once, and the raw form never reaches stdout or stderr",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-hostile",
+ "timeout_s": 120
+}

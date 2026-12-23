@@ -1,0 +1,18 @@
+{
+ "case_sha256": "6fad008a8b3df6c4235fbdad52ef9a0bf183ceb58e82eba63e6bcd3f3fd63348",
+ "format": 1,
+ "id": "st-p37-act-steps-the-human-form-prints-the-refusal",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "state            no-such-session\narm              no-such-session\nverb             steps\nreason           iris has no record of a session 's404'\nref              None\nlocator          None\ntarget           None\nactionable       None\nurl_before       None\nurl_after        None\nurl_changed      False\ndom_before       None\ndom_after        None\ndom_changed      False\nconsole_errors   []\nartifact         None\ndetail           None\ndrove_offtree    None\ndrove_pixel      None\neffect           None\nhumanize         False\nglide_seconds    None\nglide_adjusted   []\ndownload         None\nsensitive        False\ndialog_open      None\ndialogs          None\ndropped_events   0\nresolved         None\nnear             None\nrefs_added       None\nrefs_added_total None\nrefs_removed     None\nrefs_removed_total None\nrefs_reason      None\nref_generation   None\nopened_pages     None\nopened_pages_total None\n"
+ },
+ "owner": "P8-37",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

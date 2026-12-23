@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "baseline",
+  "record",
+  "a_",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--dir",
+  "$EXT/vis",
+  "--outside-root",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$EXT/vis"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Baseline</h1><p>Real text, so the capture clears the blank floor.</p>"
+  }
+ },
+ "id": "st-sur-baseline-record-over-a-sidecar-with-a-lone-surrogate-name",
+ "needs": [
+  "browser"
+ ],
+ "note": "a sidecar the Python wrote with `\\udcff` in its name is an artifact iris wrote: a deliberate re-record replaces it (`recorded`), never `refused:out` (\"not an artifact iris wrote\")",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/vis/a_.json": "{\"name\": \"a\\udcff\", \"environment\": {\"iris_version\": \"0.3.0.dev0\", \"browser_build\": null, \"viewport\": [1280, 800], \"dpr\": 1, \"swiftshader\": true, \"os\": \"Plan9\", \"applied\": \"launch\"}, \"bytes\": 1}",
+   "$EXT/vis/a_.png": {
+    "base64": "iVBORw0KGgo="
+   }
+  }
+ },
+ "tag": "baseline",
+ "timeout_s": 180
+}

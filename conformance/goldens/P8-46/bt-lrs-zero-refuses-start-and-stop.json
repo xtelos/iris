@@ -1,0 +1,125 @@
+{
+ "case_sha256": "1570f33e011e844686040d665684e87c41f2ed5bf6487d44d4b477dff23f10b5",
+ "format": 1,
+ "id": "bt-lrs-zero-refuses-start-and-stop",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:servers_json": {
+    "present": false
+   },
+   "forbid:sessions_json": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "snapshot:root": {
+    "added": [],
+    "changed": [],
+    "entries": 9,
+    "removed": [],
+    "same": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:live-recording-off",
+     "calls": null,
+     "calls_total": null,
+     "camera": null,
+     "ended_by": null,
+     "film": null,
+     "filmed": false,
+     "frames_between_calls": null,
+     "out": null,
+     "outside_root": null,
+     "pump": null,
+     "reason": "live recording is OFF on this server: the human turns it on with IRIS_LIVE_RECORDING=1 in the server's environment, and nothing was done",
+     "seconds": null,
+     "session": null,
+     "sidecar": null,
+     "started_at_step": null,
+     "state": "refused:live-recording-off",
+     "steps": null,
+     "steps_total": null,
+     "truncated": null,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:live-recording-off",
+     "calls": null,
+     "calls_total": null,
+     "camera": null,
+     "ended_by": null,
+     "film": null,
+     "filmed": false,
+     "frames_between_calls": null,
+     "out": null,
+     "outside_root": null,
+     "pump": null,
+     "reason": "live recording is OFF on this server: the human turns it on with IRIS_LIVE_RECORDING=1 in the server's environment, and nothing was done",
+     "seconds": null,
+     "session": null,
+     "sidecar": null,
+     "started_at_step": null,
+     "state": "refused:live-recording-off",
+     "steps": null,
+     "steps_total": null,
+     "truncated": null,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-46",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

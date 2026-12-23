@@ -1,0 +1,49 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--rehearse"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Rehearse</title><style>body{margin:0;font:16px system-ui}input,button{font-size:18px;padding:10px;margin:8px}</style><div><input id=q aria-label=\"Query\"></div><div><button id=go>Search all</button> <button id=reset>Reset</button></div><div><button>Dup</button> <button>Dup</button></div><div id=out>ready</div><script>document.getElementById('go').onclick=function(){document.getElementById('out').textContent='searched';};document.getElementById('reset').onclick=function(){document.getElementById('out').textContent='reset';};</script>"
+  }
+ },
+ "id": "bt-rh-an-ambiguous-step-exits-one-and-stops-the-rest",
+ "needs": [
+  "browser"
+ ],
+ "note": "two buttons named Dup: the rows read resolved, ambiguous, not-attempted; the verdict is `unverified:ambiguous`, exit 1",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": "{\"format\": 2, \"header\": {\"route\": \"$FIXTURE_URL/index.html\", \"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"act\", \"verb\": \"type\", \"locator\": {\"role\": \"textbox\", \"name\": \"Query\"}, \"value\": \"hello\"}, {\"kind\": \"act\", \"verb\": \"click\", \"locator\": {\"role\": \"button\", \"name\": \"Dup\"}}, {\"kind\": \"act\", \"verb\": \"click\", \"locator\": {\"role\": \"button\", \"name\": \"Reset\"}}]}"
+  }
+ },
+ "tag": "rehearse",
+ "timeout_s": 180
+}

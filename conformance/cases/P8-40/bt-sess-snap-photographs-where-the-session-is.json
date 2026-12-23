@@ -1,0 +1,189 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[6].payload.sessions[0].expires_in": {
+   "max": 20,
+   "min": 15,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "snap",
+    "path": "$TMP/artifacts/snap.png"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><h1>Sess</h1><button>Go</button><p>Real text, so the capture clears the floor.</p>"
+  }
+ },
+ "id": "bt-sess-snap-photographs-where-the-session-is",
+ "needs": [
+  "browser"
+ ],
+ "note": "`iris_snap` writes a PNG at the named path (the answer's `out`, `bytes`) and, with no `out`, into the session's own artifact directory; every snap answer carries the whole key set; an `out` below a plain file is `refused:out`, never a traceback; and a snap HOLDS the session open: opened with ttl 20, snapped after 6 s, the listing right after reads `expires_in` between 15 and 20 (an untouched session would read 14 or less)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 20,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "$TMP/artifacts/snap.png",
+     "session": "$sid"
+    },
+    "name": "iris_snap"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_snap"
+   }
+  },
+  {
+   "fs": {
+    "write": {
+     "$TMP/artifacts/afile": ""
+    }
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "$TMP/artifacts/afile/x.png",
+     "session": "$sid"
+    },
+    "name": "iris_snap"
+   }
+  },
+  {
+   "pause": 6
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "$TMP/artifacts/again.png",
+     "session": "$sid"
+    },
+    "name": "iris_snap"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_sessions"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "sessions",
+ "timeout_s": 180
+}

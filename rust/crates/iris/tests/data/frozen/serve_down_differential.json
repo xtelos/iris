@@ -1,0 +1,376 @@
+{
+ "_about": "What the frozen Python (recorded 2026-12-16 by running the frozen tree's own bin/iris through the parent of fa6cd056's version of serve_down_differential.rs, which ran it beside the Rust front) answered to each of the 74 `iris serve` and `iris down` requests of rust/crates/iris/tests/serve_down_differential.rs, in a private root of its own (the root written as $ROOT), keyed by <test thread name>#<nth call>. No Python runs in the test. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "_rederived": "2026-12-18, iris ships no profile: 62 of the 74 answers are RE-DERIVED from the Rust front. Every request now names a profile FILE (a local one, two that start a dev server, one guarded remote one) where a shipped profile stood, so names, ports, hosts and `profile_source` (`shipped` became `local`) differ in the words; the files are written 0600 in a 0700 directory whatever the umask (the recording was made with 0664 files, so `typo` was refused for its mode and is now refused for its missing format); an invalid file has no shipped profile of its name to fall back to, so its answer is `unknown-repo` and not the fallback's; a format 1 file naming a remote host is refused for that key. The 12 answers that did not change are still the frozen Python's. 2026-12-19: the two rows that carry the format 1 refusal of a `host` key (`serve_resolves_a_profile_file_the_way_the_python_does` #11 and #12, the sentence is `WHERE` in localprofiles.rs) took the new tail of that sentence, which names the format 2 file and its guard in place of the `servers._REMOTE_REPOS` and the shipped profile that no longer exist; nothing else in them moved, and the test replays them against the Rust front.",
+ "answers": {
+  "down_answers_are_the_pythons_word_for_word#1": {
+   "code": 2,
+   "stdout": "state            nothing-asked-for\nreason           name a repo, or pass --sessions, or both\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#2": {
+   "code": 2,
+   "stdout": "{\n  \"state\": \"nothing-asked-for\",\n  \"reason\": \"name a repo, or pass --sessions, or both\",\n  \"arm\": \"nothing-asked-for\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#3": {
+   "code": 1,
+   "stdout": "state            not-recorded\nrepo             never-started\nport             None\nreason           iris has no record of starting 'never-started'; it will not go hunting for a process to kill\narm              not-recorded\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#4": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"not-recorded\",\n  \"repo\": \"never-started\",\n  \"port\": null,\n  \"reason\": \"iris has no record of starting 'never-started'; it will not go hunting for a process to kill\",\n  \"arm\": \"not-recorded\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#5": {
+   "code": 1,
+   "stdout": "state            refused:remote\nrepo             remote-demo\nport             443\nreason           remote-demo is served from remote-demo.example.test, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\narm              refused:remote\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#6": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:remote\",\n  \"repo\": \"remote-demo\",\n  \"port\": 443,\n  \"reason\": \"remote-demo is served from remote-demo.example.test, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\",\n  \"arm\": \"refused:remote\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#7": {
+   "code": 1,
+   "stdout": "state            refused:remote\nrepo             remote-demo@p5\nport             None\nreason           remote-demo@p5 is served from another host, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\narm              refused:remote\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#8": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:remote\",\n  \"repo\": \"remote-demo@p5\",\n  \"port\": null,\n  \"reason\": \"remote-demo@p5 is served from another host, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\",\n  \"arm\": \"refused:remote\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#9": {
+   "code": 1,
+   "stdout": "state            refused:remote\nrepo             remote-demo@p5\nport             18443\nreason           remote-demo@p5 is served from remote-demo.example.test, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\narm              refused:remote\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#10": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:remote\",\n  \"repo\": \"remote-demo@p5\",\n  \"port\": 18443,\n  \"reason\": \"remote-demo@p5 is served from remote-demo.example.test, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\",\n  \"arm\": \"refused:remote\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#11": {
+   "code": 1,
+   "stdout": "state            refused:remote\nrepo             remote-demo@p5\u001b[31m‮evil\u0007\nFORGED\nport             None\nreason           remote-demo@p5\\x1b[31m\\x202eevil\\x07\\nFORGED is served from another host, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\narm              refused:remote\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#12": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:remote\",\n  \"repo\": \"remote-demo@p5\\u001b[31m\\u202eevil\\u0007\\nFORGED\",\n  \"port\": null,\n  \"reason\": \"remote-demo@p5\\\\x1b[31m\\\\x202eevil\\\\x07\\\\nFORGED is served from another host, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\",\n  \"arm\": \"refused:remote\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#13": {
+   "code": 0,
+   "stdout": "state            closed\nreason           closed 0 session(s)\nsessions_closed  0\narm              None\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#14": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"closed\",\n  \"reason\": \"closed 0 session(s)\",\n  \"sessions_closed\": 0,\n  \"sessions\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#15": {
+   "code": 1,
+   "stdout": "state            not-recorded\nreason           iris has no record of starting 'never-started'; it will not go hunting for a process to kill\nsessions_closed  0\narm              not-recorded\nrepo             never-started\nport             None\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#16": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"not-recorded\",\n  \"reason\": \"iris has no record of starting 'never-started'; it will not go hunting for a process to kill\",\n  \"sessions_closed\": 0,\n  \"sessions\": [],\n  \"arm\": \"not-recorded\",\n  \"repo\": \"never-started\",\n  \"port\": null\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#17": {
+   "code": 1,
+   "stdout": "state            refused:remote\nreason           remote-demo is served from remote-demo.example.test, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\nsessions_closed  0\narm              refused:remote\nrepo             remote-demo\nport             443\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#18": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:remote\",\n  \"reason\": \"remote-demo is served from remote-demo.example.test, which is not this box, so iris never started it and will not signal anything on its behalf. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\",\n  \"sessions_closed\": 0,\n  \"sessions\": [],\n  \"arm\": \"refused:remote\",\n  \"repo\": \"remote-demo\",\n  \"port\": 443\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#19": {
+   "code": 1,
+   "stdout": "state            state-unreadable\nrepo             demo\nport             None\nreason           the server state file $ROOT/state/servers.json could not be read, so iris cannot say whether it started 'demo' and will not guess. Run `iris doctor`.\narm              state-unreadable\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#20": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"state-unreadable\",\n  \"repo\": \"demo\",\n  \"port\": null,\n  \"reason\": \"the server state file $ROOT/state/servers.json could not be read, so iris cannot say whether it started 'demo' and will not guess. Run `iris doctor`.\",\n  \"arm\": \"state-unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#21": {
+   "code": 1,
+   "stdout": "state            state-unreadable\nreason           1 of 1 session(s) did not go down: state-unreadable\nsessions_closed  0\narm              state-unreadable\n  state=state-unreadable  arm=state-unreadable  session=None  url=None  reason=the session state file $ROOT/state/sessions.json could not be read, so iris cannot say whether a session None is recorded and will not guess. Run `iris doctor`.  pid=None  artifact_dir=None  deadline=None  holder=None  login=None  blackhole=None  moved=None  owner=None  open_sessions=None  busy=None  slots_unavailable=None  dialog_open=None  allow_hosts=None  resolver_rule=None  isolation=None  device=None  keep_tabs=None  downloads=None  uploads=None  allow_host_sources=None  live_take=None\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#22": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"state-unreadable\",\n  \"reason\": \"1 of 1 session(s) did not go down: state-unreadable\",\n  \"sessions_closed\": 0,\n  \"sessions\": [\n    {\n      \"state\": \"state-unreadable\",\n      \"arm\": \"state-unreadable\",\n      \"session\": null,\n      \"url\": null,\n      \"reason\": \"the session state file $ROOT/state/sessions.json could not be read, so iris cannot say whether a session None is recorded and will not guess. Run `iris doctor`.\",\n      \"pid\": null,\n      \"artifact_dir\": null,\n      \"deadline\": null,\n      \"holder\": null,\n      \"login\": null,\n      \"blackhole\": null,\n      \"moved\": null,\n      \"owner\": null,\n      \"open_sessions\": null,\n      \"busy\": null,\n      \"slots_unavailable\": null,\n      \"dialog_open\": null,\n      \"allow_hosts\": null,\n      \"resolver_rule\": null,\n      \"isolation\": null,\n      \"device\": null,\n      \"keep_tabs\": null,\n      \"downloads\": null,\n      \"uploads\": null,\n      \"allow_host_sources\": null,\n      \"live_take\": null\n    }\n  ],\n  \"arm\": \"state-unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#23": {
+   "code": 1,
+   "stdout": "state            state-unreadable\nrepo             demo\nport             None\nreason           the server state file $ROOT/state/servers.json could not be read, so iris cannot say whether it started 'demo' and will not guess. Run `iris doctor`.\narm              state-unreadable\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#24": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"state-unreadable\",\n  \"repo\": \"demo\",\n  \"port\": null,\n  \"reason\": \"the server state file $ROOT/state/servers.json could not be read, so iris cannot say whether it started 'demo' and will not guess. Run `iris doctor`.\",\n  \"arm\": \"state-unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#25": {
+   "code": 1,
+   "stdout": "state            not-recorded\nrepo             demo\nport             None\nreason           iris has no record of starting 'demo'; it will not go hunting for a process to kill\narm              not-recorded\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#26": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"not-recorded\",\n  \"repo\": \"demo\",\n  \"port\": null,\n  \"reason\": \"iris has no record of starting 'demo'; it will not go hunting for a process to kill\",\n  \"arm\": \"not-recorded\"\n}\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#27": {
+   "code": 1,
+   "stdout": "state            not-recorded\nrepo             demo\nport             None\nreason           iris has no record of starting 'demo'; it will not go hunting for a process to kill\narm              not-recorded\n",
+   "stderr": ""
+  },
+  "down_answers_are_the_pythons_word_for_word#28": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"not-recorded\",\n  \"repo\": \"demo\",\n  \"port\": null,\n  \"reason\": \"iris has no record of starting 'demo'; it will not go hunting for a process to kill\",\n  \"arm\": \"not-recorded\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_command_that_cannot_start_is_a_start_failed_with_the_shells_exit_code#1": {
+   "code": 1,
+   "stdout": "state            start-failed\nrepo             demo-npm\nport             43022\nreason           'npm run dev' exited with code 254 before answering on :43022\nprofile_source   local\n",
+   "stderr": ""
+  },
+  "serve_of_a_command_that_cannot_start_is_a_start_failed_with_the_shells_exit_code#2": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"start-failed\",\n  \"repo\": \"demo-npm\",\n  \"port\": 43022,\n  \"reason\": \"'npm run dev' exited with code 254 before answering on :43022\",\n  \"profile_source\": \"local\",\n  \"arm\": \"start-failed\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_command_that_cannot_start_is_a_start_failed_with_the_shells_exit_code#3": {
+   "code": 1,
+   "stdout": "state            start-failed\nrepo             demo-npm\nport             43022\nreason           'npm run dev' exited with code 3 before answering on :43022\nprofile_source   local\n",
+   "stderr": ""
+  },
+  "serve_of_a_command_that_cannot_start_is_a_start_failed_with_the_shells_exit_code#4": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"start-failed\",\n  \"repo\": \"demo-npm\",\n  \"port\": 43022,\n  \"reason\": \"'npm run dev' exited with code 3 before answering on :43022\",\n  \"profile_source\": \"local\",\n  \"arm\": \"start-failed\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_command_that_cannot_start_is_a_start_failed_with_the_shells_exit_code#5": {
+   "code": 1,
+   "stdout": "state            start-failed\nrepo             demo-npm\nport             43022\nreason           'npm run dev' exited with code 254 before answering on :43022\nprofile_source   local\n",
+   "stderr": ""
+  },
+  "serve_of_a_command_that_cannot_start_is_a_start_failed_with_the_shells_exit_code#6": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"start-failed\",\n  \"repo\": \"demo-npm\",\n  \"port\": 43022,\n  \"reason\": \"'npm run dev' exited with code 254 before answering on :43022\",\n  \"profile_source\": \"local\",\n  \"arm\": \"start-failed\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#1": {
+   "code": 1,
+   "stdout": "verdict          unverified\nstate            refused:sandbox\nreason           sandbox profile refused: no sandboxes are declared ('$ROOT/config/iris/sandboxes.json' does not exist), so 'remote-demo@p5' cannot resolve\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#2": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: no sandboxes are declared ('$ROOT/config/iris/sandboxes.json' does not exist), so 'remote-demo@p5' cannot resolve\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#3": {
+   "code": 1,
+   "stdout": "state            refused:remote\nrepo             remote-demo@p5\nport             18443\nreason           remote-demo@p5 is served from remote-demo.example.test, which is not this box. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\nprofile_source   sandbox\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#4": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:remote\",\n  \"repo\": \"remote-demo@p5\",\n  \"port\": 18443,\n  \"reason\": \"remote-demo@p5 is served from remote-demo.example.test, which is not this box. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\",\n  \"profile_source\": \"sandbox\",\n  \"arm\": \"refused:remote\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#5": {
+   "code": 1,
+   "stdout": "verdict          unverified\nstate            refused:sandbox\nreason           sandbox profile refused: 'remote-demo@p6' names sandbox 'p6', which '$ROOT/config/iris/sandboxes.json' does not declare (declared: 'p5')\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#6": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: 'remote-demo@p6' names sandbox 'p6', which '$ROOT/config/iris/sandboxes.json' does not declare (declared: 'p5')\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#7": {
+   "code": 1,
+   "stdout": "verdict          unverified\nstate            refused:sandbox\nreason           sandbox profile refused: sandbox copies derive only from a REMOTE profile (a shipped one, or a guarded profile file), and 'demo' is local: iris runs and stops a local app by pid, so a copy of one would reach teardown\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#8": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: sandbox copies derive only from a REMOTE profile (a shipped one, or a guarded profile file), and 'demo' is local: iris runs and stops a local app by pid, so a copy of one would reach teardown\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#9": {
+   "code": 1,
+   "stdout": "state            unknown-repo\nrepo             nosuch@p5\nport             None\nreason           unknown repo 'nosuch@p5'; known: demo, demo-npm, demo-serve, remote-demo\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#10": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"nosuch@p5\",\n  \"port\": null,\n  \"reason\": \"unknown repo 'nosuch@p5'; known: demo, demo-npm, demo-serve, remote-demo\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#11": {
+   "code": 1,
+   "stdout": "verdict          unverified\nstate            refused:sandbox\nreason           sandbox profile refused: no sandboxes are declared ('$ROOT/config/iris/sandboxes.json' does not exist), so 'remote-demo@p5\\\\x1b[31m\\\\x202eevil\\\\x07\\\\nFORGED' cannot resolve\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#12": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: no sandboxes are declared ('$ROOT/config/iris/sandboxes.json' does not exist), so 'remote-demo@p5\\\\\\\\x1b[31m\\\\\\\\x202eevil\\\\\\\\x07\\\\\\\\nFORGED' cannot resolve\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#13": {
+   "code": 1,
+   "stdout": "verdict          unverified\nstate            refused:sandbox\nreason           sandbox profile refused: '$ROOT/config/iris/sandboxes.json' cannot be read as JSON (JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)); iris will not guess a sandbox\n",
+   "stderr": ""
+  },
+  "serve_of_a_sandbox_name_resolves_from_the_sandbox_file_or_is_refused#14": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json' cannot be read as JSON (JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)); iris will not guess a sandbox\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#1": {
+   "code": 1,
+   "stdout": "state            unknown-repo\nrepo             no-such-repo\nport             None\nreason           unknown repo 'no-such-repo'; known: \n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#2": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"no-such-repo\",\n  \"port\": null,\n  \"reason\": \"unknown repo 'no-such-repo'; known: \",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#3": {
+   "code": 1,
+   "stdout": "state            unknown-repo\nrepo             \nport             None\nreason           unknown repo ''; known: \n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#4": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"\",\n  \"port\": null,\n  \"reason\": \"unknown repo ''; known: \",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#5": {
+   "code": 1,
+   "stdout": "state            refused:remote\nrepo             remote-demo\nport             443\nreason           remote-demo is served from remote-demo.example.test, which is not this box. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\nprofile_source   local\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#6": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:remote\",\n  \"repo\": \"remote-demo\",\n  \"port\": 443,\n  \"reason\": \"remote-demo is served from remote-demo.example.test, which is not this box. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.\",\n  \"profile_source\": \"local\",\n  \"arm\": \"refused:remote\"\n}\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#7": {
+   "code": 1,
+   "stdout": "state            refused:not-ours\nrepo             demo\nport             43020\nreason           demo's server is owned by something else (a systemd unit, a seeding launcher); iris must not spawn a second one\nprofile_source   local\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#8": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:not-ours\",\n  \"repo\": \"demo\",\n  \"port\": 43020,\n  \"reason\": \"demo's server is owned by something else (a systemd unit, a seeding launcher); iris must not spawn a second one\",\n  \"profile_source\": \"local\",\n  \"arm\": \"refused:not-ours\"\n}\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#9": {
+   "code": 1,
+   "stdout": "state            refused:not-ours\nrepo             demo\nport             43020\nreason           demo's server is owned by something else (a systemd unit, a seeding launcher); iris must not spawn a second one\nprofile_source   local\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#10": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:not-ours\",\n  \"repo\": \"demo\",\n  \"port\": 43020,\n  \"reason\": \"demo's server is owned by something else (a systemd unit, a seeding launcher); iris must not spawn a second one\",\n  \"profile_source\": \"local\",\n  \"arm\": \"refused:not-ours\"\n}\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#11": {
+   "code": 1,
+   "stdout": "state            refused:no-repo\nrepo             demo-serve\nport             43021\nreason           no checkout of 'demo-serve' found at ~/demo-serve or ~/*/demo-serve; iris will not run 'npx vite --port 43021 --strictPort' from an unrelated directory\nprofile_source   local\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#12": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:no-repo\",\n  \"repo\": \"demo-serve\",\n  \"port\": 43021,\n  \"reason\": \"no checkout of 'demo-serve' found at ~/demo-serve or ~/*/demo-serve; iris will not run 'npx vite --port 43021 --strictPort' from an unrelated directory\",\n  \"profile_source\": \"local\",\n  \"arm\": \"refused:no-repo\"\n}\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#13": {
+   "code": 1,
+   "stdout": "state            refused:no-repo\nrepo             demo-npm\nport             43022\nreason           no checkout of 'demo-npm' found at ~/demo-npm or ~/*/demo-npm; iris will not run 'npm run dev' from an unrelated directory\nprofile_source   local\n",
+   "stderr": ""
+  },
+  "serve_refusals_are_the_pythons_word_for_word#14": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:no-repo\",\n  \"repo\": \"demo-npm\",\n  \"port\": 43022,\n  \"reason\": \"no checkout of 'demo-npm' found at ~/demo-npm or ~/*/demo-npm; iris will not run 'npm run dev' from an unrelated directory\",\n  \"profile_source\": \"local\",\n  \"arm\": \"refused:no-repo\"\n}\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#1": {
+   "code": 1,
+   "stdout": "state            refused:not-ours\nrepo             demo\nport             5190\nreason           demo's server is owned by something else (a systemd unit, a seeding launcher); iris must not spawn a second one\nprofile_source   local\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#2": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:not-ours\",\n  \"repo\": \"demo\",\n  \"port\": 5190,\n  \"reason\": \"demo's server is owned by something else (a systemd unit, a seeding launcher); iris must not spawn a second one\",\n  \"profile_source\": \"local\",\n  \"arm\": \"refused:not-ours\"\n}\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#3": {
+   "code": 1,
+   "stdout": "state            unknown-repo\nrepo             myapp\nport             None\nreason           unknown repo 'myapp'; known: ; a local profile file for it (myapp.json) was skipped: format: is required\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#4": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"myapp\",\n  \"port\": null,\n  \"reason\": \"unknown repo 'myapp'; known: ; a local profile file for it (myapp.json) was skipped: format: is required\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#5": {
+   "code": 1,
+   "stdout": "state            unknown-repo\nrepo             demo\nport             None\nreason           unknown repo 'demo'; known: ; a local profile file for it (demo.json) was skipped: format: is required\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#6": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"demo\",\n  \"port\": null,\n  \"reason\": \"unknown repo 'demo'; known: ; a local profile file for it (demo.json) was skipped: format: is required\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#7": {
+   "code": 1,
+   "stdout": "state            unknown-repo\nrepo             typo\nport             None\nreason           unknown repo 'typo'; known: ; a local profile file for it (typo.json) was skipped: format: is required\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#8": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"typo\",\n  \"port\": null,\n  \"reason\": \"unknown repo 'typo'; known: ; a local profile file for it (typo.json) was skipped: format: is required\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#9": {
+   "code": 1,
+   "stdout": "state            unknown-repo\nrepo             Bad Name\nport             None\nreason           unknown repo 'Bad Name'; known: \n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#10": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"Bad Name\",\n  \"port\": null,\n  \"reason\": \"unknown repo 'Bad Name'; known: \",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#11": {
+   "code": 1,
+   "stdout": "state            unknown-repo\nrepo             remote-demo\nport             None\nreason           unknown repo 'remote-demo'; known: ; a local profile file for it (remote-demo.json) was skipped: host: a format 1 profile file is always local (localhost, http) and cannot say where an app is served or that it is remote: a remote profile needs a format 2 file with `remote: true` and a `host` that is not this box (with its `scheme`), in a guarded profiles directory (yours, and not writable by group or others)\n",
+   "stderr": ""
+  },
+  "serve_resolves_a_profile_file_the_way_the_python_does#12": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"remote-demo\",\n  \"port\": null,\n  \"reason\": \"unknown repo 'remote-demo'; known: ; a local profile file for it (remote-demo.json) was skipped: host: a format 1 profile file is always local (localhost, http) and cannot say where an app is served or that it is remote: a remote profile needs a format 2 file with `remote: true` and a `host` that is not this box (with its `scheme`), in a guarded profiles directory (yours, and not writable by group or others)\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  }
+ }
+}

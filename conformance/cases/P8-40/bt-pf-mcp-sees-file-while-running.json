@@ -1,0 +1,75 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-pf-mcp-sees-file-while-running",
+ "note": "a RUNNING server sees a file written (then removed) between two calls: unknown-repo, then the local profile on 43004, then unknown-repo again",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "livefile"
+    },
+    "name": "iris_profiles"
+   }
+  },
+  {
+   "fs": {
+    "modes": {
+     "$CFG/iris/profiles/livefile.json": "600"
+    },
+    "write": {
+     "$CFG/iris/profiles/livefile.json": "{\"format\": 1, \"name\": \"livefile\", \"port\": 43004, \"routes\": [\"/\", \"/about\"]}"
+    }
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "livefile"
+    },
+    "name": "iris_profiles"
+   }
+  },
+  {
+   "fs": {
+    "remove": [
+     "$CFG/iris/profiles/livefile.json"
+    ]
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "livefile"
+    },
+    "name": "iris_profiles"
+   }
+  }
+ ],
+ "state": {
+  "dirs": [
+   "$CFG/iris/profiles"
+  ]
+ },
+ "tag": "mcp-face"
+}

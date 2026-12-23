@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "view-source:http://localhost:1/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-scheme-view-source",
+ "note": "the target `view-source:http://localhost:1/` is allowable only by flag: refused:scheme before any browser starts",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>dlg-unload</title><h1>dlg</h1><script>window.onbeforeunload = function(){ return 'leave?'; }; document.title = 'dlg-unload-armed';</script>

@@ -1,0 +1,69 @@
+{
+ "case_sha256": "171b5e809cd04fa53dfc5868a012acac3d948956742043d713fc34c76d2d454d",
+ "format": 1,
+ "id": "st-p35-observe-a-page-that-redefines-its-world",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 2000,
+   "context": [
+    {
+     "name": "Hostile",
+     "name_digest": "b3478c03ae8fd0c9",
+     "role": "heading"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 1,
+   "landmarks_shown": 1,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"p\"\n[ctx]  heading    \"Hostile\"\n[e1]   button     \"Real\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [
+    {
+     "backend_node_id": 10,
+     "frame": null,
+     "generation": 1,
+     "name": "Real",
+     "name_chars": 4,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    }
+   ],
+   "observation": "observed-partial",
+   "offtree": null,
+   "offtree_clickable": null,
+   "omitted": 0,
+   "reason": "iris looked but cannot claim it saw everything: iris could not read this page's DOM, so it cannot say whether there are clickable nodes outside the accessibility tree; the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s885396",
+   "settled": false,
+   "shown": 1,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "p",
+   "total": 1,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust). What moved: nothing in the answer but the run's own values (session); the case now declares the `bind` rule for `backend_node_id` (the browser assigns it, and it moved by one under load in a full replay: 12 against 13 on the frames page), so the ids are bound and not compared exactly."
+ }
+}

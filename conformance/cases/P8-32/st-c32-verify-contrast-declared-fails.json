@@ -1,0 +1,78 @@
+{
+ "argv": [
+  "verify",
+  "ink",
+  "/p.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "p.html": "<style>body{margin:0;background:#fff}</style><p style='margin:20px;color:#aaa;font:20px sans-serif'>Low contrast text here</p>"
+  }
+ },
+ "id": "st-c32-verify-contrast-declared-fails",
+ "needs": [
+  "browser"
+ ],
+ "note": "`verify` under a profile with `contrast: true` over `#aaa` text on white (2.32:1 against 4.5:1): `fail:contrast`, the arm on because the app declared it",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/ink.json": "{\"format\": 1, \"name\": \"ink\", \"port\": $FIXTURE_PORT, \"routes\": [\"/p.html\"], \"contrast\": true}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/ink.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 300
+}

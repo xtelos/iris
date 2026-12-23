@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Gate</title><h1>Gate</h1><p role=status id=out>waiting</p><script>window.ok = confirm('Enter the site?');document.getElementById('out').textContent = window.ok ? 'entered' : 'stayed out';</script>

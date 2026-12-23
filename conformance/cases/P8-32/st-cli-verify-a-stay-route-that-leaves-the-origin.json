@@ -1,0 +1,54 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/old",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "new.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<p>Real content that renders every time.</p>'},300)</script>"
+  },
+  "routes": {
+   "/old": {
+    "body": "",
+    "headers": [
+     [
+      "Location",
+      "http://127.0.0.1:$FIXTURE_PORT/new.html"
+     ]
+    ],
+    "status": 302
+   }
+  }
+ },
+ "id": "st-cli-verify-a-stay-route-that-leaves-the-origin",
+ "needs": [
+  "browser"
+ ],
+ "note": "`verify` of a `stay` profile whose route answers 302 to the same server under another host name (`127.0.0.1` where the profile asked for `localhost`: another origin): the document is on a different site, so the arm is `unverified:elsewhere` and not the `moved` of a path change on the same origin",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/old\"], \"stay\": true}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 300
+}

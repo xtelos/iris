@@ -1,0 +1,30 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/",
+  "--ready-text",
+  "Done",
+  "--ready-timeout",
+  "nan",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "rd-ready-timeout-nan-is-a-float-the-parser-takes",
+ "note": "argparse's float() takes nan, so the spec is read and the run reaches the browser check (the wait clamps a non-finite deadline to zero)",
+ "owner": "P8-28",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "ready"
+}

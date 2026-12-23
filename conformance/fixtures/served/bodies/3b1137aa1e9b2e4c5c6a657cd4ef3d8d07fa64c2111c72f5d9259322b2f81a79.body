@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8>
+<nav><a href="#">Home</a></nav>
+<p id=s>Connecting...</p>
+<script>setTimeout(function () {
+  document.getElementById('s').textContent = 'Fetching your order data...';
+}, 700);</script>

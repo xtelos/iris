@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}body{font:16px sans-serif;background:#fff}</style><my-app></my-app><script>customElements.define("my-app", class extends HTMLElement{constructor(){super(); var root = this.attachShadow({mode:"open"}); root.innerHTML = "<nav><a href=#>Home<\/a> Sign in<\/nav>";}});</script>

@@ -1,0 +1,1 @@
+document.getElementById('root').innerHTML='<h1>Dashboard</h1><p>An ordinary healthy page.</p>';

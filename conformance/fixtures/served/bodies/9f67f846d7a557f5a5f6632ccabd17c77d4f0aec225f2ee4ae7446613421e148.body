@@ -1,0 +1,1 @@
+<!doctype html><title>AddTwins</title><div id=log>LOG:</div><button id=a onclick="for(var i=1;i<3;i++){var b=document.createElement('button');b.textContent='Item';b.setAttribute('data-i',i);b.onclick=function(){document.getElementById('log').textContent+=this.getAttribute('data-i')};document.body.appendChild(b)}">Add</button>

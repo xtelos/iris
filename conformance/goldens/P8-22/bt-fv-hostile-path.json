@@ -1,0 +1,27 @@
+{
+ "case_sha256": "d1a7cef1ce1d8eb358d1a69e766ecdbb4d0d7a61ed159c44fd384c153332f8fe",
+ "format": 1,
+ "id": "bt-fv-hostile-path",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unreadable",
+   "pacing": [],
+   "path": "no\u001b[2Jfile\u202e.json",
+   "problems": [
+    "could not read a flow at $TMP/config/iris/flows/no\u001b[2Jfile\u202e.json: [Errno 2] No such file or directory: '$TMP/config/iris/flows/no\\x1b[2Jfile\\u202e.json'"
+   ],
+   "reason": "could not read a flow at $TMP/config/iris/flows/no\u001b[2Jfile\u202e.json: [Errno 2] No such file or directory: '$TMP/config/iris/flows/no\\x1b[2Jfile\\u202e.json'",
+   "state": "unreadable"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

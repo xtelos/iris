@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "ftp://127.0.0.1/x",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-shoot-ftp",
+ "note": "a scheme that is not allowed is refused before any browser",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-early"
+}

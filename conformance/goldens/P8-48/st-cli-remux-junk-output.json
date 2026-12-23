@@ -1,0 +1,30 @@
+{
+ "case_sha256": "c11566dfb6941863601d3d5c9931a5c6c3b21d7ca89571ba7309e5d30588b95a",
+ "format": 1,
+ "id": "st-cli-remux-junk-output",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "a.mp4"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "unverified:ffmpeg-output",
+   "out": null,
+   "reason": "ffmpeg exited 0 but its output is not a readable mp4 (truncated: box ' is ' runs to 1952999795, past the end at 30); nothing was written",
+   "sidecar": null,
+   "state": "unverified:ffmpeg-output",
+   "use": "remux"
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

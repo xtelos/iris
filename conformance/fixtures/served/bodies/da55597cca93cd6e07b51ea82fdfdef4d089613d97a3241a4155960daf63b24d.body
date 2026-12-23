@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Alert</title><h1>Dashboard</h1><p>Real text so the capture is not blank.</p><script>alert('Your session expires in 5 minutes')</script>

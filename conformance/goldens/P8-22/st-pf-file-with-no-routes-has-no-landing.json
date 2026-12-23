@@ -1,0 +1,44 @@
+{
+ "case_sha256": "9619c09c90dcaee2d58180aa24318f40adcf0738eb07e14cabbabff13273316f",
+ "format": 1,
+ "id": "st-pf-file-with-no-routes-has-no-landing",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "profiles": [
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "localhost",
+     "kind": "local",
+     "landing": null,
+     "login": false,
+     "name": "bare",
+     "port": 43031,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": false,
+     "routes": [],
+     "scheme": "http",
+     "settle": 0.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": false,
+     "urls": []
+    }
+   ]
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

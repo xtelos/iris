@@ -1,0 +1,113 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Go</title><style>body{margin:0;font:16px sans-serif}button{font-size:18px;padding:10px;margin:8px}</style><h1>Dashboard</h1><button id=go>Go</button><div id=out>ready</div><script>document.getElementById('go').onclick=function(){document.getElementById('out').textContent='went';};</script>"
+  }
+ },
+ "id": "st-mcp-record-a-rehearsal-beside-a-film-output",
+ "note": "a rehearsal films nothing and writes nothing, so a request for a film output contradicts it and is `refused:screenplay` BEFORE anything opens: `out`, an `fps`, and a `bitrate` (which is not in the argv, so the contradiction reads it from the namespace as the frozen server sets it)",
+ "owner": "P8-44",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "film.mp4",
+     "path": "$TMP/sp.json",
+     "rehearse": true,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_record"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "fps": 24,
+     "path": "$TMP/sp.json",
+     "rehearse": true,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_record"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "bitrate": 6000000,
+     "path": "$TMP/sp.json",
+     "rehearse": true,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_record"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "chunked": true,
+     "path": "$TMP/sp.json",
+     "rehearse": true,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_record"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "color_scheme": "dark",
+     "path": "$TMP/sp.json",
+     "rehearse": true,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_record"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$TMP/sp.json": {
+    "json": {
+     "format": 2,
+     "header": {
+      "record": {
+       "height": 400,
+       "width": 640
+      },
+      "route": "$FIXTURE_URL/index.html"
+     },
+     "steps": [
+      {
+       "kind": "pause",
+       "seconds": 0.5
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "record"
+}

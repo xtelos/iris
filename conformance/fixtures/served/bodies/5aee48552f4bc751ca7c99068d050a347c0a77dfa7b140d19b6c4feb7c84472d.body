@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.d{display:none}.m:hover + .d{display:block}</style>
+<p>The reveal is the next sibling of the hover target.</p>
+<div class=m style="width:200px;height:40px;background:#eee">m</div>
+<div class=d>revealed</div>

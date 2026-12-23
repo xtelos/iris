@@ -1,0 +1,86 @@
+{
+ "case_sha256": "f4de0471b0d429ca49b7412886d632dc2bfc27edf1414a339cb264d9afc7a4b3",
+ "format": 1,
+ "id": "st-fc-observe-class-node",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 2000,
+   "context": [
+    {
+     "name": "Orders",
+     "name_digest": "b7e8acdd522e6190",
+     "role": "heading"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 1,
+   "landmarks_shown": 1,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"o\"\n[ctx]  heading    \"Orders\"\n[e1]   button     \"Real\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); 1 clickable node(s) carry no role, tabindex or href, so they are not in the accessibility tree and are NOT in the listing above (1 by a click handler): div \"Delete everything\"; `act` with `offtree` can drive one by the name and text above, and marks the session unverified for having done so; PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [
+    {
+     "backend_node_id": 9,
+     "frame": null,
+     "generation": 1,
+     "name": "Real",
+     "name_chars": 4,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    }
+   ],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [
+     {
+      "h": 19,
+      "how": "handler",
+      "name": "div",
+      "text": "Delete everything",
+      "w": 1264
+     }
+    ],
+    "cursor_only": 0,
+    "examined": 11,
+    "handler": 1,
+    "handoff_short": false,
+    "n_clickable": 1,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 1,
+   "omitted": 0,
+   "reason": "iris looked but cannot claim it saw everything: 1 clickable node(s) carry no role, tabindex or href, so they are not in the accessibility tree and are NOT in the listing above (1 by a click handler): div \"Delete everything\"; `act` with `offtree` can drive one by the name and text above, and marks the session unverified for having done so; the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s938781",
+   "settled": false,
+   "shown": 1,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "o",
+   "total": 1,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

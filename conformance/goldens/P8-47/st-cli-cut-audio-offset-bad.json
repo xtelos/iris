@@ -1,0 +1,31 @@
+{
+ "case_sha256": "ac918005e9170b802ce1231ea6b4c17e800cb38549469a8180b806a64dba22bc",
+ "format": 1,
+ "id": "st-cli-cut-audio-offset-bad",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:audio-offset",
+   "evidence": false,
+   "out": null,
+   "reason": "--audio-offset-ms is a finite number of milliseconds from 0 to 2000 (the audio can be started late, never early); got '5000.0'",
+   "sidecar": null,
+   "state": "refused:audio-offset"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

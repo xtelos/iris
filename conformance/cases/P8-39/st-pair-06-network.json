@@ -1,0 +1,91 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/network-after.html",
+  "--json",
+  "--after",
+  "noop"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "network-after.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML=\"<p>Real content that renders every time.</p>\"},300);fetch('/api/data')</script>"
+  },
+  "routes": {
+   "/api/data": {
+    "body": "server error",
+    "status": 500
+   }
+  }
+ },
+ "id": "st-pair-06-network",
+ "needs": [
+  "browser"
+ ],
+ "note": "pair 6, fail:network over unverified:after: a page whose data request answers 500 AND a `--after` flow that opens no state: the failure the page showed outranks iris's refusal of the flow. The lower defect alone is `st-twin-after`",
+ "owner": "P8-39",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/noop": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "pause",
+       "seconds": 0.1
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/network-after.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "flow-run",
+ "timeout_s": 180
+}

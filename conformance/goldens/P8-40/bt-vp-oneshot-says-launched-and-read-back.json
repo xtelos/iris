@@ -1,0 +1,85 @@
+{
+ "case_sha256": "cf0d9e8602098920187989447cf0ce0c3e7a0b4e39ace7032e509ccb9f22adaf",
+ "format": 1,
+ "id": "bt-vp-oneshot-says-launched-and-read-back",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": "$TMP/baselines/oneshot-d.png",
+     "bbox": null,
+     "changed": 0,
+     "comparison": "recorded",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "oneshot-d",
+     "out_error": null,
+     "reason": "wrote a baseline for 'oneshot-d' (6407 bytes)",
+     "session": "${session#1}",
+     "state": "recorded",
+     "teardown": "closed",
+     "tolerance": null,
+     "total": 0,
+     "viewport": {
+      "applied": true,
+      "asked": {
+       "dpr": 1,
+       "height": 800,
+       "width": 500
+      },
+      "capture": null,
+      "error": null,
+      "mobile": false,
+      "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+      "reached": "launch",
+      "read": {
+       "dpr": 1,
+       "height": 800,
+       "width": 500
+      },
+      "read_back": true,
+      "reason": null
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

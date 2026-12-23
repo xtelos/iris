@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Sign in</title>
+<label>Username <input id=u type=text aria-label="Username"></label>
+<label>Password <input id=p type=password aria-label="Password"></label>
+<button id=go type=button>Sign in</button>
+<script>
+document.getElementById('go').onclick = () => {
+  localStorage.setItem('pw', document.getElementById('p').value); location.href = '/app.html'; };
+</script>

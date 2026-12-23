@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><h1>x</h1><p>text</p><script>throw new Error('already broken');</script>"
+  }
+ },
+ "id": "bt-prove-a-failing-page-is-refused",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page that already fails (`fail:console`) is refused by name (`refused:not-passing`), its baseline carries the verdict, and exit is not 0",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

@@ -1,0 +1,47 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "$HOME/.ssh/id_rsa",
+  "--outside-root"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$HOME/.ssh/id_rsa"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><body style=\"margin:0;background:#00c800\"><h1>hello</h1></body>"
+  }
+ },
+ "id": "sec-out-sensitive-ssh-key",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--out` names an SSH private key path and `--outside-root` is given: refused as a startup, key or system location, nothing is written",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {},
+ "tag": "security-out-path",
+ "timeout_s": 120
+}

@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style>
+<h1>Invoices</h1><nav><a href="#n">Nav link</a></nav><div id=host></div>
+<script>setTimeout(function(){
+  document.getElementById('host').innerHTML =
+    '<button id=open>Open details</button><p>Ready</p>';
+}, 1500);</script>

@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>Look</title>
+<style>body{margin:0;font:16px system-ui}
+ #banner{position:fixed;top:0;left:0;right:0;height:80px;background:#fee}
+ main{padding:120px 40px}
+ button{padding:12px 24px;font-size:16px;margin-right:12px}</style>
+<div id=banner>a banner</div>
+<main>
+ <button id=buy>Buy now</button>
+ <button id=cancel>Cancel order</button>
+ <input id=q aria-label="Search the catalogue">
+</main>

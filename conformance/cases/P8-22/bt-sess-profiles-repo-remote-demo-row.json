@@ -1,0 +1,49 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "remote-demo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "forbid": [
+  "remote-demo-dev"
+ ],
+ "id": "bt-sess-profiles-repo-remote-demo-row",
+ "note": "the `remote-demo` listing row (a remote profile FILE that signs in): `canvas` false (no canvas routes), `starts_server` false (a remote host), `settle` 15.0, `login` true, and the credential KEY (`remote-demo-dev`) never reaches the listing",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/remote-demo.json": "600"
+  }
+ },
+ "tag": "profiles"
+}

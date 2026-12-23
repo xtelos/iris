@@ -1,0 +1,18 @@
+{
+ "case_sha256": "13102bde0059e7d5d9ca7810b1272fb6166e04492d278148dd10e5235ca98a01",
+ "format": 1,
+ "id": "st-cli-tl-bytes-unhashable-mark-n",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 2 problem(s)\n  marks[0]: n must be a whole number from 1, got {'a': 1}\n  the validator could not finish (TypeError: unhashable type: 'dict')\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

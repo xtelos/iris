@@ -1,0 +1,1 @@
+Array.prototype.some.call(document.scripts, function(s){return !!s.src && /\.jsx?(\?|$)/.test(s.src);})

@@ -1,0 +1,40 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "forbid": [
+  {
+   "regex": "[\\x1b\u202e]"
+  }
+ ],
+ "id": "bt-pl-mcp-hostile-repo",
+ "note": "a hostile repo name over MCP: `unknown-repo`, every string printable",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "nope\u001b[2J\u202e"
+    },
+    "name": "iris_profiles"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

@@ -1,0 +1,31 @@
+{
+ "argv": [
+  "media",
+  "remux",
+  "$TMP/artifacts/a.mp4",
+  "$TMP/artifacts/o.mp4",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent",
+  "IRIS_FFMPEG": "/nonexistent/ffmpeg"
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "id": "bt-ff-remux-refuses-by-name-without-ffmpeg",
+ "note": "`media remux` with an ffmpeg that is not there (`IRIS_FFMPEG` names no file): exit nonzero, `state` `refused:ffmpeg-absent`, no traceback and no output file",
+ "owner": "P8-48",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/artifacts/a.mp4": "\u0000\u0000\u0000\u0018ftypisom\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+  }
+ },
+ "tag": "media-remux"
+}

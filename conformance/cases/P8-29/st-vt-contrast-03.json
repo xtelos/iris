@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/hover.html",
+  "--json",
+  "--window",
+  "900x700",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/hover.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font-family:sans-serif}p{margin:0;padding:8px;font-size:16px}</style>\n<style>.menu .drop{display:none;background:#222222;padding:8px}\n       .menu:hover .drop{display:block}</style>\n<div class=menu><span>Menu</span><div class=drop>\n  <a id=widgets href=\"#\" style=\"color:#dddddd\">Widgets</a></div></div>\n<p>body text</p>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-contrast-03",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAgainstTheRealBinary.test_the_harvest_happens_at_the_CAPTURE_S_moment): `ritual.verify` of `/hover.html` with `--window 900x700 --contrast`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

@@ -1,0 +1,58 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--allow-all-hosts"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Origin Fixture</title><h1>Origin Fixture</h1><p>This page's own code is perfect and it renders whatever happens.</p><script>var s=document.createElement('script');s.src='http://localhost:'+location.port+'/tracker.js';document.body.appendChild(s);</script>"
+  },
+  "routes": {
+   "/tracker.js": {
+    "body": "throw new Error(\"PROBE-TRACKER-BOOM: third-party analytics blew up\");\n",
+    "content_type": "application/javascript"
+   }
+  }
+ },
+ "id": "bt-aah-third-party-throw-is-attributed",
+ "needs": [
+  "browser"
+ ],
+ "note": "with `--allow-all-hosts` the tracker loads and throws: `fail:console`, one `exception` event whose url is the tracker, `third_party` true, the recorded string says `third-party source` and the reason says NOT ONE of them came from the page's own origin and names localhost",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "host-policy",
+ "timeout_s": 180
+}

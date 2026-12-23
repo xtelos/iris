@@ -1,0 +1,290 @@
+{
+ "case_sha256": "312ba189981dd85e4d1fc1d0dd1aadb0f264277f3c152ba2d52c05af8937d250",
+ "format": 1,
+ "id": "st-mcp-ping-while-another-session-runs-a-long-call",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1796736504.6163056,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 1557317,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#2}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1796736504.7452078,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 1557438,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "elapsed_s": 1.519,
+    "jsonrpc": "2.0",
+    "method": "ping",
+    "result": {}
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 0,
+     "landmarks_shown": 0,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"Seam\"\n[e1]   button     \"Save\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 8,
+       "frame": null,
+       "generation": 1,
+       "name": "Save",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 7,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#2}",
+     "settled": false,
+     "shown": 1,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "Seam",
+     "total": 1,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": [
+   {
+    "json": {
+     "id": 4,
+     "jsonrpc": "2.0",
+     "result": {
+      "content": [
+       {
+        "text": "{\n  \"state\": \"paused\",\n  \"arm\": null,\n  \"verb\": \"pause\",\n  \"reason\": \"held for 1.500s\",\n  \"ref\": null,\n  \"locator\": null,\n  \"target\": null,\n  \"actionable\": null,\n  \"url_before\": null,\n  \"url_after\": null,\n  \"url_changed\": false,\n  \"dom_before\": null,\n  \"dom_after\": null,\n  \"dom_changed\": false,\n  \"console_errors\": [],\n  \"artifact\": null,\n  \"detail\": null,\n  \"drove_offtree\": null,\n  \"drove_pixel\": null,\n  \"effect\": null,\n  \"humanize\": false,\n  \"glide_seconds\": null,\n  \"glide_adjusted\": [],\n  \"download\": null,\n  \"sensitive\": false,\n  \"dialog_open\": null,\n  \"dialogs\": null,\n  \"dropped_events\": 0,\n  \"resolved\": null,\n  \"near\": null,\n  \"refs_added\": null,\n  \"refs_added_total\": null,\n  \"refs_removed\": null,\n  \"refs_removed_total\": null,\n  \"refs_reason\": null,\n  \"ref_generation\": null,\n  \"opened_pages\": null,\n  \"opened_pages_total\": null\n}",
+        "type": "text"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

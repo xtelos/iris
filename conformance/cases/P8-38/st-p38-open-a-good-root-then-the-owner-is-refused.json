@@ -1,0 +1,29 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-uploads",
+  "$EXT/home/docs/uproot/in",
+  "--owner",
+  "bad owner!",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p38-open-a-good-root-then-the-owner-is-refused",
+ "note": "a good root passes and the next check refuses: `refused:owner`",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/home/docs/uproot/in/ok.txt": "ok"
+  }
+ },
+ "tag": "upload"
+}

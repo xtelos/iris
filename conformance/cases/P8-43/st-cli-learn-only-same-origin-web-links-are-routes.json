@@ -1,0 +1,51 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/links.html",
+  "--depth",
+  "1",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "links.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Links</h1><a href=\"/ok.html\">ok</a><a href=\"file:///etc/hostname\">file</a><a href=\"javascript:void(0)\">js</a><a href=\"view-source:http://127.0.0.1:9/x\">vs</a><a href=\"chrome://version\">chrome</a><a href=\"mailto:a@b.c\">mail</a><a href=\"http://127.0.0.1:9/elsewhere\">another origin</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>",
+   "ok.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Leaf</h1><p>A leaf page.</p><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},250);</script>"
+  }
+ },
+ "id": "st-cli-learn-only-same-origin-web-links-are-routes",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` of a page whose links are a `file:`, a `javascript:`, a `view-source:`, a `chrome:`, a `mailto:` and another origin's url beside one same-origin link: only that link is a route",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

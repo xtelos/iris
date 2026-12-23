@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "r\udbff\udfff\udb80\udc00",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-sur-argv-echo-profiles-repo",
+ "note": "caller text is encoded where it is printed and nowhere else: the repo a `profiles --repo` of an unknown name echoes, in the key and in the `repr` of the reason",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "profiles",
+ "timeout_s": 60
+}

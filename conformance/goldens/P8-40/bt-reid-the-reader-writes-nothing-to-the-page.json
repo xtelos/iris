@@ -1,0 +1,565 @@
+{
+ "case_sha256": "14fc7e3661f401a840546f89e2bc31aab3bf8f8d0a86be3392b7f887584a09ed",
+ "format": 1,
+ "id": "bt-reid-the-reader-writes-nothing-to-the-page",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794818349.2121987,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 2562962,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "budget": 2000,
+     "context": [],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 0,
+     "landmarks_shown": 0,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"Rows\"\n[e1]   button     \"Save\"\n[e2]   button     \"Delete\"\n[e3]   button     \"Delete\"\n[e4]   button     \"Delete\"\n[e5]   button     \"Report\"\n5 actionable node(s), 5 shown, 0 omitted (char budget 2000); unchanged for 0.6s after watching 0.6s",
+     "nodes": [
+      {
+       "backend_node_id": 7,
+       "frame": null,
+       "generation": 1,
+       "name": "Save",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 11,
+       "frame": null,
+       "generation": 1,
+       "name": "Delete",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 14,
+       "frame": null,
+       "generation": 1,
+       "name": "Delete",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 17,
+       "frame": null,
+       "generation": 1,
+       "name": "Delete",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 19,
+       "frame": null,
+       "generation": 1,
+       "name": "Report",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e5",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 18,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "read the accessibility tree at generation 1",
+     "session": "${session#1}",
+     "settled": true,
+     "shown": 5,
+     "stable_for": 0.63,
+     "state": "observed",
+     "teardown": null,
+     "title": "Rows",
+     "total": 5,
+     "truncated": false,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.63
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        93,
+        45,
+        59,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        122.5,
+        55.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       122.5,
+       55.5
+      ],
+      "reason": "button \"Delete\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 11,
+       "frame": null,
+       "generation": 1,
+       "name": "Delete",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "point": [
+       122.5,
+       55.5
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousemove"
+        }
+       ],
+       "judged": [
+        "mousemove"
+       ],
+       "on_target": true,
+       "pressed": [
+        "mousemove"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Rows",
+      18,
+      706
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Rows",
+      18,
+      706
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Delete",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "hover on button \"Delete\"",
+     "ref": {
+      "backend_node_id": 11,
+      "frame": null,
+      "generation": 1,
+      "name": "Delete",
+      "name_chars": 6,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e2",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": "button \"Delete\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "hover"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        143,
+        58,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        37,
+        153.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       37,
+       153.5
+      ],
+      "reason": "button \"Report\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 19,
+       "frame": null,
+       "generation": 1,
+       "name": "Report",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e6",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "point": [
+       37,
+       153.5
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousemove"
+        }
+       ],
+       "judged": [
+        "mousemove"
+       ],
+       "on_target": true,
+       "pressed": [
+        "mousemove"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Rows",
+      18,
+      703
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Rows",
+      18,
+      706
+     ],
+     "dom_changed": true,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Report",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "hover on button \"Report\"",
+     "ref": {
+      "backend_node_id": 19,
+      "frame": null,
+      "generation": 1,
+      "name": "Report",
+      "name_chars": 6,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e6",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Report",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e6",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 4,
+     "session_verdict": "acted",
+     "session_worst_step": 4,
+     "state": "acted",
+     "target": "button \"Report\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "hover"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": 58,
+     "arm": null,
+     "check": "text",
+     "expected": "MUT-0",
+     "locator": null,
+     "near": [],
+     "polls": 1,
+     "reason": "the page's visible text (58 chars) contains 'MUT-0'",
+     "sensitive": false,
+     "session_verdict": "acted",
+     "session_worst_step": 5,
+     "state": "assert-ok",
+     "waited": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

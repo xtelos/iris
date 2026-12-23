@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Checkout</h1><button>Top</button><iframe src='http://127.0.0.1:1/' style='width:300px;height:80px'></iframe><iframe style='width:300px;height:80px'></iframe>"
+  }
+ },
+ "id": "st-p35-observe-frames-and-a-frame-that-never-loaded",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page with a button, a frame whose host refuses the connection (it never loads a document: `chrome-error://`, NAMED in `frames_unread`) and a frame with no document (counted `frames_empty`, not partial by itself): T-23, `getFullAXTree` per frame. A control INSIDE a frame is held by `perceive_real.rs` (its listing prints the frame's id, which is new on every run)",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

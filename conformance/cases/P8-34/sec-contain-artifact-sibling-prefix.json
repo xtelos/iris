@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "s4242",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "tree": [
+   "$TMP/artifacts-evil"
+  ]
+ },
+ "id": "sec-contain-artifact-sibling-prefix",
+ "note": "a forged record names an empty `artifacts-evil/s4242` (the root's name as a prefix of a sibling): it survives",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$TMP/artifacts-evil/s4242"
+  ],
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts-evil/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START_WRONG,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-gone\"\n  }\n }\n}"
+  }
+ },
+ "stranger": true,
+ "tag": "security-containment"
+}

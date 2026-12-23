@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/",
+  "--ready-role",
+  "x\u202e\u0007y",
+  "--ready-name",
+  "x",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "rd-ready-role-is-escaped-in-its-own-refusal",
+ "note": "a role with a bidi override and a bell is quoted escaped and cut at 40, never raw",
+ "owner": "P8-28",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "ready"
+}

@@ -1,0 +1,1 @@
+<!doctype html><title>Confirm</title><button id=ask onclick="var r=confirm('Delete everything?');this.textContent='r='+r">Ask</button><button>Other</button>

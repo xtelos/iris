@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--allow-host",
+  "localhost",
+  "--allow-internal-hosts",
+  "--keep-open",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "alert.html": "<!doctype html><meta charset=utf-8><title>d</title><h1>Dashboard</h1><p>Real content that renders every time.</p><script>alert('hello from the page');</script>",
+   "confirm.html": "<!doctype html><meta charset=utf-8><title>d</title><h1>Dashboard</h1><script>window.answer = confirm('Delete everything?');</script>",
+   "index.html": "<!doctype html><meta charset=utf-8><title>held</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-c34-keep-open-allow-host-widens-and-says-so",
+ "needs": [
+  "browser"
+ ],
+ "note": "a held open that names a host: the blackhole stays on and the host resolves (`EXCLUDE localhost`), `allow_hosts` is `[localhost]`, `isolation: widened-to-internal`, and the reason says WIDENED",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close",
+ "timeout_s": 240
+}

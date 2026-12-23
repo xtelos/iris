@@ -1,0 +1,60 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/a.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "2",
+  "IRIS_BROWSER_SLOT_WAIT": "0",
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>Same</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-session-open-every-slot-is-held",
+ "install": {
+  "edit": {
+   "iris/slots.py": [
+    [
+     "                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\n                except OSError as exc:",
+     "                    raise OSError(errno.EWOULDBLOCK, \"held by another process\")\n                except OSError as exc:"
+    ]
+   ]
+  },
+  "kind": "forced"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "FORCED (the edit rewrites a condition or injects a failure, so the state is NOT credited as reached; the case records what the Python does when it is forced). A one-shot `session open` with no wait for a slot (`IRIS_BROWSER_SLOT_WAIT=0`, two slots by `IRIS_BROWSER_SLOTS=2` so the count does not follow the box's cores) and the kernel's answer to the slot `flock` swapped, in the install copy, for the one a held slot gives (`EWOULDBLOCK`, \"held by another process\"): every slot reads as held by someone else, so the pool is full and the open is `refused:busy`, no browser started. A real full pool needs a process holding a `flock` on each `slot-N`, which the harness has no kind of stranger for; this is the same refusal reached by the lock's own error",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close",
+ "timeout_s": 120
+}

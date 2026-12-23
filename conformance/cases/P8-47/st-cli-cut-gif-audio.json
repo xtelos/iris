@@ -1,0 +1,25 @@
+{
+ "argv": [
+  "cut",
+  "--aspect",
+  "16:9",
+  "--gif",
+  "--audio",
+  "$TMP/x.wav",
+  "--out",
+  "$TMP/out/cut.gif",
+  "$TMP/nothing.mp4",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-cut-gif-audio",
+ "note": "a GIF has no sound: `--gif` with `--audio`: `refused:gif-audio` (no browser, decided before anything is launched)",
+ "owner": "P8-47",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "cut-gif"
+}

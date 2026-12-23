@@ -1,0 +1,505 @@
+{
+ "case_sha256": "6914580326aee2fedfdee174db51fd18005615d19bcec0171a780d41113a6443",
+ "format": 1,
+ "id": "st-cli-record-zoom-on-a-target-that-fills-the-frame",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "film": {
+    "colours": {
+     "white": {
+      "expect": "present",
+      "met": true
+     }
+    },
+    "decoded": true,
+    "frames": 54,
+    "frames_ok": true,
+    "present": true,
+    "size_ok": true
+   },
+   "tree:artifacts": [
+    "film.mp4",
+    "film.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": null,
+   "bytes": 49928,
+   "chunked": false,
+   "container": {
+    "avc_level": 31,
+    "avc_profile": 66,
+    "brand": "isom",
+    "complete": true,
+    "constant_frame_duration": false,
+    "duration_from_samples_s": 5.369233333333334,
+    "fps_from_samples": 29.985659032636562,
+    "fragments": 2,
+    "incomplete_reason": null,
+    "movie_duration_s": 5.371,
+    "ok": true,
+    "sample_entry": "avc1",
+    "samples": 161,
+    "size_bytes": 49928,
+    "track_height": 400.0,
+    "track_width": 640.0
+   },
+   "dialogs": [],
+   "direction": {
+    "caption_place_asked": 0,
+    "captions": 0,
+    "cards": [],
+    "on": true,
+    "zooms": [
+     {
+      "factor": 2.0,
+      "n": 1,
+      "reason": "the locator spans 94% of the frame, which does not fit inside the 2.0x shot this step asked for, so nothing was zoomed: a move that shows almost the whole frame reads as a glitch and is reported identically to a real shot. Lower the factor, or zoom on a locator instead of the changed region.",
+      "rect": [
+       0.0125,
+       0.773984,
+       0.9375,
+       0.075
+      ],
+      "seconds": 0.3,
+      "source": "locator",
+      "state": "refused"
+     }
+    ],
+    "zooms_performed": 0,
+    "zooms_refused": 1
+   },
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": 5.364,
+   "filmed": null,
+   "forwarded": 9,
+   "frames": 9,
+   "login": null,
+   "out": "$TMP/artifacts/film.mp4",
+   "quality": {
+    "achieved_bits_per_second": 74464,
+    "avc_level": 31,
+    "avc_profile": 66,
+    "avc_profile_source": "container avcC",
+    "bitrate_requested": null,
+    "bitrate_source": "recorder default",
+    "mime_type": "video/mp4;codecs=avc1.42001f",
+    "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+    "note": "`video_bits_per_second` is the recorder's setting and `achieved_bits_per_second` (the kept file's bytes over the film's seconds) is not the setting: the real-time encoder does not spend what it is asked (below the ask on a quiet or dense page, above it on fully changing content)",
+    "profile_requested": "baseline",
+    "video_bits_per_second": 2500000,
+    "video_bits_per_second_source": "recorder read-back"
+   },
+   "reason": "9 frame(s) relayed over 4.16s into film.mp4; 2 step(s), verdict acted",
+   "screenplay": "$TMP/sp.json",
+   "seconds": 4.1554,
+   "server_teardown": null,
+   "sidecar": "$TMP/artifacts/film.mp4.json",
+   "state": "recorded",
+   "steps": [
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Go",
+      "role": "button"
+     },
+     "n": 1,
+     "reason": "click on button \"Go\"",
+     "state": "acted",
+     "verb": "click"
+    },
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Wide",
+      "role": "button"
+     },
+     "n": 2,
+     "reason": "click on button \"Wide\"",
+     "state": "acted",
+     "verb": "click"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": {
+    "chapters": [],
+    "clock": {
+     "basis": "compositor",
+     "origin": "MediaRecorder.start() in the compositor document (__iris.t0): film time 0",
+     "source": "performance.now() - __iris.t0, read when the compositor RAN the stamp command, so a stamp trails the host's send by the compositor's own queueing",
+     "span_check": {
+      "container_basis": "samples",
+      "container_s": 5.369,
+      "diff_s": 0.005,
+      "ok": true,
+      "reason": null,
+      "recorder_span_s": 5.364,
+      "tolerance_s": 0.25
+     },
+     "stamp_jitter_s": 0.0,
+     "unit": "seconds"
+    },
+    "cursor": {
+     "basis": "glide and drag events the compositor drew, banked on its own clock when it RAN each one; a frame's own cursor position is not a sample",
+     "capped_by_compositor": false,
+     "clicks": [
+      {
+       "id": "step-1",
+       "n": 1,
+       "point": [
+        30.0,
+        278.0
+       ],
+       "t": 2.737,
+       "t_basis": "last-glide-event",
+       "verb": "click",
+       "window": [
+        2.651,
+        2.938
+       ]
+      },
+      {
+       "id": "step-2",
+       "n": 2,
+       "point": [
+        308.0,
+        324.0
+       ],
+       "t": 4.04,
+       "t_basis": "last-glide-event",
+       "verb": "click",
+       "window": [
+        3.537,
+        4.35
+       ]
+      }
+     ],
+     "raw_count": 27,
+     "reason": null,
+     "samples": [
+      [
+       2.737,
+       30.0,
+       278.0
+      ],
+      [
+       3.623,
+       32.0,
+       278.0
+      ],
+      [
+       3.64,
+       35.0,
+       278.0
+      ],
+      [
+       3.657,
+       40.0,
+       277.0
+      ],
+      [
+       3.673,
+       46.0,
+       277.0
+      ],
+      [
+       3.69,
+       55.0,
+       277.0
+      ],
+      [
+       3.707,
+       65.0,
+       278.0
+      ],
+      [
+       3.724,
+       77.0,
+       279.0
+      ],
+      [
+       3.74,
+       91.0,
+       281.0
+      ],
+      [
+       3.757,
+       107.0,
+       284.0
+      ],
+      [
+       3.774,
+       124.0,
+       288.0
+      ],
+      [
+       3.792,
+       142.0,
+       293.0
+      ],
+      [
+       3.807,
+       161.0,
+       298.0
+      ],
+      [
+       3.824,
+       180.0,
+       304.0
+      ],
+      [
+       3.842,
+       200.0,
+       309.0
+      ],
+      [
+       3.857,
+       219.0,
+       314.0
+      ],
+      [
+       3.874,
+       237.0,
+       318.0
+      ],
+      [
+       3.89,
+       254.0,
+       322.0
+      ],
+      [
+       3.907,
+       269.0,
+       324.0
+      ],
+      [
+       3.924,
+       283.0,
+       326.0
+      ],
+      [
+       3.94,
+       295.0,
+       327.0
+      ],
+      [
+       3.957,
+       305.0,
+       327.0
+      ],
+      [
+       3.973,
+       311.0,
+       327.0
+      ],
+      [
+       3.99,
+       314.0,
+       326.0
+      ],
+      [
+       4.007,
+       312.0,
+       325.0
+      ],
+      [
+       4.023,
+       310.0,
+       324.0
+      ],
+      [
+       4.04,
+       308.0,
+       324.0
+      ]
+     ],
+     "thinned": false,
+     "unit": "t in seconds of film; x and y in CSS pixels of the viewport"
+    },
+    "derived_from": "stamps the compositor banked at each step's boundaries and moments (send_no_wait), DOM rects read from the page's isolated world after each step's effect, and the glide events the compositor drew; a navigation aid, never evidence: no verdict reads it, and the film is what it is regardless",
+    "film": {
+     "bytes": 49928,
+     "mime_type": "video/mp4;codecs=avc1.42001f",
+     "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+     "reason": null,
+     "seconds": 5.364,
+     "sha256": "c30b7ccf7bb9edbe821990a1f52539cf482f338bb7b6cd948a604124df54ce08"
+    },
+    "film_gaps": [
+     {
+      "t0": 0.063,
+      "t1": 2.705,
+      "why": "no-frames"
+     },
+     {
+      "t0": 4.168,
+      "t1": 5.364,
+      "why": "no-frames"
+     }
+    ],
+    "film_gaps_capped": false,
+    "film_gaps_reason": null,
+    "film_gaps_threshold_s": 1.0,
+    "frame": {
+     "height": 400,
+     "width": 640
+    },
+    "marks": [],
+    "reserved": [],
+    "steps": [
+     {
+      "caption": null,
+      "end": 2.944,
+      "hidden": false,
+      "id": "step-1",
+      "id_source": "position",
+      "kind": "act",
+      "motion": {
+       "frames_decoded": 2,
+       "frames_relayed": 2
+      },
+      "n": 1,
+      "ran": true,
+      "reason": null,
+      "regions": [],
+      "start": 2.002,
+      "state": "acted",
+      "still": null,
+      "still_reason": null,
+      "t_acted": 2.938,
+      "t_action": 2.651,
+      "target": {
+       "moment": "after-act",
+       "reason": null,
+       "rect": {
+        "clipped": false,
+        "css": [
+         8.0,
+         263.59,
+         44.0,
+         30.0
+        ],
+        "dpr": 1.0,
+        "fractions": [
+         0.0125,
+         0.658984,
+         0.06875,
+         0.075
+        ],
+        "frame": {
+         "height": 400,
+         "width": 640
+        },
+        "scroll": [
+         0.0,
+         0.0
+        ],
+        "viewport_css": {
+         "height": 400.0,
+         "width": 640.0
+        }
+       },
+       "source": "locator",
+       "t": 2.938
+      },
+      "verb": "click",
+      "zoom": {
+       "crop": null,
+       "factor": 2.0,
+       "reason": "the locator spans 94% of the frame, which does not fit inside the 2.0x shot this step asked for, so nothing was zoomed: a move that shows almost the whole frame reads as a glitch and is reported identically to a real shot. Lower the factor, or zoom on a locator instead of the changed region.",
+       "rect": [
+        0.0125,
+        0.773984,
+        0.9375,
+        0.075
+       ],
+       "seconds": 0.3,
+       "source": "locator",
+       "start": null,
+       "state": "refused"
+      }
+     },
+     {
+      "caption": null,
+      "end": 4.353,
+      "hidden": false,
+      "id": "step-2",
+      "id_source": "position",
+      "kind": "act",
+      "motion": {
+       "frames_decoded": 5,
+       "frames_relayed": 5
+      },
+      "n": 2,
+      "ran": true,
+      "reason": null,
+      "regions": [],
+      "start": 2.944,
+      "state": "acted",
+      "still": null,
+      "still_reason": null,
+      "t_acted": 4.35,
+      "t_action": 3.537,
+      "target": {
+       "moment": "after-act",
+       "reason": null,
+       "rect": {
+        "clipped": false,
+        "css": [
+         8.0,
+         309.59,
+         600.0,
+         30.0
+        ],
+        "dpr": 1.0,
+        "fractions": [
+         0.0125,
+         0.773984,
+         0.9375,
+         0.075
+        ],
+        "frame": {
+         "height": 400,
+         "width": 640
+        },
+        "scroll": [
+         0.0,
+         0.0
+        ],
+        "viewport_css": {
+         "height": 400.0,
+         "width": 640.0
+        }
+       },
+       "source": "locator",
+       "t": 4.35
+      },
+      "verb": "click",
+      "zoom": null
+     }
+    ],
+    "version": 1
+   },
+   "variant": null,
+   "verdict": "acted",
+   "vtt": null
+  }
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

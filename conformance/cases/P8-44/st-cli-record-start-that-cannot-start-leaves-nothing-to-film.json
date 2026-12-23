@@ -1,0 +1,91 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--repo",
+  "demo-serve",
+  "--json",
+  "--out",
+  "film.mp4"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "fixture": {
+  "port": 4321,
+  "routes": {
+   "/": {
+    "body": "down",
+    "status": 500
+   }
+  }
+ },
+ "id": "st-cli-record-start-that-cannot-start-leaves-nothing-to-film",
+ "lane": "serial",
+ "needs": [],
+ "note": "`record --repo demo-serve` in a checkout whose `npm run dev` cannot run (the harness PATH holds python3 only: the shell answers 127) while the profile's port is held by a server that answers 500 (the fixture, bound on 4321, so the verdict does not lean on what the box does with a connection to a CLOSED port, which times out on the WSL2 box): the preflight reads a 5xx as not answering, so `servers.start` does not say `already-up`, runs the command and says `start-failed`, which is not a leak and starts nothing, and the take goes on and reads the target as `unreachable` (the server answered 500, so there was nothing to film). No marker, nothing recorded, no browser",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$HOME/demo-serve"
+  ],
+  "files": {
+   "$CFG/iris/profiles/demo-serve.json": {
+    "json": {
+     "format": 2,
+     "name": "demo-serve",
+     "port": 4321,
+     "routes": [
+      "/"
+     ],
+     "start": "npm run dev"
+    }
+   },
+   "$HOME/demo-serve/index.html": "<!doctype html><meta charset=utf-8><title>Dev</title><style>body{margin:0;background:#fff;font:5vw sans-serif}</style><h1>Dev server</h1><button>Go</button><p>Served by the profile's own start.</p>",
+   "$TMP/sp.json": "{\"format\": 3, \"header\": {\"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"pause\", \"seconds\": 0.5}]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-serve.json": "600"
+  }
+ },
+ "tag": "record-start",
+ "timeout_s": 300
+}

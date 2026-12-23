@@ -1,0 +1,28 @@
+{
+ "case_sha256": "89b0fb285f26a9b584c2f92d79270880cde97d4e5dee987f290cc475375e4aff",
+ "format": 1,
+ "id": "st-p848c-odd-prove-empty-repo-no-browser",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unknown",
+   "baseline": null,
+   "faults": [],
+   "profile_source": null,
+   "proved_state": null,
+   "reason": "chrome-headless-shell not installed",
+   "state": "unverified",
+   "unproven": [],
+   "url": null
+  }
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "case_sha256": "528d67630456d622a8b5c75b9790500113e6d8fea5f10f898e7da5993ad7a892",
+ "format": 1,
+ "id": "bt-mcp-discover",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "server/discover",
+    "result": {
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "iris",
+       "version": "0.3.0.dev0"
+      }
+     },
+     "cacheScope": "public",
+     "capabilities": {
+      "tools": {}
+     },
+     "instructions": "Verify a visual change by running the app and looking at it. iris_verify takes a known repo and route, iris_shoot any URL. It never reports a false green: unverified is not a pass, and a tool that spawns a browser or writes a PNG claims no readOnlyHint.",
+     "resultType": "complete",
+     "supportedVersions": [
+      "2026-07-28"
+     ],
+     "ttlMs": 3600000
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

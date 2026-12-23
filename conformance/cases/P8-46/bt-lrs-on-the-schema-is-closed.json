@@ -1,0 +1,58 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent",
+  "IRIS_LIVE_RECORDING": "1"
+ },
+ "face": "mcp",
+ "files": {
+  "forbid": [
+   "$SESSIONS",
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "snapshot": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-lrs-on-the-schema-is-closed",
+ "note": "with the switch ON (`1`), the same arguments are refused as unknown arguments by name: neither tool's schema can carry a switch",
+ "owner": "P8-46",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "enable": true,
+     "session": "s1"
+    },
+    "name": "iris_record_start"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "flag": "1",
+     "session": "s1"
+    },
+    "name": "iris_record_stop"
+   }
+  }
+ ],
+ "tag": "live-switch"
+}

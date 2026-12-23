@@ -1,0 +1,3801 @@
+{
+ "_rederived": "The seven `profiles` rows that carry the format 1 refusal of a `start`, `host` or `login` key (the `EXEC`, `WHERE` and `LOGIN` sentences in localprofiles.rs) hold the current tail of those sentences, which names the format 2 file and its guard. Some inputs are examples written by hand, and their rows were not re-run on the recorder. Every other row is the frozen Python's answer.",
+ "format": 1,
+ "json": [
+  {
+   "text": "",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 1)"
+   ]
+  },
+  {
+   "text": " ",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "{",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting property name enclosed in double quotes at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 1)"
+   ]
+  },
+  {
+   "text": "[",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "]",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 1)"
+   ]
+  },
+  {
+   "text": "{}",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "[]",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "null",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "nul",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 1)"
+   ]
+  },
+  {
+   "text": "tru",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 1)"
+   ]
+  },
+  {
+   "text": "01",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Extra data at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "-",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 1)"
+   ]
+  },
+  {
+   "text": "-1",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "1.",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Extra data at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "1.e5",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Extra data at line 1 column 2)"
+   ]
+  },
+  {
+   "text": ".5",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 1)"
+   ]
+  },
+  {
+   "text": "1e",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Extra data at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "1e+",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Extra data at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "1E5",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "-0",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "0.5e-3",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "{\"a\" 1}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting ':' delimiter at line 1 column 6)"
+   ]
+  },
+  {
+   "text": "{\"a\": 1 \"b\": 2}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting ',' delimiter at line 1 column 9)"
+   ]
+  },
+  {
+   "text": "{\"a\": 1,}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting property name enclosed in double quotes at line 1 column 9)"
+   ]
+  },
+  {
+   "text": "{\"a\": 1, \"a\": 2}",
+   "out": [
+    "refused",
+    "a",
+    "appears twice in the object; which one wins would depend on the reader"
+   ]
+  },
+  {
+   "text": "{\"a\": {\"b\": 1, \"b\": 2}}",
+   "out": [
+    "refused",
+    "b",
+    "appears twice in the object; which one wins would depend on the reader"
+   ]
+  },
+  {
+   "text": "{a: 1}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting property name enclosed in double quotes at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "{'a': 1}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting property name enclosed in double quotes at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "[1 2]",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting ',' delimiter at line 1 column 4)"
+   ]
+  },
+  {
+   "text": "[1,]",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 4)"
+   ]
+  },
+  {
+   "text": "[,1]",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "[1,\n 2,\n x]",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 3 column 2)"
+   ]
+  },
+  {
+   "text": "{\"a\":\n\n  }",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 3 column 3)"
+   ]
+  },
+  {
+   "text": "{}\n x",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Extra data at line 2 column 2)"
+   ]
+  },
+  {
+   "text": "{} {}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Extra data at line 1 column 4)"
+   ]
+  },
+  {
+   "text": "\"abc",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Unterminated string starting at at line 1 column 1)"
+   ]
+  },
+  {
+   "text": "\"a\nb\"",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Invalid control character at at line 1 column 3)"
+   ]
+  },
+  {
+   "text": "\"a\tb\"",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Invalid control character at at line 1 column 3)"
+   ]
+  },
+  {
+   "text": "\"\\q\"",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Invalid \\escape at line 1 column 2)"
+   ]
+  },
+  {
+   "text": "\"\\u12\"",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Invalid \\uXXXX escape at line 1 column 3)"
+   ]
+  },
+  {
+   "text": "\"\\u12G4\"",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Invalid \\uXXXX escape at line 1 column 3)"
+   ]
+  },
+  {
+   "text": "\"\\ud800\"",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "\"\\ud83d\\ude00\"",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "\"\\u00e9\"",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "\"\\",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Unterminated string starting at at line 1 column 1)"
+   ]
+  },
+  {
+   "text": "[NaN]",
+   "out": [
+    "refused",
+    null,
+    "holds NaN, which is not a JSON number iris will read"
+   ]
+  },
+  {
+   "text": "[Infinity]",
+   "out": [
+    "refused",
+    null,
+    "holds Infinity, which is not a JSON number iris will read"
+   ]
+  },
+  {
+   "text": "[-Infinity]",
+   "out": [
+    "refused",
+    null,
+    "holds -Infinity, which is not a JSON number iris will read"
+   ]
+  },
+  {
+   "text": "NaN",
+   "out": [
+    "refused",
+    null,
+    "holds NaN, which is not a JSON number iris will read"
+   ]
+  },
+  {
+   "text": "1e999",
+   "out": [
+    "refused",
+    null,
+    "holds a number too large to be finite (1e999)"
+   ]
+  },
+  {
+   "text": "-1e999",
+   "out": [
+    "refused",
+    null,
+    "holds a number too large to be finite (-1e999)"
+   ]
+  },
+  {
+   "text": "[1e999]",
+   "out": [
+    "refused",
+    null,
+    "holds a number too large to be finite (1e999)"
+   ]
+  },
+  {
+   "text": "{\"a\": NaN}",
+   "out": [
+    "refused",
+    null,
+    "holds NaN, which is not a JSON number iris will read"
+   ]
+  },
+  {
+   "text": "{\"a\": 1e400}",
+   "out": [
+    "refused",
+    null,
+    "holds a number too large to be finite (1e400)"
+   ]
+  },
+  {
+   "text": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+   "out": [
+    "refused",
+    null,
+    "nests deeper than iris will decode"
+   ]
+  },
+  {
+   "text": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON"
+   ]
+  },
+  {
+   "text": "\ufeff{}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Unexpected UTF-8 BOM (decode using utf-8-sig) at line 1 column 1)"
+   ]
+  },
+  {
+   "text": "{\"a\": tru}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 7)"
+   ]
+  },
+  {
+   "text": "{\"a\" :1}",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "{ \"a\" : 1 }",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"x\", \"port\": 1}",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "\"\\/\"",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "\"\\b\\f\\n\\r\\t\"",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "[\"a\", \"b\"",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting ',' delimiter at line 1 column 10)"
+   ]
+  },
+  {
+   "text": "{\"a\": [1, 2}",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting ',' delimiter at line 1 column 12)"
+   ]
+  },
+  {
+   "text": "{\"a\": [1, 2, {}]}",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "[1, 2, 3, ]",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting value at line 1 column 11)"
+   ]
+  },
+  {
+   "text": "{\"\": 1}",
+   "out": [
+    "ok"
+   ]
+  },
+  {
+   "text": "{\"a\\u0000b\": 1}",
+   "out": [
+    "ok"
+   ]
+  }
+ ],
+ "hosts": [
+  {
+   "raw": "cdn.example.com",
+   "out": [
+    "ok",
+    [
+     "cdn.example.com"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "cdn.example.com"
+    ]
+   ]
+  },
+  {
+   "raw": "CDN.Example.COM",
+   "out": [
+    "ok",
+    [
+     "cdn.example.com"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "cdn.example.com"
+    ]
+   ]
+  },
+  {
+   "raw": "*.fonts.example.org",
+   "out": [
+    "ok",
+    [
+     "*.fonts.example.org"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "*.fonts.example.org"
+    ]
+   ]
+  },
+  {
+   "raw": "a.b.c.example.net",
+   "out": [
+    "ok",
+    [
+     "a.b.c.example.net"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "a.b.c.example.net"
+    ]
+   ]
+  },
+  {
+   "raw": "x_y.example.com",
+   "out": [
+    "ok",
+    [
+     "x_y.example.com"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "x_y.example.com"
+    ]
+   ]
+  },
+  {
+   "raw": "*",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host * is refused: that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host * is refused: that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs"
+   ]
+  },
+  {
+   "raw": "**",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host ** is refused: a `*` anywhere but one leading `*.` would match every host or none"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host ** is refused: a `*` anywhere but one leading `*.` would match every host or none"
+   ]
+  },
+  {
+   "raw": "*.*",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.* is refused: a `*` anywhere but one leading `*.` would match every host or none"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.* is refused: a `*` anywhere but one leading `*.` would match every host or none"
+   ]
+  },
+  {
+   "raw": "?*",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host ?* is refused: a query, fragment, escape or match character"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host ?* is refused: a query, fragment, escape or match character"
+   ]
+  },
+  {
+   "raw": "*.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.com is refused: a wildcard over a bare top-level domain; that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.com is refused: a wildcard over a bare top-level domain; that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs"
+   ]
+  },
+  {
+   "raw": "*.co.uk",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.co.uk is refused: a wildcard over a shared or public suffix (co.uk): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.co.uk is refused: a wildcard over a shared or public suffix (co.uk): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "*.github.io",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.github.io is refused: a wildcard over a shared or public suffix (github.io): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.github.io is refused: a wildcard over a shared or public suffix (github.io): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "myapp.herokuapp.com",
+   "out": [
+    "ok",
+    [
+     "myapp.herokuapp.com"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "myapp.herokuapp.com"
+    ]
+   ]
+  },
+  {
+   "raw": "*.myapp.herokuapp.com",
+   "out": [
+    "ok",
+    [
+     "*.myapp.herokuapp.com"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "*.myapp.herokuapp.com"
+    ]
+   ]
+  },
+  {
+   "raw": "*.s3.amazonaws.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.s3.amazonaws.com is refused: a wildcard over a shared or public suffix (s3.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.s3.amazonaws.com is refused: a wildcard over a shared or public suffix (s3.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "*.us-east-1.amazonaws.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.us-east-1.amazonaws.com is refused: a wildcard over a shared or public suffix (us-east-1.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.us-east-1.amazonaws.com is refused: a wildcard over a shared or public suffix (us-east-1.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "*.compute.amazonaws.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.compute.amazonaws.com is refused: a wildcard over a shared or public suffix (compute.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.compute.amazonaws.com is refused: a wildcard over a shared or public suffix (compute.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "*.ab.cd",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.ab.cd is refused: a wildcard over a shared or public suffix (ab.cd): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.ab.cd is refused: a wildcard over a shared or public suffix (ab.cd): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "*.fb.de",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.fb.de is refused: a wildcard over a shared or public suffix (fb.de): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.fb.de is refused: a wildcard over a shared or public suffix (fb.de): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "https://x.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host https://x.com is refused: a scheme; give the bare hostname"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host https://x.com is refused: a scheme; give the bare hostname"
+   ]
+  },
+  {
+   "raw": "x.com/path",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.com/path is refused: a path; give the bare hostname"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host x.com/path is refused: a path; give the bare hostname"
+   ]
+  },
+  {
+   "raw": "x.com:8443",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.com:8443 is refused: a port; the rule matches hostnames only"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host x.com:8443 is refused: a port; the rule matches hostnames only"
+   ]
+  },
+  {
+   "raw": "user@x.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host user@x.com is refused: user information; give the bare hostname"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host user@x.com is refused: user information; give the bare hostname"
+   ]
+  },
+  {
+   "raw": "x.com?q=1",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.com?q=1 is refused: a query, fragment, escape or match character"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host x.com?q=1 is refused: a query, fragment, escape or match character"
+   ]
+  },
+  {
+   "raw": "x.com#f",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.com#f is refused: a query, fragment, escape or match character"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host x.com#f is refused: a query, fragment, escape or match character"
+   ]
+  },
+  {
+   "raw": "x%20.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x%20.com is refused: a query, fragment, escape or match character"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host x%20.com is refused: a query, fragment, escape or match character"
+   ]
+  },
+  {
+   "raw": "a,b.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host a,b.com is refused: a comma is the resolver rule's clause separator"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host a,b.com is refused: a comma is the resolver rule's clause separator"
+   ]
+  },
+  {
+   "raw": "a b.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host a b.com is refused: whitespace, a control character or a NUL"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host a b.com is refused: whitespace, a control character or a NUL"
+   ]
+  },
+  {
+   "raw": "a\tb.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host a\\tb.com is refused: whitespace, a control character or a NUL"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host a\\tb.com is refused: whitespace, a control character or a NUL"
+   ]
+  },
+  {
+   "raw": "",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host  is refused: an empty entry"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host  is refused: an empty entry"
+   ]
+  },
+  {
+   "raw": "-a.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host -a.com is refused: not a hostname (letters, digits, hyphen and underscore, 1 to 63 characters a label)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host -a.com is refused: not a hostname (letters, digits, hyphen and underscore, 1 to 63 characters a label)"
+   ]
+  },
+  {
+   "raw": "a-.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host a-.com is refused: not a hostname (letters, digits, hyphen and underscore, 1 to 63 characters a label)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host a-.com is refused: not a hostname (letters, digits, hyphen and underscore, 1 to 63 characters a label)"
+   ]
+  },
+  {
+   "raw": ".a.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host .a.com is refused: a leading, trailing or empty label"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host .a.com is refused: a leading, trailing or empty label"
+   ]
+  },
+  {
+   "raw": "a.com.",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host a.com. is refused: a leading, trailing or empty label"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host a.com. is refused: a leading, trailing or empty label"
+   ]
+  },
+  {
+   "raw": "a..com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host a..com is refused: a leading, trailing or empty label"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host a..com is refused: a leading, trailing or empty label"
+   ]
+  },
+  {
+   "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...(+28 chars) is refused: not a hostname (letters, digits, hyphen and underscore, 1 to 63 characters a label)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...(+28 chars) is refused: not a hostname (letters, digits, hyphen and underscore, 1 to 63 characters a label)"
+   ]
+  },
+  {
+   "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is refused: longer than 253 characters"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is refused: longer than 253 characters"
+   ]
+  },
+  {
+   "raw": "169.254.169.254",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host 169.254.169.254 is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host 169.254.169.254 is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ]
+  },
+  {
+   "raw": "169.254.1.1",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host 169.254.1.1 is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host 169.254.1.1 is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ]
+  },
+  {
+   "raw": "0xa9fea9fe",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host 0xa9fea9fe is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host 0xa9fea9fe is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ]
+  },
+  {
+   "raw": "2852039166",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host 2852039166 is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host 2852039166 is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ]
+  },
+  {
+   "raw": "127.0.0.1",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host 127.0.0.1 is refused: an IP literal; give the hostname the page asks for"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host 127.0.0.1 is refused: an IP literal; give the hostname the page asks for"
+   ]
+  },
+  {
+   "raw": "127.1",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host 127.1 is refused: an IP literal; give the hostname the page asks for"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host 127.1 is refused: an IP literal; give the hostname the page asks for"
+   ]
+  },
+  {
+   "raw": "[::1]",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host [::1] is refused: an IP literal; give the hostname the page asks for"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host [::1] is refused: an IP literal; give the hostname the page asks for"
+   ]
+  },
+  {
+   "raw": "::1",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host ::1 is refused: an IP literal; give the hostname the page asks for"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host ::1 is refused: an IP literal; give the hostname the page asks for"
+   ]
+  },
+  {
+   "raw": "::ffff:169.254.169.254",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host ::ffff:169.254.169.254 is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host ::ffff:169.254.169.254 is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ]
+  },
+  {
+   "raw": "::ffff:a9fe:a9fe",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host ::ffff:a9fe:a9fe is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host ::ffff:a9fe:a9fe is refused: an IP literal in the link-local range 169.254.0.0/16 (the cloud metadata address); never allowed"
+   ]
+  },
+  {
+   "raw": "[fe80::1]",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host [fe80::1] is refused: an IP literal; give the hostname the page asks for"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host [fe80::1] is refused: an IP literal; give the hostname the page asks for"
+   ]
+  },
+  {
+   "raw": "1.2.3.4.5",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host 1.2.3.4.5 is refused: an IP literal; give the hostname the page asks for"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host 1.2.3.4.5 is refused: an IP literal; give the hostname the page asks for"
+   ]
+  },
+  {
+   "raw": "metadata",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host metadata is refused: a cloud instance-metadata name; never allowed, with or without --allow-internal-hosts (the metadata service hands out credentials)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host metadata is refused: a cloud instance-metadata name; never allowed, with or without --allow-internal-hosts (the metadata service hands out credentials)"
+   ]
+  },
+  {
+   "raw": "metadata.google.internal",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host metadata.google.internal is refused: a cloud instance-metadata name; never allowed, with or without --allow-internal-hosts (the metadata service hands out credentials)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host metadata.google.internal is refused: a cloud instance-metadata name; never allowed, with or without --allow-internal-hosts (the metadata service hands out credentials)"
+   ]
+  },
+  {
+   "raw": "instance-data",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host instance-data is refused: a cloud instance-metadata name; never allowed, with or without --allow-internal-hosts (the metadata service hands out credentials)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host instance-data is refused: a cloud instance-metadata name; never allowed, with or without --allow-internal-hosts (the metadata service hands out credentials)"
+   ]
+  },
+  {
+   "raw": "a.metadata.b.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host a.metadata.b.com is refused: a cloud instance-metadata name; never allowed, with or without --allow-internal-hosts (the metadata service hands out credentials)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host a.metadata.b.com is refused: a cloud instance-metadata name; never allowed, with or without --allow-internal-hosts (the metadata service hands out credentials)"
+   ]
+  },
+  {
+   "raw": "169-254-169-254.nip.io",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host 169-254-169-254.nip.io is refused: a DNS-rebinding or wildcard-to-IP service: the name encodes the address, so the page would choose where it connects; never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host 169-254-169-254.nip.io is refused: a DNS-rebinding or wildcard-to-IP service: the name encodes the address, so the page would choose where it connects; never allowed"
+   ]
+  },
+  {
+   "raw": "x.sslip.io",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.sslip.io is refused: a DNS-rebinding or wildcard-to-IP service: the name encodes the address, so the page would choose where it connects; never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host x.sslip.io is refused: a DNS-rebinding or wildcard-to-IP service: the name encodes the address, so the page would choose where it connects; never allowed"
+   ]
+  },
+  {
+   "raw": "localtest.me",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host localtest.me is refused: a DNS-rebinding or wildcard-to-IP service: the name encodes the address, so the page would choose where it connects; never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host localtest.me is refused: a DNS-rebinding or wildcard-to-IP service: the name encodes the address, so the page would choose where it connects; never allowed"
+   ]
+  },
+  {
+   "raw": "sub.lvh.me",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host sub.lvh.me is refused: a DNS-rebinding or wildcard-to-IP service: the name encodes the address, so the page would choose where it connects; never allowed"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host sub.lvh.me is refused: a DNS-rebinding or wildcard-to-IP service: the name encodes the address, so the page would choose where it connects; never allowed"
+   ]
+  },
+  {
+   "raw": "localhost",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host localhost is refused: an internal name: the page could reach services on this machine or network under it. If that is what you want, add --allow-internal-hosts (allow_internal_hosts: true)"
+   ],
+   "internal": [
+    "ok",
+    [
+     "localhost"
+    ]
+   ]
+  },
+  {
+   "raw": "foo",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host foo is refused: an internal name: the page could reach services on this machine or network under it. If that is what you want, add --allow-internal-hosts (allow_internal_hosts: true)"
+   ],
+   "internal": [
+    "ok",
+    [
+     "foo"
+    ]
+   ]
+  },
+  {
+   "raw": "x.local",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.local is refused: an internal name: the page could reach services on this machine or network under it. If that is what you want, add --allow-internal-hosts (allow_internal_hosts: true)"
+   ],
+   "internal": [
+    "ok",
+    [
+     "x.local"
+    ]
+   ]
+  },
+  {
+   "raw": "x.internal",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.internal is refused: an internal name: the page could reach services on this machine or network under it. If that is what you want, add --allow-internal-hosts (allow_internal_hosts: true)"
+   ],
+   "internal": [
+    "ok",
+    [
+     "x.internal"
+    ]
+   ]
+  },
+  {
+   "raw": "*.a.localhost",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.a.localhost is refused: an internal name: the page could reach services on this machine or network under it. If that is what you want, add --allow-internal-hosts (allow_internal_hosts: true)"
+   ],
+   "internal": [
+    "ok",
+    [
+     "*.a.localhost"
+    ]
+   ]
+  },
+  {
+   "raw": "x.corp",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.corp is refused: an internal name: the page could reach services on this machine or network under it. If that is what you want, add --allow-internal-hosts (allow_internal_hosts: true)"
+   ],
+   "internal": [
+    "ok",
+    [
+     "x.corp"
+    ]
+   ]
+  },
+  {
+   "raw": "stra\u00dfe.de",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host stra\u00dfe.de is refused: a label with a character IDNA 2003 and Chrome map differently (sharp s, final sigma, zero-width joiner or non-joiner); give the punycode (xn--...) spelling"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host stra\u00dfe.de is refused: a label with a character IDNA 2003 and Chrome map differently (sharp s, final sigma, zero-width joiner or non-joiner); give the punycode (xn--...) spelling"
+   ]
+  },
+  {
+   "raw": "a\u200cb.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host a\\x200cb.com is refused: whitespace, a control character or a NUL"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host a\\x200cb.com is refused: whitespace, a control character or a NUL"
+   ]
+  },
+  {
+   "raw": "<int>",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <int> is refused: an entry must be text, not int"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host <int> is refused: an entry must be text, not int"
+   ]
+  },
+  {
+   "raw": "<str>",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <str> is refused: an entry must be text, not str"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host <str> is refused: an entry must be text, not str"
+   ]
+  },
+  {
+   "raw": "<not-a-list:str>",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <not-a-list:str> is refused: allow_hosts must be a list of hostnames, not str (a string would be read character by character)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host <not-a-list:str> is refused: allow_hosts must be a list of hostnames, not str (a string would be read character by character)"
+   ]
+  },
+  {
+   "raw": "<not-a-list:int>",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <not-a-list:int> is refused: allow_hosts must be a list of hostnames, not int (a string would be read character by character)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host <not-a-list:int> is refused: allow_hosts must be a list of hostnames, not int (a string would be read character by character)"
+   ]
+  },
+  {
+   "raw": "<>",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <> is refused: not a hostname (letters, digits, hyphen and underscore, 1 to 63 characters a label)"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host <> is refused: not a hostname (letters, digits, hyphen and underscore, 1 to 63 characters a label)"
+   ]
+  },
+  {
+   "raw": "<a b>",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <a b> is refused: whitespace, a control character or a NUL"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host <a b> is refused: whitespace, a control character or a NUL"
+   ]
+  },
+  {
+   "raw": "x.com\u0000",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.com\\x00 is refused: whitespace, a control character or a NUL"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host x.com\\x00 is refused: whitespace, a control character or a NUL"
+   ]
+  },
+  {
+   "raw": "x.com\n",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host x.com\\n is refused: whitespace, a control character or a NUL"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host x.com\\n is refused: whitespace, a control character or a NUL"
+   ]
+  },
+  {
+   "raw": "*.x.y.z.example.org",
+   "out": [
+    "ok",
+    [
+     "*.x.y.z.example.org"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "*.x.y.z.example.org"
+    ]
+   ]
+  },
+  {
+   "raw": "xn--strae-oqa.de",
+   "out": [
+    "ok",
+    [
+     "xn--strae-oqa.de"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "xn--strae-oqa.de"
+    ]
+   ]
+  },
+  {
+   "raw": "a.b-c.example.com",
+   "out": [
+    "ok",
+    [
+     "a.b-c.example.com"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "a.b-c.example.com"
+    ]
+   ]
+  },
+  {
+   "raw": "A.B",
+   "out": [
+    "ok",
+    [
+     "a.b"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "a.b"
+    ]
+   ]
+  },
+  {
+   "raw": "ab.cd",
+   "out": [
+    "ok",
+    [
+     "ab.cd"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "ab.cd"
+    ]
+   ]
+  },
+  {
+   "raw": "co.uk",
+   "out": [
+    "ok",
+    [
+     "co.uk"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "co.uk"
+    ]
+   ]
+  },
+  {
+   "raw": "x.co.uk",
+   "out": [
+    "ok",
+    [
+     "x.co.uk"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "x.co.uk"
+    ]
+   ]
+  },
+  {
+   "raw": "*.x.co.uk",
+   "out": [
+    "ok",
+    [
+     "*.x.co.uk"
+    ]
+   ],
+   "internal": [
+    "ok",
+    [
+     "*.x.co.uk"
+    ]
+   ]
+  },
+  {
+   "raw": "*.herokuapp.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.herokuapp.com is refused: a wildcard over a shared or public suffix (herokuapp.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.herokuapp.com is refused: a wildcard over a shared or public suffix (herokuapp.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "*.us-east-1.compute.amazonaws.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.us-east-1.compute.amazonaws.com is refused: a wildcard over a shared or public suffix (us-east-1.compute.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.us-east-1.compute.amazonaws.com is refused: a wildcard over a shared or public suffix (us-east-1.compute.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "*.amazonaws.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.amazonaws.com is refused: a wildcard over a shared or public suffix (amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.amazonaws.com is refused: a wildcard over a shared or public suffix (amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  },
+  {
+   "raw": "*.execute-api.us-east-1.amazonaws.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host *.execute-api.us-east-1.amazonaws.com is refused: a wildcard over a shared or public suffix (execute-api.us-east-1.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ],
+   "internal": [
+    "refused",
+    "refused:allow-host: allow-host *.execute-api.us-east-1.amazonaws.com is refused: a wildcard over a shared or public suffix (execute-api.us-east-1.amazonaws.com): it would allow every tenant; list the exact hosts, or use --allow-all-hosts"
+   ]
+  }
+ ],
+ "host_lists": [
+  {
+   "value": null,
+   "out": [
+    "ok",
+    []
+   ]
+  },
+  {
+   "value": [],
+   "out": [
+    "ok",
+    []
+   ]
+  },
+  {
+   "value": [
+    "a.com"
+   ],
+   "out": [
+    "ok",
+    [
+     "a.com"
+    ]
+   ]
+  },
+  {
+   "value": [
+    "a.com",
+    "A.com",
+    "b.com"
+   ],
+   "out": [
+    "ok",
+    [
+     "a.com",
+     "b.com"
+    ]
+   ]
+  },
+  {
+   "value": "a.com",
+   "out": [
+    "refused",
+    "refused:allow-host: allow_hosts must be a list of hostnames, not str (a string would be read character by character)"
+   ]
+  },
+  {
+   "value": 5,
+   "out": [
+    "refused",
+    "refused:allow-host: allow_hosts must be a list of hostnames, not int (a string would be read character by character)"
+   ]
+  },
+  {
+   "value": {
+    "a": 1
+   },
+   "out": [
+    "refused",
+    "refused:allow-host: allow_hosts must be a list of hostnames, not dict (a string would be read character by character)"
+   ]
+  },
+  {
+   "value": [
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com",
+    "a.com"
+   ],
+   "out": [
+    "refused",
+    "refused:allow-host: 17 allow-host entries, at most 16 are allowed"
+   ]
+  },
+  {
+   "value": [
+    5
+   ],
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <int> is refused: an entry must be text"
+   ]
+  },
+  {
+   "value": [
+    null
+   ],
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <NoneType> is refused: an entry must be text"
+   ]
+  },
+  {
+   "value": [
+    [
+     "a.com"
+    ]
+   ],
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <list> is refused: an entry must be text"
+   ]
+  },
+  {
+   "value": [
+    "a.com",
+    "localhost"
+   ],
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host localhost is refused: an internal name: the page could reach services on this machine or network under it. If that is what you want, add --allow-internal-hosts (allow_internal_hosts: true)"
+   ]
+  },
+  {
+   "value": [
+    "a.com",
+    "*"
+   ],
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host * is refused: that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs"
+   ]
+  },
+  {
+   "value": [
+    true
+   ],
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <bool> is refused: an entry must be text"
+   ]
+  },
+  {
+   "value": [
+    1.5
+   ],
+   "out": [
+    "refused",
+    "refused:allow-host: allow-host <float> is refused: an entry must be text"
+   ]
+  }
+ ],
+ "schemes": [
+  {
+   "env": null,
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "file",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [
+     "file"
+    ],
+    "env_ignored": [],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "File, view-source:",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [
+     "file",
+     "view-source"
+    ],
+    "env_ignored": [],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "javascript",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [
+     "'javascript' is never allowable: it executes in the page"
+    ],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "file,javascript,bogus",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [
+     "file"
+    ],
+    "env_ignored": [
+     "'javascript' is never allowable: it executes in the page",
+     "'bogus' is not an allowable scheme (allowable: file, view-source)"
+    ],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": " file  view-source ",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [
+     "file",
+     "view-source"
+    ],
+    "env_ignored": [],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": ",,file,,",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [
+     "file"
+    ],
+    "env_ignored": [],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "FILE:",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [
+     "file"
+    ],
+    "env_ignored": [],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "data",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [
+     "'data' is not an allowable scheme (allowable: file, view-source)"
+    ],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "chrome",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [
+     "'chrome' is not an allowable scheme (allowable: file, view-source)"
+    ],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "a\nb",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [
+     "'a' is not an allowable scheme (allowable: file, view-source)",
+     "'b' is not an allowable scheme (allowable: file, view-source)"
+    ],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [
+     "'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(+60 chars)' is not an allowable scheme (allowable: file, view-source)"
+    ],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "\u00e9",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [
+     "'\u00e9' is not an allowable scheme (allowable: file, view-source)"
+    ],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  },
+  {
+   "env": "file\u00a0view-source",
+   "out": {
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "never_allowed": [
+     "javascript"
+    ],
+    "everything_else": "refused",
+    "state": "refused:scheme",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [
+     "file",
+     "view-source"
+    ],
+    "env_ignored": [],
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)"
+   }
+  }
+ ],
+ "profiles": [
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 1}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    1,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"name\": \"t\", \"port\": 1}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "format",
+    "is required"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"port\": 1}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "is required"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "port",
+    "is required"
+   ]
+  },
+  {
+   "text": "[]",
+   "stem": "t",
+   "out": [
+    "refused",
+    null,
+    "the document must be a JSON object, got a list"
+   ]
+  },
+  {
+   "text": "\"x\"",
+   "stem": "t",
+   "out": [
+    "refused",
+    null,
+    "the document must be a JSON object, got a string"
+   ]
+  },
+  {
+   "text": "5",
+   "stem": "t",
+   "out": [
+    "refused",
+    null,
+    "the document must be a JSON object, got a number"
+   ]
+  },
+  {
+   "text": "null",
+   "stem": "t",
+   "out": [
+    "refused",
+    null,
+    "the document must be a JSON object, got null"
+   ]
+  },
+  {
+   "text": "true",
+   "stem": "t",
+   "out": [
+    "refused",
+    null,
+    "the document must be a JSON object, got a boolean"
+   ]
+  },
+  {
+   "text": "{\"format\": 2, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "format",
+    "is '2' and this iris reads format 1 only; it will not guess at the difference"
+   ]
+  },
+  {
+   "text": "{\"format\": \"1\", \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "format",
+    "is '1' and this iris reads format 1 only; it will not guess at the difference"
+   ]
+  },
+  {
+   "text": "{\"format\": 1.0, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "format",
+    "is '1.0' and this iris reads format 1 only; it will not guess at the difference"
+   ]
+  },
+  {
+   "text": "{\"format\": true, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "format",
+    "is 'True' and this iris reads format 1 only; it will not guess at the difference"
+   ]
+  },
+  {
+   "text": "{\"format\": null, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "format",
+    "is 'None' and this iris reads format 1 only; it will not guess at the difference"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"start\": \"npm run dev\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "start",
+    "it would be a program or a place iris runs or enters: a profile file is data, so a `start` command needs a format 2 file (`format: 2`) in a guarded profiles directory (yours, and not writable by group or others)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"host\": \"evil.example.com\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "host",
+    "a format 1 profile file is always local (localhost, http) and cannot say where an app is served or that it is remote: a remote profile needs a format 2 file with `remote: true` and a `host` that is not this box (with its `scheme`), in a guarded profiles directory (yours, and not writable by group or others)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"login\": {\"cred\": \"x\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "login",
+    "a credential KEY would be typed into whatever page the file's port serves: a file never carries a secret or a user name, and a login is the `login` power of a format 2 file (the route, the NAME of a recorded flow and the credential KEY kept in credentials.json, with `scheme: https`) in a guarded profiles directory"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"sandbox\": \"x\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "sandbox",
+    "a sandbox is declared in sandboxes.json behind a pinned certificate key, never here"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"colour\": \"red\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "colour",
+    "is not a key a profile file has (the closed set is format, name, port, routes, canvas_routes, settle, recur, scrolls_horizontally, contrast, a11y, stay, optional_requests, allow_hosts, aliases, states, ready, ready_by_route, ready_timeout)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"remote\": true}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "remote",
+    "a format 1 profile file is always local (localhost, http) and cannot say where an app is served or that it is remote: a remote profile needs a format 2 file with `remote: true` and a `host` that is not this box (with its `scheme`), in a guarded profiles directory (yours, and not writable by group or others)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"command\": \"x\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "command",
+    "it would be a program or a place iris runs or enters: a profile file is data, so a `start` command needs a format 2 file (`format: 2`) in a guarded profiles directory (yours, and not writable by group or others)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"url\": \"http://x/\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "url",
+    "a format 1 profile file is always local (localhost, http) and cannot say where an app is served or that it is remote: a remote profile needs a format 2 file with `remote: true` and a `host` that is not this box (with its `scheme`), in a guarded profiles directory (yours, and not writable by group or others)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"password\": \"p\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "password",
+    "a credential KEY would be typed into whatever page the file's port serves: a file never carries a secret or a user name, and a login is the `login` power of a format 2 file (the route, the NAME of a recorded flow and the credential KEY kept in credentials.json, with `scheme: https`) in a guarded profiles directory"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"spki\": \"x\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "spki",
+    "a sandbox is declared in sandboxes.json behind a pinned certificate key, never here"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"app\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "is 'app' but the file is 't'.json: a profile file is named for its profile"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"APP\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "is 'APP' but the file is 't'.json: a profile file is named for its profile"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"App\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "is 'App' but the file is 't'.json: a profile file is named for its profile"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"demo-2\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "is 'demo-2' but the file is 't'.json: a profile file is named for its profile"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"u\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "is 'u' but the file is 't'.json: a profile file is named for its profile"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t@x\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "must be letters, digits, - and _ (at most 32, no dot, no @), got 't@x'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "must be letters, digits, - and _ (at most 32, no dot, no @), got ''"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": 5, \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "must be letters, digits, - and _ (at most 32, no dot, no @), got '5'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "must be letters, digits, - and _ (at most 32, no dot, no @), got 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"-t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "must be letters, digits, - and _ (at most 32, no dot, no @), got '-t'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t.x\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "name",
+    "must be letters, digits, - and _ (at most 32, no dot, no @), got 't.x'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 0, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "port",
+    "must be a whole number from 1 to 65535, got '0'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 65536, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "port",
+    "must be a whole number from 1 to 65535, got '65536'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 65535, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    65535,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": \"80\", \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "port",
+    "must be a whole number from 1 to 65535, got '80'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 80.0, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "port",
+    "must be a whole number from 1 to 65535, got '80.0'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": true, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "port",
+    "must be a whole number from 1 to 65535, got 'True'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": -1, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "port",
+    "must be a whole number from 1 to 65535, got '-1'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": null, \"routes\": [\"/\", \"/about\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "port",
+    "must be a whole number from 1 to 65535, got 'None'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/a\", \"/a\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "routes",
+    "names a route twice, so one of them would be inert"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": \"x\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "routes",
+    "must be a list, got a string"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [5]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "routes",
+    "a route must be text, got a number"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "routes",
+    "a route must be 1 to 256 characters, got 0"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/a b\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "routes",
+    "a route carries whitespace, which no url path does: '/a b'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/a\\n\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "routes",
+    "a route holds a control, bidi or non-printable character"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "routes",
+    "a route must be 1 to 256 characters, got 301"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/a\"]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/0\", \"/1\", \"/2\", \"/3\", \"/4\", \"/5\", \"/6\", \"/7\", \"/8\", \"/9\", \"/10\", \"/11\", \"/12\", \"/13\", \"/14\", \"/15\", \"/16\", \"/17\", \"/18\", \"/19\", \"/20\", \"/21\", \"/22\", \"/23\", \"/24\", \"/25\", \"/26\", \"/27\", \"/28\", \"/29\", \"/30\", \"/31\", \"/32\", \"/33\", \"/34\", \"/35\", \"/36\", \"/37\", \"/38\", \"/39\", \"/40\", \"/41\", \"/42\", \"/43\", \"/44\", \"/45\", \"/46\", \"/47\", \"/48\", \"/49\", \"/50\", \"/51\", \"/52\", \"/53\", \"/54\", \"/55\", \"/56\", \"/57\", \"/58\", \"/59\", \"/60\", \"/61\", \"/62\", \"/63\", \"/64\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "routes",
+    "holds 65 entries, at most 64 are read"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/0\", \"/1\", \"/2\", \"/3\", \"/4\", \"/5\", \"/6\", \"/7\", \"/8\", \"/9\", \"/10\", \"/11\", \"/12\", \"/13\", \"/14\", \"/15\", \"/16\", \"/17\", \"/18\", \"/19\", \"/20\", \"/21\", \"/22\", \"/23\", \"/24\", \"/25\", \"/26\", \"/27\", \"/28\", \"/29\", \"/30\", \"/31\", \"/32\", \"/33\", \"/34\", \"/35\", \"/36\", \"/37\", \"/38\", \"/39\", \"/40\", \"/41\", \"/42\", \"/43\", \"/44\", \"/45\", \"/46\", \"/47\", \"/48\", \"/49\", \"/50\", \"/51\", \"/52\", \"/53\", \"/54\", \"/55\", \"/56\", \"/57\", \"/58\", \"/59\", \"/60\", \"/61\", \"/62\", \"/63\"]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"canvas_routes\": [\"/\"]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"canvas_routes\": [\"/nope\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "canvas_routes",
+    "names '/nope', which is not one of the routes: a route the profile does not serve is never visited, so the declaration would be inert"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"canvas_routes\": \"x\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "canvas_routes",
+    "must be a list, got a string"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"settle\": 5}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"settle\": 60}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"settle\": 61}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "settle",
+    "must be from 0 to 60, got '61'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"settle\": -1}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "settle",
+    "must be from 0 to 60, got '-1'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"settle\": \"1\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "settle",
+    "must be a finite number, got a string"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"settle\": true}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "settle",
+    "must be a finite number, got a boolean"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"settle\": 0.5}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"settle\": null}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "settle",
+    "must be a finite number, got null"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"recur\": true}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"recur\": 1}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "recur",
+    "must be true or false, got a number"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"a11y\": \"yes\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "a11y",
+    "must be true or false, got a string"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"stay\": null}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "stay",
+    "must be true or false, got null"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"scrolls_horizontally\": true}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"contrast\": false}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"optional_requests\": [\"/x.css\"]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"optional_requests\": [\"x.css\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': optional_requests takes absolute request PATHS like '/app/custom/theme_variant.css', got 'x.css'. A bare filename would match wherever it appeared."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"optional_requests\": [\"/x*\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': optional_requests entries are exact paths, not patterns, got '/x*'. A glob here is an amnesty, not an exception: declare each path you mean."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"optional_requests\": [\"/x?q\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': optional_requests entries are exact paths, not patterns, got '/x?q'. A glob here is an amnesty, not an exception: declare each path you mean."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"optional_requests\": [\"/x#y\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': optional_requests takes request paths, not routes, got '/x#y'. Everything from the '#' is a fragment the browser never sends, so this would match nothing at all."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"optional_requests\": [\"/x \"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': optional_requests entry '/x ' has surrounding whitespace, which no url path carries, so it would match nothing."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"optional_requests\": [5]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "optional_requests",
+    "an optional request path must be text, got a number"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"optional_requests\": [\"/0\", \"/1\", \"/2\", \"/3\", \"/4\", \"/5\", \"/6\", \"/7\", \"/8\", \"/9\", \"/10\", \"/11\", \"/12\", \"/13\", \"/14\", \"/15\", \"/16\", \"/17\", \"/18\", \"/19\", \"/20\", \"/21\", \"/22\", \"/23\", \"/24\", \"/25\", \"/26\", \"/27\", \"/28\", \"/29\", \"/30\", \"/31\", \"/32\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "optional_requests",
+    "holds 33 entries, at most 32 are read"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"allow_hosts\": [\"cdn.example.com\"]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    [
+     "cdn.example.com"
+    ]
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"allow_hosts\": [\"localhost\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "allow_hosts",
+    "allow-host localhost is refused: an internal name: the page could reach services on this machine or network under it. If that is what you want, add --allow-internal-hosts (allow_internal_hosts: true) (a profile file cannot opt in to internal hosts; a caller passes --allow-internal-hosts per call)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"allow_hosts\": [\"*\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "allow_hosts",
+    "allow-host * is refused: that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"allow_hosts\": \"a.com\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "allow_hosts",
+    "allow_hosts must be a list of hostnames, not str (a string would be read character by character)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"allow_hosts\": [\"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\", \"a.com\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "allow_hosts",
+    "17 allow-host entries, at most 16 are allowed"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"allow_hosts\": null}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"allow_hosts\": [\"metadata\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "allow_hosts",
+    "allow-host metadata is refused: a cloud instance-metadata name; never allowed, with or without --allow-internal-hosts (the metadata service hands out credentials)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"allow_hosts\": [\"https://x.com\"]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "allow_hosts",
+    "allow-host https://x.com is refused: a scheme; give the bare hostname"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"aliases\": [[\"/\", \"/about\"]]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"aliases\": [[\"/\", \"/\"]]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': an aliases group needs at least two DISTINCT routes, got ('/', '/'). A group of one, or one route written twice, declares nothing and leaves the sweep reporting the pair it was written to excuse."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"aliases\": [[\"/\"]]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "aliases",
+    "each group is a list of 2 to 16 routes"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"aliases\": [[\"/\", \"/nope\"]]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': aliases names '/nope', which is not one of this profile's routes. A route this profile does not serve can never be compared, so the declaration would be inert and the sweep would go on reporting the pair it was written to excuse."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"aliases\": \"x\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "aliases",
+    "must be a list, got a string"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"aliases\": [5]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "aliases",
+    "each group is a list of 2 to 16 routes"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"aliases\": [[\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"], [\"/\", \"/about\"]]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "aliases",
+    "holds 17 entries, at most 16 are read"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"open\", \"route\": \"/\", \"flow\": \"open-it\"}]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"open\", \"route\": \"/\", \"flow\": \"../x\"}]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "states",
+    "a state's flow must be a flow NAME (letters, digits, - _ . and /, at most 200), got '../x'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"open\", \"route\": \"/\", \"flow\": \"/abs\"}]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "states",
+    "a state's flow must be a flow NAME (letters, digits, - _ . and /, at most 200), got '/abs'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"open\", \"route\": \"/nope\", \"flow\": \"f\"}]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': state 'open' names route '/nope', which is not one of this profile's routes. A route this profile does not serve can never be visited, so the state would be inert and the sweep would report less coverage than the profile claims."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"a\", \"route\": \"/\", \"flow\": \"f\"}, {\"name\": \"a\", \"route\": \"/about\", \"flow\": \"g\"}]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': two states are both named 'a'. The name is the key a sweep row and `iris prove --state` are addressed by, so a duplicate makes one of them unreachable."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"open\", \"route\": \"/\"}]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "states",
+    "each state is an object with exactly name, route and flow"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"bad name\", \"route\": \"/\", \"flow\": \"f\"}]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "states",
+    "a state's name must be letters, digits, - and _ (at most 64), got 'bad name'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [5]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "states",
+    "each state is an object with exactly name, route and flow"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"open\", \"route\": \"/\", \"flow\": \"a//b\"}]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "states",
+    "a state's flow must be a plain relative name inside the flows directory, got 'a//b'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"open\", \"route\": \"/\", \"flow\": \"a/./b\"}]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "states",
+    "a state's flow must be a plain relative name inside the flows directory, got 'a/./b'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"states\": [{\"name\": \"open\", \"route\": \"/\", \"flow\": \"dir/f.json\"}]}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/x [state:s]\"], \"states\": [{\"name\": \"s\", \"route\": \"/x\", \"flow\": \"f\"}]}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "routes",
+    "a route carries whitespace, which no url path does: '/x [state:s]'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": \"button\", \"name\": \"Go\"}}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"text\": \"hello\"}}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready is empty; name a role and name, or a text"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": 5}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "ready",
+    "must be an object ({role, name} or {text}), got a number"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": null}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": \"nonsense\", \"name\": \"x\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready role 'nonsense' is not one iris reads. It reads actionable and landmark roles (DisclosureTriangle, alertdialog, banner, button, checkbox, combobox, ...); for rendered prose declare {text}"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": \"button\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready needs both a role and a name (a role alone matches every control of that kind); or use {text}"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"name\": \"x\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready needs both a role and a name (a role alone matches every control of that kind); or use {text}"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": \"button\", \"name\": \" x\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready name has surrounding whitespace, which an accessible name never carries, so it would match nothing"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": \"button\", \"name\": \"x\", \"text\": \"y\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready names both a role/name and a text; declare one condition, not two"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": \"button\", \"name\": \"x\", \"nth\": 100}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready nth must be a whole number from 0 to 99, got 100"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": \"button\", \"name\": \"x\", \"nth\": 2}}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": \"button\", \"name\": \"x\", \"nth\": \"2\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready nth must be a whole number from 0 to 99, got 'str'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": \"button\", \"name\": \"x\", \"nth\": true}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready nth must be a whole number from 0 to 99, got True"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"foo\": 1}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready has unknown key(s) 'foo'; the keys are role, name, nth, or text"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"text\": \"\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready text is empty. An empty ready text matches everything, which is no condition at all."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"text\": 5}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready text must be a string, got int"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"text\": \"a\\nb\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready text carries a control, line-break or bidi character; write the plain visible text"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"role\": 5, \"name\": \"x\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready role '5' is not one iris reads. It reads actionable and landmark roles (DisclosureTriangle, alertdialog, banner, button, checkbox, combobox, ...); for rendered prose declare {text}"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready\": {\"text\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready text is 201 characters; the limit is 200"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_by_route\": {\"/\": {\"text\": \"x\"}}}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_by_route\": {\"/nope\": {\"text\": \"x\"}}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready_by_route names '/nope', which is not one of this profile's routes. A route this profile does not serve is never visited, so the condition would be inert."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_by_route\": {\"/about\": {\"text\": \"x\"}, \"about\": {\"text\": \"y\"}}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready_by_route names the same route twice ('about'): `graph`, `/graph` and `/graph/` are one route, so one of the conditions would be inert."
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_by_route\": []}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "ready_by_route",
+    "must be {route: condition}, got a list"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_by_route\": {\"/\": 5}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready_by_route[/] must be {role, name[, nth]} or {text}, got int"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_by_route\": {\"/\": {}}}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "profile",
+    "profile 't': ready_by_route[/] is empty; name a role and name, or a text"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_by_route\": {}}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_by_route\": null}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_timeout\": 10}",
+   "stem": "t",
+   "out": [
+    "ok",
+    "t",
+    39291,
+    "localhost",
+    []
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_timeout\": 31}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "ready_timeout",
+    "must be from 0 to 30, got '31'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_timeout\": -1}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "ready_timeout",
+    "must be from 0 to 30, got '-1'"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 39291, \"routes\": [\"/\", \"/about\"], \"ready_timeout\": \"x\"}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "ready_timeout",
+    "must be a finite number, got a string"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 1, \"port\": 2}",
+   "stem": "t",
+   "out": [
+    "refused",
+    "port",
+    "appears twice in the object; which one wins would depend on the reader"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 1",
+   "stem": "t",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting ',' delimiter at line 1 column 37)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": NaN}",
+   "stem": "t",
+   "out": [
+    "refused",
+    null,
+    "holds NaN, which is not a JSON number iris will read"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 1, \"settle\": 1e999}",
+   "stem": "t",
+   "out": [
+    "refused",
+    null,
+    "holds a number too large to be finite (1e999)"
+   ]
+  },
+  {
+   "text": "{\"format\": 1, \"name\": \"t\", \"port\": 1,}",
+   "stem": "t",
+   "out": [
+    "refused",
+    null,
+    "is not valid JSON (Expecting property name enclosed in double quotes at line 1 column 38)"
+   ]
+  }
+ ],
+ "dirs": [
+  {
+   "files": [
+    [
+     "ff2e6a736f6e",
+     "{}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 0,
+    "local_only": [],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "\\xdcff.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     }
+    ]
+   }
+  },
+  {
+   "files": [
+    [
+     "612e6a736f6e",
+     "{\"\\ud800\": 1}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 0,
+    "local_only": [],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "a.json",
+      "stem": "a",
+      "key": "\\xd800",
+      "reason": "is not a key a profile file has (the closed set is format, name, port, routes, canvas_routes, settle, recur, scrolls_horizontally, contrast, a11y, stay, optional_requests, allow_hosts, aliases, states, ready, ready_by_route, ready_timeout)"
+     }
+    ]
+   }
+  },
+  {
+   "files": [
+    [
+     "782e6a736f6e",
+     "{\"format\": 1, \"name\": \"x\", \"port\": 1, \"\\udc80\": 2}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 0,
+    "local_only": [],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "x.json",
+      "stem": "x",
+      "key": "\\xdc80",
+      "reason": "is not a key a profile file has (the closed set is format, name, port, routes, canvas_routes, settle, recur, scrolls_horizontally, contrast, a11y, stay, optional_requests, allow_hosts, aliases, states, ready, ready_by_route, ready_timeout)"
+     }
+    ]
+   }
+  },
+  {
+   "files": [
+    [
+     "622e6a736f6e",
+     "{\"format\": 1, \"name\": \"b\", \"port\": 7}"
+    ],
+    [
+     "ff2e6a736f6e",
+     "{}"
+    ],
+    [
+     "e92e6a736f6e",
+     "[]"
+    ],
+    [
+     "c3a92e6a736f6e",
+     "{}"
+    ],
+    [
+     "7a2e6a736f6e",
+     "{\"format\": 1, \"name\": \"z\", \"port\": 8}"
+    ],
+    [
+     "ee80802e6a736f6e",
+     "{}"
+    ],
+    [
+     "80812e6a736f6e",
+     "{}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 2,
+    "local_only": [
+     "b",
+     "z"
+    ],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "\u00e9.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     },
+     {
+      "file": "\\xdc80\\xdc81.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     },
+     {
+      "file": "\\xdce9.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     },
+     {
+      "file": "\\xdcff.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     },
+     {
+      "file": "\\xe000.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     }
+    ]
+   }
+  },
+  {
+   "files": [
+    [
+     "6f6b2e6a736f6e",
+     "{\"format\": 1, \"name\": \"ok\", \"port\": 9, \"routes\": [\"/\\ud800\"]}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 0,
+    "local_only": [],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "ok.json",
+      "stem": "ok",
+      "key": "routes",
+      "reason": "a route holds a control, bidi or non-printable character"
+     }
+    ]
+   }
+  },
+  {
+   "files": [
+    [
+     "6e2e6a736f6e",
+     "{\"format\": 1, \"name\": \"\\udc80\", \"port\": 9}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 0,
+    "local_only": [],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "n.json",
+      "stem": "n",
+      "key": "name",
+      "reason": "must be letters, digits, - and _ (at most 32, no dot, no @), got '\\\\xdc80'"
+     }
+    ]
+   }
+  },
+  {
+   "files": [
+    [
+     "722e6a736f6e",
+     "{\"format\": 1, \"name\": \"r\", \"port\": 9, \"ready\": {\"role\": \"\\ud800\", \"name\": \"x\"}}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 0,
+    "local_only": [],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "r.json",
+      "stem": "r",
+      "key": "profile",
+      "reason": "profile 'r': ready role '\\\\xd800' is not one iris reads. It reads actionable and landmark roles (DisclosureTriangle, alertdialog, banner, button, checkbox, combobox, ...); for rendered prose declare {text}"
+     }
+    ]
+   }
+  },
+  {
+   "files": [
+    [
+     "f48080802e6a736f6e",
+     "{}"
+    ],
+    [
+     "f4809fbf2e6a736f6e",
+     "{}"
+    ],
+    [
+     "f480a0802e6a736f6e",
+     "{}"
+    ],
+    [
+     "f48fbfbf2e6a736f6e",
+     "{}"
+    ],
+    [
+     "f3b080802e6a736f6e",
+     "{}"
+    ],
+    [
+     "f48fbfbff3b080802e6a736f6e",
+     "{}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 0,
+    "local_only": [],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "\\xf0000.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     },
+     {
+      "file": "\\x100000.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     },
+     {
+      "file": "\\x1007ff.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     },
+     {
+      "file": "\\x100800.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     },
+     {
+      "file": "\\x10ffff.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     },
+     {
+      "file": "\\x10ffff\\xf0000.json",
+      "stem": null,
+      "key": null,
+      "reason": "is not named <name>.json with a name of letters, digits, - and _ (at most 32)"
+     }
+    ]
+   }
+  },
+  {
+   "files": [
+    [
+     "702e6a736f6e",
+     "{\"format\": 1, \"name\": \"p\", \"port\": 9, \"\udbc0\udc00\": 2}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 0,
+    "local_only": [],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "p.json",
+      "stem": "p",
+      "key": "\\x100000",
+      "reason": "is not a key a profile file has (the closed set is format, name, port, routes, canvas_routes, settle, recur, scrolls_horizontally, contrast, a11y, stay, optional_requests, allow_hosts, aliases, states, ready, ready_by_route, ready_timeout)"
+     }
+    ]
+   }
+  },
+  {
+   "files": [
+    [
+     "712e6a736f6e",
+     "{\"format\": 1, \"name\": \"q\", \"port\": 9, \"\udbff\udfff\udb80\udc00\": 2}"
+    ]
+   ],
+   "report": {
+    "state": "ok",
+    "note": null,
+    "count": 0,
+    "local_only": [],
+    "shadowing": [],
+    "widening": [],
+    "collisions": [],
+    "invalid": [
+     {
+      "file": "q.json",
+      "stem": "q",
+      "key": "\\x10ffff\\xf0000",
+      "reason": "is not a key a profile file has (the closed set is format, name, port, routes, canvas_routes, settle, recur, scrolls_horizontally, contrast, a11y, stay, optional_requests, allow_hosts, aliases, states, ready, ready_by_route, ready_timeout)"
+     }
+    ]
+   }
+  }
+ ]
+}

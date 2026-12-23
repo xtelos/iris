@@ -1,0 +1,50 @@
+{
+ "case_sha256": "60e83ae5ef908a5e8111c89d9d177e9225601ceae76a77ff333a074e127ba0e9",
+ "format": 1,
+ "id": "bt-pf-repo-both-cli",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "profiles": [
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "localhost",
+     "kind": "local",
+     "landing": "http://localhost:43003/",
+     "login": false,
+     "name": "both",
+     "port": 43003,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": false,
+     "routes": [
+      "/",
+      "/about"
+     ],
+     "scheme": "http",
+     "settle": 0.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": false,
+     "urls": [
+      "http://localhost:43003/",
+      "http://localhost:43003/about"
+     ]
+    }
+   ]
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

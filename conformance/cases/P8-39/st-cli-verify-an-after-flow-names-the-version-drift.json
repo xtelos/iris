@@ -1,0 +1,86 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/a.html",
+  "--after",
+  "answers",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>Go</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-verify-an-after-flow-names-the-version-drift",
+ "needs": [
+  "browser"
+ ],
+ "note": "the twin of the case above whose flow header names ANOTHER build (`iris_version` `0.2.0`, neither the Python's nor the port's): the replay names the drift (`after.flow.environment`, and `; the environment disagrees with the recording in 1 field(s): iris_version` in the reasons), and each build writes its own version as `now` (C-19)",
+ "owner": "P8-39",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/answers": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": "0.2.0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      },
+      {
+       "answer": "accept",
+       "kind": "dialog"
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "flow-run",
+ "timeout_s": 240
+}

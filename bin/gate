@@ -1,0 +1,824 @@
+#!/usr/bin/env bash
+# The local merge gate. iris has had NO CI since 2026-09-10 (52bd3f3 deleted the workflow on purpose, Actions
+# minutes), so this script is the gate the old `ci.yml` job used to be, run by hand before a PR. iris is Rust only (cutover,
+# D-24): this gate builds, tests and replays the Rust tree in rust/ and the contract suite in conformance/. The Python in
+# bin/ is tooling, called by this script and judged again by it: bin/gate_nextest.py and bin/gate_replay.py.
+#
+# THREE TIERS (the owner's ruling, SPEC D-24), one script:
+#
+#   bin/gate            FULL, the merge receipt. Everything that proves something: a FRESH target directory on
+#                       the committed tree, every Rust test (cargo-nextest, in groups: the browser-free tests,
+#                       then the browser tests six at a time, then the real-time tests alone), the doctests,
+#                       cargo deny, the pinned-toolchain proof, the whole contract replay against the Rust
+#                       front, scheduled by weight, and the tooling suites (the Python tests of bin/ and of
+#                       conformance/, run beside the cheap Rust phases at low priority and finished before any timed one). Speed comes from parallelism only:
+#                       no cached build, no shortened budget, no sampling, no retry. Stamp: `pass full ...`, exit 0.
+#   bin/gate --fast     FAST, the everyday and pre-push check (the pre-push hook runs it). SAMPLED: the
+#                       browser-free tests, a smoke set of browser tests, the browser-free replay cases and one
+#                       browser case per (owner, tag, face), the doctests, cargo deny and the quick modules of the
+#                       tooling suites (all but test_gate.py and test_conformance_harness.py). Its stamp begins
+#                       `fast-sampled`, never `pass`, and it EXITS 5, not 0: a sampled green is not a merge pass,
+#                       and nothing that reads exit 0 as mergeable can take it for one.
+#   bin/gate --nightly  FULL plus the replay of every `sec-` row under a shallow and a deep TMPDIR. Scheduling
+#                       it is somebody else's job. Stamp `pass nightly ...`.
+#   bin/gate --docs-only  FAST, but ONLY for a diff (from origin/main, or another remote-tracking ref in
+#                       IRIS_GATE_BASE) that touches nothing outside docs/ and *.md. Stamp `pass docs-only[...]`.
+#
+# Exit codes: 0 pass, 1 FAIL, 2 a refusal (no stamp), 5 fast-sampled. (4 was UNDECIDED, for a real-time test red
+# while others held the box; it needed the per-worker systemd scopes the Python driver made, and nothing here has
+# them: a red real-time test is a FAIL, and the doc says to rerun it on a quiet box.)
+#
+# The three protections of the old gate, kept:
+#   1. no dependency file may appear except the Rust tree's (`rust/**/Cargo.toml`, the one `rust/Cargo.lock`);
+#   2. every suite's EXIT STATUS decides and is never piped (three CI jobs once exited 0 over "FAILED" through
+#      `| tee`), and the commands run in the Rust leg below are read directly;
+#   3. a floor on tests that actually RAN. `cargo nextest list` says what exists, the JUnit file says what ran, and
+#      the two must name the same tests (bin/gate_nextest.py): "ok" over tests that silently did not run is a
+#      false green too. The tooling suites are counted the same way (bin/gate_tooling.py): a suite that errors, runs
+#      nothing or runs fewer tests than its floor is a named FAIL (`tooling-<suite>-red|no-tests|below-floor`).
+#
+# It runs on a `git archive HEAD` copy, so it judges the COMMITTED tree: untracked files in the checkout cannot make
+# it pass or fail. Commit first, then gate. The floors below are read back out of the ARCHIVED copy of this file,
+# so an uncommitted edit to a floor, or a hook push of a branch you are not standing on, is judged by the floors that
+# commit actually has. (The gate's logic still comes from the checkout; only the floors follow the commit.)
+#
+# A failing gate keeps its logs (rust-*.log, replay.log ...) and prints where, and nothing else; a pass deletes
+# everything it made.
+#
+# THE DISK (2026-12-15: cargo builds under /tmp filled the Windows drive holding the WSL disk and the box went
+# down). Before it writes anything the gate runs bin/reap-builds (idle build folders of earlier copies and
+# worktrees, and the work dirs of killed gates) and then REFUSES to start (exit 2, no stamp) when the filesystem
+# holding TMPDIR, or on WSL the Windows drive, has less than IRIS_GATE_MIN_FREE_GB GiB free (default 40, 0 skips
+# the check; IRIS_HOST_DRIVE names the drive, /mnt/c by default on WSL).
+#
+# Hardening, each with a throwaway-repo negative control in bin/tests/test_gate.py:
+#   * the tree guards run on the archive BEFORE anything builds: no dependency file anywhere (package.json and every
+#     lockfile too, and any node_modules directory) except `rust/**/Cargo.toml` and the one `rust/Cargo.lock`; no
+#     *.js *.mjs *.cjs *.wasm outside rust/crates/iris-js/assets/, whose manifest bin/vendor-check pins. A tracked
+#     file the archive leaves out (`export-ignore`) fails `archive-incomplete`, because the guards only see what the
+#     archive holds;
+#   * a lock: a second bin/gate refuses to start while one runs. flock(1) on a lock file in the user's own 0700 cache
+#     dir, held on fd 9. The long children (cargo, nextest, the replay) are started with `9>&-`, so it is released on
+#     exit AND on kill. IRIS_GATE_LOCK overrides the path, which only the tests use;
+#   * the tests see NO `IRIS_*` variable of the caller's (the constructed environment below), and every one of them makes its own private
+#     root: a test that wanted the gate's own registry would learn nothing about the product, and `iris-state::env_unicode` showed that a
+#     registry variable in the environment changes what the state-location tests read;
+#   * `--docs-only` (above): an empty diff, an unresolvable base, a base that is not a remote-tracking ref, or any file
+#     outside docs/ and *.md is REFUSED (exit 2, no stamp), never run as a smaller gate. IRIS_GATE_BASE may name only
+#     another remote-tracking ref; any base but origin/main is marked `custom-base` in the stamp.
+set -u
+
+# FLOORS, read back out of the ARCHIVED copy of this file (no margin: each is the measured count of a real run of
+# this gate on a committed tree, ratcheted by the PR that grows the suite, never from a run in the checkout).
+#   RUST_FLOOR        tests nextest RAN in a full gate (every group), `cargo nextest list` minus the ignored
+#   RUST_DOC_FLOOR    doctests that passed (`cargo test --doc`)
+#   REPLAY_FLOOR      distinct contract cases a full replay replays (every case the harness loads, less any named in
+#                     conformance/contract/replay-excluded.json: none today)
+#   FAST_RUST_FLOOR   tests nextest ran in a fast gate (the browser-free group plus the smoke set)
+#   FAST_REPLAY_FLOOR contract cases a fast gate's sample replays
+#   TOOLING_BIN_FLOOR / TOOLING_CONF_FLOOR            tests that RAN in the bin/tests and conformance/tests suites (less the replay
+#                     module, which bin/gate_replay.py already is), a full or nightly gate
+#   FAST_TOOLING_BIN_FLOOR / FAST_TOOLING_CONF_FLOOR  the same for the quick modules a fast gate runs
+RUST_FLOOR=2369
+RUST_DOC_FLOOR=13
+REPLAY_FLOOR=2131
+FAST_RUST_FLOOR=1935
+FAST_REPLAY_FLOOR=837
+TOOLING_BIN_FLOOR=276
+TOOLING_CONF_FLOOR=637
+FAST_TOOLING_BIN_FLOOR=127
+FAST_TOOLING_CONF_FLOOR=121
+# The one cargo-deny and the one cargo-nextest the gate accepts (`cargo install --locked cargo-deny@<it>`, likewise
+# nextest), so a second box reproduces the first one's verdicts. A missing or different one is a named FAIL.
+RUST_DENY_VERSION=0.20.2
+RUST_NEXTEST_VERSION=0.9.154
+RUST_ADVISORY_FRESH_MIN=60
+# A fetch with no network used to hang for minutes (measured: no answer in 105 s through a dead proxy), and a gate that
+# hangs tells nobody anything, so the fetch is bounded and a timeout is the same FAIL as a refusal.
+RUST_FETCH_TIMEOUT=60
+mode=full
+docs_only=0
+usage() { echo "usage: bin/gate [--fast | --nightly | --docs-only]" >&2; exit 2; }
+for arg in "$@"; do
+  case "$arg" in
+    --fast) [ "$mode" = full ] || usage; mode=fast ;;
+    --nightly) [ "$mode" = full ] || usage; mode=nightly ;;
+    # `--fast --docs-only` is the docs-only gate; `--docs-only` with the nightly tier, or twice, is not a thing.
+    --docs-only) [ "$docs_only" = 0 ] && [ "$mode" != nightly ] || usage; docs_only=1; mode=fast ;;
+    *) usage ;;
+  esac
+done
+PY="${PYTHON:-python3}"
+# No GIT_* variable of the caller reaches anything the gate runs. A linked worktree hands its pre-push hook an absolute GIT_DIR, and
+# every git (and every test that runs git) below would then read THAT checkout and not the `git archive` copy it was meant to judge: the
+# same commit went green from `git push` and red from a wrapper script. Every git call here names its repository with `git -C "$root"`.
+for gate_git_var in $(compgen -e | command grep '^GIT_'); do unset "$gate_git_var"; done
+
+# The lock comes before anything that costs time or touches the box. fd 9 stays open for the life of this script;
+# only the long children close it (`9>&-`), see the header.
+command -v flock >/dev/null 2>&1 || { echo "gate: flock(1) is required for the gate lock" >&2; exit 2; }
+lock="${IRIS_GATE_LOCK:-}"
+[ -n "$lock" ] || lock="${XDG_CACHE_HOME:-$HOME/.cache}/iris/gate.lock"
+( umask 077 && mkdir -p "$(dirname "$lock")" ) || { echo "gate: cannot create the lock directory for $lock" >&2; exit 2; }
+if [ -L "$lock" ]; then
+  echo "gate: $lock is a symlink, refusing to follow it" >&2
+  exit 2
+fi
+exec 9>>"$lock" || { echo "gate: cannot open $lock" >&2; exit 2; }
+if ! flock -n 9; then
+  echo "gate: another bin/gate is running (pid $(head -n 1 "$lock" 2>/dev/null)); two at once cause browser flakes. Lock: $lock" >&2
+  exit 2
+fi
+: >"$lock"
+printf '%s\n' "$$" >&9
+root="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+# IRIS_GATE_REV is for the pre-push hook, which must judge the commit being PUSHED (not
+# whatever HEAD happens to be). A bare run judges HEAD.
+rev="${IRIS_GATE_REV:-HEAD}"
+sha="$(git -C "$root" rev-parse --short "$rev^{commit}" 2>/dev/null)" || { echo "gate: $rev is not a commit in $root" >&2; exit 2; }
+
+# Best effort first: idle build folders and killed gates' work dirs go before the free space is judged.
+# Nothing it does or fails to do reaches the verdict.
+[ ! -f "$root/bin/reap-builds" ] || "$PY" "$root/bin/reap-builds" || echo "gate: reap-builds failed, going on without it"
+
+# The floor, in GiB. A gate's work dir peaked at 12.9 GiB on 2026-12-15 (12.7 of it the Rust target; du every
+# 10 s over a passing `bin/gate --fast` with full debuginfo), so 40 is three such builds. rust/Cargo.toml's
+# line-tables-only has since cut a target to 41%, and a branch without it still writes the larger one.
+min_free="${IRIS_GATE_MIN_FREE_GB:-40}"
+case "$min_free" in
+  *[!0-9]*|0[0-9]*) echo "gate: IRIS_GATE_MIN_FREE_GB must be a whole number of GiB, got '$min_free'" >&2; exit 2 ;;
+esac
+if [ "$min_free" -gt 0 ]; then
+  # The WSL disk is a file on a Windows drive that grows as it is written: `df /` showed hundreds of GiB
+  # free while C: had none. Where there is no such drive there is nothing to check.
+  if [ -n "${IRIS_HOST_DRIVE+set}" ]; then host_drive="$IRIS_HOST_DRIVE"
+  elif command grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/null; then host_drive=/mnt/c
+  else host_drive=""; fi
+  for disk in "${TMPDIR:-/tmp}" "$host_drive"; do
+    [ -n "$disk" ] && [ -d "$disk" ] || continue
+    free_gib="$(df -Pk "$disk" 2>/dev/null | awk 'NR == 2 && $4 ~ /^[0-9]+$/ { printf "%d", $4 / 1048576 }')"
+    if [ -z "$free_gib" ]; then
+      echo "gate: refusing to start: could not read the free space of $disk with df (IRIS_GATE_MIN_FREE_GB=0 skips the check)" >&2
+      exit 2
+    fi
+    if [ "$free_gib" -lt "$min_free" ]; then
+      echo "gate: refusing to start: $disk has $free_gib GiB free, under the floor of $min_free GiB. Free some space (bin/reap-builds has already run), or set IRIS_GATE_MIN_FREE_GB." >&2
+      exit 2
+    fi
+  done
+fi
+
+work="$(mktemp -d "${TMPDIR:-/tmp}/iris-gate.XXXXXX")" || exit 2
+# A test can leave a read-only directory behind, so a failed removal is retried once it is writable.
+drop() { rm -rf -- "$@" 2>/dev/null || { chmod -R u+rwX -- "$@" 2>/dev/null; rm -rf -- "$@"; }; }
+# The tooling suites run beside the cheap Rust phases (see tooling_start), and they stay in the gate's own session on purpose (no setsid): a wrapper's hard kill (a
+# timeout) SIGKILLs the gate's process group and then its whole session, and never runs this trap, so a suite in a session of its own
+# would outlive a killed gate and keep its `.live` lock. A signal the gate can catch (TERM, INT, HUP) runs the trap, which takes down
+# every process under the replay and the two suites (they have no group of their own to signal, so the tree is walked).
+tt_pids=()
+replay_pid=""
+tree_of() {   # tree_of PID: PID, then everything below it, parents first
+  echo "$1"
+  for tree_child in $(pgrep -P "$1" 2>/dev/null); do tree_of "$tree_child"; done
+}
+stop_tooling() {
+  stop_pids=""
+  for stop_root in ${tt_pids[@]+"${tt_pids[@]}"} $replay_pid; do stop_pids="$stop_pids $(tree_of "$stop_root")"; done
+  tt_pids=()
+  replay_pid=""
+  [ -n "${stop_pids// /}" ] || return 0
+  kill -TERM $stop_pids 2>/dev/null
+  for stop_try in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+    stop_alive=""
+    for stop_pid in $stop_pids; do kill -0 "$stop_pid" 2>/dev/null && stop_alive="$stop_alive $stop_pid"; done
+    [ -n "$stop_alive" ] || return 0
+    sleep 0.25
+  done
+  kill -KILL $stop_alive 2>/dev/null
+}
+# A signal the gate can catch ends it through the EXIT trap below (stop_tooling, then the work dir goes).
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'stop_tooling; drop "$work"' EXIT
+# `.live` is locked (fd 8, inherited by everything the gate starts) before it gets its name, and
+# bin/reap-builds removes a work dir whose `.live` nobody holds: that gate was killed.
+exec 8>>"$work/.live.new" && flock -n 8 && mv "$work/.live.new" "$work/.live" || { echo "gate: cannot lock $work" >&2; exit 2; }
+# A conformance build finds a checkout by walking up from its own path, so the copy the replay runs must not sit inside
+# one: the replay would judge that checkout's flows and not the committed tree's (the 39 `doctor` cases differ on it).
+if git -C "$work" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "gate: refusing to start: $work is inside a git worktree, so a conformance build copied there would find that checkout (set TMPDIR outside every checkout)" >&2
+  exit 2
+fi
+tree="$work/tree"
+mkdir "$tree" || exit 2
+gate_start=$SECONDS
+
+stamp() { echo "iris gate: $sha $1"; }
+
+# One line per phase, to stdout and to $work/phases.txt, so a run says where its wall time went.
+phase_at=$SECONDS
+phase_done() {
+  p_secs=$((SECONDS - phase_at))
+  phase_at=$SECONDS
+  echo "gate: phase $1 ${p_secs}s"
+  echo "$1 ${p_secs}s" >>"$work/phases.txt"
+}
+
+# --docs-only: decided from the DIFF, on the sha being judged, before anything runs. A refusal
+# is exit 2 with no stamp, so nothing downstream can mistake it for a judged tree.
+docs_stamp=""
+if [ "$docs_only" = 1 ]; then
+  base_rev="${IRIS_GATE_BASE:-origin/main}"
+  # The base must be a FETCHED branch (a remote-tracking ref), never a rev expression, a bare
+  # sha, a local branch or a tag: a caller can aim each of those at "just after the code", and
+  # `IRIS_GATE_BASE=HEAD~1 bin/gate --docs-only` then stamped a code branch `pass docs-only`.
+  # A remote-tracking ref only moves when fetched, so it names a state somebody else can see.
+  base_full="$(git -C "$root" rev-parse --verify --quiet --symbolic-full-name "$base_rev" 2>/dev/null)"
+  case "$base_full" in
+    refs/remotes/*) ;;
+    *)
+      echo "gate: --docs-only refused: $base_rev is not a remote-tracking ref (refs/remotes/...), so it is not a trustworthy base; use origin/main (the default) or another fetched branch, never HEAD~N, a sha, a local branch or a tag" >&2
+      exit 2 ;;
+  esac
+  base_note=""
+  [ "$base_rev" = origin/main ] || base_note="custom-base "
+  base="$(git -C "$root" merge-base "$base_rev" "$sha" 2>/dev/null)" || {
+    echo "gate: --docs-only refused: no merge-base between $base_rev and $sha (set IRIS_GATE_BASE)" >&2
+    exit 2
+  }
+  # --no-renames: a code file renamed into docs/ must list its OLD path too.
+  git -C "$root" diff --name-only --no-renames -z "$base" "$sha" >"$work/changed" || { echo "gate: git diff failed" >&2; exit 2; }
+  if ! [ -s "$work/changed" ]; then
+    echo "gate: --docs-only refused: $sha has no diff from $base_rev, so there is nothing to exempt" >&2
+    exit 2
+  fi
+  n_changed=0
+  outside=""
+  while IFS= read -r -d '' changed_path; do
+    n_changed=$((n_changed + 1))
+    case "$changed_path" in
+      docs/*|*.md) ;;
+      *) outside="$outside  $changed_path
+" ;;
+    esac
+  done <"$work/changed"
+  if [ -n "$outside" ]; then
+    echo "gate: --docs-only refused: the diff from $base_rev touches files outside docs/ and *.md, so the full gate is not optional:" >&2
+    printf '%s' "$outside" >&2
+    exit 2
+  fi
+  echo "gate: --docs-only, the diff from $base_rev (the full gate is skipped, the fast half runs):"
+  git --no-pager -C "$root" diff --stat --no-renames "$base" "$sha"
+  docs_stamp="docs-only[base=$base_rev@$(git -C "$root" rev-parse --short "$base") ${base_note}files=$n_changed] "
+fi
+# Two steps, never `git archive | tar -x`: a pipeline reports tar's status, so an archive that
+# died between members would leave a truncated tree that could pass.
+git -C "$root" archive -o "$work/head.tar" "$sha" || { echo "gate: git archive failed" >&2; exit 2; }
+tar -xf "$work/head.tar" -C "$tree" || { echo "gate: tar could not unpack the archive" >&2; exit 2; }
+# The floors and pins that apply are the archived commit's, not this checkout's (see the header). A commit
+# whose bin/gate has no such line is refused, never judged by a default.
+floor_of() {
+  v="$(sed -n "s/^$1=\([0-9][0-9]*\)\$/\1/p" "$tree/bin/gate" 2>/dev/null | head -n 1)"
+  [ -n "$v" ] || { echo "gate: $sha has no $1= in its bin/gate" >&2; exit 2; }
+  echo "$v"
+}
+version_of() {
+  v="$(sed -n "s/^$1=\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)\$/\1/p" "$tree/bin/gate" 2>/dev/null | head -n 1)"
+  [ -n "$v" ] || { echo "gate: $sha has no $1= in its bin/gate" >&2; exit 2; }
+  echo "$v"
+}
+RUST_FLOOR="$(floor_of RUST_FLOOR)" || exit 2
+RUST_DOC_FLOOR="$(floor_of RUST_DOC_FLOOR)" || exit 2
+REPLAY_FLOOR="$(floor_of REPLAY_FLOOR)" || exit 2
+FAST_RUST_FLOOR="$(floor_of FAST_RUST_FLOOR)" || exit 2
+FAST_REPLAY_FLOOR="$(floor_of FAST_REPLAY_FLOOR)" || exit 2
+TOOLING_BIN_FLOOR="$(floor_of TOOLING_BIN_FLOOR)" || exit 2
+TOOLING_CONF_FLOOR="$(floor_of TOOLING_CONF_FLOOR)" || exit 2
+FAST_TOOLING_BIN_FLOOR="$(floor_of FAST_TOOLING_BIN_FLOOR)" || exit 2
+FAST_TOOLING_CONF_FLOOR="$(floor_of FAST_TOOLING_CONF_FLOOR)" || exit 2
+RUST_DENY_VERSION="$(version_of RUST_DENY_VERSION)" || exit 2
+RUST_NEXTEST_VERSION="$(version_of RUST_NEXTEST_VERSION)" || exit 2
+cd "$tree" || exit 2
+
+# After a leg that did not pass, only what a person reads stays: the logs. The Rust target, the tree, the archive and
+# the scratch go (kept, they were about 13 GiB a failed run). `.kept` tells bin/reap-builds to leave the logs alone.
+keep_logs_only() {
+  stop_tooling
+  cd / || return
+  chmod -R u+rwX "$work" 2>/dev/null
+  find "$work" -mindepth 1 -maxdepth 1 ! -name .live ! \( -type f \( -name 'rust-*.log' -o -name 'rust-*.txt' -o -name 'rust-*.err' \
+    -o -name 'rust-*.json' -o -name 'rust-*.xml' -o -name 'replay.*' -o -name 'tooling-*' -o -name phases.txt \) \) -exec rm -rf -- {} + \
+    && : >"$work/.kept" && rm -f "$work/.live"
+}
+keep_output() {
+  trap keep_logs_only EXIT
+  echo "gate: suite output kept in $work"
+}
+fail() {   # fail <stamp-reason> <message> [log-file]
+  keep_output
+  echo "gate: $2"
+  [ -z "${3:-}" ] || tail -n 40 "$3"
+  stamp "FAIL $1"
+  return 1
+}
+
+# The guards judge what `git archive` produced, so first prove it produced everything: a tracked
+# file marked `export-ignore` is absent from the archive and would be invisible to every rule below.
+git -C "$root" ls-tree -r -z --name-only "$sha" >"$work/tracked" || { echo "gate: git ls-tree failed" >&2; exit 2; }
+missing=""
+while IFS= read -r -d '' tracked_path; do
+  [ -e "$tracked_path" ] || [ -L "$tracked_path" ] || missing="$missing  $tracked_path
+"
+done <"$work/tracked"
+if [ -n "$missing" ]; then
+  echo "tracked files the archive left out (export-ignore?), so the guards cannot judge them:"
+  printf '%s' "$missing"
+  stamp "FAIL archive-incomplete"
+  exit 1
+fi
+
+# No dependency file may appear, ANYWHERE in the tree (README's "no npm" rides on this, and the Python that is left is
+# stdlib tooling). Matched by PATTERN, case-insensitively, not by a fixed list a new ecosystem walks past: any `*.lock` /
+# `*.lockb` / `*-lock.*` / `*.lock.*` (yarn.lock, deno.lock, flake.lock, package-lock.json, pnpm-lock.yaml,
+# packages.lock.json ...), `requirements*.txt`, `Pipfile*`, plus the manifests of the common ecosystems by name. A
+# lockfile spelled some other way is NOT caught: the guard is broad, not "any language". Anything named node_modules, of
+# ANY type (a symlink to a directory is not `-type d`).
+#
+# THE ONE RUST EXCEPTION (P8-01, SPEC C-2): inside `rust/`, a regular file named exactly `Cargo.toml` at
+# any depth is a workspace manifest and `rust/Cargo.lock` is THE lockfile, and nothing else is admitted:
+# a Cargo.toml outside rust/, a second Cargo.lock (`rust/sub/Cargo.lock` too), any other manifest or
+# lockfile, a differently-cased spelling (`cargo.toml` is inert on this box and live on a case-folding
+# one), a symlink standing in for either, and any `.cargo` (a config there can swap the registry or the
+# compiler) all still fail. The admission is by case-sensitive -path and -name on purpose.
+find . \( -name node_modules -o -iname .cargo -o \
+  \( ! -type d ! \( -type f \( -path ./rust/Cargo.lock -o \( -path './rust/*' -name Cargo.toml \) \) \) \
+    \( -iname '*.lock' -o -iname '*.lockb' -o -iname '*-lock.*' -o -iname '*.lock.*' \
+    -o -iname 'requirements*.txt' -o -iname 'Pipfile*' \
+    -o -iname pyproject.toml -o -iname setup.py -o -iname setup.cfg \
+    -o -iname package.json -o -iname npm-shrinkwrap.json \
+    -o -iname go.mod -o -iname go.sum -o -iname Cargo.toml -o -iname Gemfile \
+    -o -iname composer.json -o -iname deno.json -o -iname deno.jsonc \) \) \) \
+  -print >"$work/deps" 2>"$work/deps.err" || { echo "gate: find failed: $(cat "$work/deps.err")" >&2; exit 2; }
+# A symlink anywhere under rust/ is refused: cargo follows one, so it could pull a manifest or lockfile
+# in from outside the directory the rule above judged.
+find ./rust -type l -print >>"$work/deps" 2>"$work/deps.err" || [ ! -e ./rust ] || { echo "gate: find failed: $(cat "$work/deps.err")" >&2; exit 2; }
+if [ -s "$work/deps" ]; then
+  echo "a dependency file appeared: only rust/**/Cargo.toml and the one rust/Cargo.lock are admitted"
+  sed 's/^/  /' "$work/deps"
+  stamp "FAIL dependency-file"
+  exit 1
+fi
+
+# JavaScript and WebAssembly are refused everywhere except the Rust tree's one pinned asset directory (P8-01, filled
+# by P8-15), whose manifest is checked below.
+find . ! -type d \( -iname '*.js' -o -iname '*.mjs' -o -iname '*.cjs' -o -iname '*.wasm' \) \
+  ! -path './rust/crates/iris-js/assets/*' -print >"$work/js" 2>"$work/js.err" || { echo "gate: find failed: $(cat "$work/js.err")" >&2; exit 2; }
+if [ -s "$work/js" ]; then
+  echo "JavaScript or WebAssembly outside rust/crates/iris-js/assets/ (the only allowed home, behind a manifest):"
+  sed 's/^/  /' "$work/js"
+  stamp "FAIL stray-js"
+  exit 1
+fi
+
+# The asset directory needs its manifest checked, from the checkout's bin/vendor-check against this tree: JS there is
+# admitted only behind a manifest that lists every file in it with a matching SHA-256.
+if [ -e rust/crates/iris-js/assets ] || [ -L rust/crates/iris-js/assets ]; then
+  vendor_check="$root/bin/vendor-check"
+  [ -f "$vendor_check" ] || { echo "gate: rust/crates/iris-js/assets/ exists but $vendor_check does not" >&2; exit 2; }
+  if ! "$PY" "$vendor_check" "$tree"; then
+    stamp "FAIL vendor-provenance"
+    exit 1
+  fi
+fi
+phase_done guards
+
+# THE RUST LEG. It NEVER skips: no `rust/`, no cargo, no cargo-deny, no cargo-nextest, one that is not the pinned
+# version, a compiler that is not the pinned toolchain, an advisory database that could not be fetched, a test count under
+# its floor and a replay of fewer cases than its floor are each a named FAIL. A tree that wants no Rust leg has to delete
+# this function, which is a visible edit of the gate itself (bin/tests/test_gate.py reads the leg's words out of the
+# executable lines).
+#
+#   * The toolchain is found in $CARGO_HOME/bin (default ~/.cargo/bin: rustup puts it there and edits no shell rc) and
+#     then on PATH. The pin is `channel` in rust/rust-toolchain.toml of the archive, an exact release; `rustc --version`
+#     and `cargo --version` must both say it. RUSTUP_AUTO_INSTALL=0 so a pin the box lacks is a FAIL naming it, never a
+#     download that then passes.
+#   * The target directory is FRESH in the work dir, every run. A cache keyed to the toolchain would be faster, but
+#     `git archive` stamps every file with the COMMIT's time, so a source file older than a cached artifact could change
+#     content and not be rebuilt: a stale-green. Only crates.io downloads (CARGO_HOME) are shared between runs, and they
+#     are content-addressed.
+#   * Every cargo, rustc, nextest and cargo-deny command runs in a CONSTRUCTED environment (`env -i`, the `RENV` array):
+#     PATH, HOME, CARGO_HOME, RUSTUP_HOME, RUSTUP_TOOLCHAIN (the pin), the fresh CARGO_TARGET_DIR and a few fixed flags, plus TMPDIR, LANG, LC_ALL, the proxy variables and SSL_CERT_FILE/SSL_CERT_DIR passed through when
+#     the caller has them (the network steps need those). Nothing else from the caller reaches cargo: not RUSTC, RUSTDOC,
+#     RUSTFLAGS, RUSTDOCFLAGS, a wrapper, a runner, a target or any other CARGO_* or NEXTEST_* setting. Cargo also reads
+#     CONFIG FILES, which no environment filter can stop, so the leg REFUSES to run (`rust-cargo-config`) when
+#     `config.toml` or `config` exists in $CARGO_HOME or in the `.cargo/` of ANY ancestor of the archived rust/ directory
+#     (e.g. /tmp/.cargo). And the compiler is proved from what RAN: the `-v` logs of every build must show every rustc and
+#     rustdoc invocation made by the pinned toolchain's own binary, by the absolute path RENV gives it (RUSTC and RUSTDOC,
+#     from the canonical `rustc --print sysroot`, itself required to lie in <RUSTUP_HOME>/toolchains/<pin>-*), with
+#     nothing in front of it (`rust-compiler`). Nothing on PATH is trusted to be the compiler.
+#   * `bin/rust-metadata-check` judges the workspace's shape after the build (`cargo metadata`, locked and offline, which
+#     is why it runs after `cargo build` has fetched any registry crates into CARGO_HOME): every admitted
+#     `rust/**/Cargo.toml` is the root or a member (`rust-unlisted-crate`, because cargo builds, tests and deny-checks only
+#     members), and no path package or `path =` dependency lies outside rust/ (`rust-outside-path`). Everything runs with
+#     `--workspace`, so a `default-members` key cannot narrow it.
+#   * The advisory database (RustSec) is fetched with an explicit `cargo deny fetch` that must EXIT 0, then the advisory
+#     check runs `--offline` over that copy. cargo-deny's own staleness bound (`maximum-db-staleness`) was MEASURED to be
+#     defeated by a failed fetch (the failed attempt moves the "last update" clock), so it is not used and a failed fetch
+#     is the FAIL. A fetch that succeeded in the last RUST_ADVISORY_FRESH_MIN minutes is not repeated (the stamp is a file
+#     in CARGO_HOME written only on success), which bounds how old a judged database can be at one hour. Licences, bans and
+#     sources need no database and run first.
+#   * THE TESTS RUN UNDER cargo-nextest, one process per test, in GROUPS that rust/.config/nextest.toml defines as one
+#     profile each (retries 0 in every profile; nothing is retried into a pass, SPEC standing rule 6):
+#       free     no browser, up to the box's CPUs at once. Run with IRIS_CHROME pointing at nothing: a browser test that
+#                the lists put here FAILS by name (its helper never falls back to another browser), so a misfiled test is a
+#                red and never a quiet pass;
+#       browser  every test that drives a real browser, six at a time (the replay's browsers starved each other at six; a test mostly waits);
+#       quiet    the real-time tests (a settle window, a ramp, a take), one at a time with nothing else running;
+#       smoke    a subset of browser, the FAST gate's browser sample.
+#     Doctests are not nextest's, so `cargo test --doc` is its own step with its own floor. bin/gate_nextest.py proves the
+#     groups partition `cargo nextest list` (no test twice, none dropped) and that the tests that RAN are exactly the tests
+#     that were listed, per group.
+#   * The conformance front the replay needs is built into its own directory (never target/debug, which `cargo test -p iris`
+#     relinks as a build without the feature) and COPIED OUT of the build tree into $work/conf-bin, because a conformance
+#     build finds a checkout by walking up from its own path.
+rust_fail() {   # rust_fail <stamp-reason> <message> [log-file]
+  fail "rust-$1" "the Rust leg failed: $2" "${3:-}"
+}
+rust_leg() {
+  rust_counts=""
+  cargo_home="${CARGO_HOME:-$HOME/.cargo}"
+  PATH="$cargo_home/bin:$PATH"
+  for need in rust/Cargo.toml rust/Cargo.lock rust/rust-toolchain.toml rust/deny.toml rust/.config/nextest.toml; do
+    [ -f "$need" ] && [ ! -L "$need" ] || { rust_fail missing "$need is not in the tree, so there is nothing to build or judge"; return 1; }
+  done
+  command -v cargo >/dev/null 2>&1 || { rust_fail cargo-missing "no cargo in $cargo_home/bin or on PATH (install the pinned toolchain named in rust/rust-toolchain.toml)"; return 1; }
+  pin="$(sed -n 's/^channel *= *"\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)" *\(#.*\)\{0,1\}$/\1/p' rust/rust-toolchain.toml | head -n 1)"
+  [ -n "$pin" ] || { rust_fail toolchain "rust/rust-toolchain.toml has no exact release (channel = \"X.Y.Z\"), and a moving channel is not a pin"; return 1; }
+  # THE BROWSER: the one chrome-headless-shell whose bytes are PIN.json's linux64 `binary_sha256` (chosen by content, never by directory name or
+  # recency), handed as IRIS_CHROME to every group that runs a browser and to the replay. A newer Playwright build beside it is never picked, a
+  # parked one is never read (only chromium_headless_shell-* directories are looked in), and no match is a refusal (exit 2), never another browser.
+  # IRIS_GATE_PLAYWRIGHT (the directory Playwright keeps its builds in) is for the gate's own tests; the default is the one every test helper looks in.
+  gate_chrome="$("$PY" - "rust/crates/iris-browser/PIN.json" "${IRIS_GATE_PLAYWRIGHT:-$HOME/.cache/ms-playwright}" <<'PYEOF'
+import glob, hashlib, json, os, sys
+try:
+    with open(sys.argv[1], "rb") as fh:
+        want = next(p["binary_sha256"] for p in json.load(fh)["platforms"] if p["platform"] == "linux64")
+except Exception as exc:
+    print("gate: cannot read the linux64 binary_sha256 from %s: %s" % (sys.argv[1], exc), file=sys.stderr)
+    sys.exit(0)
+for cand in sorted(glob.glob(os.path.join(sys.argv[2], "chromium_headless_shell-*", "chrome-headless-shell-linux64", "chrome-headless-shell"))):
+    if not os.path.isfile(cand):
+        continue
+    h = hashlib.sha256()
+    with open(cand, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    if h.hexdigest() == want:
+        print(cand)
+        break
+PYEOF
+)"
+  if [ -z "$gate_chrome" ]; then
+    echo "gate: refusing to start: no chrome-headless-shell under ${IRIS_GATE_PLAYWRIGHT:-$HOME/.cache/ms-playwright}/chromium_headless_shell-* matches the linux64 binary_sha256 of rust/crates/iris-browser/PIN.json (restore the pinned build's chromium_headless_shell-1234 directory there; iris browser install keeps its copy elsewhere, so it does not satisfy the gate)" >&2
+    exit 2
+  fi
+  echo "gate: browser $gate_chrome (the pinned build, sha256 matches PIN.json)"
+  # The constructed environment (see the header): `env -i` plus exactly these.
+  rustup_home="${RUSTUP_HOME:-$HOME/.rustup}"
+  RENV=(env -i PATH="$PATH" HOME="$HOME" CARGO_HOME="$cargo_home" RUSTUP_HOME="$rustup_home" RUSTUP_TOOLCHAIN="$pin"
+        RUSTUP_AUTO_INSTALL=0 CARGO_TARGET_DIR="$work/rust-target" CARGO_INCREMENTAL=0 CARGO_TERM_COLOR=never)
+  for passed in TMPDIR LANG LC_ALL HTTPS_PROXY https_proxy HTTP_PROXY http_proxy ALL_PROXY all_proxy NO_PROXY no_proxy \
+                SSL_CERT_FILE SSL_CERT_DIR; do
+    [ -z "${!passed+x}" ] || RENV+=("$passed=${!passed}")
+  done
+  # Cargo config files steer cargo (wrappers, runners, the compiler, the registry) and no environment filter
+  # reaches them: refuse a box that has one where cargo would read it.
+  cfg_dir="$(cd rust && pwd -P)"
+  cfg_found=""
+  for cfg in "$cargo_home/config.toml" "$cargo_home/config"; do
+    if [ -e "$cfg" ] || [ -L "$cfg" ]; then cfg_found="$cfg_found $cfg"; fi
+  done
+  while :; do
+    for cfg in "$cfg_dir/.cargo/config.toml" "$cfg_dir/.cargo/config"; do
+      if [ -e "$cfg" ] || [ -L "$cfg" ]; then cfg_found="$cfg_found $cfg"; fi
+    done
+    [ "$cfg_dir" != / ] || break
+    cfg_dir="$(dirname "$cfg_dir")"
+  done
+  [ -z "$cfg_found" ] || { rust_fail cargo-config "a cargo config file can set a compiler, wrapper, runner or registry, so the leg will not run with one where cargo reads it:$cfg_found"; return 1; }
+  (cd rust && "${RENV[@]}" cargo --version >"$work/rust-version.txt" 2>&1 && "${RENV[@]}" rustc --version >>"$work/rust-version.txt" 2>&1)
+  case "$(sed -n 1p "$work/rust-version.txt") $(sed -n 2p "$work/rust-version.txt")" in
+    "cargo $pin "*" rustc $pin "*) ;;
+    *) rust_fail toolchain "the toolchain is not the pinned $pin: $(tr '\n' ' ' <"$work/rust-version.txt")"; return 1 ;;
+  esac
+  # The pinned toolchain's sysroot, resolved ONCE and canonically (`pwd -P`, so a symlinked or slash-suffixed
+  # RUSTUP_HOME or HOME cannot make a correct toolchain look wrong), and required to be
+  # <canonical RUSTUP_HOME>/toolchains/<pin>-*. RUSTC and RUSTDOC then name its binaries by ABSOLUTE path in RENV for
+  # every command after this one, so cargo never looks either up on PATH: a `rustdoc` or `rustc` shim later on PATH
+  # (or a CARGO_HOME without the rustdoc proxy) cannot run the compile or the doc tests that count toward the floor.
+  rust_home_c="$(cd "$rustup_home" 2>/dev/null && pwd -P)"
+  rust_sys="$(cd rust && "${RENV[@]}" rustc --print sysroot 2>/dev/null)"
+  rust_sys_c="$(cd "$rust_sys" 2>/dev/null && pwd -P)"
+  case "$rust_sys_c" in
+    "$rust_home_c/toolchains/$pin-"*) [ -n "$rust_home_c" ] && [ -x "$rust_sys_c/bin/rustc" ] && [ -x "$rust_sys_c/bin/rustdoc" ] || rust_sys_c="" ;;
+    *) rust_sys_c="" ;;
+  esac
+  [ -n "$rust_sys_c" ] || { rust_fail compiler "rustc --print sysroot (\"$rust_sys\") is not <RUSTUP_HOME>/toolchains/$pin-* with a rustc and a rustdoc in its bin/, so the pinned toolchain cannot be named"; return 1; }
+  RENV+=(RUSTC="$rust_sys_c/bin/rustc" RUSTDOC="$rust_sys_c/bin/rustdoc")
+  deny_got="$(cd rust && "${RENV[@]}" cargo deny --version 2>&1 | head -n 1)"
+  case "$deny_got" in
+    "cargo-deny $RUST_DENY_VERSION") ;;
+    *) rust_fail deny-missing "cargo-deny $RUST_DENY_VERSION is required, this box has: ${deny_got:-nothing} (cargo install --locked cargo-deny@$RUST_DENY_VERSION)"; return 1 ;;
+  esac
+  nextest_got="$(cd rust && "${RENV[@]}" cargo nextest --version 2>&1 | head -n 1)"
+  case "$nextest_got" in
+    "cargo-nextest $RUST_NEXTEST_VERSION"|"cargo-nextest $RUST_NEXTEST_VERSION "*) ;;
+    *) rust_fail nextest-missing "cargo-nextest $RUST_NEXTEST_VERSION is required, this box has: ${nextest_got:-nothing} (cargo install --locked cargo-nextest@$RUST_NEXTEST_VERSION)"; return 1 ;;
+  esac
+  phase_done toolchain
+
+  # The shipped build, then every test binary, then the conformance front: each with -v, so the compiler proof below reads
+  # what really ran.
+  (cd rust && "${RENV[@]}" cargo build --workspace --locked -v >"$work/rust-build.log" 2>&1) 9>&- || { rust_fail build "cargo build --locked failed" "$work/rust-build.log"; return 1; }
+  phase_done build
+  (cd rust && "${RENV[@]}" cargo test --workspace --no-run --locked -v >"$work/rust-testbuild.log" 2>&1) 9>&- || { rust_fail test-build "cargo test --no-run --locked failed" "$work/rust-testbuild.log"; return 1; }
+  phase_done test-build
+  # The conformance front lives where the tests' own nested build of it lives (CARGO_TARGET_TMPDIR/conformance-build, with the
+  # same arguments), so that build is fresh when a test reaches it. The replay runs a COPY outside every tree.
+  conf_target="$work/rust-target/tmp/conformance-build"
+  (cd rust && "${RENV[@]}" CARGO_TARGET_DIR="$conf_target" cargo build -p iris --bin iris --features conformance --locked --offline -v >"$work/rust-confbuild.log" 2>&1) 9>&- \
+    || { rust_fail conformance-build "cargo build -p iris --features conformance failed" "$work/rust-confbuild.log"; return 1; }
+  mkdir -p "$work/conf-bin" && cp "$conf_target/debug/iris" "$work/conf-bin/iris" && chmod 0755 "$work/conf-bin/iris" \
+    || { rust_fail conformance-build "the conformance front was not where cargo said it would be ($conf_target/debug/iris)"; return 1; }
+  phase_done conformance-build
+  # The tooling suites start HERE, beside the cheap phases that follow (cargo deny, the lists, the doctests, the `free` group), and the
+  # gate waits for them before the first group that needs a quiet box (see tooling_finish).
+  tooling_start
+  # The compiler is proved from what RAN, in the one exact form RENV makes cargo print. `-v` prints every rustc and
+  # rustdoc command line (each carries `--crate-name`); each must begin with `<sysroot>/bin/rustc ` or
+  # `<sysroot>/bin/rustdoc ` (the canonical sysroot above), nothing in front, and at least one must exist. A bare
+  # name is no longer accepted anywhere: cargo prints the absolute RUSTC and RUSTDOC it was given whatever
+  # CARGO_HOME is, so there is no PATH lookup left to trust. Run again after the doctests and the nextest phases, which
+  # have logs of their own.
+  rust_seen=0
+  rust_bad=""
+  prove_compiler() {   # prove_compiler <log>...
+    for rust_log in "$@"; do
+      while IFS= read -r rust_line; do
+        rust_line="${rust_line#"${rust_line%%[![:space:]]*}"}"
+        case "$rust_line" in
+          "Running \`$rust_sys_c/bin/rustc "*|"Running \`$rust_sys_c/bin/rustdoc "*) rust_seen=$((rust_seen + 1)) ;;
+          *) rust_bad="$rust_bad  $rust_line
+" ;;
+        esac
+      done < <(command grep -e '--crate-name' "$rust_log")
+    done
+  }
+  prove_compiler "$work/rust-build.log" "$work/rust-testbuild.log" "$work/rust-confbuild.log"
+  if [ "$rust_seen" -eq 0 ] || [ -n "$rust_bad" ]; then
+    rust_fail compiler "the compiler cargo ran is not the pinned $pin toolchain's own binary under $rust_sys_c/bin ($rust_seen invocations matched); first offenders:
+$(printf '%s' "$rust_bad" | head -n 3 | cut -c1-200)"
+    return 1
+  fi
+  (cd rust && "${RENV[@]}" cargo metadata --locked --offline --no-deps --format-version 1 >"$work/rust-meta-nodeps.json" 2>"$work/rust-meta.err" \
+    && "${RENV[@]}" cargo metadata --locked --offline --format-version 1 >"$work/rust-meta-full.json" 2>>"$work/rust-meta.err") || { rust_fail metadata "cargo metadata failed" "$work/rust-meta.err"; return 1; }
+  if ! "$PY" "$root/bin/rust-metadata-check" "$tree" "$work/rust-meta-nodeps.json" "$work/rust-meta-full.json" >"$work/rust-shape.log" 2>&1; then
+    case "$(sed -n 1p "$work/rust-shape.log")" in
+      outside-path:*) rust_fail outside-path "a path package or dependency lies outside rust/, so the gate would judge the box and not the commit" "$work/rust-shape.log" ;;
+      *) rust_fail unlisted-crate "a Cargo.toml under rust/ is not the workspace root or a member, so cargo would never build, test or licence-check it" "$work/rust-shape.log" ;;
+    esac
+    return 1
+  fi
+  # Licences, bans and sources need no database, so they come before the long steps: a red here costs nothing to find.
+  (cd rust && "${RENV[@]}" cargo deny --locked check licenses bans sources >"$work/rust-deny.log" 2>&1) 9>&- || { rust_fail deny "cargo deny check licenses bans sources failed" "$work/rust-deny.log"; return 1; }
+  stampfile="$cargo_home/iris-advisory-fetch-ok"
+  if [ -d "$cargo_home/advisory-dbs" ] && [ -n "$(find "$stampfile" -mmin "-$RUST_ADVISORY_FRESH_MIN" 2>/dev/null)" ]; then
+    :   # fetched successfully within the hour: judged below, offline, against that copy
+  else
+    command -v timeout >/dev/null 2>&1 || { rust_fail advisory-db "timeout(1) is required to bound the advisory database fetch"; return 1; }
+    (cd rust && timeout -k 5 "$RUST_FETCH_TIMEOUT" "${RENV[@]}" cargo deny fetch >"$work/rust-fetch.log" 2>&1) 9>&- || { rust_fail advisory-db "the RustSec advisory database could not be fetched within ${RUST_FETCH_TIMEOUT}s, so the advisory check cannot be made (the gate needs the network for this, once an hour)" "$work/rust-fetch.log"; return 1; }
+    mkdir -p "$cargo_home" && : >"$stampfile" || { rust_fail advisory-db "cannot write $stampfile"; return 1; }
+  fi
+  (cd rust && "${RENV[@]}" cargo deny --locked --offline check advisories >"$work/rust-adv.log" 2>&1) 9>&- || { rust_fail advisories "cargo deny check advisories failed" "$work/rust-adv.log"; return 1; }
+  phase_done deny
+
+  # What exists, listed once with no group filter and once per group, and proved to partition.
+  nx=(cargo nextest list --workspace --locked --message-format json)
+  for prof in default free browser quiet smoke; do
+    (cd rust && "${RENV[@]}" "${nx[@]}" --profile "$prof" >"$work/rust-list-$prof.json" 2>"$work/rust-list-$prof.err") 9>&- \
+      || { rust_fail list "cargo nextest list --profile $prof failed" "$work/rust-list-$prof.err"; return 1; }
+  done
+  if ! "$PY" "$root/bin/gate_nextest.py" partition "$work/rust-list-default.json" "$work/rust-list-free.json" "$work/rust-list-browser.json" \
+        "$work/rust-list-quiet.json" "$work/rust-list-smoke.json" >"$work/rust-partition.log" 2>&1; then
+    rust_fail partition "the groups of rust/.config/nextest.toml do not partition the tests cargo nextest lists" "$work/rust-partition.log"
+    return 1
+  fi
+  rust_listed="$(sed -n 's/^listed=\([0-9][0-9]*\)$/\1/p' "$work/rust-partition.log" | head -n 1)"
+  rust_ignored="$(sed -n 's/^ignored=\([0-9][0-9]*\)$/\1/p' "$work/rust-partition.log" | head -n 1)"
+  [ -n "$rust_listed" ] && [ -n "$rust_ignored" ] || { rust_fail partition "bin/gate_nextest.py partition printed no counts" "$work/rust-partition.log"; return 1; }
+  phase_done list
+
+  # Doctests, their own counted step (nextest does not run them).
+  (cd rust && "${RENV[@]}" cargo test --doc --workspace --locked -v >"$work/rust-doctest.log" 2>&1) 9>&- || { rust_fail doctest "cargo test --doc failed" "$work/rust-doctest.log"; return 1; }
+  rust_doc="$(sed -n 's/^test result: ok\. \([0-9][0-9]*\) passed; .*/\1/p' "$work/rust-doctest.log" | paste -sd+ - | { read -r sum; echo $(( ${sum:-0} )); })"
+  if ! [ "$rust_doc" -ge "$RUST_DOC_FLOOR" ]; then
+    rust_fail doctest-below-floor "$rust_doc doctests ran, below the floor $RUST_DOC_FLOOR" "$work/rust-doctest.log"
+    return 1
+  fi
+  rust_seen=0
+  rust_bad=""
+  prove_compiler "$work/rust-doctest.log"
+  if [ "$rust_seen" -eq 0 ] || [ -n "$rust_bad" ]; then
+    rust_fail compiler "rustdoc ran by something other than the pinned $pin toolchain's own binary under $rust_sys_c/bin ($rust_seen invocations matched); first offenders:
+$(printf '%s' "$rust_bad" | head -n 3 | cut -c1-200)"
+    return 1
+  fi
+  phase_done doctests
+
+  # The nextest groups. `free` runs with no browser to find, so a browser test filed there is a red; the others run with IRIS_CHROME set
+  # to the pinned build. The JUnit file of each (rust/target/nextest/<profile>/junit.xml in the archive copy, where nextest keeps its store) is what bin/gate_nextest.py reads.
+  if [ "$mode" = fast ]; then groups="free smoke"; else groups="free browser quiet"; fi
+  rust_ran=0
+  for prof in $groups; do
+    # Nothing that measures time (the browser, quiet and smoke groups, and then the replay's lanes) runs beside the tooling suites.
+    [ "$prof" = free ] || tooling_finish || return 1
+    chrome_env=(IRIS_CHROME="$gate_chrome")
+    [ "$prof" != free ] || chrome_env=(IRIS_CHROME=/nonexistent/no-browser-in-the-free-group)
+    (cd rust && "${RENV[@]}" ${chrome_env[@]+"${chrome_env[@]}"} cargo nextest run --workspace --locked --profile "$prof" --no-fail-fast --retries 0 --no-tests fail \
+        --cargo-verbose >"$work/rust-test-$prof.log" 2>&1) 9>&- || { rust_fail "test-$prof" "cargo nextest run --profile $prof failed" "$work/rust-test-$prof.log"; return 1; }
+    junit="$tree/rust/target/nextest/$prof/junit.xml"
+    cp "$junit" "$work/rust-junit-$prof.xml" 2>/dev/null || { rust_fail "test-$prof" "nextest wrote no JUnit file for the $prof group ($junit)" "$work/rust-test-$prof.log"; return 1; }
+    "$PY" "$root/bin/gate_nextest.py" judge "$work/rust-list-$prof.json" "$work/rust-junit-$prof.xml" >"$work/rust-judge-$prof.log" 2>&1 \
+      || { rust_fail nextest-count "the tests that ran in the $prof group are not the tests it lists" "$work/rust-judge-$prof.log"; return 1; }
+    n="$(sed -n 's/^ran=\([0-9][0-9]*\)$/\1/p' "$work/rust-judge-$prof.log" | head -n 1)"
+    [ -n "$n" ] || { rust_fail nextest-count "bin/gate_nextest.py judge printed no count for the $prof group" "$work/rust-judge-$prof.log"; return 1; }
+    rust_ran=$((rust_ran + n))
+    phase_done "tests-$prof"
+  done
+  tooling_finish || return 1
+  prove_compiler "$work"/rust-test-*.log
+  if [ -n "$rust_bad" ]; then
+    rust_fail compiler "nextest's own cargo ran a compiler that is not the pinned $pin toolchain's binary; first offenders:
+$(printf '%s' "$rust_bad" | head -n 3 | cut -c1-200)"
+    return 1
+  fi
+  if [ "$mode" = fast ]; then rust_floor_now="$FAST_RUST_FLOOR"; else rust_floor_now="$RUST_FLOOR"; fi
+  rust_counts="nextest ran=$rust_ran of=$rust_listed ignored=$rust_ignored floor=$rust_floor_now doc=$rust_doc doc-floor=$RUST_DOC_FLOOR"
+  if ! [ "$rust_ran" -ge "$rust_floor_now" ]; then
+    rust_fail below-floor "$rust_ran Rust tests ran, below the floor $rust_floor_now ($rust_ignored ignored)"
+    return 1
+  fi
+  if [ "$mode" != fast ] && [ "$rust_ran" -ne "$rust_listed" ]; then
+    rust_fail nextest-count "a full gate ran $rust_ran tests and cargo nextest lists $rust_listed (ignored $rust_ignored): the groups left some out"
+    return 1
+  fi
+  return 0
+}
+
+# THE TOOLING SUITES (bin/gate_tooling.py): the Python tests of the gate and the harness (`bin/tests`, `conformance/tests` less the replay
+# module), from the archived tree. They are the tests of the things that judge everything else (a gate that cannot go red, a harness that
+# cannot read `different`), and they ran in no tier. They start as soon as the conformance front is built and run beside the cheap Rust
+# phases (cargo deny, the lists, the doctests, the `free` group), which have no clock to miss; the gate WAITS for them (tooling_finish)
+# before the first group that measures time (browser, quiet, smoke) and so before the replay. A full gate once ran them beside the replay
+# and a timing-sensitive case (`st-cli-learn-a-page-that-never-settles-has-no-mount`) read a mount of 2.6 s that the contention had cost
+# it. They run at low priority (nice 10), and stay in the gate's session so a killed gate takes them down (see stop_tooling). The
+# conformance suite gets the conformance front the gate built (a few of its driver tests run a real binary).
+tooling_start() {
+  # The census guard (conformance/tests, test_every_case_removed_since_the_base_census_is_retired) compares the tree's census with the base
+  # branch's, and the archive has no history to ask: the gate reads it from the checkout it archived and hands it over as a file. Without
+  # one that test skips, and the conformance floor (which counts it) fails the leg by name.
+  tt_base_census=""
+  if [ -f "$tree/conformance/census.json" ]; then
+    for tt_ref in origin/main main; do
+      if git -C "$root" show "$tt_ref:conformance/census.json" >"$work/base-census.json" 2>/dev/null && [ -s "$work/base-census.json" ]; then
+        tt_base_census="$work/base-census.json"
+        break
+      fi
+    done
+    [ -n "$tt_base_census" ] || echo "gate: no conformance/census.json on origin/main or main to judge the removed cases against, so the census guard test will skip and the conformance floor will fail"
+  fi
+  tt_names=(bin conformance)
+  tt_rcs=()
+  tt_tier=full
+  [ "$mode" != fast ] || tt_tier=fast
+  for tt_suite in "${tt_names[@]}"; do
+    if [ "$tt_suite" = bin ]; then tt_floor="$TOOLING_BIN_FLOOR"; [ "$mode" != fast ] || tt_floor="$FAST_TOOLING_BIN_FLOOR"
+    else tt_floor="$TOOLING_CONF_FLOOR"; [ "$mode" != fast ] || tt_floor="$FAST_TOOLING_CONF_FLOOR"; fi
+    nice -n 10 env IRIS_BIN="$work/conf-bin/iris" IRIS_BASE_CENSUS="$tt_base_census" "$PY" "$root/bin/gate_tooling.py" --tree "$tree" --suite "$tt_suite" --tier "$tt_tier" \
+        --floor "$tt_floor" --counts "$work/tooling-$tt_suite.counts" --durations 4 >"$work/tooling-$tt_suite.log" 2>&1 9>&- &
+    tt_pids+=($!)
+  done
+}
+tooling_wait() {
+  tt_rcs=()
+  for tt_pid in ${tt_pids[@]+"${tt_pids[@]}"}; do
+    wait "$tt_pid"
+    tt_rcs+=($?)
+  done
+  tt_pids=()
+}
+# Judged again here as the replay is: the driver's exit status (named by suite and by what went wrong), its counts file and the floor.
+tooling_judge() {
+  tooling_counts=""
+  tt_floor_now_of() { if [ "$1" = bin ]; then [ "$mode" = fast ] && echo "$FAST_TOOLING_BIN_FLOOR" || echo "$TOOLING_BIN_FLOOR"
+                      else [ "$mode" = fast ] && echo "$FAST_TOOLING_CONF_FLOOR" || echo "$TOOLING_CONF_FLOOR"; fi; }
+  tt_i=0
+  for tt_suite in "${tt_names[@]}"; do
+    tt_rc="${tt_rcs[$tt_i]:-255}"
+    tt_i=$((tt_i + 1))
+    tt_log="$work/tooling-$tt_suite.log"
+    tt_n="$(sed -n 's/^ran=\([0-9][0-9]*\)$/\1/p' "$work/tooling-$tt_suite.counts" 2>/dev/null | head -n 1)"
+    tt_n="${tt_n:-0}"
+    tt_floor_now="$(tt_floor_now_of "$tt_suite")"
+    tooling_counts="$tooling_counts${tooling_counts:+ }$tt_suite ran=$tt_n floor=$tt_floor_now"
+    if [ "$tt_rc" -ne 0 ]; then
+      case "$tt_rc" in
+        1) tt_why=red; tt_say="a test of the $tt_suite suite failed, errored or did not import" ;;
+        2) tt_why=refused; tt_say="the $tt_suite suite was refused: $(command grep -E '^REFUSED' "$tt_log" | head -n 1)" ;;
+        3) tt_why=no-tests; tt_say="the $tt_suite suite ran no test" ;;
+        4) tt_why=below-floor; tt_say="the $tt_suite suite ran $tt_n tests, below the floor $tt_floor_now" ;;
+        *) tt_why="exit=$tt_rc"; tt_say="the $tt_suite suite's driver exited $tt_rc" ;;
+      esac
+      fail "tooling-$tt_suite-$tt_why $tooling_counts" "the tooling suite failed: $tt_say" "$tt_log"
+      return 1
+    fi
+    [ "$tt_n" -gt 0 ] || { fail "tooling-$tt_suite-no-tests $tooling_counts" "the $tt_suite suite exited 0 and counted no test that ran" "$tt_log"; return 1; }
+    if ! [ "$tt_n" -ge "$tt_floor_now" ]; then
+      fail "tooling-$tt_suite-below-floor $tooling_counts" "the $tt_suite suite ran $tt_n tests, below the floor $tt_floor_now" "$tt_log"
+      return 1
+    fi
+  done
+  return 0
+}
+
+# Waits for the tooling suites, prints their summary lines and judges them, once; a no-op when they are not running. Called before the
+# first Rust group that measures time and again after the groups, so that the suites have always ended (and been judged) before anything
+# that needs the box quiet starts, and the replay never overlaps them.
+tooling_finish() {
+  [ "${#tt_pids[@]}" -gt 0 ] || return 0
+  tooling_wait
+  command grep -h -E '^gate-tooling:.*(ran=|module)' "$work"/tooling-*.log
+  tooling_judge || return 1
+  phase_done tooling-wait
+}
+
+# The contract replay (bin/gate_replay.py), judged again here: its own exit status, the counts file it wrote, and a floor. The tooling suites
+# have ended before it starts (rust_leg waits for them), so its timing-sensitive lanes have the box to themselves.
+replay_leg() {
+  replay_counts=""
+  # In the background and waited for, so that a TERM sent to the gate is acted on at once (a foreground command defers a trap until it ends).
+  IRIS_CHROME="$gate_chrome" "$PY" "$root/bin/gate_replay.py" --tree "$tree" --bin "$work/conf-bin/iris" --mode "$mode" --floor "$REPLAY_FLOOR" \
+    --counts "$work/replay.counts" --report "$work/replay.json" >"$work/replay.log" 2>&1 9>&- &
+  replay_pid=$!
+  wait "$replay_pid"
+  rc=$?
+  replay_pid=""
+  command grep -E '^gate-replay:' "$work/replay.log"
+  rget() { sed -n "s/^$1=\([0-9][0-9]*\)\$/\1/p" "$work/replay.counts" 2>/dev/null | head -n 1; }
+  r_cases="$(rget cases)"; r_runs="$(rget runs)"; r_equal="$(rget equal)"; r_quar="$(rget quarantined)"
+  r_diff="$(rget different)"; r_failed="$(rget failed)"; r_pop="$(rget population)"; r_excl="$(rget excluded)"
+  r_cases="${r_cases:-0}"; r_runs="${r_runs:-0}"; r_equal="${r_equal:-0}"; r_quar="${r_quar:-0}"; r_diff="${r_diff:-0}"; r_failed="${r_failed:-0}"; r_pop="${r_pop:-0}"; r_excl="${r_excl:-0}"
+  if [ "$mode" = fast ]; then replay_floor_now="$FAST_REPLAY_FLOOR"; replay_word="sampled"; else replay_floor_now="$REPLAY_FLOOR"; replay_word="cases"; fi
+  # `of=` is the whole set the harness loaded, and `excluded=` (only when above 0) is what the replay was told to leave out.
+  r_excl_word=""
+  [ "$r_excl" -eq 0 ] || r_excl_word=" excluded=$r_excl"
+  replay_counts="$replay_word=$r_cases of=$r_pop$r_excl_word runs=$r_runs equal=$r_equal quarantined=$r_quar different=$r_diff failed=$r_failed floor=$replay_floor_now"
+  if [ "$rc" -ne 0 ]; then
+    if [ "$rc" -eq 2 ]; then
+      fail "replay-refused" "the replay was refused (rc 2): $(command grep -E '^REFUSED' "$work/replay.log" | head -n 1)" "$work/replay.log"
+    else
+      fail "replay-exit=$rc $replay_counts" "the contract replay failed" "$work/replay.log"
+    fi
+    return 1
+  fi
+  [ "$r_diff" -eq 0 ] && [ "$r_failed" -eq 0 ] || { fail "replay-not-equal $replay_counts" "the replay reports different or failed cases but exited 0" "$work/replay.log"; return 1; }
+  if ! [ "$r_cases" -ge "$replay_floor_now" ]; then
+    fail "replay-below-floor $replay_counts" "$r_cases cases replayed, below the floor $replay_floor_now" "$work/replay.log"
+    return 1
+  fi
+  # A full replay accounts for every case the harness loads: replayed plus excluded is the whole set.
+  if [ "$mode" != fast ] && [ $((r_cases + r_excl)) -ne "$r_pop" ]; then
+    fail "replay-population $replay_counts" "$r_cases replayed and $r_excl excluded are not the $r_pop cases the harness loads" "$work/replay.log"
+    return 1
+  fi
+  return 0
+}
+
+rust_leg || exit $?
+replay_leg || exit $?
+phase_done replay
+
+wall=$((SECONDS - gate_start))
+if [ "$mode" = fast ]; then
+  # A SAMPLED result: not `pass`, and exit 5 (not 0), so that nothing that reads "exit 0 means mergeable" (a wrapper's
+  # receipt, a `&&`) can take it for the full gate. The pre-push hook is the one reader that accepts 5.
+  if [ -n "$docs_stamp" ]; then
+    stamp "pass ${docs_stamp}fast-sampled[rust[$rust_counts] replay[$replay_counts] tooling[$tooling_counts]] wall=${wall}s"
+    exit 0
+  fi
+  stamp "fast-sampled rust[$rust_counts] replay[$replay_counts] tooling[$tooling_counts] wall=${wall}s (SAMPLED, not a merge pass: run bin/gate)"
+  exit 5
+fi
+stamp "pass $mode rust[$rust_counts] replay[$replay_counts] tooling[$tooling_counts] wall=${wall}s"
+exit 0

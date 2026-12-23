@@ -1,0 +1,95 @@
+{
+ "case_sha256": "c0b9bc060090e6e6c10788fa7afe4c3f9e712c0d46e915a6e415724170425576",
+ "format": 1,
+ "id": "st-cli-learn-a-link-the-server-answers-404-is-still-a-route",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": null,
+   "budget_check": {
+    "budget": 2.0,
+    "reason": null,
+    "route": "/broken.html",
+    "settled": true,
+    "watched": 1.7308709410135634
+   },
+   "evidence": [
+    {
+     "canvases": 0,
+     "census": {
+      "embeds": 0,
+      "frames": 0,
+      "readable": 0,
+      "shadow_canvases": 0,
+      "total": 0,
+      "visible": 0
+     },
+     "mounts": [
+      0.703
+     ],
+     "notes": [],
+     "route": "/broken.html",
+     "samples": 1,
+     "worst_mount": 0.703
+    },
+    {
+     "canvases": 0,
+     "census": {
+      "embeds": 0,
+      "frames": 0,
+      "readable": 0,
+      "shadow_canvases": 0,
+      "total": 0,
+      "visible": 0
+     },
+     "mounts": [
+      0.258
+     ],
+     "notes": [],
+     "route": "/ok.html",
+     "samples": 1,
+     "worst_mount": 0.258
+    },
+    {
+     "canvases": 0,
+     "census": {
+      "embeds": 0,
+      "frames": 0,
+      "readable": 0,
+      "shadow_canvases": 0,
+      "total": 0,
+      "visible": 0
+     },
+     "mounts": [
+      0.258
+     ],
+     "notes": [],
+     "route": "/missing.html",
+     "samples": 1,
+     "worst_mount": 0.258
+    }
+   ],
+   "reason": "3 route(s) measured, worst mount 0.70s, settle 2.0",
+   "routes": [
+    "/broken.html",
+    "/ok.html",
+    "/missing.html"
+   ],
+   "skipped": [],
+   "stanza": "    \"127\": Profile(\n        \"127\", 44805,\n        routes=(\n            '/broken.html',\n            '/ok.html',\n            '/missing.html',\n        ),\n        settle=2.0,\n    ),",
+   "start": "http://127.0.0.1:$FIXTURE_PORT/broken.html",
+   "state": "learned",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

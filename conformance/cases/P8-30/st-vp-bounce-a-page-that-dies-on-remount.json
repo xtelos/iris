@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "300x200",
+  "--bounce"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><title>t</title><style>body{font:16px sans-serif;margin:8px}</style><h1 id=x>hello iris</h1><p>Some real text, so the first mount clears the blank floor of a 300x200 window.</p><script>if(sessionStorage.getItem('been')){document.body.innerHTML='';throw new Error('died on remount')}sessionStorage.setItem('been','1')</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vp-bounce-a-page-that-dies-on-remount",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated by hand from `test_ritual.TestRitualAgainstRealBrowser.test_bounce_detects_a_genuine_remount_failure_end_to_end` (the counting server of the test cannot be a static fixture): a page that renders on its first mount and is blank and throwing on every mount after reads `fail:remount` through `shoot --bounce`, the arm emitted end to end and not only reachable in `judge`",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "bounce",
+ "timeout_s": 180
+}

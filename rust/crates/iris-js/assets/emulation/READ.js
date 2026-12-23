@@ -1,0 +1,1 @@
+(function () { var m = function (q) { return window.matchMedia(q).matches; }; return {dark: m('(prefers-color-scheme: dark)'), light: m('(prefers-color-scheme: light)'), reduce: m('(prefers-reduced-motion: reduce)')}; })()

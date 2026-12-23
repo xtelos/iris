@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}</style><h1>Scene</h1><p>Real text so the capture clears the floor.</p><canvas id=c width=200 height=150></canvas><script>var g=document.getElementById('c').getContext('2d');function d(){if(!g)return;g.fillStyle='#3e3';g.fillRect(10,10,180,130);requestAnimationFrame(d);}d();</script>

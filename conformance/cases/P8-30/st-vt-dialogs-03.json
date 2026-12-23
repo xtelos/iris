@@ -1,0 +1,63 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/alert.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/alert.html": {
+    "body": "<!doctype html><meta charset=utf-8><title>Alert</title><h1>Dashboard</h1><p>Real text so the capture is not blank.</p><script>alert('Your session expires in 5 minutes')</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-dialogs-03",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAnAlertOnLoadIsNotAThirtyThreeSecondHang.test_one_browser_across_routes_does_not_leak_a_dialog_into_the_next_route): `ritual.verify` of `/alert.html` with `no flags`, which read `unverified` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "dialog-arms",
+ "timeout_s": 180
+}

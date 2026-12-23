@@ -1,0 +1,42 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "$TMP/f.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-fv-invalid-typo-key",
+ "note": "a step with a mistyped key (`dwel`) is `invalid`, arm `invalid`, with the problems listed",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/f.json": {
+    "json": {
+     "format": 2,
+     "header": {
+      "iris_version": "x"
+     },
+     "steps": [
+      {
+       "dwel": 3,
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "flow-validate"
+}

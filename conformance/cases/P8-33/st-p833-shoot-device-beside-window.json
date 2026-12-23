@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--device",
+  "iphone-15",
+  "--window",
+  "390x844",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p833-shoot-device-beside-window",
+ "note": "`shoot --device iphone-15 --window 390x844`: beside `--window`, which also sets the size, refused before any browser is built or any host dialled",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "device"
+}

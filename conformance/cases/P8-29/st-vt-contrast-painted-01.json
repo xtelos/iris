@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/scroller.html",
+  "--json",
+  "--window",
+  "900x700",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/scroller.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>\n<body style=\"background:#555\">\n<div id=panel style=\"margin:120px 20px 0;width:300px;height:60px;overflow:auto;background:#fff\">\n<p id=l1 style=\"height:30px;color:#000\">line one</p><p id=l2 style=\"height:30px;color:#000\">line two</p>\n<p id=l3 style=\"height:30px;color:#000\">line three</p><p id=l4 style=\"height:30px;color:#aaaaaa\">line four</p>\n<p id=l5 style=\"height:30px;color:#000\">line five</p><p id=l6 style=\"height:30px;color:#000\">line six</p>\n</div><script>document.getElementById('panel').scrollTop = 60;</script></body>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-contrast-painted-01",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 2 verb-shaped test(s) (TestARectIsIntersectedWithEveryClippingAncestor.test_the_verdict_over_the_scroller_is_the_one_visible_failure_and_no_phantoms; TestRectsAreReadInTheCapturesOwnWindow.test_a_still_page_is_measured_exactly_as_before): `ritual.verify` of `/scroller.html` with `--window 900x700 --contrast`, which read `fail:contrast` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

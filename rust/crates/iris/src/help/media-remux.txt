@@ -1,0 +1,19 @@
+usage: iris media remux [-h] [--outside-root] [--json] source out
+
+positional arguments:
+  source          the take (an mp4); a name starting with '-' is refused
+  out             where the derived mp4 goes (a sidecar `<out>.json` names
+                  what made it)
+
+options:
+  -h, --help      show this help message and exit
+  --outside-root  allow the output path (--out, --film, --dir, a flow's path)
+                  to sit OUTSIDE iris's artifact root, which is refused by
+                  default. The root is $IRIS_ARTIFACT_ROOT, else the artifacts
+                  directory beside the session state (see `iris doctor`); a
+                  RELATIVE output path resolves inside the root unless this is
+                  given, and then it resolves against the cwd. It is consent
+                  to the place, not to replacing a file that is not an
+                  artifact. The result says `outside_root: true` when a write
+                  left the root
+  --json

@@ -1,0 +1,308 @@
+{
+ "argv": [
+  "timeline",
+  "validate",
+  "$TMP/sidecar.json"
+ ],
+ "env": {},
+ "face": "cli",
+ "id": "st-cli-tl-base-live",
+ "note": "`iris timeline validate` of the corpus document `base:live` (holds the schema): the module's own sentences and exit code, byte for byte",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "text"
+ },
+ "side": "timeline",
+ "state": {
+  "files": {
+   "$TMP/sidecar.json": {
+    "json": {
+     "file": {
+      "recorder_mime_type": "video/mp4;codecs=avc1.64002a",
+      "recorder_span_seconds": 12.0,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     "source": "live",
+     "take": {
+      "quality": {
+       "ok": true
+      }
+     },
+     "timeline": {
+      "chapters": [],
+      "clock": {
+       "basis": "compositor",
+       "origin": "x",
+       "source": "y",
+       "stamp_jitter_s": 0.01,
+       "unit": "seconds"
+      },
+      "cursor": {
+       "basis": "x",
+       "capped": false,
+       "clicks": [],
+       "raw_count": 2,
+       "reason": null,
+       "samples": [
+        [
+         2.6,
+         100.0,
+         80.0
+        ],
+        [
+         2.9,
+         240.0,
+         310.0
+        ]
+       ],
+       "unit": "x"
+      },
+      "derived_from": "stamps and DOM reads; a navigation aid, never evidence",
+      "film": {
+       "bytes": 1234,
+       "mime_type": "video/mp4;codecs=avc1.64002a",
+       "mime_type_requested": "video/mp4;codecs=avc1.640028",
+       "reason": null,
+       "seconds": 12.0,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "film_gaps": [
+       {
+        "t0": 0.0,
+        "t1": 1.0,
+        "why": "idle"
+       },
+       {
+        "n": 0,
+        "t0": 3.0,
+        "t1": 4.0,
+        "why": "tab-switch"
+       },
+       {
+        "n": 1,
+        "t0": 4.5,
+        "t1": 5.5,
+        "why": "viewport"
+       },
+       {
+        "t0": 6.0,
+        "t1": 7.0,
+        "why": "overflow"
+       },
+       {
+        "t0": 7.0,
+        "t1": 7.5,
+        "why": "server-busy"
+       }
+      ],
+      "film_gaps_capped": false,
+      "film_gaps_reason": null,
+      "film_gaps_threshold_s": 1.0,
+      "frame": {
+       "height": 600,
+       "width": 960
+      },
+      "reserved": [
+       "marks"
+      ],
+      "source": "live",
+      "steps": [
+       {
+        "call": 1,
+        "caption": null,
+        "end": 2.0,
+        "hidden": false,
+        "id": "step-1",
+        "id_source": "position",
+        "kind": "act",
+        "motion": {
+         "frames_decoded": 3,
+         "frames_relayed": 3
+        },
+        "n": 1,
+        "name": "Go",
+        "ran": true,
+        "reason": null,
+        "ref": "e4",
+        "regions": [],
+        "role": "button",
+        "sensitive": false,
+        "source": "live",
+        "start": 1.0,
+        "state": "acted",
+        "still": null,
+        "still_reason": null,
+        "t_acted": 2.0,
+        "t_action": 1.2,
+        "target": {
+         "moment": "gate",
+         "reason": null,
+         "rect": {
+          "clipped": false,
+          "css": [
+           240.0,
+           300.0,
+           96.0,
+           60.0
+          ],
+          "dpr": 1,
+          "fractions": [
+           0.25,
+           0.5,
+           0.1,
+           0.1
+          ],
+          "frame": {
+           "height": 600,
+           "width": 960
+          },
+          "scroll": null,
+          "scroll_reason": "the gate reads the box and not the scroll offsets",
+          "viewport_css": {
+           "height": 600,
+           "width": 960
+          }
+         },
+         "source": "locator",
+         "t": 1.2
+        },
+        "tool": "iris_act",
+        "verb": "click",
+        "zoom": null
+       },
+       {
+        "call": 1,
+        "caption": null,
+        "end": 2.0,
+        "hidden": false,
+        "id": "step-2",
+        "id_source": "position",
+        "kind": "act",
+        "motion": {
+         "frames_decoded": 3,
+         "frames_relayed": 3
+        },
+        "n": 2,
+        "name": "Go",
+        "ran": true,
+        "reason": null,
+        "ref": "e4",
+        "regions": [],
+        "role": "button",
+        "sensitive": false,
+        "source": "live",
+        "start": 1.0,
+        "state": "acted",
+        "still": null,
+        "still_reason": null,
+        "t_acted": 2.0,
+        "t_action": 1.2,
+        "target": {
+         "moment": "gate",
+         "reason": null,
+         "rect": {
+          "clipped": false,
+          "css": [
+           240.0,
+           300.0,
+           96.0,
+           60.0
+          ],
+          "dpr": 1,
+          "fractions": [
+           0.25,
+           0.5,
+           0.1,
+           0.1
+          ],
+          "frame": {
+           "height": 600,
+           "width": 960
+          },
+          "scroll": null,
+          "scroll_reason": "the gate reads the box and not the scroll offsets",
+          "viewport_css": {
+           "height": 600,
+           "width": 960
+          }
+         },
+         "source": "locator",
+         "t": 1.2
+        },
+        "tool": "iris_act",
+        "verb": "click",
+        "zoom": null
+       },
+       {
+        "call": 2,
+        "caption": null,
+        "end": 3.0,
+        "hidden": false,
+        "id": "step-3",
+        "id_source": "position",
+        "kind": "act",
+        "motion": {
+         "frames_decoded": 3,
+         "frames_relayed": 3
+        },
+        "n": 3,
+        "name": "Go",
+        "ran": true,
+        "reason": null,
+        "ref": "e4",
+        "regions": [],
+        "role": "button",
+        "sensitive": true,
+        "source": "live",
+        "start": 2.0,
+        "state": "acted",
+        "still": null,
+        "still_reason": null,
+        "t_acted": 3.0,
+        "t_action": 2.2,
+        "target": {
+         "moment": "gate",
+         "reason": null,
+         "rect": {
+          "clipped": false,
+          "css": [
+           240.0,
+           300.0,
+           96.0,
+           60.0
+          ],
+          "dpr": 1,
+          "fractions": [
+           0.25,
+           0.5,
+           0.1,
+           0.1
+          ],
+          "frame": {
+           "height": 600,
+           "width": 960
+          },
+          "scroll": null,
+          "scroll_reason": "the gate reads the box and not the scroll offsets",
+          "viewport_css": {
+           "height": 600,
+           "width": 960
+          }
+         },
+         "source": "locator",
+         "t": 2.2
+        },
+        "tool": "iris_act",
+        "verb": "click",
+        "window_approx": true,
+        "zoom": null
+       }
+      ],
+      "version": 1
+     }
+    }
+   }
+  }
+ },
+ "tag": "side-timeline"
+}

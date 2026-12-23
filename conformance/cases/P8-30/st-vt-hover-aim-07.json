@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/wrapcontents.html",
+  "--json",
+  "--window",
+  "900x700"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/wrapcontents.html": {
+    "body": "<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>p.w{width:600px;margin:20px;padding:0;line-height:26px}.tip{display:none;position:absolute}</style><style>.m:hover .tip{display:block}</style><p class=w>The documentation for this module is described in the section on <span class=m style=\"display:contents\"><a href=\"#x\">Abstract Equality</a><span class=tip>tip</span></span> thanks and done.</p>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-hover-aim-07",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestTheHoverFixtures.test_P636_a_wrapped_link_in_a_box_less_wrapper_is_not_a_pass_over_a_tooltip_never_tried): `ritual.verify` of `/wrapcontents.html` with `--window 900x700`, which read `unverifiable:hover` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "hover",
+ "timeout_s": 180
+}

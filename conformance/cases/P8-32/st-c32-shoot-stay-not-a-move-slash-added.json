@@ -1,0 +1,68 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/dir",
+  "--stay",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "redirect"
+ },
+ "id": "st-c32-shoot-stay-not-a-move-slash-added",
+ "needs": [
+  "browser"
+ ],
+ "note": "`shoot --stay` of `/dir`, which ends on another URL STRING that is the same page (slash added): `moved` is null and the verdict is `pass`: a `moved` that skips the normalisation turns every healthy redirect red",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "verify",
+ "timeout_s": 240
+}

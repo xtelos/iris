@@ -1,0 +1,177 @@
+{
+ "case_sha256": "cc5b8b8f53380574c3f53afb14b258cc4243dd6d1680319c88c2543f9ec72f23",
+ "format": 1,
+ "id": "st-cli-record-the-box-tree-nests-deeper-than-allowed",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "film.mp4",
+    "film.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "unverified:container",
+   "bytes": 17245,
+   "chunked": false,
+   "container": {
+    "avc_level": null,
+    "avc_profile": null,
+    "brand": "isom",
+    "complete": false,
+    "constant_frame_duration": null,
+    "duration_from_samples_s": null,
+    "fps_from_samples": null,
+    "fragments": 0,
+    "incomplete_reason": "truncated: box nesting deeper than 1, refusing to recurse",
+    "movie_duration_s": 3.511,
+    "ok": false,
+    "sample_entry": null,
+    "samples": 0,
+    "size_bytes": 17245,
+    "track_height": null,
+    "track_width": null
+   },
+   "dialogs": null,
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": 3.509,
+   "filmed": null,
+   "forwarded": 2,
+   "frames": 2,
+   "login": null,
+   "out": null,
+   "quality": {
+    "achieved_bits_per_second": 39316,
+    "avc_level": null,
+    "avc_profile": 66,
+    "avc_profile_source": "recorder mimeType read-back",
+    "bitrate_requested": null,
+    "bitrate_source": "recorder default",
+    "mime_type": "video/mp4;codecs=avc1.42001f",
+    "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+    "note": "`video_bits_per_second` is the recorder's setting and `achieved_bits_per_second` (the kept file's bytes over the film's seconds) is not the setting: the real-time encoder does not spend what it is asked (below the ask on a quiet or dense page, above it on fully changing content)",
+    "profile_requested": "baseline",
+    "video_bits_per_second": 2500000,
+    "video_bits_per_second_source": "recorder read-back"
+   },
+   "reason": "the take wrote 17245 byte(s) and the file does not hold together: truncated: box nesting deeper than 1, refusing to recurse. Bytes on disk are not a film, and iris will not call one recorded on a byte count.; the step ledger is in film.mp4.json",
+   "screenplay": "$TMP/sp.json",
+   "seconds": 0.0553,
+   "server_teardown": null,
+   "sidecar": "$TMP/artifacts/film.mp4.json",
+   "state": "unverified:container",
+   "steps": [
+    {
+     "arm": null,
+     "held_seconds": 0.5,
+     "kind": "pause",
+     "n": 1,
+     "reason": "held for 0.500s",
+     "seconds": 0.5,
+     "state": "paused"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": {
+    "chapters": [],
+    "clock": {
+     "basis": "compositor",
+     "origin": "MediaRecorder.start() in the compositor document (__iris.t0): film time 0",
+     "source": "performance.now() - __iris.t0, read when the compositor RAN the stamp command, so a stamp trails the host's send by the compositor's own queueing",
+     "span_check": {
+      "container_basis": null,
+      "container_s": null,
+      "diff_s": null,
+      "ok": null,
+      "reason": "the container was not parsed: truncated: box nesting deeper than 1, refusing to recurse",
+      "recorder_span_s": 3.509,
+      "tolerance_s": 0.25
+     },
+     "stamp_jitter_s": 0.0,
+     "unit": "seconds"
+    },
+    "cursor": {
+     "basis": "glide and drag events the compositor drew, banked on its own clock when it RAN each one; a frame's own cursor position is not a sample",
+     "capped_by_compositor": false,
+     "clicks": [],
+     "raw_count": 0,
+     "reason": "the compositor drew no glide event (the take ran with humanize off, or no step moved the hand)",
+     "samples": [],
+     "thinned": false,
+     "unit": "t in seconds of film; x and y in CSS pixels of the viewport"
+    },
+    "derived_from": "stamps the compositor banked at each step's boundaries and moments (send_no_wait), DOM rects read from the page's isolated world after each step's effect, and the glide events the compositor drew; a navigation aid, never evidence: no verdict reads it, and the film is what it is regardless",
+    "film": {
+     "bytes": 17245,
+     "mime_type": "video/mp4;codecs=avc1.42001f",
+     "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+     "reason": null,
+     "seconds": 3.509,
+     "sha256": "16c9a0d6c76b3fb2c6009cbe1b52e44d7bb32223997ddbac5d460915c990936f"
+    },
+    "film_gaps": [
+     {
+      "t0": 0.067,
+      "t1": 3.509,
+      "why": "no-frames"
+     }
+    ],
+    "film_gaps_capped": false,
+    "film_gaps_reason": null,
+    "film_gaps_threshold_s": 1.0,
+    "frame": {
+     "height": 400,
+     "width": 640
+    },
+    "marks": [],
+    "reserved": [],
+    "steps": [
+     {
+      "caption": null,
+      "end": 2.503,
+      "hidden": false,
+      "id": "step-1",
+      "id_source": "position",
+      "kind": "pause",
+      "motion": {
+       "frames_decoded": 0,
+       "frames_relayed": 0
+      },
+      "n": 1,
+      "ran": true,
+      "reason": null,
+      "regions": [],
+      "start": 2.003,
+      "state": "paused",
+      "still": null,
+      "still_reason": null,
+      "t_acted": null,
+      "t_action": null,
+      "target": null,
+      "verb": null,
+      "zoom": null
+     }
+    ],
+    "version": 1
+   },
+   "variant": null,
+   "verdict": null,
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

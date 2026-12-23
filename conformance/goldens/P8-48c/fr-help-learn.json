@@ -1,0 +1,20 @@
+{
+ "case_sha256": "7b34f2146b1eda6e5d397b09b87bf8e6336203f0562fd78e7022064e541146db",
+ "format": 1,
+ "id": "fr-help-learn",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris learn [-h] [--allow-scheme SCHEME] [--name NAME] [--depth DEPTH]\n                  [--max-routes MAX_ROUTES] [--max-seconds MAX_SECONDS]\n                  [--samples SAMPLES] [--film-seconds FILM_SECONDS]\n                  [--route PATH] [--write] [--force] [--json]\n                  url\n\npositional arguments:\n  url                   a running app's start url\n\noptions:\n  -h, --help            show this help message and exit\n  --allow-scheme SCHEME\n                        also open a non-web: target (repeatable; allowable:\n                        file, view-source). By default iris opens http, https,\n                        data: and about:blank only, and `javascript:` is never\n                        allowed\n  --name NAME           profile name for the stanza (default: the hostname)\n  --depth DEPTH\n  --max-routes MAX_ROUTES\n  --max-seconds MAX_SECONDS\n                        wall-clock ceiling for the WHOLE crawl\n  --samples SAMPLES     films per route; one cannot show variance\n  --film-seconds FILM_SECONDS\n  --route PATH          a route to measure that the crawl cannot find.\n                        Repeatable. A link crawl is structurally blind to an\n                        app that routes by BUTTON rather than by <a href> (an\n                        SPA is one), and iris will not click unknown controls\n                        to discover routes\n  --write               also WRITE the learned profile as\n                        ~/.config/iris/profiles/<name>.json (needs --name; a\n                        file is always local http, atomic, mode 0600, and\n                        never replaces a file or shadows a shipped profile\n                        without --force)\n  --force               with --write: replace an existing file, and allow a\n                        name that SHADOWS a shipped profile (the output says\n                        SHADOWS)\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice (equal under the case's own rules, every run stamped rust), after learn's --route help was re-wrapped to what Python 3.10 argparse writes at 80 columns, and compared field by field with the golden it replaces: only the last three lines of the --route help differ (they wrap one word later, since argparse fills a line to 54 columns)."
+ }
+}

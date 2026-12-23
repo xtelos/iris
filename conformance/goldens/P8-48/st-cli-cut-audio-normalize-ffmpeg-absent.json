@@ -1,0 +1,32 @@
+{
+ "case_sha256": "da63fcf8512cdbedc2148e00c6c793037d97212392839dacc418f0403fdcf2bf",
+ "format": 1,
+ "id": "st-cli-cut-audio-normalize-ffmpeg-absent",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "a.wav",
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:ffmpeg-absent",
+   "evidence": false,
+   "out": null,
+   "reason": "no usable ffmpeg, so nothing was written: IRIS_FFMPEG=/nonexistent/ffmpeg: iris cannot see anything there (FileNotFoundError). ffmpeg is optional and iris writes no lesser file in its place",
+   "sidecar": null,
+   "state": "refused:ffmpeg-absent"
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

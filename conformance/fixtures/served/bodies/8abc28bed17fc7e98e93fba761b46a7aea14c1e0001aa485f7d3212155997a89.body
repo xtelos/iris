@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#c33}</style><h1>RUN 1</h1><p>The run that fails.</p><script>throw new Error('RUN 1 boot failure');</script>

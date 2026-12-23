@@ -1,0 +1,1 @@
+(function () { return {iw: innerWidth, ih: innerHeight, sw: screen.width, sh: screen.height, dpr: devicePixelRatio}; })()

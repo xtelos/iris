@@ -1,0 +1,1 @@
+JSON.stringify({vw: innerWidth, vh: innerHeight, sx: scrollX, sy: scrollY, dpr: devicePixelRatio})

@@ -1,0 +1,159 @@
+{
+ "case_sha256": "c990685ea3d352fe3836245ed413be225fe436cc04d57c72e4a8c90919ab9410",
+ "format": 1,
+ "id": "st-cli-record-the-recorder-does-not-stop",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "film.mp4.lost.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "unverified:encoder",
+   "bytes": 0,
+   "chunked": false,
+   "container": null,
+   "dialogs": null,
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": null,
+   "forwarded": null,
+   "frames": 2,
+   "login": null,
+   "out": null,
+   "quality": {
+    "achieved_bits_per_second": null,
+    "avc_level": null,
+    "avc_profile": null,
+    "avc_profile_source": null,
+    "bitrate_requested": null,
+    "bitrate_source": "recorder default",
+    "mime_type": null,
+    "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+    "note": "`video_bits_per_second` is the recorder's setting and `achieved_bits_per_second` (the kept file's bytes over the film's seconds) is not the setting: the real-time encoder does not spend what it is asked (below the ask on a quiet or dense page, above it on fully changing content)",
+    "profile_requested": "baseline",
+    "video_bits_per_second": null,
+    "video_bits_per_second_source": null
+   },
+   "reason": "the take ran and the recorder did not stop cleanly (the recorder did not stop), so no film was produced. No file was written.; the step ledger is in film.mp4.lost.json",
+   "screenplay": "$TMP/sp.json",
+   "seconds": 0.051,
+   "server_teardown": null,
+   "sidecar": "film.mp4.lost.json",
+   "state": "unverified:encoder",
+   "steps": [
+    {
+     "arm": null,
+     "held_seconds": 0.5,
+     "kind": "pause",
+     "n": 1,
+     "reason": "held for 0.500s",
+     "seconds": 0.5,
+     "state": "paused"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": {
+    "chapters": [],
+    "clock": {
+     "basis": "compositor",
+     "origin": "MediaRecorder.start() in the compositor document (__iris.t0): film time 0",
+     "source": "performance.now() - __iris.t0, read when the compositor RAN the stamp command, so a stamp trails the host's send by the compositor's own queueing",
+     "span_check": {
+      "container_basis": null,
+      "container_s": null,
+      "diff_s": null,
+      "ok": null,
+      "reason": "the container was not parsed (no film was kept to read)",
+      "recorder_span_s": null,
+      "tolerance_s": 0.25
+     },
+     "stamp_jitter_s": 0.001,
+     "unit": "seconds"
+    },
+    "cursor": {
+     "basis": "glide and drag events the compositor drew, banked on its own clock when it RAN each one; a frame's own cursor position is not a sample",
+     "capped_by_compositor": false,
+     "clicks": [],
+     "raw_count": 0,
+     "reason": "the compositor drew no glide event (the take ran with humanize off, or no step moved the hand)",
+     "samples": [],
+     "thinned": false,
+     "unit": "t in seconds of film; x and y in CSS pixels of the viewport"
+    },
+    "derived_from": "stamps the compositor banked at each step's boundaries and moments (send_no_wait), DOM rects read from the page's isolated world after each step's effect, and the glide events the compositor drew; a navigation aid, never evidence: no verdict reads it, and the film is what it is regardless",
+    "film": {
+     "bytes": null,
+     "mime_type": null,
+     "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+     "reason": "no film was kept at --out (the take's film_state says what became of it)",
+     "seconds": null,
+     "sha256": null
+    },
+    "film_gaps": [
+     {
+      "t0": 0.065,
+      "t1": 3.511,
+      "why": "no-frames"
+     }
+    ],
+    "film_gaps_capped": false,
+    "film_gaps_reason": null,
+    "film_gaps_threshold_s": 1.0,
+    "frame": {
+     "height": 400,
+     "width": 640
+    },
+    "marks": [],
+    "reserved": [],
+    "steps": [
+     {
+      "caption": null,
+      "end": 2.504,
+      "hidden": false,
+      "id": "step-1",
+      "id_source": "position",
+      "kind": "pause",
+      "motion": {
+       "frames_decoded": 0,
+       "frames_relayed": 0
+      },
+      "n": 1,
+      "ran": true,
+      "reason": null,
+      "regions": [],
+      "start": 2.003,
+      "state": "paused",
+      "still": null,
+      "still_reason": null,
+      "t_acted": null,
+      "t_action": null,
+      "target": null,
+      "verb": null,
+      "zoom": null
+     }
+    ],
+    "version": 1
+   },
+   "variant": null,
+   "verdict": null,
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

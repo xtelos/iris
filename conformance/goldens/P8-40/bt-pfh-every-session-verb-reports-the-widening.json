@@ -1,0 +1,366 @@
+{
+ "case_sha256": "3612f978e2771655e7e0e61df0c99af8d9dabeb2cf36830b57665902d842d0f9",
+ "format": 1,
+ "id": "bt-pfh-every-session-verb-reports-the-widening",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {
+      "cdn.example.invalid": "file"
+     },
+     "allow_hosts": [
+      "cdn.example.invalid"
+     ],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794815065.8468666,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "widened",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 1669414,
+     "profile_source": "local",
+     "reason": "opened a session on http://localhost:$FIXTURE_PORT/now; idle TTL 120s (the blackhole was WIDENED for this run by a local profile file, which iris has not reviewed: hosts it allows: cdn.example.invalid)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE cdn.example.invalid",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://localhost:$FIXTURE_PORT/now"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "Now",
+       "name_digest": "fe18013d93d22f4f",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "widened",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://localhost:$FIXTURE_PORT/now   title: \"now\"\n[ctx]  heading    \"Now\"\n[e1]   button     \"Save\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); unchanged for 0.6s after watching 0.6s",
+     "nodes": [
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Save",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 8,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "read the accessibility tree at generation 1",
+     "session": "${session#1}",
+     "settled": true,
+     "shown": 1,
+     "stable_for": 0.6,
+     "state": "observed",
+     "teardown": null,
+     "title": "now",
+     "total": 1,
+     "truncated": false,
+     "unaddressable": 0,
+     "url": "http://localhost:$FIXTURE_PORT/now",
+     "watched": 0.6
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "boxes": [
+      {
+       "centre": [
+        32,
+        91
+       ],
+       "h": 21.0,
+       "label": "e2",
+       "name": "Save",
+       "ref": "e2",
+       "role": "button",
+       "w": 48.0,
+       "x": 8.0,
+       "y": 80.9
+      }
+     ],
+     "counts": {
+      "capped": 0,
+      "drawn": 1,
+      "in_a_frame": 0,
+      "outside_the_capture": 0,
+      "unmeasured": 0
+     },
+     "dpr": 1.0,
+     "drawn": 1,
+     "grid": 100,
+     "isolation": "widened",
+     "legend": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "observation": "observed-partial",
+     "omitted": 0,
+     "out": null,
+     "reason": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+     "state": "looked",
+     "url": null,
+     "viewport": [
+      1280,
+      800
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "closed_roots": null,
+     "count": 1,
+     "dpr": 1.0,
+     "isolation": "widened",
+     "measured": 1,
+     "measures": [
+      {
+       "arm": null,
+       "class": null,
+       "clip_rect": {
+        "height": 21.0,
+        "width": 48.0,
+        "x": 8.0,
+        "y": 80.88
+       },
+       "clip_unknown": null,
+       "clipped": false,
+       "fractions": [
+        0.00625,
+        0.101094,
+        0.0375,
+        0.02625
+       ],
+       "frame": null,
+       "id": null,
+       "in_viewport": true,
+       "quads": [
+        [
+         8.0,
+         80.88,
+         56.0,
+         80.88,
+         56.0,
+         101.88,
+         8.0,
+         101.88
+        ]
+       ],
+       "quads_total": 1,
+       "reason": null,
+       "rect": {
+        "height": 21.0,
+        "width": 48.0,
+        "x": 8.0,
+        "y": 80.88
+       },
+       "scroll": {
+        "container": null,
+        "frame": null
+       },
+       "state": "measured",
+       "style_unknown": [],
+       "styles": {},
+       "tag": "button",
+       "target": {
+        "locator": {
+         "name": "Save",
+         "nth": null,
+         "role": "button"
+        }
+       },
+       "visible": true
+      }
+     ],
+     "notes": [],
+     "reason": "1 target(s) measured; this is a reading, not a verdict",
+     "scroll": {
+      "x": 0.0,
+      "y": 0.0
+     },
+     "session": "${session#1}",
+     "state": "measured",
+     "url": "http://localhost:$FIXTURE_PORT/now",
+     "viewport": {
+      "height": 800.0,
+      "width": 1280.0
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "bytes": 9962,
+     "isolation": "widened",
+     "out": "$TMP/artifacts/${session#1}/snap-4.png",
+     "reason": null,
+     "session": "${session#1}",
+     "state": "snapped",
+     "url": "http://localhost:$FIXTURE_PORT/now"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://localhost:$FIXTURE_PORT/now"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

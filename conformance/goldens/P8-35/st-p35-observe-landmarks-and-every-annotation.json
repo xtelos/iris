@@ -1,0 +1,199 @@
+{
+ "case_sha256": "4effdff4b720b45d801b000075596bb66f14b97cf8f1e9e809475c5047c56c52",
+ "format": 1,
+ "id": "st-p35-observe-landmarks-and-every-annotation",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 2000,
+   "context": [
+    {
+     "name": "Main",
+     "name_digest": "eb814be3ca3b78c0",
+     "role": "navigation"
+    },
+    {
+     "name": "",
+     "name_digest": "e3b0c44298fc1c14",
+     "role": "main"
+    },
+    {
+     "name": "Orders",
+     "name_digest": "b7e8acdd522e6190",
+     "role": "heading"
+    },
+    {
+     "name": "Open",
+     "name_digest": "ed077f3d8125d60d",
+     "role": "heading"
+    },
+    {
+     "name": "",
+     "name_digest": "e3b0c44298fc1c14",
+     "role": "form"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 5,
+   "landmarks_shown": 5,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"p\"\n[ctx]  navigation \"Main\"\n[e1]   link       \"Home\"\n[e2]   link       \"Orders\"\n[ctx]  main\n[ctx]  heading    \"Orders\"\n[ctx]  heading    \"Open\"\n[ctx]  form\n[e3]   textbox    \"Search\" value=\"abc\"\n[e4]   checkbox   \"Remember\" checked\n[e5]   checkbox   \"Maybe\" checked=mixed\n[e6]   button     \"Delete\" disabled\n[e7]   button     (no accessible name)\n[e8]   combobox   \"Sort\" value=\"a\"\n[e9]   slider     \"Volume\" value=\"7\"\n[e10]  DisclosureTriangle \"More\"\n10 actionable node(s), 10 shown, 0 omitted (char budget 2000); 5 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [
+    {
+     "backend_node_id": 11,
+     "frame": null,
+     "generation": 1,
+     "name": "Home",
+     "name_chars": 4,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "link"
+    },
+    {
+     "backend_node_id": 12,
+     "frame": null,
+     "generation": 1,
+     "name": "Orders",
+     "name_chars": 6,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e2",
+     "role": "link"
+    },
+    {
+     "backend_node_id": 17,
+     "frame": null,
+     "generation": 1,
+     "name": "Search",
+     "name_chars": 6,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e3",
+     "role": "textbox"
+    },
+    {
+     "backend_node_id": 19,
+     "frame": null,
+     "generation": 1,
+     "name": "Remember",
+     "name_chars": 8,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e4",
+     "role": "checkbox"
+    },
+    {
+     "backend_node_id": 20,
+     "frame": null,
+     "generation": 1,
+     "name": "Maybe",
+     "name_chars": 5,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e5",
+     "role": "checkbox"
+    },
+    {
+     "backend_node_id": 21,
+     "frame": null,
+     "generation": 1,
+     "name": "Delete",
+     "name_chars": 6,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e6",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 22,
+     "frame": null,
+     "generation": 1,
+     "name": "",
+     "name_chars": 0,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e7",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 23,
+     "frame": null,
+     "generation": 1,
+     "name": "Sort",
+     "name_chars": 4,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e8",
+     "role": "combobox"
+    },
+    {
+     "backend_node_id": 33,
+     "frame": null,
+     "generation": 1,
+     "name": "Volume",
+     "name_chars": 6,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e9",
+     "role": "slider"
+    },
+    {
+     "backend_node_id": 42,
+     "frame": null,
+     "generation": 1,
+     "name": "More",
+     "name_chars": 4,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e10",
+     "role": "DisclosureTriangle"
+    }
+   ],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 25,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 0,
+   "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s885725",
+   "settled": false,
+   "shown": 10,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "p",
+   "total": 10,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust). What moved: nothing in the answer but the run's own values (session); the case now declares the `bind` rule for `backend_node_id` (the browser assigns it, and it moved by one under load in a full replay: 12 against 13 on the frames page), so the ids are bound and not compared exactly."
+ }
+}

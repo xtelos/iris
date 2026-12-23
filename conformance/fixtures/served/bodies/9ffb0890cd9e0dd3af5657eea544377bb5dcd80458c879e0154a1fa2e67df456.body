@@ -1,0 +1,15 @@
+<!doctype html><title>Shield</title>
+<style>body{margin:0;background:#fff;font:22px sans-serif}input{font-size:26px;margin:8px}
+#v,#pv{font-size:96px;height:120px;line-height:120px;white-space:nowrap;overflow:hidden}
+#v{color:#ff00ff}#pv{color:#00ffff;background:#000}button{font-size:22px;margin:8px;padding:8px 16px}
+#c{font-size:30px;padding:8px}</style>
+<div><input id=n aria-label="Name"> <input id=pw type=password aria-label="Password"></div>
+<div id=v></div><div id=pv></div>
+<div><button id=reveal>Reveal</button><button id=bump>Bump</button><span id=c>0</span></div>
+<script>
+document.getElementById('n').oninput = function (e) { document.getElementById('v').textContent = e.target.value; };
+document.getElementById('pw').oninput = function (e) { document.getElementById('pv').textContent = e.target.value; };
+document.getElementById('reveal').onclick = function () { document.getElementById('pw').type = 'text'; };
+var n = 0;
+document.getElementById('bump').onclick = function () { document.getElementById('c').textContent = String(++n); };
+</script>

@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/exempt.html",
+  "--json",
+  "--window",
+  "900x700",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/exempt.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>\n<body style=\"background:#fff;color:#000\"><p style=\"padding:8px;font-size:16px\">Black body text.</p>\n<button id=dis disabled style=\"color:#e6e6e6\">Disabled button</button>\n<button id=ariadis aria-disabled=\"true\" style=\"color:#e6e6e6\">Aria disabled</button>\n<fieldset disabled><button id=infs style=\"color:#e6e6e6\">In a disabled fieldset</button></fieldset>\n<div aria-hidden=\"true\" style=\"position:relative;height:90px\"><span id=mark style=\"position:absolute;left:10px;\ntop:0;font-size:60px;color:#f0f0f0\">DRAFT</span><span id=markkid style=\"position:absolute;left:300px;top:0;\nfont-size:20px;color:#f0f0f0\">kid of the mark</span></div></body>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-contrast-painted-09",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestWcagExemptionsAreNotCandidates.test_a_disabled_control_and_an_aria_hidden_subtree_are_neither_failed_nor_refused): `ritual.verify` of `/exempt.html` with `--window 900x700 --contrast`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

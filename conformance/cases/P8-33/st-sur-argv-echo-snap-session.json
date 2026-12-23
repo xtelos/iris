@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "snap",
+  "--session",
+  "s\udbff\udfff\udb80\udc00",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-sur-argv-echo-snap-session",
+ "note": "caller text is encoded where it is printed and nowhere else: the session a `snap` of a name nobody recorded echoes",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "snap",
+ "timeout_s": 60
+}

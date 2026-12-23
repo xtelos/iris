@@ -1,0 +1,323 @@
+{
+ "case_sha256": "3d844ddaabd47d482a1fe92c4d07a84e79911bf65d113e21d9b8b489382340d3",
+ "format": 1,
+ "id": "bt-pix-a-pixel-step-lands-in-skipped-with-its-own-reason",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "flow": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "recorded_at": 1794814947.5049825,
+     "skipped": [
+      {
+       "n": 2,
+       "verb": "click",
+       "why": "this step drove the POINT (100, 80), and a flow carries locators, which cannot name a coordinate. Re-recording will not help: a replayed point aims at whatever is there next time. Name the control with a locator instead."
+      }
+     ],
+     "steps": []
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794815067.1062672,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 1669973,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": "unverified:pixel",
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "point": [
+       100,
+       80
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button#b",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button#b",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button#b",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button#b"
+      },
+      "received_by": "button#b"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Pix",
+      6,
+      7
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Pix",
+      6,
+      7
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": {
+      "addressable": true,
+      "dpr": 1.0,
+      "under": "button#b text \"Buy now\"",
+      "under_after": "button#b text \"Buy now\"",
+      "viewport": [
+       1280,
+       800
+      ],
+      "x": 100,
+      "y": 80
+     },
+     "effect": {
+      "after_bytes": 5922,
+      "arm": null,
+      "bbox": null,
+      "bbox_css": null,
+      "before_bytes": 5922,
+      "changed_css_pixels": 0,
+      "changed_pixels": 0,
+      "dimensions": [
+       1280,
+       800
+      ],
+      "dpr": 1.0,
+      "fraction": 0.0,
+      "reason": "the viewport is unchanged: 0 CSS pixel(s) of 1024000 differ at iris's own channel tolerance of 8, which is under the 40 it takes to call something movement. A step that changes nothing is not a failed step, and a change BELOW THE FOLD would not appear here at all: the captures are the viewport.",
+      "state": "still",
+      "tolerance": 8,
+      "total_pixels": 1024000
+     },
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click at (100, 80), which sat over button#b text \"Buy now\". iris drove a COORDINATE: a point is not an identity, nothing about it survives a scroll or a re-layout, and iris cannot certify what was clicked. The dispatch happened and its effect is reported above; the viewport did NOT change, which is a fact about the pixels rather than a failure: a change below the fold would not appear here either",
+     "ref": "e1",
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "unverified:pixel",
+     "session_worst_step": 2,
+     "state": "unverified:pixel",
+     "target": "button#b text \"Buy now\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "path": "$TMP/config/iris/flows/pix.json",
+     "reason": "wrote 0 step(s) to $TMP/config/iris/flows/pix.json; 1 step(s) could not be written",
+     "skipped": [
+      {
+       "n": 2,
+       "verb": "click",
+       "why": "this step drove the POINT (100, 80), and a flow carries locators, which cannot name a coordinate. Re-recording will not help: a replayed point aims at whatever is there next time. Name the control with a locator instead."
+      }
+     ],
+     "state": "saved",
+     "steps": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

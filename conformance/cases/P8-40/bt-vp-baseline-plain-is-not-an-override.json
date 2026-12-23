@@ -1,0 +1,166 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.viewport.settle.looks": {
+   "max": 400,
+   "min": 8,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "stamp-vp-e",
+    "path": "$TMP/baselines/vp-e.json"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><html><head><meta charset=utf-8><title>plain</title><style>body{margin:0;font:16px sans-serif}#red{position:absolute;left:0;top:0;width:100px;height:100px;background:#f00}#b{position:absolute;left:20px;top:300px;width:120px;height:60px;background:#06c}</style></head><body><div id=red></div><div id=b></div><p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p></body></html>"
+  }
+ },
+ "id": "bt-vp-baseline-plain-is-not-an-override",
+ "needs": [
+  "browser"
+ ],
+ "note": "a baseline taken plain does not match an override, not even at the session's own pixels: width 390 and width 1280 are each `unverified:baseline-env` (the second names only `applied`)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "record",
+     "name": "vp-e",
+     "session": "$sid"
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "compare",
+     "name": "vp-e",
+     "session": "$sid",
+     "width": 390
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "compare",
+     "name": "vp-e",
+     "session": "$sid",
+     "width": 1280
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "snap",
+ "timeout_s": 180
+}

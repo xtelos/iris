@@ -1,0 +1,48 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "javascript:\udbff\udfff\udb80\udc00",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "id": "st-sur-argv-url-with-the-marker",
+ "note": "the url a refusal echoes is caller text too: U+10FFFF then U+F0000 is written `\\udbff\\udfff\\udb80\\udc00` in the JSON, never `\\ud800`",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 60
+}

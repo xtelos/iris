@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "timeline",
+  "validate",
+  "$TMP/sidecar.json"
+ ],
+ "env": {},
+ "face": "cli",
+ "id": "st-cli-tl-bytes-nan-paths",
+ "note": "`iris timeline validate` of the corpus document `bytes-nan-paths` (is refused (exit 1)): the module's own sentences and exit code, byte for byte",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "text"
+ },
+ "side": "timeline",
+ "state": {
+  "files": {
+   "$TMP/sidecar.json": "{\"timeline\": {\"version\": 1, \"clock\": {\"basis\": \"compositor\", \"unit\": \"seconds\"}, \"derived_from\": \"x\", \"steps\": [{\"n\": 1, \"id\": \"step-1\", \"id_source\": \"position\", \"state\": \"acted\", \"ran\": true, \"start\": 1.0, \"end\": 2.0, \"still\": {\"path\": NaN}},{\"n\": 2, \"id\": \"step-2\", \"id_source\": \"position\", \"state\": \"acted\", \"ran\": true, \"start\": 2.0, \"end\": 3.0, \"still\": {\"path\": NaN}}]}}"
+  }
+ },
+ "tag": "side-timeline"
+}

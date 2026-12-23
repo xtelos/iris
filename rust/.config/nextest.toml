@@ -1,0 +1,300 @@
+# cargo-nextest configuration for the iris workspace (read by `bin/gate`; `bin/gate_nextest.py` judges what it writes).
+#
+# One profile per GROUP of tests. The gate runs them one after another, each as its own `cargo nextest run --profile <name>`, and
+# proves the three groups `free`, `browser` and `quiet` PARTITION `cargo nextest list` (no test in two, none in none) and that `smoke`
+# lies inside `browser`. Retries are 0 in every profile and the gate passes `--retries 0` too: nothing is retried into a pass.
+#
+#   free     every test that needs no browser. Runs with IRIS_CHROME pointing at nothing, so a test that needs one and is filed here
+#            FAILS by name (its helper never falls back to another browser). Up to the box's CPUs at once.
+#   browser  every test that drives a real browser, EXCEPT the real-time ones below, six at a time. Four was the first setting (six
+#            REPLAY browsers starved each other on this 8-CPU box: CPU pressure 80 percent moved a settle sampler, a popup's title and a
+#            learn budget); the nextest tests mostly wait (a page, a timeout, a take), and three runs of this group at six measured a mean
+#            CPU pressure of 4 to 7 percent (avg10, peaks 12 to 15), a mean load of 2.4 to 3.9 on 8 CPUs, and no red. `cut_normalize_real`
+#            is here and not in `quiet`: it asserts hashes, key sets and that nothing is left behind, never a clock figure (its SIGINT runs saw the
+#            temp in 12 of 12 here), and those twelve runs are spread over three tests.
+#   quiet    the real-time tests (a settle window, a ramp, a take, a pass that is timed), ONE at a time with nothing else running.
+#   smoke    a subset of `browser` that the fast gate runs: the quick binaries, one per area.
+#
+# A test that is not safe to run beside another one goes in the `ports` test group below, or in `quiet`: never into a looser assertion.
+# A NEW test binary that needs a browser belongs in the browser list (and so in no other profile): until it is listed it is in `free`,
+# runs with no browser and fails there, which is how a misfiled test announces itself.
+#
+# nextest runs every test as its own process, so a static `Mutex` that a binary used to serialise its tests (the `serial()` helpers) no
+# longer holds anything across tests: what it protected is either per-test private state (a root, a profile directory, an ephemeral
+# port) or goes in a test group here.
+
+[test-groups]
+# Tests that start a dev server on a port they took from the kernel with a bind check and release (servers_support, a test's own world: iris ships no profile,
+# so there is no longer a shipped profile on a FIXED port to fight over): two at once could take the same one, which the old in-binary mutex used to prevent.
+ports = { max-threads = 1 }
+
+[profile.default]
+retries = 0
+fail-fast = false
+slow-timeout = { period = "60s", terminate-after = 20 }
+status-level = "fail"
+final-status-level = "fail"
+failure-output = "immediate-final"
+
+[profile.default.junit]
+path = "junit.xml"
+store-success-output = false
+
+[profile.free]
+test-threads = "num-cpus"
+retries = 0
+fail-fast = false
+slow-timeout = { period = "60s", terminate-after = 20 }
+status-level = "fail"
+final-status-level = "fail"
+failure-output = "immediate-final"
+default-filter = '''
+  not (
+      binary_id(=iris-cdp::real_dialogs)
+      | binary_id(=iris-cdp::real_dom)
+      | binary_id(=iris-cdp::real_navigation)
+      | binary_id(=iris-cdp::real_screencast)
+      | binary_id(=iris-cdp::real_tabs)
+      | binary_id(=iris-cdp::real_worlds)
+      | binary_id(=iris-cdp::transport)
+      | binary_id(=iris-media::cut_pass_real)
+      | binary_id(=iris-media::doctor_media_real)
+      | binary_id(=iris-media::gif_pass_real)
+      | binary_id(=iris-ritual::act_real)
+      | binary_id(=iris-ritual::ax_real)
+      | binary_id(=iris-ritual::baseline_real)
+      | binary_id(=iris-ritual::batch_differential)
+      | binary_id(=iris-ritual::bounce_real)
+      | binary_id(=iris-ritual::check_differential)
+      | binary_id(=iris-ritual::dialog_real)
+      | binary_id(=iris-ritual::dialogs_real)
+      | binary_id(=iris-ritual::downloads_real)
+      | binary_id(=iris-ritual::emulation_real)
+      | binary_id(=iris-ritual::film_real)
+      | binary_id(=iris-ritual::film_take_real)
+      | binary_id(=iris-ritual::flow_differential)
+      | binary_id(=iris-ritual::form_shadow_real)
+      | binary_id(=iris-ritual::frames_real)
+      | binary_id(=iris-ritual::gate_wrapped_links_real)
+      | binary_id(=iris-ritual::hover_real)
+      | binary_id(=iris-ritual::humanize_real)
+      | binary_id(=iris-ritual::keyboard_real)
+      | binary_id(=iris-ritual::learn_real)
+      | binary_id(=iris-ritual::live_follow_real)
+      | binary_id(=iris-ritual::live_take_real)
+      | binary_id(=iris-ritual::measure_real)
+      | binary_id(=iris-ritual::moved_real)
+      | binary_id(=iris-ritual::navigate_differential)
+      | binary_id(=iris-ritual::oneshot_real)
+      | binary_id(=iris-ritual::perceive_real)
+      | binary_id(=iris-ritual::planted_real)
+      | binary_id(=iris-ritual::premises_real)
+      | binary_id(=iris-ritual::presence_real)
+      | binary_id(=iris-ritual::record_done_when_real)
+      | binary_id(=iris-ritual::sandbox_pin_real)
+      | binary_id(=iris-ritual::sandbox_trust_real)
+      | binary_id(=iris-ritual::sessions_real)
+      | binary_id(=iris-ritual::settle_real)
+      | binary_id(=iris-ritual::signin_verify_real)
+      | binary_id(=iris-ritual::status_real)
+      | binary_id(=iris-ritual::survey_race_real)
+      | binary_id(=iris-ritual::tabs_downloads_differential)
+      | binary_id(=iris-ritual::tabs_real)
+      | binary_id(=iris-ritual::take_real)
+      | binary_id(=iris-ritual::uploads_differential)
+      | binary_id(=iris-ritual::uploads_real)
+      | binary_id(=iris-ritual::wait_differential)
+      | binary_id(=iris::baseline_swap)
+      | binary_id(=iris::credential_leaks_real)
+      | binary_id(=iris::cut_audio_ramp_real)
+      | binary_id(=iris::cut_normalize_real)
+      | binary_id(=iris::doctor_media_native)
+      | binary_id(=iris::down_sessions_live)
+      | binary_id(=iris::learn_write_roundtrip)
+      | binary_id(=iris::mcp_seams)
+      | binary_id(=iris::python_record_then_rust_cut)
+      | binary_id(=iris::record_then_cut)
+      | binary_id(=iris::rehearse_exit_codes)
+      | binary_id(=iris::sandbox_pin_doors)
+      | binary_id(=iris::session_differential)
+      | binary_id(=iris::session_interop)
+      | binary_id(=iris::shoot_interrupt_native)
+      | binary_id(=iris::side_pair)
+      | binary_id(=iris::sweep_one_browser)
+      | binary_id(=iris::verify_after_network)
+      | binary_id(=iris::verify_server_native)
+      | (binary_id(=iris-cdp::writer) & test(=a_second_caller_returns_inside_its_own_deadline_while_the_pipe_is_full))
+  )
+'''
+
+# The binaries that take a port from servers_support's `port_outside_the_ephemeral_range` (a bind check, then release) are here too:
+# nextest starts them back to back, two picked the same port, and the loser's server died of EADDRINUSE while the winner's answered its
+# preflight (measured 2026-12-17: 3 of 20 runs red beside 8 busy loops, 0 of 10 on an idle box; two full gates each lost one servers_tree test).
+[[profile.free.overrides]]
+filter = '''
+      binary_id(=iris::serve_down_native)
+      | binary_id(=iris::serve_down_differential)
+      | binary_id(=iris::profile_powers)
+      | binary_id(=iris-ritual::servers_clock)
+      | binary_id(=iris-ritual::servers_records)
+      | binary_id(=iris-ritual::servers_tree)
+      | binary_id(=iris-ritual::prove_faults)
+'''
+test-group = "ports"
+
+[profile.free.junit]
+path = "junit.xml"
+store-success-output = false
+
+[profile.browser]
+test-threads = 6
+retries = 0
+fail-fast = false
+slow-timeout = { period = "60s", terminate-after = 20 }
+status-level = "fail"
+final-status-level = "fail"
+failure-output = "immediate-final"
+default-filter = '''
+  (
+      binary_id(=iris-cdp::real_dialogs)
+      | binary_id(=iris-cdp::real_dom)
+      | binary_id(=iris-cdp::real_navigation)
+      | binary_id(=iris-cdp::real_screencast)
+      | binary_id(=iris-cdp::real_tabs)
+      | binary_id(=iris-cdp::real_worlds)
+      | binary_id(=iris-cdp::transport)
+      | binary_id(=iris-media::cut_pass_real)
+      | binary_id(=iris-media::doctor_media_real)
+      | binary_id(=iris-media::gif_pass_real)
+      | binary_id(=iris-ritual::act_real)
+      | binary_id(=iris-ritual::ax_real)
+      | binary_id(=iris-ritual::baseline_real)
+      | binary_id(=iris-ritual::batch_differential)
+      | binary_id(=iris-ritual::bounce_real)
+      | binary_id(=iris-ritual::check_differential)
+      | binary_id(=iris-ritual::dialog_real)
+      | binary_id(=iris-ritual::dialogs_real)
+      | binary_id(=iris-ritual::downloads_real)
+      | binary_id(=iris-ritual::emulation_real)
+      | binary_id(=iris-ritual::film_real)
+      | binary_id(=iris-ritual::film_take_real)
+      | binary_id(=iris-ritual::flow_differential)
+      | binary_id(=iris-ritual::form_shadow_real)
+      | binary_id(=iris-ritual::frames_real)
+      | binary_id(=iris-ritual::gate_wrapped_links_real)
+      | binary_id(=iris-ritual::hover_real)
+      | binary_id(=iris-ritual::humanize_real)
+      | binary_id(=iris-ritual::keyboard_real)
+      | binary_id(=iris-ritual::learn_real)
+      | binary_id(=iris-ritual::live_follow_real)
+      | binary_id(=iris-ritual::live_take_real)
+      | binary_id(=iris-ritual::measure_real)
+      | binary_id(=iris-ritual::moved_real)
+      | binary_id(=iris-ritual::navigate_differential)
+      | binary_id(=iris-ritual::oneshot_real)
+      | binary_id(=iris-ritual::perceive_real)
+      | binary_id(=iris-ritual::planted_real)
+      | binary_id(=iris-ritual::premises_real)
+      | binary_id(=iris-ritual::presence_real)
+      | binary_id(=iris-ritual::record_done_when_real)
+      | binary_id(=iris-ritual::sandbox_pin_real)
+      | binary_id(=iris-ritual::sandbox_trust_real)
+      | binary_id(=iris-ritual::sessions_real)
+      | binary_id(=iris-ritual::settle_real)
+      | binary_id(=iris-ritual::signin_verify_real)
+      | binary_id(=iris-ritual::status_real)
+      | binary_id(=iris-ritual::survey_race_real)
+      | binary_id(=iris-ritual::tabs_downloads_differential)
+      | binary_id(=iris-ritual::tabs_real)
+      | binary_id(=iris-ritual::take_real)
+      | binary_id(=iris-ritual::uploads_differential)
+      | binary_id(=iris-ritual::uploads_real)
+      | binary_id(=iris-ritual::wait_differential)
+      | binary_id(=iris::baseline_swap)
+      | binary_id(=iris::credential_leaks_real)
+      | binary_id(=iris::cut_audio_ramp_real)
+      | binary_id(=iris::cut_normalize_real)
+      | binary_id(=iris::doctor_media_native)
+      | binary_id(=iris::down_sessions_live)
+      | binary_id(=iris::learn_write_roundtrip)
+      | binary_id(=iris::mcp_seams)
+      | binary_id(=iris::python_record_then_rust_cut)
+      | binary_id(=iris::record_then_cut)
+      | binary_id(=iris::rehearse_exit_codes)
+      | binary_id(=iris::sandbox_pin_doors)
+      | binary_id(=iris::session_differential)
+      | binary_id(=iris::session_interop)
+      | binary_id(=iris::shoot_interrupt_native)
+      | binary_id(=iris::side_pair)
+      | binary_id(=iris::sweep_one_browser)
+      | binary_id(=iris::verify_after_network)
+      | binary_id(=iris::verify_server_native)
+  )
+  and not (
+      binary_id(=iris::cut_audio_ramp_real)
+      | binary_id(=iris-ritual::settle_real)
+      | binary_id(=iris-ritual::live_take_real)
+      | binary_id(=iris-media::cut_pass_real)
+      | (binary_id(=iris-cdp::real_navigation) & test(=t01_a_load_that_never_fires_is_a_bounded_named_wait_and_the_screenshot_is_taken_over_cdp))
+  )
+'''
+
+[[profile.browser.overrides]]
+filter = '''
+      binary_id(=iris::verify_server_native)
+'''
+test-group = "ports"
+
+[profile.browser.junit]
+path = "junit.xml"
+store-success-output = false
+
+[profile.quiet]
+test-threads = 1
+retries = 0
+fail-fast = false
+slow-timeout = { period = "120s", terminate-after = 15 }
+status-level = "fail"
+final-status-level = "fail"
+failure-output = "immediate-final"
+default-filter = '''
+      binary_id(=iris::cut_audio_ramp_real)
+      | binary_id(=iris-ritual::settle_real)
+      | binary_id(=iris-ritual::live_take_real)
+      | binary_id(=iris-media::cut_pass_real)
+      | (binary_id(=iris-cdp::real_navigation) & test(=t01_a_load_that_never_fires_is_a_bounded_named_wait_and_the_screenshot_is_taken_over_cdp))
+      | (binary_id(=iris-cdp::writer) & test(=a_second_caller_returns_inside_its_own_deadline_while_the_pipe_is_full))
+'''
+
+[profile.quiet.junit]
+path = "junit.xml"
+store-success-output = false
+
+[profile.smoke]
+test-threads = 4
+retries = 0
+fail-fast = false
+slow-timeout = { period = "60s", terminate-after = 20 }
+status-level = "fail"
+final-status-level = "fail"
+failure-output = "immediate-final"
+default-filter = '''
+  (
+      binary_id(=iris-cdp::real_dom)
+      | binary_id(=iris-cdp::real_navigation)
+      | binary_id(=iris-cdp::real_tabs)
+      | binary_id(=iris-ritual::act_real)
+      | binary_id(=iris-ritual::frames_real)
+      | binary_id(=iris-ritual::sessions_real)
+      | binary_id(=iris-ritual::tabs_real)
+      | binary_id(=iris-ritual::downloads_real)
+      | binary_id(=iris-ritual::baseline_real)
+      | binary_id(=iris-ritual::hover_real)
+      | binary_id(=iris::sweep_one_browser)
+  )
+  and not (binary_id(=iris-cdp::real_navigation) & test(=t01_a_load_that_never_fires_is_a_bounded_named_wait_and_the_screenshot_is_taken_over_cdp))
+'''
+
+[profile.smoke.junit]
+path = "junit.xml"
+store-success-output = false

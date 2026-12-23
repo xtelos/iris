@@ -1,0 +1,355 @@
+{
+ "argv": [
+  "timeline",
+  "validate",
+  "$TMP/sidecar.json"
+ ],
+ "env": {},
+ "face": "cli",
+ "id": "st-cli-tl-plant-slice-b-timeline-marks-0-n-7",
+ "note": "`iris timeline validate` of the corpus document `plant:slice-b:timeline/marks/0/n=7` (is refused (exit 1)): the module's own sentences and exit code, byte for byte",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "text"
+ },
+ "side": "timeline",
+ "state": {
+  "files": {
+   "$TMP/sidecar.json": {
+    "json": {
+     "file": {
+      "recorder_mime_type": "video/mp4;codecs=avc1.64002a",
+      "recorder_span_seconds": 12.0,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     "take": {
+      "quality": {
+       "ok": true
+      }
+     },
+     "timeline": {
+      "chapters": [
+       {
+        "id": "approve",
+        "label": "Approving",
+        "n": 2,
+        "t": 2.5
+       }
+      ],
+      "clock": {
+       "basis": "compositor",
+       "origin": "x",
+       "source": "y",
+       "span_check": {
+        "container_basis": "samples",
+        "container_s": 12.04,
+        "diff_s": 0.04,
+        "ok": true,
+        "reason": null,
+        "recorder_span_s": 12.0,
+        "tolerance_s": 0.25
+       },
+       "stamp_jitter_s": 0.01,
+       "unit": "seconds"
+      },
+      "cursor": {
+       "basis": "x",
+       "capped": false,
+       "clicks": [],
+       "raw_count": 2,
+       "reason": null,
+       "samples": [
+        [
+         2.6,
+         100.0,
+         80.0
+        ],
+        [
+         2.9,
+         240.0,
+         310.0
+        ]
+       ],
+       "unit": "x"
+      },
+      "derived_from": "stamps and DOM reads; a navigation aid, never evidence",
+      "film": {
+       "bytes": 1234,
+       "mime_type": "video/mp4;codecs=avc1.64002a",
+       "mime_type_requested": "video/mp4;codecs=avc1.640028",
+       "reason": null,
+       "seconds": 12.0,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "film_gaps": [
+       {
+        "t0": 0.0,
+        "t1": 1.5,
+        "why": "card"
+       },
+       {
+        "t0": 5.0,
+        "t1": 7.5,
+        "why": "no-frames"
+       }
+      ],
+      "film_gaps_reason": null,
+      "frame": {
+       "height": 600,
+       "width": 960
+      },
+      "marks": [
+       {
+        "checks": 14,
+        "matches": 1,
+        "n": 3,
+        "name": "answer",
+        "reason": null,
+        "rect": {
+         "clipped": false,
+         "css": [
+          192.0,
+          180.0,
+          384.0,
+          60.0
+         ],
+         "dpr": 1,
+         "fractions": [
+          0.2,
+          0.3,
+          0.4,
+          0.1
+         ],
+         "frame": {
+          "height": 600,
+          "width": 960
+         },
+         "scroll": [
+          0,
+          0
+         ],
+         "viewport_css": {
+          "height": 600,
+          "width": 960
+         }
+        },
+        "rect_end": {
+         "clipped": false,
+         "css": [
+          192.0,
+          180.0,
+          384.0,
+          60.0
+         ],
+         "dpr": 1,
+         "fractions": [
+          0.2,
+          0.3,
+          0.4,
+          0.1
+         ],
+         "frame": {
+          "height": 600,
+          "width": 960
+         },
+         "scroll": [
+          0,
+          0
+         ],
+         "viewport_css": {
+          "height": 600,
+          "width": 960
+         }
+        },
+        "seen": true,
+        "source": "text-range",
+        "step_id": "approve",
+        "t_first_visible": 3.3,
+        "t_installed": 2.6,
+        "t_last_absent": 3.1,
+        "t_watched_until": 4.0,
+        "track": null,
+        "visible_at_install": false
+       },
+       {
+        "checks": 14,
+        "matches": 0,
+        "n": 2,
+        "name": "late",
+        "reason": "the text was not on the page while iris watched",
+        "rect": null,
+        "rect_end": null,
+        "seen": false,
+        "source": "text-range",
+        "step_id": "approve",
+        "t_first_visible": null,
+        "t_installed": 2.6,
+        "t_last_absent": 3.9,
+        "t_watched_until": 4.0,
+        "track": null,
+        "visible_at_install": false
+       }
+      ],
+      "reserved": [
+       "steps[].hidden",
+       "steps[].still"
+      ],
+      "steps": [
+       {
+        "caption": null,
+        "end": 2.5,
+        "id": "step-1",
+        "id_source": "position",
+        "kind": "pause",
+        "motion": {
+         "frames_decoded": 3,
+         "frames_relayed": 3
+        },
+        "n": 1,
+        "ran": true,
+        "reason": null,
+        "regions": [],
+        "start": 2.0,
+        "state": "paused",
+        "t_acted": null,
+        "t_action": null,
+        "target": null,
+        "verb": null,
+        "zoom": null
+       },
+       {
+        "caption": {
+         "end": 4.0,
+         "start": 2.5,
+         "text": "approve it"
+        },
+        "end": 4.0,
+        "id": "approve",
+        "id_source": "author",
+        "kind": "act",
+        "motion": {
+         "frames_decoded": 19,
+         "frames_relayed": 20
+        },
+        "n": 2,
+        "ran": true,
+        "reason": null,
+        "regions": [
+         {
+          "moment": "after-dwell",
+          "name": "card",
+          "reason": null,
+          "rect": {
+           "clipped": false,
+           "css": [
+            96.0,
+            60.0,
+            480.0,
+            300.0
+           ],
+           "dpr": 1,
+           "fractions": [
+            0.1,
+            0.1,
+            0.5,
+            0.5
+           ],
+           "frame": {
+            "height": 600,
+            "width": 960
+           },
+           "scroll": [
+            0,
+            0
+           ],
+           "viewport_css": {
+            "height": 600,
+            "width": 960
+           }
+          },
+          "source": "locator",
+          "t": 4.0
+         },
+         {
+          "moment": "after-dwell",
+          "name": "word",
+          "reason": "no rendered text contains it",
+          "rect": null,
+          "source": "text-range",
+          "t": 4.0
+         }
+        ],
+        "start": 2.5,
+        "state": "acted",
+        "t_acted": 3.0,
+        "t_action": 2.6,
+        "target": {
+         "moment": "after-act",
+         "reason": null,
+         "rect": {
+          "clipped": false,
+          "css": [
+           240.0,
+           300.0,
+           96.0,
+           60.0
+          ],
+          "dpr": 1,
+          "fractions": [
+           0.25,
+           0.5,
+           0.1,
+           0.1
+          ],
+          "frame": {
+           "height": 600,
+           "width": 960
+          },
+          "scroll": [
+           0,
+           0
+          ],
+          "viewport_css": {
+           "height": 600,
+           "width": 960
+          }
+         },
+         "source": "locator",
+         "t": 3.0
+        },
+        "verb": "click",
+        "zoom": {
+         "reason": "no box",
+         "source": "locator",
+         "start": null,
+         "state": "refused"
+        }
+       },
+       {
+        "caption": null,
+        "end": null,
+        "id": "step-3",
+        "id_source": "position",
+        "kind": "act",
+        "motion": null,
+        "n": 3,
+        "ran": false,
+        "reason": "the take's wall-clock bound was reached before this step ran",
+        "regions": [],
+        "start": null,
+        "state": "unverified:take-deadline",
+        "t_acted": null,
+        "t_action": null,
+        "target": null,
+        "verb": "click",
+        "zoom": null
+       }
+      ],
+      "version": 1
+     }
+    }
+   }
+  }
+ },
+ "tag": "side-timeline"
+}

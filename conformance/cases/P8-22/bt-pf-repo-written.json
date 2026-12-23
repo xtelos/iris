@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "afterwards",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-repo-written",
+ "note": "a profile file is read per call: `afterwards` is a local profile on port 43001, shadows nothing, is not remote",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/afterwards.json": {
+    "json": {
+     "format": 1,
+     "name": "afterwards",
+     "port": 43001,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/afterwards.json": "600"
+  }
+ },
+ "tag": "profiles"
+}

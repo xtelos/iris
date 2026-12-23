@@ -1,0 +1,46 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "s4242",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "reg-version-two-is-refused-close",
+ "note": "a sessions registry whose version is 2, with the live record AND a forged one the reaper would drop: refused with the fallback `unsupported-version` (SPEC C-29), so iris never writes over it, reaps from it or deletes from it: the file is byte-identical afterwards (both records still in it, the root unchanged) and the stranger is untouched; `iris session close` answers state-unreadable",
+ "owner": "P8-13",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-live\"\n  },\n  \"s4243\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4243\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": \"4243\",\n   \"pid\": \"4243\",\n   \"starttime\": $STRANGER_START_WRONG,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-forged\"\n  }\n },\n \"version\": 2\n}",
+   "$TMP/tmp/iris-session-live/Default/Preferences": "{}"
+  }
+ },
+ "stranger": true,
+ "tag": "registry-version"
+}

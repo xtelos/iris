@@ -1,0 +1,78 @@
+{
+ "argv": [
+  "verify",
+  "ink",
+  "/p.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "p.html": "<style>body{margin:0;background:#fff}</style><p style='margin:20px;color:#aaa;font:20px sans-serif'>Low contrast text here</p>"
+  }
+ },
+ "id": "st-c32-verify-contrast-undeclared-is-read",
+ "needs": [
+  "browser"
+ ],
+ "note": "the control: the contrast arm is opt-in, so the same low-contrast page under a profile that does not declare it is read (the `contrast` key) and is not a `fail:contrast`",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/ink.json": "{\"format\": 1, \"name\": \"ink\", \"port\": $FIXTURE_PORT, \"routes\": [\"/p.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/ink.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 300
+}

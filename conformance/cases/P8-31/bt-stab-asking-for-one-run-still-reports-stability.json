@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--repeat",
+  "1"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "bt-stab-asking-for-one-run-still-reports-stability",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--repeat 1` still reports stability (`runs` 1), never null at 1 and a dict at 2",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "repeat",
+ "timeout_s": 180
+}

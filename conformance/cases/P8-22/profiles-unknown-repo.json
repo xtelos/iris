@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "nosuchrepo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "profiles-unknown-repo",
+ "note": "an unknown repo is a plain non-pass word, exit 1",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "profiles"
+}

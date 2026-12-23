@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8>
+<nav><a href="#">Home</a></nav>
+<div style="display:none"><h1>Sign in</h1><p>Username</p><img src="x.gif"></div>
+<div style="visibility:hidden"><span>Menu</span><span>Home</span></div>

@@ -1,0 +1,42 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "$CFG/iris/flows/bad.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-sp-an-invalid-screenplay-exits-nonzero-and-names-the-problem",
+ "note": "a screenplay whose caption holds a credential placeholder (`as {{pass}}`) is `invalid`, exit 1, with a non-empty `problems` list",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/bad.json": {
+    "json": {
+     "format": 2,
+     "header": {
+      "iris_version": "x"
+     },
+     "steps": [
+      {
+       "caption": "as {{pass}}",
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "flow-validate"
+}

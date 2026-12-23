@@ -1,0 +1,1 @@
+<!doctype html><title>h</title><body><form id=f onclick='window.hit=1'><input type=hidden name=dispatchEvent>x</form>

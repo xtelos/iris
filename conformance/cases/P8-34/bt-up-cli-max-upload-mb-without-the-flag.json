@@ -1,0 +1,31 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/form.html",
+  "--keep-open",
+  "--max-upload-mb=5",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "form.html": "<!doctype html><meta charset=utf-8><title>Upload form</title>\n<h1>Upload form</h1>\n<p><label>Single <input type=file id=single></label></p>\n<p><label>Many <input type=file id=multi multiple></label></p>\n<p><label>Off <input type=file id=off disabled></label></p>\n<p><label>Clearing <input type=file id=clearing></label></p>\n<p><label>Removing <input type=file id=removing></label></p>\n<p><button id=plain onclick=\"document.title='clicked'\">Plain</button></p>\n<script>\nwindow.__events = [];\nfunction send(file){ return fetch('/sink?name=' + encodeURIComponent(file.name), {method: 'POST', body: file}); }\n['single', 'multi'].forEach(function(id){\n  var el = document.getElementById(id);\n  ['input', 'change'].forEach(function(kind){\n    el.addEventListener(kind, function(e){\n      window.__events.push(id + ':' + kind + ':trusted=' + e.isTrusted);\n      if (kind === 'change') for (var i = 0; i < e.target.files.length; i++) send(e.target.files[i]);\n    });\n  });\n});\ndocument.getElementById('clearing').addEventListener('change', function(e){ e.target.value = ''; });\ndocument.getElementById('removing').addEventListener('change', function(e){ e.target.remove(); });\n</script>\n"
+  }
+ },
+ "id": "bt-up-cli-max-upload-mb-without-the-flag",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--max-upload-mb` without `--allow-uploads` is `refused:upload-root` and opens nothing",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "uploads",
+ "timeout_s": 60
+}

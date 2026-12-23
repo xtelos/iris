@@ -1,0 +1,2771 @@
+{
+ "case_sha256": "793e836f9a6c456c14f529df5604b1957019baaa343cf448ff94d97b8295a26b",
+ "format": 1,
+ "id": "sec-num-mcp-act",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794839248.5158098,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 934457,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "hello",
+       "name_digest": "2cf24dba5fb0a30e",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"t\"\n[ctx]  heading    \"hello\"\n[e1]   textbox    \"Name\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 7,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 1,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "t",
+     "total": 1,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [
+       "cadence was not finite, using 0.0"
+      ],
+      "cadence": 0.0,
+      "cadence_requested": null,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "x",
+      "value_before": "",
+      "value_mid": null
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e2",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e2",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.01
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [
+       "cadence was not finite, using 0.0"
+      ],
+      "cadence": 0.0,
+      "cadence_requested": null,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xx",
+      "value_before": "x",
+      "value_mid": "xx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e3",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e3",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 4,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.04
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [
+       "cadence -1.0 was below 0.0, clamped"
+      ],
+      "cadence": 0.0,
+      "cadence_requested": -1.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxx",
+      "value_before": "xx",
+      "value_mid": "xxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e4",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e4",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 5,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e5",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxx",
+      "value_before": "xxx",
+      "value_mid": "xxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e5",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e5",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 6,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e6",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.04
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [
+       "cadence was not finite, using 0.0"
+      ],
+      "cadence": 0.0,
+      "cadence_requested": null,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxx",
+      "value_before": "xxxx",
+      "value_mid": "xxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e6",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e6",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 7,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e7",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxx",
+      "value_before": "xxxxx",
+      "value_mid": "xxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e7",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e7",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 8,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e8",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.01
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxx",
+      "value_before": "xxxxxx",
+      "value_mid": "xxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e8",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e8",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 9,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e9",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.04
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxxx",
+      "value_before": "xxxxxxx",
+      "value_mid": "xxxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e9",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e9",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 10,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e10",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxxxx",
+      "value_before": "xxxxxxxx",
+      "value_mid": "xxxxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e10",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e10",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 11,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e11",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxxxxx",
+      "value_before": "xxxxxxxxx",
+      "value_mid": "xxxxxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e11",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e11",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 12,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_act failed: ValueError: bad arguments: usage: iris act [-h] --session SESSION [--ref REF] [--role ROLE] [--name NAME]                 [--nth NTH] [--name-mode MODE] [--steps STEPS]                 [--offtree OFFTREE] [--offtree-text OFFTREE_TEXT]                 [--offtree-nth OFFTREE_NTH] [--effect] [--at AT]                 [--verb {click,dblclick,hover,type,press,clear,select,check,scroll,contextmenu,wheel,drag,dialog}]                 [--value VALUE] [--text TEXT] [--to TO] [--cadence CADENCE]                 [--hold SECONDS] [--humanize] [--speed SPEED] [--fast]                 [--deadline DEADLINE] [--json] iris act: error: argument --nth: invalid int value: 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": "unverified:no-target",
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "nth must be a whole number from 0 to 9999, got -1",
+     "ref": null,
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the act was refused before iris read the page, so no diff was taken",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 13,
+     "session_verdict": "unverified:no-target",
+     "session_worst_step": 13,
+     "state": "unverified:no-target",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_act failed: ValueError: bad arguments: usage: iris act [-h] --session SESSION [--ref REF] [--role ROLE] [--name NAME]                 [--nth NTH] [--name-mode MODE] [--steps STEPS]                 [--offtree OFFTREE] [--offtree-text OFFTREE_TEXT]                 [--offtree-nth OFFTREE_NTH] [--effect] [--at AT]                 [--verb {click,dblclick,hover,type,press,clear,select,check,scroll,contextmenu,wheel,drag,dialog}]                 [--value VALUE] [--text TEXT] [--to TO] [--cadence CADENCE]                 [--hold SECONDS] [--humanize] [--speed SPEED] [--fast]                 [--deadline DEADLINE] [--json] iris act: error: argument --nth: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_act failed: ValueError: bad arguments: usage: iris act [-h] --session SESSION [--ref REF] [--role ROLE] [--name NAME]                 [--nth NTH] [--name-mode MODE] [--steps STEPS]                 [--offtree OFFTREE] [--offtree-text OFFTREE_TEXT]                 [--offtree-nth OFFTREE_NTH] [--effect] [--at AT]                 [--verb {click,dblclick,hover,type,press,clear,select,check,scroll,contextmenu,wheel,drag,dialog}]                 [--value VALUE] [--text TEXT] [--to TO] [--cadence CADENCE]                 [--hold SECONDS] [--humanize] [--speed SPEED] [--fast]                 [--deadline DEADLINE] [--json] iris act: error: argument --nth: invalid int value: '1.5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e12",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxxxxxx",
+      "value_before": "xxxxxxxxxx",
+      "value_mid": "xxxxxxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e12",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e12",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 14,
+     "session_verdict": "unverified:no-target",
+     "session_worst_step": 13,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e13",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxxxxxxx",
+      "value_before": "xxxxxxxxxxx",
+      "value_mid": "xxxxxxxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e13",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e13",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 15,
+     "session_verdict": "unverified:no-target",
+     "session_worst_step": 13,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e14",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.01
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxxxxxxxx",
+      "value_before": "xxxxxxxxxxxx",
+      "value_mid": "xxxxxxxxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e14",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e14",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 16,
+     "session_verdict": "unverified:no-target",
+     "session_worst_step": 13,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e15",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxxxxxxxxx",
+      "value_before": "xxxxxxxxxxxxx",
+      "value_mid": "xxxxxxxxxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e15",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e15",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 17,
+     "session_verdict": "unverified:no-target",
+     "session_worst_step": 13,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e16",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxxxxxxxxxx",
+      "value_before": "xxxxxxxxxxxxxx",
+      "value_mid": "xxxxxxxxxxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e16",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e16",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 18,
+     "session_verdict": "unverified:no-target",
+     "session_worst_step": 13,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_act failed: ValueError: bad arguments: usage: iris act [-h] --session SESSION [--ref REF] [--role ROLE] [--name NAME]                 [--nth NTH] [--name-mode MODE] [--steps STEPS]                 [--offtree OFFTREE] [--offtree-text OFFTREE_TEXT]                 [--offtree-nth OFFTREE_NTH] [--effect] [--at AT]                 [--verb {click,dblclick,hover,type,press,clear,select,check,scroll,contextmenu,wheel,drag,dialog}]                 [--value VALUE] [--text TEXT] [--to TO] [--cadence CADENCE]                 [--hold SECONDS] [--humanize] [--speed SPEED] [--fast]                 [--deadline DEADLINE] [--json] iris act: error: argument --offtree-nth: invalid int value: 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        48,
+        80.875,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        137.5,
+        91.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#n",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       137.5,
+       91.375
+      ],
+      "reason": "textbox \"Name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e17",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 1,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "x",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "xxxxxxxxxxxxxxxx",
+      "value_before": "xxxxxxxxxxxxxxx",
+      "value_mid": "xxxxxxxxxxxxxxxx"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      7,
+      9
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Name",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Name\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Name",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e17",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e17",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 19,
+     "session_verdict": "unverified:no-target",
+     "session_worst_step": 13,
+     "state": "acted",
+     "target": "textbox \"Name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_act failed: ValueError: bad arguments: usage: iris act [-h] --session SESSION [--ref REF] [--role ROLE] [--name NAME]                 [--nth NTH] [--name-mode MODE] [--steps STEPS]                 [--offtree OFFTREE] [--offtree-text OFFTREE_TEXT]                 [--offtree-nth OFFTREE_NTH] [--effect] [--at AT]                 [--verb {click,dblclick,hover,type,press,clear,select,check,scroll,contextmenu,wheel,drag,dialog}]                 [--value VALUE] [--text TEXT] [--to TO] [--cadence CADENCE]                 [--hold SECONDS] [--humanize] [--speed SPEED] [--fast]                 [--deadline DEADLINE] [--json] iris act: error: argument --offtree-nth: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

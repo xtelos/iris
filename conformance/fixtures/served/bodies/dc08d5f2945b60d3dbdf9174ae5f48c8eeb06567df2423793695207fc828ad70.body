@@ -1,0 +1,1 @@
+<style>body{margin:0}</style><div id=outer style='height:100px;overflow:auto;width:300px'><div id=inner style='height:50px;overflow:auto'><div style='height:300px'></div></div><div style='height:300px'></div></div>

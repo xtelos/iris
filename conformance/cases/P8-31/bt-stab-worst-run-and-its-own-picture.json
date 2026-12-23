@@ -1,0 +1,70 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--repeat",
+  "2",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "shot",
+    "path": "$TMP/artifacts/shot.png"
+   }
+  ]
+ },
+ "fixture": {
+  "routes": {
+   "/index.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;background:#36c}</style><h1>RUN 2 HEALTHY</h1><p>The run that passes.</p>",
+    "first_browser": {
+     "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;background:#c33}</style><h1>RUN 1</h1><p>The run that fails.</p><script>throw new Error('RUN 1 boot failure');</script>"
+    }
+   }
+  }
+ },
+ "id": "bt-stab-worst-run-and-its-own-picture",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page that disagrees with itself (the first browser load throws and paints red, the next is clean and blue): the answer is the WORST run (`fail:console`, `console_errors` names RUN 1, `stable` false), and the written picture is that run's own: the PNG's dominant colour is the red of run 1, never the blue of the last",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "repeat",
+ "timeout_s": 180
+}

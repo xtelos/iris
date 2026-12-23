@@ -1,0 +1,60 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/a.html",
+  "--write",
+  "--name",
+  "zed",
+  "--film-seconds",
+  "0.5",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 5,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 5,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<p>Real content that renders every time.</p>'},300)</script>"
+  }
+ },
+ "id": "st-cli-learn-write-unwritable-profile-directory",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn --write` after a real sampling run, with a FILE where the profiles directory has to go: `refused:write`, the stanza is still printed for the caller to place by hand",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris": "not a directory"
+  }
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

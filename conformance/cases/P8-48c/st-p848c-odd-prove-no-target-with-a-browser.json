@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "prove",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {},
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><a href='/x'>link</a><p>Real content that renders.</p>"
+  }
+ },
+ "id": "st-p848c-odd-prove-no-target-with-a-browser",
+ "needs": [
+  "browser"
+ ],
+ "note": "`prove` with no target and a browser: the baseline of a `None` url is `unreachable` (`no host in url None`), so the run is `refused:not-passing` over a `null` url, the baseline's `preflight` says port 80 and no host, exit 1",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

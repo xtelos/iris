@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/block.html",
+  "--depth",
+  "0",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "block.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Block</h1><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<div style=\"background:#204020;height:400px;width:100%\"></div>'},1200);</script>"
+  }
+ },
+ "id": "st-cli-learn-a-budget-that-does-not-settle-is-not-emitted",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn --json` of the same block-only page: a mount near 1.2 s, a budget of 3.0 that iris WATCHED fail (`budget_check.settled` false, a reason that says why), so the stanza carries no `settle=` and the closing line says `settle 0.0 (none to declare)`",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

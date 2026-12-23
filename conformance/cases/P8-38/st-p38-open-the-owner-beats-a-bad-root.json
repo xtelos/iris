@@ -1,0 +1,24 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-uploads",
+  "relative",
+  "--owner",
+  "bad owner!",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p38-open-the-owner-beats-a-bad-root",
+ "note": "a relative root beside a malformed `--owner`: the CLI judges the owner tag before it calls the opener, so the owner is refused first (`refused:owner`)",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "upload"
+}

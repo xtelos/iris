@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "timeline",
+  "validate",
+  "$TMP/sidecar.json"
+ ],
+ "env": {},
+ "face": "cli",
+ "id": "st-cli-tl-bytes-array",
+ "note": "`iris timeline validate` of the corpus document `bytes-array` (is refused (exit 1)): the module's own sentences and exit code, byte for byte",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "text"
+ },
+ "side": "timeline",
+ "state": {
+  "files": {
+   "$TMP/sidecar.json": {
+    "json": [
+     1,
+     2
+    ]
+   }
+  }
+ },
+ "tag": "side-timeline"
+}

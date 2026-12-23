@@ -1,0 +1,64 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--bounce",
+  "--settle",
+  "1",
+  "--film",
+  "$TMP/artifacts/sheet.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "routes": {
+   "/index.html": {
+    "body": "",
+    "first_browser": {
+     "body": "<!doctype html><meta charset=utf-8><title>Go</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><p>Real content that renders every time.</p>",
+     "status": 200
+    },
+    "status": 204
+   }
+  }
+ },
+ "id": "st-cli-shoot-film-a-bounce-hop-with-no-document-says-so",
+ "needs": [
+  "browser"
+ ],
+ "note": "`shoot --bounce --film` of a page that loads once and answers every later request with a 204: the first load is a document, the bounce's reload produces none, so the answer is `unverified:no-document` and the film key says `unverified:filmstrip` (no film was taken) and writes no sheet, as it does for a first navigation that produced none",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "film",
+ "timeout_s": 240
+}

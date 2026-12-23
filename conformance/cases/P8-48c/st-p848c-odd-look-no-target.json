@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "look",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-look-no-target",
+ "note": "`look` with no `--session`, `--url` or `--repo`: `unknown-repo` over None, `unknown repo None` (the front used to hand it to the Python)",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "look"
+}

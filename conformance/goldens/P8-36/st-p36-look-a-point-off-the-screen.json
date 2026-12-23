@@ -1,0 +1,38 @@
+{
+ "case_sha256": "9ecfd4b34381f7e3c221781a1e85913e527540e5084194c9b390153cb00bc9da",
+ "format": 1,
+ "id": "st-p36-look-a-point-off-the-screen",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unverified:offscreen",
+   "blackhole": true,
+   "boxes": [],
+   "counts": {},
+   "dpr": 1.0,
+   "drawn": 0,
+   "grid": 100,
+   "isolation": "default",
+   "legend": null,
+   "observation": null,
+   "omitted": 0,
+   "out": null,
+   "reason": "(5000, 5000) is outside the 1280x800 viewport",
+   "state": "unverified:offscreen",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": [
+    1280,
+    800
+   ]
+  }
+ },
+ "owner": "P8-36",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

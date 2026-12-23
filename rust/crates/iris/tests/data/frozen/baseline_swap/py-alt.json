@@ -1,0 +1,16 @@
+{
+  "name": "py-alt",
+  "environment": {
+    "iris_version": "0.3.0.dev0",
+    "browser_build": null,
+    "viewport": [
+      1280,
+      800
+    ],
+    "dpr": 1,
+    "swiftshader": true,
+    "os": "Linux",
+    "applied": "launch"
+  },
+  "bytes": 5878
+}

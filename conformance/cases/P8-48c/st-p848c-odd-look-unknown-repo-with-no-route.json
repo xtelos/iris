@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "look",
+  "--repo",
+  "nosuchrepo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-look-unknown-repo-with-no-route",
+ "note": "`look --repo nosuchrepo` with no `--route`: the lookup fails first, so the answer is `unknown-repo`; only a repo that RESOLVES reaches the `url_for(profile, None)` that raises",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "look"
+}

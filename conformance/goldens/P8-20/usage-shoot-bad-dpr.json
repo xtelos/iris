@@ -1,0 +1,18 @@
+{
+ "case_sha256": "2e5d0fbe1aae005666fc59983bbf80bd88265f23c763404e85a4f0dda14ec816",
+ "format": 1,
+ "id": "usage-shoot-bad-dpr",
+ "observed": {
+  "exit": 2,
+  "stderr": "usage: iris shoot [-h] [--dpr DPR] [--allow-scheme SCHEME] [--out OUT]\n                  [--outside-root] [--window WxH] [--device NAME]\n                  [--allow-all-hosts] [--settle SETTLE]\n                  [--ready-role READY_ROLE] [--ready-name READY_NAME]\n                  [--ready-nth READY_NTH] [--ready-text READY_TEXT]\n                  [--ready-timeout READY_TIMEOUT] [--bounce] [--repeat REPEAT]\n                  [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]\n                  [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]\n                  [--stay] [--allow-host HOST] [--allow-internal-hosts]\n                  [--json]\n                  url\niris shoot: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '0'\n",
+  "stdout": ""
+ },
+ "owner": "P8-20",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

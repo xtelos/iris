@@ -1,0 +1,36 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "st-mcp-prove-an-unknown-repo-is-refused",
+ "note": "`iris_prove(repo=<unknown>)` is `refused:no-profile` with the known names, before any browser",
+ "owner": "P8-41",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "nosuchrepo"
+    },
+    "name": "iris_prove"
+   }
+  }
+ ],
+ "tag": "prove",
+ "timeout_s": 120
+}

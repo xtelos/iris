@@ -1,0 +1,26 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$TMP/stub/chrome-headless-shell"
+ },
+ "face": "cli",
+ "id": "bt-doctor-not-executable",
+ "note": "a file with no execute bit is `will-not-run`",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/stub/chrome-headless-shell": "not a binary"
+  },
+  "modes": {
+   "$TMP/stub/chrome-headless-shell": "644"
+  }
+ },
+ "tag": "doctor"
+}

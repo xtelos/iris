@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>nav-hidden</title><style>body{font-family:sans-serif;margin:24px}</style><h1>nav-hidden</h1><p>Real text, so the capture clears the blank floor.</p><nav aria-label='Primary' style='opacity:0'><a href='#'>Home</a></nav>

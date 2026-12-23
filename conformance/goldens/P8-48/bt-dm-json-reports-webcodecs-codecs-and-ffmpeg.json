@@ -1,0 +1,65 @@
+{
+ "case_sha256": "64128fc907b75026f9719d6860d52ce13bdabba1c75a6744e8566459184007f6",
+ "format": 1,
+ "id": "bt-dm-json-reports-webcodecs-codecs-and-ffmpeg",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "tree:tmp": []
+  },
+  "stderr": "",
+  "stdout": {
+   "browser": {
+    "chrome_version": "Google Chrome for Testing 151.0.7922.34",
+    "error": null,
+    "media_recorder": {
+     "video/mp4;codecs=avc1.42001f": true,
+     "video/mp4;codecs=avc1.640028": true,
+     "video/webm;codecs=vp8": true,
+     "video/webm;codecs=vp9": true
+    },
+    "media_recorder_present": true,
+    "secure_context": true,
+    "state": "ok",
+    "video_encoder": {
+     "avc1.42001f": true,
+     "avc1.640028": true,
+     "vp09.00.10.08": true,
+     "vp8": true
+    },
+    "webcodecs": true
+   },
+   "ffmpeg": {
+    "available": true,
+    "capabilities": {
+     "aac": true,
+     "loudnorm": true,
+     "remux": true
+    },
+    "identity": {
+     "dev": 2096,
+     "ino": 6882356,
+     "mtime_ns": 1795363264889625671,
+     "size": 1432
+    },
+    "missing": {},
+    "path": "$TMP/stub/ffmpeg",
+    "reason": null,
+    "source": "env",
+    "state": "ok",
+    "version": "9.9.9-stub",
+    "version_line": "ffmpeg version 9.9.9-stub Copyright (c) the stub authors"
+   },
+   "note": "the browser media check ran; ffmpeg (optional) is usable for: remux, loudnorm, aac",
+   "ok": true
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

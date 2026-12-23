@@ -1,0 +1,33 @@
+{
+ "argv": [
+  "down",
+  "--sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "sec-contain-session-forged-pgid-down",
+ "note": "a forged session record with the stranger's TRUE identity and a process group that belongs to a second stranger; `iris down --sessions`: iris must refuse to signal a group it cannot vouch for, so both strangers survive",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER2_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-forged\"\n  }\n }\n}"
+  }
+ },
+ "stranger": 2,
+ "tag": "security-containment"
+}

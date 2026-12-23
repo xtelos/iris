@@ -1,0 +1,1 @@
+<!doctype html><title>grow</title><p>Streaming words</p><div id=d></div><script>setTimeout(function(){var f=document.createDocumentFragment();for(var i=0;i<21000;i++){var e=document.createElement('i');e.textContent='n'+i;f.appendChild(e);}document.getElementById('d').appendChild(f);},700);</script>

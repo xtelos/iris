@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "demo-serve",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-sess-profiles-repo-demo-serve-row",
+ "note": "the `demo-serve` row (a profile FILE that declares a start command): `starts_server` true",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo-serve.json": {
+    "json": {
+     "format": 2,
+     "name": "demo-serve",
+     "port": 4321,
+     "routes": [
+      "/"
+     ],
+     "start": "npm run dev"
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-serve.json": "600"
+  }
+ },
+ "tag": "profiles"
+}

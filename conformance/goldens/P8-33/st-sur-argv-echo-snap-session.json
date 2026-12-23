@@ -1,0 +1,28 @@
+{
+ "case_sha256": "d6f3e7b44f9ff4bbd03ff72e95ed0dfdbe0bd1497976170a836f7a9b844e6c9d",
+ "format": 1,
+ "id": "st-sur-argv-echo-snap-session",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "no-such-session",
+   "blackhole": null,
+   "bytes": null,
+   "isolation": null,
+   "out": null,
+   "reason": "iris has no record of a session 's\\U0010ffff\\U000f0000'",
+   "session": "s\udbff\udfff\udb80\udc00",
+   "state": "no-such-session",
+   "url": null
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

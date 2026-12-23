@@ -1,0 +1,57 @@
+{
+ "case_sha256": "138f984111b4963fd294995ab22bf51d19af662de495b7390833278aeb2f7b7b",
+ "format": 1,
+ "id": "st-mcp-prove-a-state-beside-a-url-is-refused",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:no-state",
+     "baseline": null,
+     "faults": [],
+     "profile_source": null,
+     "proved_state": null,
+     "reason": "--state names a state a PROFILE declares, and --url has no profile to look it up in. Use --repo with --state, or drop --state and prove the url as it loads.",
+     "state": "refused:no-state",
+     "unproven": [],
+     "url": "http://127.0.0.1:9/"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-41",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/known.html",
+  "--json",
+  "--window",
+  "900x700",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/known.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font-family:sans-serif}p{margin:0;padding:8px;font-size:16px}</style>\n<p id=black style=\"color:#000000\">Black on white</p>\n<p id=grey59 style=\"color:#595959\">Grey 59 on white</p>\n<p id=grey76 style=\"color:#767676\">Grey 76 on white</p>\n<p id=grey77 style=\"color:#777777\">Grey 77 on white</p>\n<p id=grey94 style=\"color:#949494\">Grey 94 on white</p>\n<p id=greycc style=\"color:#cccccc\">Grey cc on white</p>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-contrast-02",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAgainstTheRealBinary.test_it_is_OPT_IN_and_the_reading_is_reported_either_way): `ritual.verify` of `/known.html` with `--window 900x700 --contrast`, which read `fail:contrast` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

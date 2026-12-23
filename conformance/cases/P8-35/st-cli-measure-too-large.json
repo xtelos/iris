@@ -1,0 +1,39 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "http://127.0.0.1:9/",
+  "--selector",
+  "a",
+  "--selector",
+  "b",
+  "--style",
+  "color",
+  "--style",
+  "background-color",
+  "--style",
+  "border-color",
+  "--style",
+  "font-size",
+  "--style",
+  "font-weight",
+  "--style",
+  "margin-top",
+  "--style",
+  "padding-top",
+  "--style",
+  "display",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-measure-too-large",
+ "note": "two selectors (up to 40 entries) and eight styles: 40 x 20 units against 720, refused by name before any browser starts: `refused:too-large`",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure"
+}

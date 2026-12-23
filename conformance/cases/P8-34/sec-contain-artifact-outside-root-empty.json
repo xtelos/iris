@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "s4242",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "tree": [
+   "$EXT/elsewhere"
+  ]
+ },
+ "id": "sec-contain-artifact-outside-root-empty",
+ "note": "a forged record names an empty directory OUTSIDE the artifact root as its artifact dir: it survives the close",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$EXT/elsewhere/s4242"
+  ],
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$EXT/elsewhere/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START_WRONG,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-gone\"\n  }\n }\n}"
+  }
+ },
+ "stranger": true,
+ "tag": "security-containment"
+}

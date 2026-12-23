@@ -1,0 +1,217 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[0].payload**.backend_node_id": {
+   "name": "node0",
+   "rule": "bind"
+  },
+  "messages[1].payload**.backend_node_id": {
+   "name": "node1",
+   "rule": "bind"
+  },
+  "messages[2].payload**.backend_node_id": {
+   "name": "node2",
+   "rule": "bind"
+  },
+  "messages[3].payload**.backend_node_id": {
+   "name": "node3",
+   "rule": "bind"
+  },
+  "messages[4].payload**.backend_node_id": {
+   "name": "node4",
+   "rule": "bind"
+  },
+  "messages[5].payload**.backend_node_id": {
+   "name": "node5",
+   "rule": "bind"
+  },
+  "messages[6].payload**.backend_node_id": {
+   "name": "node6",
+   "rule": "bind"
+  },
+  "messages[7].payload**.backend_node_id": {
+   "name": "node7",
+   "rule": "bind"
+  },
+  "messages[8].payload**.backend_node_id": {
+   "name": "node8",
+   "rule": "bind"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "server": "popup"
+ },
+ "id": "bt-tab-switch-back",
+ "needs": [
+  "browser"
+ ],
+ "note": "the former tab stays open and is driven again by a switch back: `observe` lists Open tab one again, three tabs remain",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "keep_tabs": true,
+     "ttl": 120,
+     "url": "$FIXTURE_URL/tabs.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Open tab one",
+     "role": "link",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Open tab two",
+     "role": "link",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "pause": 1.0
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "switch",
+     "session": "$sid",
+     "tab": "t2"
+    },
+    "name": "iris_tabs"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "switch",
+     "session": "$sid",
+     "tab": "t1"
+    },
+    "name": "iris_tabs"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "settle": 0
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "list",
+     "session": "$sid"
+    },
+    "name": "iris_tabs"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "tabs",
+ "timeout_s": 150
+}

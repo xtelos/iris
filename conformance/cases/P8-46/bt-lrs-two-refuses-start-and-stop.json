@@ -1,0 +1,56 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent",
+  "IRIS_LIVE_RECORDING": "2"
+ },
+ "face": "mcp",
+ "files": {
+  "forbid": [
+   "$SESSIONS",
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "snapshot": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-lrs-two-refuses-start-and-stop",
+ "note": "the live-recording switch is set to '2' (only the digit 1 turns it on): `iris_record_start` and `iris_record_stop` on a session id no server holds are each `refused:live-recording-off` (the switch is judged BEFORE the session is looked up), and the whole private root is as seeded afterwards (no registry, no artifact directory)",
+ "owner": "P8-46",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s1"
+    },
+    "name": "iris_record_start"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s1"
+    },
+    "name": "iris_record_stop"
+   }
+  }
+ ],
+ "tag": "live-switch"
+}

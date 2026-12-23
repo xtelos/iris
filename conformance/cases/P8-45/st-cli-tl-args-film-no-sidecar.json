@@ -1,0 +1,25 @@
+{
+ "argv": [
+  "timeline",
+  "validate",
+  "--film",
+  "$TMP/take.mp4"
+ ],
+ "env": {},
+ "face": "cli",
+ "id": "st-cli-tl-args-film-no-sidecar",
+ "note": "`iris timeline validate --film @FILM@` (the corpus shape `args-film-no-sidecar`): the film's hash read against the one the sidecar names, a missing file and two files, as the module does",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "text"
+ },
+ "side": "timeline",
+ "state": {
+  "files": {
+   "$TMP/take.mp4": {
+    "base64": "ZmlsbSBieXRlcw=="
+   }
+  }
+ },
+ "tag": "side-timeline"
+}

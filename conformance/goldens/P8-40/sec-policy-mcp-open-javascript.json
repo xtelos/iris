@@ -1,0 +1,74 @@
+{
+ "case_sha256": "d8d38afceed57bcc8ebbe5ff09c14a5a796ac179ba8087dee7fb3c78a2e2240d",
+ "format": 1,
+ "id": "sec-policy-mcp-open-javascript",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": "refused:scheme",
+     "artifact_dir": null,
+     "blackhole": true,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "refused:scheme: javascript: runs script in the page and is never allowed, with or without a flag. iris opens http and https urls by default",
+     "resolver_rule": null,
+     "session": null,
+     "slots_unavailable": null,
+     "state": "refused:scheme",
+     "uploads": null,
+     "url": "javascript:alert(1)"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

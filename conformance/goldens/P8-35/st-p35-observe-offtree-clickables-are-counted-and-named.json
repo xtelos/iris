@@ -1,0 +1,117 @@
+{
+ "case_sha256": "41832e2f5b988e4d9a69d5c5d47c4e9df10b67bbbbc78ae202a917e77a4dd6e9",
+ "format": 1,
+ "id": "st-p35-observe-offtree-clickables-are-counted-and-named",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 2000,
+   "context": [
+    {
+     "name": "Cards",
+     "name_digest": "a52fcbbc33644d31",
+     "role": "heading"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 1,
+   "landmarks_shown": 1,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"p\"\n[ctx]  heading    \"Cards\"\n[e1]   button     \"Real\"\n[e2]   button     \"Roled\"\n[e3]   link       \"Inside a link\"\n3 actionable node(s), 3 shown, 0 omitted (char budget 2000); 1 landmark(s); 2 clickable node(s) carry no role, tabindex or href, so they are not in the accessibility tree and are NOT in the listing above (1 by a click handler; 1 by cursor:pointer alone): div#a \"Card one\", div \"Pointer only\"; `act` with `offtree` can drive one by the name and text above, and marks the session unverified for having done so; PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [
+    {
+     "backend_node_id": 10,
+     "frame": null,
+     "generation": 1,
+     "name": "Real",
+     "name_chars": 4,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 13,
+     "frame": null,
+     "generation": 1,
+     "name": "Roled",
+     "name_chars": 5,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e2",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 14,
+     "frame": null,
+     "generation": 1,
+     "name": "Inside a link",
+     "name_chars": 13,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e3",
+     "role": "link"
+    }
+   ],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [
+     {
+      "h": 40,
+      "how": "handler",
+      "name": "div#a",
+      "text": "Card one",
+      "w": 200
+     },
+     {
+      "h": 40,
+      "how": "cursor",
+      "name": "div",
+      "text": "Pointer only",
+      "w": 200
+     }
+    ],
+    "cursor_only": 1,
+    "examined": 13,
+    "handler": 1,
+    "handoff_short": false,
+    "n_clickable": 2,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 2,
+   "omitted": 0,
+   "reason": "iris looked but cannot claim it saw everything: 2 clickable node(s) carry no role, tabindex or href, so they are not in the accessibility tree and are NOT in the listing above (1 by a click handler; 1 by cursor:pointer alone): div#a \"Card one\", div \"Pointer only\"; `act` with `offtree` can drive one by the name and text above, and marks the session unverified for having done so; the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s591383",
+   "settled": false,
+   "shown": 3,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "p",
+   "total": 3,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the case now declares the `bind` rule for `backend_node_id` (the browser assigns it); the answer is unchanged."
+ }
+}

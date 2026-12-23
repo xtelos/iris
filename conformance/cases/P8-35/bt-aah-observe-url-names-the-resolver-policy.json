@@ -1,0 +1,70 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>o</title><button>Only mine</button>"
+  }
+ },
+ "id": "bt-aah-observe-url-names-the-resolver-policy",
+ "needs": [
+  "browser"
+ ],
+ "note": "a one-shot `observe --url` reports the resolver policy: `blackhole` is true (`--settle 0`: a settled listing ends in this run's seconds, and the test asserts only the policy)",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "host-policy",
+ "timeout_s": 120
+}

@@ -1,0 +1,26 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$TMP/stub/chrome-headless-shell"
+ },
+ "face": "cli",
+ "id": "bt-doctor-exit-127-libs",
+ "note": "the shape of the real incident: the loader refuses, the message is on stderr, exit 127 is `will-not-run`, never `not installed`",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/stub/chrome-headless-shell": "#!/bin/sh\necho 'error while loading shared libraries: libnss3.so: cannot open shared object file' >&2\nexit 127\n"
+  },
+  "modes": {
+   "$TMP/stub/chrome-headless-shell": "755"
+  }
+ },
+ "tag": "doctor"
+}

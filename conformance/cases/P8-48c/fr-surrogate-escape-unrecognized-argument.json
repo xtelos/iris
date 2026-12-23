@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "ports",
+  "1",
+  "x\udcfe\udcff",
+  "caf\u00e9"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-surrogate-escape-unrecognized-argument",
+ "note": "two stray arguments, one with the bytes 0xfe 0xff: `unrecognized arguments` joins them as RAW text and stderr's `backslashreplace` writes each surrogate as `\\udcfe\\udcff`, beside a real `caf\u00e9` in UTF-8",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "argv-text"
+}

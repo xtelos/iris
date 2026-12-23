@@ -1,0 +1,5 @@
+<!doctype html><title>spinner</title><style>
+html,body{margin:0}
+.s{width:64px;height:64px;margin:80px;border:8px solid #ddd;border-top-color:#333;
+   border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}</style><div class=s></div>

@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.sessions[*].age": {
+   "max": 10000000000,
+   "min": 1790000000,
+   "rule": "range"
+  },
+  "stdout.sessions[*].expires_in": {
+   "max": 10000000000,
+   "min": 1,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "st-c34-sessions-lists-a-held-record-no-real-profile-directory",
+ "note": "a record with the stranger's TRUE pid, group, exe and start time and an `iris-session-` profile directory that does NOT exist: the frozen Python confirms it (it reads the path's text) and lists it, so `count` is 1 and the row is its row; the Rust port holds it (never signalled, never claimed) and lists it too",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-held\"\n  }\n }\n}"
+  }
+ },
+ "stranger": true,
+ "tag": "sessions"
+}

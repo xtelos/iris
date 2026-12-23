@@ -1,0 +1,38 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-malformed-meta",
+ "note": "a malformed _meta (a string, a number, a list, a non-string version) is read as legacy: the result is exactly {tools}",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": "nope"
+   }
+  },
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": 42
+   }
+  },
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": []
+   }
+  },
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": 7
+    }
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

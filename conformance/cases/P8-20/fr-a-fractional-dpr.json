@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--dpr",
+  "1.5",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-a-fractional-dpr",
+ "note": "`--dpr 1.5` on a one-shot is not a whole number: refused with the range, though `float()` would take it",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "security-numeric"
+}

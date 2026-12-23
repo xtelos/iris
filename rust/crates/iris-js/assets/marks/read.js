@@ -1,0 +1,1 @@
+(window.__irisMarks && window.__irisMarks.v === 1) ? JSON.stringify(window.__irisMarks.read(%s)) : 'null'

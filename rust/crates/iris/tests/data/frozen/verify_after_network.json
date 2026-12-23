@@ -1,0 +1,11 @@
+{
+ "_about": "What the frozen Python (recorded 2026-12-16 by running the frozen tree's own bin/iris through the parent of fa6cd056's version of verify_after_network.rs, which ran it beside the Rust front) read for the two `iris verify --after` flows of rust/crates/iris/tests/verify_after_network.rs (verdict, arm, network state and reason, the --after state, then the exit code), as Debug text with the page's port written as PORT, keyed by <test thread name>#<nth call>. No Python runs in the test. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "answers": {
+  "a_wait_for_network_idle_in_an_after_flow_does_not_blind_the_network_arm_to_what_the_flow_then_does#1": {
+   "text": "[(\"verdict\", \"fail:network\"), (\"arm\", \"fail:network\"), (\"network.state\", \"fail:network\"), (\"network.reason\", \"1 in-scope request(s) failed: http://localhost:PORT/api/broken answered 404\"), (\"after.state\", \"opened\")] 1"
+  },
+  "the_same_flow_without_the_wait_is_the_control_and_reads_the_same_on_both_sides#1": {
+   "text": "[(\"verdict\", \"fail:network\"), (\"arm\", \"fail:network\"), (\"network.state\", \"fail:network\"), (\"network.reason\", \"1 in-scope request(s) failed: http://localhost:PORT/api/broken answered 404\"), (\"after.state\", \"opened\")] 1"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+[package]
+name = "iris-ritual"
+description = "The engine behind the iris verbs: preflight and a contained browser launch, then verify, observe, act, check, sweep, prove and baseline, plus the recorder, the live take and the dev-server and session lifecycle."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# Workspace siblings only (D-5: every crate in Cargo.lock is inside the trust boundary, and this one adds none): the browser's
+# discovery and receipt check (`iris-browser`), the pipe transport (`iris-cdp`), the slot pool and the profile directory
+# (`iris-proc`), the temporary directory and the registry's location (`iris-state`), the target and host policy and the profile
+# files (`iris-session`), and the verdict vocabulary (`iris-verdict`).
+# `conformance-seam` is the Rust side of a `cdp-rename` seam case (P8-30): a conformance build only (`iris/conformance`), never a release build.
+[features]
+conformance-seam = ["iris-cdp/conformance-seam"]
+
+[dependencies]
+iris-browser = { path = "../iris-browser" }
+iris-cdp = { path = "../iris-cdp" }
+iris-proc = { path = "../iris-proc" }
+iris-script = { path = "../iris-script" }
+iris-session = { path = "../iris-session" }
+iris-state = { path = "../iris-state" }
+iris-verdict = { path = "../iris-verdict" }
+# D-14: `libc` is also how `src/sandbox_trust.rs` reaches `libnss3.so` (`dlopen`, `dlsym`) to build a pinned run's private certificate store; no crate is added for it.
+libc = "0.2"
+# P8-29: the graduation ledger hashes (SHA-256 and the per-machine HMAC). `ring` is already in the lock file through `iris-browser`, so no new crate enters
+# the trust boundary; `default-features = false, features = ["std"]` is the same selection `iris-browser` makes.
+ring = { version = "0.17", default-features = false, features = ["std"] }
+# P8-32: the TLS preflight (`src/tls/`) is a `rustls` client with the `ring` provider, the SAME stack and the SAME feature selection `iris-browser`'s installer
+# uses, so no crate enters Cargo.lock for it. The certificate verdict is written in this crate (it must be OpenSSL's, not webpki's); `rustls` supplies the
+# record layer, the key exchange and the signature arithmetic (`ring`, through the provider's own tables).
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }

@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "snap",
+  "--session",
+  "s1",
+  "--width",
+  "390",
+  "--height",
+  "8001",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p833-snap-viewport-height-above",
+ "note": "`snap --width 390 --height 8001`: a per-call viewport iris will not use is `refused:viewport` before any session is looked up (I-11: finite first, whole, in range, never clamped)",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "viewport"
+}

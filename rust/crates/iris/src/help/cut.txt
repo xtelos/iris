@@ -1,0 +1,88 @@
+usage: iris cut [-h] --aspect {16:9,9:16,1:1} --out OUT [--timeline SIDECAR]
+                [--cursor-style {ring,arrow,dot}] [--zoom-fit] [--audio FILE]
+                [--audio-offset-ms N] [--audio-normalize] [--gif]
+                [--gif-fps N] [--gif-width PX] [--no-ramps] [--no-ramp-badge]
+                [--trim-idle] [--outside-root] [--json]
+                take
+
+positional arguments:
+  take                  the take (an mp4 `iris record` wrote); its sidecar is
+                        `<take>.json`
+
+options:
+  -h, --help            show this help message and exit
+  --aspect {16:9,9:16,1:1}
+                        the output's exact aspect; the crop is the largest
+                        that fits, never upscaled
+  --out OUT             where the derived mp4 goes (a sidecar `<out>.json`
+                        names what it came from); an existing file is never
+                        replaced
+  --timeline SIDECAR    the take's sidecar when it is not `<take>.json`
+  --cursor-style {ring,arrow,dot}
+                        draw a cursor and click ripples of this style from the
+                        timeline's cursor track, ON TOP of the take (the
+                        take's own cursor is not removed); a caption the
+                        screenplay gave a `place` is drawn without this flag
+  --zoom-fit            perform, in the cut, a zoom the live planner refused
+                        because its target was too big for the shot: a fit
+                        down to a floor (zoom 1.25) when the target fits it,
+                        else a magnifier inset of the acted element; the
+                        sidecar says which, per step
+  --audio FILE          mux this audio file (wav, mp3, ogg, flac, m4a or aac;
+                        a regular file of at most 64 MiB, never a link) into
+                        the cut with Chrome's recorder; started with the
+                        binary's measured lead compensated, stopped across a
+                        removed span, never looped, never evidence. iris
+                        synthesises no speech
+  --audio-offset-ms N   start the audio N ms late (0 to 2000) instead of the
+                        measured lead; the sidecar reports this beside the
+                        measured one
+  --audio-normalize     loudness-normalise the audio first with the optional
+                        ffmpeg (loudnorm, AAC); an absent or incapable ffmpeg
+                        is refused:ffmpeg-absent / refused:ffmpeg-incapable
+                        and no film is written
+  --gif                 make a GIF of the cut instead of an mp4: `--out` is
+                        then the GIF (a name ending in .gif; a mismatch either
+                        way is refused:out-extension), the cut's film is held
+                        in memory and re-sampled by the vendored GIF encoder
+                        in a network-blackholed scratch Chrome (rgb444, 256
+                        colours a frame, no dithering, no delta); the sidecar
+                        names the encoder, its options and the cut it came
+                        from. Never evidence; cannot be combined with --audio
+  --gif-fps N           the GIF's frame rate: 5, 8, 10 (default), 20, 25 or
+                        50. A GIF delay is whole centiseconds, so 15 is
+                        refused and 8 is applied as 13 cs (7.69 fps), which
+                        the sidecar states
+  --gif-width PX        the GIF's width in pixels, 240 to 800 (default 480);
+                        never larger than the cut itself (never upscaled). At
+                        most 600 frames, else refused:gif-frames
+  --no-ramps            do not apply the speed ramps the screenplay marked (a
+                        `ramp` key on a pause step, 2x by default, at most
+                        4x): each is then named in the sidecar's
+                        `ramps_refused` and plays at the take's own speed.
+                        Without this flag a marked pause is played faster,
+                        with a badge; a failed step and an action are never
+                        sped up
+  --no-ramp-badge       do not draw the on-screen speed badge (`2x`) over a
+                        ramped span. The badge is ON by default because a
+                        sped-up wait without it misstates how fast the app is;
+                        the sidecar records `badge: false` for every ramp when
+                        it is off
+  --trim-idle           remove the stretches of a LIVE take
+                        (`iris_record_start`) in which no tool call was
+                        running, the agent thinking: each keeps its first 0.5
+                        s and its last 0.25 s and the middle goes, only where
+                        more than 0.3 s of it is left. The spans pass the same
+                        rule as a hidden step (a step that did not succeed is
+                        never trimmed) and the sidecar's `removed` lists them
+  --outside-root        allow the output path (--out, --film, --dir, a flow's
+                        path) to sit OUTSIDE iris's artifact root, which is
+                        refused by default. The root is $IRIS_ARTIFACT_ROOT,
+                        else the artifacts directory beside the session state
+                        (see `iris doctor`); a RELATIVE output path resolves
+                        inside the root unless this is given, and then it
+                        resolves against the cwd. It is consent to the place,
+                        not to replacing a file that is not an artifact. The
+                        result says `outside_root: true` when a write left the
+                        root
+  --json

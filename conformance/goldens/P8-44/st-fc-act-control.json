@@ -1,0 +1,62 @@
+{
+ "case_sha256": "7fd3ea55b390d840ede0ef79ac978baf38970808e26e2d4b720908e3511bbf8e",
+ "format": 1,
+ "id": "st-fc-act-control",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "unverified:effect",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": 1,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 1 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does). Ledger: unverified:effect. This is not a verification of the app",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": "unverified:effect",
+     "kind": "act",
+     "locator": {
+      "name": "Agree",
+      "role": "checkbox"
+     },
+     "n": 1,
+     "reason": "check on checkbox \"Agree\"; the check was dispatched and the element does not show it (no readable state)",
+     "resolution": "failed",
+     "state": "unverified:effect",
+     "verb": "check"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "unverified:effect",
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

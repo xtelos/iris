@@ -1,0 +1,44 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--selector",
+  "#gone",
+  "--selector",
+  "#inner",
+  "--selector",
+  "#deep",
+  "--selector",
+  "#below",
+  "--selector",
+  "#hid",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Measure</h1><button id=go class='primary big' style='color:rgb(10,20,30)'>Go</button><div id=gone style='display:none'>x</div><div id=clip style='width:100px;height:40px;overflow:hidden'><div id=inner style='width:300px;height:20px;background:#ccc'>wide inner</div></div><div id=scroller style='width:150px;height:60px;overflow:auto'><div id=deep style='height:200px;margin-top:100px'>deep</div></div><div id=below style='position:absolute;left:10px;top:2000px;width:50px;height:20px'>below</div><p id=hid style='visibility:hidden'>hidden</p>"
+  }
+ },
+ "id": "st-p35-measure-hidden-clipped-scrolled-and-offscreen",
+ "needs": [
+  "browser"
+ ],
+ "note": "five elements: `display:none` (no box), one cut by `overflow:hidden` (`clipped`), one in a scroll container (`scroll.container`), one below the fold (`in_viewport: false`) and a `visibility:hidden` paragraph (a box that is not visible): the top state follows the first that is not `measured`",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 180
+}

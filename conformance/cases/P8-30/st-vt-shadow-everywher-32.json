@@ -1,0 +1,67 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650",
+  "--settle",
+  "6"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><style>html,body{margin:0}body{font:16px sans-serif;background:#fff}</style><my-app></my-app><script>customElements.define(\"my-app\", class extends HTMLElement{constructor(){super(); var root = this.attachShadow({mode:\"open\"}); setTimeout(function(){ root.innerHTML = \"<style>:host{display:block;padding:16px}h1{color:#123c66;margin:0 0 8px}<\\/style><h1>Account overview<\\/h1><p>Your balance is shown here, painted from inside an open shadow root the way Lit renders a component.<\\/p><button>Pay now<\\/button>\"; }, 1500);}});</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-shadow-everywher-32",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestTheSettleDigestCrossesOpenShadowRoots.test_a_page_whose_whole_content_mounts_late_in_a_root_is_not_blank): `ritual.verify` of `/` with `--window 900x650 --settle 6`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shadow",
+ "timeout_s": 180
+}

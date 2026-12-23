@@ -1,0 +1,24 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "$CFG/iris/flows/bad.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "flow-validate-malformed",
+ "note": "not JSON at all",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/bad.json": "{not json"
+  }
+ },
+ "tag": "flow-validate"
+}

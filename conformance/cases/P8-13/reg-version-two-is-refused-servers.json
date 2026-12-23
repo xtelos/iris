@@ -1,0 +1,43 @@
+{
+ "argv": [
+  "down",
+  "canaryrepo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "text",
+    "name": "servers",
+    "path": "$IRIS_STATE"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "reg-version-two-is-refused-servers",
+ "note": "a SERVERS registry whose version is 2, holding a live record: `iris down canaryrepo` refuses (state-unreadable) and signals nothing, the file is byte-identical (read back as text) and the stranger survives",
+ "owner": "P8-13",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$IRIS_STATE": "{\n \"boot_id\": \"$BOOT_ID\",\n \"servers\": {\n  \"canaryrepo\": {\n   \"cmd\": [\n    \"npm\",\n    \"run\",\n    \"dev\"\n   ],\n   \"exe\": \"/usr/bin/node\",\n   \"holder\": null,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"port\": 3999,\n   \"started_at\": 1.0,\n   \"starttime\": $STRANGER_START\n  }\n },\n \"version\": 2\n}"
+  }
+ },
+ "stranger": true,
+ "tag": "registry-version"
+}

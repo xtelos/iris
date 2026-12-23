@@ -1,0 +1,78 @@
+{
+ "argv": [
+  "verify",
+  "lab",
+  "/p.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "p.html": "<!doctype html><meta charset=utf-8><title>f</title><h1>Form</h1><p>Enter your name below.</p><input type=text><button></button>"
+  }
+ },
+ "id": "st-c32-verify-a11y-declared-fails",
+ "needs": [
+  "browser"
+ ],
+ "note": "`verify` under a profile with `a11y: true` over a text input and a button with no accessible name: `fail:unlabeled`",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/lab.json": "{\"format\": 1, \"name\": \"lab\", \"port\": $FIXTURE_PORT, \"routes\": [\"/p.html\"], \"a11y\": true}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/lab.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 300
+}

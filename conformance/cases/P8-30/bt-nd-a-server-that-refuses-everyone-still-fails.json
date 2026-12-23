@@ -1,0 +1,56 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--out",
+  "$TMP/artifacts/blocked.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><title>Blocked</title><h1>Access denied</h1><p>Your request has been blocked by our security service.</p>",
+    "status": 403
+   }
+  }
+ },
+ "id": "bt-nd-a-server-that-refuses-everyone-still-fails",
+ "needs": [
+  "browser"
+ ],
+ "note": "a server that answers 403 to the header-less probe AND to Chrome: `fail:status`, exit nonzero, `preflight.status` 403, `network.state` `fail:network` with the homepage itself in `failures` (the control for the withdrawn-status case: same probe status, opposite answer to Chrome)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

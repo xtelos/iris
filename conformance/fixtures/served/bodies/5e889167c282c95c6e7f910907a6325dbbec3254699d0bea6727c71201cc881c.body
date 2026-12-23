@@ -1,0 +1,1 @@
+<!doctype html><title>Removes</title><button id=s onclick="document.getElementById('c').remove()">Save</button><button id=c>Cancel</button>

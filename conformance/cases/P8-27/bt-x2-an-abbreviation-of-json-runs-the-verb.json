@@ -1,0 +1,26 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--js"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "bt-x2-an-abbreviation-of-json-runs-the-verb",
+ "note": "`--js` is read as `--json` (argparse `allow_abbrev`, P8-06's unruled behaviour; the Rust front reproduces it, P8-20): the answer is the JSON refusal `refused:no-browser`, exit 1, exactly as `--json` gives. It runs `shoot`, so it moved forward from P8-20 to the row that ports the `refused:no-browser` answer (C-16)",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-early"
+}

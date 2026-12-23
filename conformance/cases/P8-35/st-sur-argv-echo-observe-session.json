@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "observe",
+  "--session",
+  "s\udbff\udfff\udb80\udc00",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-sur-argv-echo-observe-session",
+ "note": "caller text is encoded where it is printed and nowhere else: the session an `observe` of a name nobody recorded echoes",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 60
+}

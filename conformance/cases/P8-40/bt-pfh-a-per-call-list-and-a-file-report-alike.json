@@ -1,0 +1,180 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "now": "<!doctype html><meta charset=utf-8><title>now</title><h1>Now</h1><button>Save</button><p>Real text, so the capture clears the blank floor.</p>"
+  }
+ },
+ "id": "bt-pfh-a-per-call-list-and-a-file-report-alike",
+ "needs": [
+  "browser"
+ ],
+ "note": "the same host named by the FILE and then by the CALL (`allow_hosts`, the file removed between): the two opens report the same `isolation`, `allow_hosts`, resolver rule and state and differ only in `allow_host_sources` (`file` against `call`), and both baselines are `refused:widened-session`",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "wideapp",
+     "route": "/now",
+     "ttl": 120
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "record",
+     "name": "p629r2-par",
+     "session": "$sid"
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "fs": {
+    "remove": [
+     "$CFG/iris/profiles/wideapp.json"
+    ]
+   }
+  },
+  {
+   "bind": {
+    "sid2": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "allow_hosts": [
+      "cdn.example.invalid"
+     ],
+     "ttl": 120,
+     "url": "$FIXTURE_URL/now"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "record",
+     "name": "p629r2-par2",
+     "session": "$sid2"
+    },
+    "name": "iris_baseline"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid2"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/wideapp.json": "{\"format\": 1, \"name\": \"wideapp\", \"port\": $FIXTURE_PORT, \"routes\": [\"/now\"], \"allow_hosts\": [\"cdn.example.invalid\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/wideapp.json": "600"
+  }
+ },
+ "tag": "host-policy",
+ "timeout_s": 240
+}

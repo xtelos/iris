@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "ro.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$SESSIONS",
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "text",
+    "name": "flow",
+    "path": "$CFG/iris/flows/ro.json"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-ro-cli-flow-validate",
+ "note": "iris flow validate writes nothing: the flow is read, the root listed afterwards is as seeded",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/ro.json": "{\"format\": 3, \"header\": {}, \"steps\": [{\"kind\": \"pause\", \"seconds\": 0.1}]}"
+  }
+ },
+ "tag": "flow-validate"
+}

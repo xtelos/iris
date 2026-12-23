@@ -1,0 +1,36 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--selector",
+  "button.zz",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Shadow</h1><div id=host></div><div id=open></div><script>var c=document.getElementById('host').attachShadow({mode:'closed'});c.innerHTML='<button class=zz>In closed</button>';var o=document.getElementById('open').attachShadow({mode:'open'});o.innerHTML='<button class=zz>In open</button>';</script>"
+  }
+ },
+ "id": "st-p35-measure-a-closed-shadow-root-is-searched",
+ "needs": [
+  "browser"
+ ],
+ "note": "a selector over a page holding an open and a closed shadow root: both buttons are found, and `closed_roots` counts what was read",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 180
+}

@@ -1,0 +1,42 @@
+{
+ "argv": [
+  "sweep",
+  "stfix",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>e</title>",
+   "b.html": "<!doctype html><meta charset=utf-8><title>e</title>"
+  }
+ },
+ "id": "st-cli-sweep-two-empty-routes-name-the-pair",
+ "needs": [
+  "browser"
+ ],
+ "note": "`sweep` of a profile whose two routes serve empty pages: each is `fail:blank` on its own, and the pair is named too (`kind: no-content`): the pair CORROBORATES, it changes no verdict",
+ "owner": "P8-42",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\", \"/b.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 300
+}

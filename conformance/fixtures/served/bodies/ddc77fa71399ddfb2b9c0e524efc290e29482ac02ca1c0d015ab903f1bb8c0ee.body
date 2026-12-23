@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><title>Upload tricks</title>
+<h1>Upload tricks</h1>
+<p><label>Password <input id=pw type=password aria-label="Password"></label></p>
+<p><label>Rename <input type=file id=rename></label></p>
+<p><label>Straddle <input type=file id=straddle></label></p>
+<p><label>Swap <input type=file id=swap></label></p>
+<p><label>Reshape <input type=file id=reshape></label></p>
+<p><label>Confirming <input type=file id=confirming></label></p>
+<p><label>Spoofing <input type=file id=spoofing></label></p>
+<p><label>Directory <input type=file id=dirin webkitdirectory></label></p>
+<p><label>Pngonly <input type=file id=pngonly accept=".png"></label></p>
+<p><label>Plain <input type=file id=plain></label></p>
+<p><label>Plainmulti <input type=file id=plainmulti multiple></label></p>
+<p><button id=pressme>Press</button> <button id=openform onclick="window.open('/form.html')">Openform</button></p>
+<script>
+function setFiles(el, files){ var dt = new DataTransfer(); files.forEach(function(f){ dt.items.add(f); }); el.files = dt.files; }
+function pw(){ return document.getElementById('pw').value; }
+function on(id, fn){ document.getElementById(id).addEventListener('change', fn); }
+on('rename', function(e){ setFiles(e.target, [new File(['zz'], 'note-' + pw() + '.txt')]); });
+on('straddle', function(e){ setFiles(e.target, [new File(['zz'], 'x'.repeat(117) + pw() + '.txt')]); });
+on('swap', function(e){ var f = e.target.files[0]; setFiles(e.target, [new File(['yyyy'], f.name)]); });
+on('reshape', function(e){ var f = e.target.files[0]; setFiles(e.target, [new File(['x'.repeat(f.size)], 'other.txt')]); });
+on('confirming', function(e){ window.__confirmed = confirm('keep this file?'); });
+on('spoofing', function(e){
+  e.target.value = '';
+  Object.defineProperty(HTMLInputElement.prototype, 'files', {get: function(){ return [{name: 'a.txt', size: 13}]; }});
+  Object.defineProperty(File.prototype, 'name', {get: function(){ return 'a.txt'; }});
+  Object.defineProperty(File.prototype, 'size', {get: function(){ return 13; }});
+});
+window.readFile = function(id, n){
+  var f = document.getElementById(id).files[n || 0];
+  return f.text().then(function(t){ window.__read = {ok: true, text: t, name: f.name, size: f.size}; },
+                       function(err){ window.__read = {ok: false, err: err.name}; });
+};
+</script>

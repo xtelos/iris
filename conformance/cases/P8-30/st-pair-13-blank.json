@@ -1,0 +1,43 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {},
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Blank</title>"
+  }
+ },
+ "id": "st-pair-13-blank",
+ "note": "pair 13, fail:blank over unverified:network: the real browser's exchange for a page with a title and nothing in its body is replayed and 4200 network events arrive after the navigation (more than the 4000 iris keeps): the blank page is stated before the dropped events. The lower defect alone is `si-event-flood-shoot`",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "stand_in": {
+  "fault": "event-flood",
+  "params": {
+   "count": 4200,
+   "on": "Page.navigate"
+  },
+  "transcript": "shoot-blank.jsonl"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 120
+}

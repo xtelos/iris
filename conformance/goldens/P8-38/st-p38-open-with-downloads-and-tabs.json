@@ -1,0 +1,56 @@
+{
+ "case_sha256": "5faa74dd6e4d48dc02b4f9edd18c2861df2dd4ecca4e2fbd5c61994b0f3203f4",
+ "format": 1,
+ "id": "st-p38-open-with-downloads-and-tabs",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": null,
+   "artifact_dir": "$TMP/artifacts/s3057792",
+   "blackhole": true,
+   "busy": null,
+   "deadline": 1796702055.916998,
+   "device": null,
+   "dialog_open": null,
+   "downloads": {
+    "allowed": true,
+    "dir": "$TMP/artifacts/s3057792/downloads",
+    "max_files": 16,
+    "max_mb": 25,
+    "total_max_mb": 256
+   },
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": true,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": 3057792,
+   "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 600s; keep_tabs: a popup the page opens stays open as a TAB (at most 8, this page included; `tabs` lists them, `tab switch` drives one); downloads are SAVED (opted in) into $TMP/artifacts/s3057792/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given",
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "session": "s3057792",
+   "slots_unavailable": null,
+   "state": "opened",
+   "uploads": {
+    "allowed": true,
+    "max_files": 8,
+    "max_mb": 25,
+    "root": "$EXT/home/docs/uproot/in"
+   },
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+  }
+ },
+ "owner": "P8-38",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

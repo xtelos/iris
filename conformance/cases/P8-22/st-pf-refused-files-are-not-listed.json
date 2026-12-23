@@ -1,0 +1,64 @@
+{
+ "argv": [
+  "profiles",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-refused-files-are-not-listed",
+ "note": "refused files (not JSON, a typo'd key, a bad name, a bad extension) are not rows of the listing: the one good file and nothing else",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/Bad Name.json": {
+    "json": {
+     "format": 1,
+     "name": "Bad Name",
+     "port": 43113,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   },
+   "$CFG/iris/profiles/good.json": {
+    "json": {
+     "format": 1,
+     "name": "good",
+     "port": 43111,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   },
+   "$CFG/iris/profiles/junk.json": "{ nope",
+   "$CFG/iris/profiles/readme.txt": "not a profile file",
+   "$CFG/iris/profiles/typo.json": {
+    "json": {
+     "colour": "red",
+     "format": 1,
+     "name": "typo",
+     "port": 43112,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/Bad Name.json": "600",
+   "$CFG/iris/profiles/good.json": "600",
+   "$CFG/iris/profiles/junk.json": "600",
+   "$CFG/iris/profiles/readme.txt": "600",
+   "$CFG/iris/profiles/typo.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

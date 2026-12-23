@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.row .act{display:none}.row:hover .act{display:inline}</style>
+<p>The row is a screen and a half down.</p>
+<div style="height:1500px">spacer</div>
+<div class=row>Row far down <span class=act>Edit</span></div>

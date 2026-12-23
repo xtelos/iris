@@ -1,0 +1,38 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "sec-policy-mcp-allow-internal-without-host",
+ "note": "`allow_internal_hosts` with an internal name missing it is refused",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "allow_hosts": [
+      "localhost"
+     ],
+     "url": "http://localhost:1/"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "security-policy"
+}

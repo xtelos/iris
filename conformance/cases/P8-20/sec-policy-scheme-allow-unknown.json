@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--allow-scheme",
+  "javascript",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-scheme-allow-unknown",
+ "note": "`--allow-scheme javascript` is not a scheme a caller may ask for: refused by the parser (exit 2)",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "security-policy"
+}

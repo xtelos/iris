@@ -1,0 +1,60 @@
+{
+ "argv": [
+  "look",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--grid",
+  "99999999999999999999",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><a href='/x'>link</a><p>Real content that renders.</p>"
+  }
+ },
+ "id": "st-p848c-odd-look-grid-past-64-bits",
+ "needs": [
+  "browser"
+ ],
+ "note": "`look --grid 99999999999999999999`: a grid iris cannot draw, `unverified:no-target` naming the number in full and carrying it as the `grid` key",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "look",
+ "timeout_s": 240
+}

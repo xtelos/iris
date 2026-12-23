@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style>
+<button id=pay style="position:fixed;bottom:20px;right:40px;width:160px;height:44px">Checkout</button>
+<div id=chat role=dialog aria-label="Chat" style="position:fixed;bottom:0;right:0;width:320px;
+  height:480px;background:#eee">Hi, can I help?</div>

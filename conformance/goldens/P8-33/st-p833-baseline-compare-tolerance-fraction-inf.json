@@ -1,0 +1,39 @@
+{
+ "case_sha256": "636e4ccbd232018b1d9c1dc7d331c6851cc963db6c0a4dda7e486c29c1df04f0",
+ "format": 1,
+ "id": "st-p833-baseline-compare-tolerance-fraction-inf",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unverified:no-baseline",
+   "baseline": null,
+   "bbox": null,
+   "changed": 0,
+   "comparison": "unverified:no-baseline",
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": "nm",
+   "out_error": null,
+   "reason": "there is no baseline for 'nm', so iris has nothing to compare against and will not invent one by storing this capture; record it deliberately if this render is correct (a pixel fraction must be a real number, so inf was refused and the default used)",
+   "session": "s2203583",
+   "state": "unverified:no-baseline",
+   "teardown": "closed",
+   "tolerance": {
+    "channel": 8,
+    "fraction": 0.001
+   },
+   "total": 0
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

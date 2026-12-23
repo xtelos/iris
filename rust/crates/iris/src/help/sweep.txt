@@ -1,0 +1,67 @@
+usage: iris sweep [-h] [--dpr DPR] [--device NAME] [--settle SETTLE]
+                  [--out OUT] [--outside-root] [--allow-host HOST]
+                  [--allow-internal-hosts] [--json]
+                  repo
+
+positional arguments:
+  repo
+
+options:
+  -h, --help            show this help message and exit
+  --dpr DPR
+  --device NAME         emulate a named phone or tablet (iphone-se, iphone-15,
+                        pixel-8, ipad-mini): its CSS size, pixel ratio, user
+                        agent (client hints where it has them), touch, coarse
+                        pointer and mobile viewport (a page with no viewport
+                        meta lays out at 980 and is scaled to fit). Applied
+                        before the first navigation and READ BACK: a device
+                        the browser did not take is `unverified:device`, never
+                        a capture of something else. Measured on this binary:
+                        none of that is moved by --window. A whole look, so it
+                        cannot be combined with --window, --widths or a --dpr
+                        other than 1. A phone has no mouse: a plain :hover
+                        reveal is not visited under a device
+                        (unverifiable:hover), and the result's
+                        device.checks_skipped lists what did not run
+  --settle SETTLE       seconds to watch the page hold still before capturing
+                        (0 = do not watch, the default; a page that never
+                        holds still is unverified, never a pass); defaults to
+                        the profile's own budget
+  --out OUT             write each route's judged PNG into this directory so
+                        you can look at the pair yourself
+  --outside-root        allow the output path (--out, --film, --dir, a flow's
+                        path) to sit OUTSIDE iris's artifact root, which is
+                        refused by default. The root is $IRIS_ARTIFACT_ROOT,
+                        else the artifacts directory beside the session state
+                        (see `iris doctor`); a RELATIVE output path resolves
+                        inside the root unless this is given, and then it
+                        resolves against the cwd. It is consent to the place,
+                        not to replacing a file that is not an artifact. The
+                        result says `outside_root: true` when a write left the
+                        root
+  --allow-host HOST     (repeatable) keep the blackhole but let THIS host
+                        resolve for this call: a bare hostname
+                        (cdn.example.com) or one `*.` wildcard over a
+                        registrable suffix (*.example.com). Refused before a
+                        browser starts, as refused:allow-host: `*`, `*.com`,
+                        an IP literal, a scheme, path or port, whitespace,
+                        more than 16 entries, cloud metadata names, DNS-
+                        rebinding services (*.nip.io), a wildcard over a
+                        shared suffix (*.github.io) and an internal name
+                        (localhost) unless --allow-internal-hosts. `*.x`
+                        covers subdomains of x, not x. The only blanket escape
+                        is --allow-all-hosts. Joins the profile's own
+                        allowlist for the origin. The verdict's reason names
+                        the widening and `resolver_rule` carries the exact
+                        rule; a request to an allowed host that fails now
+                        counts as the page's (reachability and accountability
+                        widen together)
+  --allow-internal-hosts
+                        the SECOND opt-in for --allow-host: let an INTERNAL
+                        name (localhost, a single-label name, *.local,
+                        *.internal, *.lan, *.corp, ...) through. The page can
+                        then reach services on this machine or network under
+                        that name, and the result says isolation: widened-to-
+                        internal. Cloud metadata names, DNS-rebinding services
+                        and wildcards over shared suffixes stay refused
+  --json

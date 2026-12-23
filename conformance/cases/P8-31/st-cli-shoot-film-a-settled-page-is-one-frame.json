@@ -1,0 +1,59 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/a.html",
+  "--json",
+  "--film",
+  "$TMP/artifacts/sheet.png",
+  "--film-seconds",
+  "1"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "sheet",
+    "path": "$TMP/artifacts/sheet.png"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>Go</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-shoot-film-a-settled-page-is-one-frame",
+ "needs": [
+  "browser"
+ ],
+ "note": "`shoot --film` of a page that settles at once: a settled page still sends ONE frame, so the film is `filmed` with one row (`changed` and `changed_from` null: nothing to compare it against), one tile on a sheet that is a real PNG, and the verdict is the page's own `pass`; the film is taken after it was decided",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "film",
+ "timeout_s": 240
+}

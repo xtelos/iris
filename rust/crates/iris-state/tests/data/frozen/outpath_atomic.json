@@ -1,0 +1,157 @@
+{
+ "_about": "What the frozen Python's `iris.paths.write_out(path, data, False, [root], no_replace)` did in each scenario of `outpath_atomic.rs` (recorded at the cutover, under umask 022): the error text with the scenario's root as `$T` and the scratch temp name scrubbed, and the whole tree afterwards. No Python runs here. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "rows": {
+  "symlink-replace": [
+   "$T/profiles/x.json is a symbolic link, and iris never writes through one",
+   [
+    "elsewhere file 644 nlink=1 \"STRANGER\\n\"",
+    "profiles dir 755",
+    "profiles/x.json link -> $T/elsewhere"
+   ]
+  ],
+  "authorized-keys": [
+   null,
+   [
+    "profiles dir 755",
+    "profiles/authorized_keys file 600 nlink=1 \"{\\n  \\\"format\\\": 1\\n}\\n\""
+   ]
+  ],
+  "new-replace": [
+   null,
+   [
+    "profiles dir 755",
+    "profiles/x.json file 600 nlink=1 \"{\\n  \\\"format\\\": 1\\n}\\n\""
+   ]
+  ],
+  "dangling-replace": [
+   "$T/profiles/x.json is a symbolic link, and iris never writes through one",
+   [
+    "profiles dir 755",
+    "profiles/x.json link -> $T/nowhere"
+   ]
+  ],
+  "git-dir": [
+   null,
+   [
+    "profiles dir 755",
+    "profiles/.git dir 755",
+    "profiles/.git/config file 600 nlink=1 \"{\\n  \\\"format\\\": 1\\n}\\n\""
+   ]
+  ],
+  "new-claim": [
+   null,
+   [
+    "profiles dir 755",
+    "profiles/x.json file 600 nlink=1 \"{\\n  \\\"format\\\": 1\\n}\\n\""
+   ]
+  ],
+  "dir-replace": [
+   "could not write $T/profiles/x.json (not a regular file)",
+   [
+    "profiles dir 755",
+    "profiles/x.json dir 755"
+   ]
+  ],
+  "hardlink-replace": [
+   "$T/profiles/x.json has 2 hard links, so iris will not write through it: a link planted beside an artifact would carry the write to a file somewhere else. Remove the extra link or choose another name",
+   [
+    "original file 644 nlink=2 \"OLD\\n\"",
+    "profiles dir 755",
+    "profiles/x.json file 644 nlink=2 \"OLD\\n\""
+   ]
+  ],
+  "old-replace": [
+   null,
+   [
+    "profiles dir 755",
+    "profiles/x.json file 600 nlink=1 \"{\\n  \\\"format\\\": 1\\n}\\n\""
+   ]
+  ],
+  "no-directory": [
+   null,
+   [
+    "profiles dir 755",
+    "profiles/missing dir 755",
+    "profiles/missing/x.json file 600 nlink=1 \"{\\n  \\\"format\\\": 1\\n}\\n\""
+   ]
+  ],
+  "fifo-replace": [
+   "could not write $T/profiles/x.json (not a regular file)",
+   [
+    "profiles dir 755",
+    "profiles/x.json fifo"
+   ]
+  ],
+  "old-claim": [
+   "$T/profiles/x.json already exists, and iris will not replace it",
+   [
+    "profiles dir 755",
+    "profiles/x.json file 644 nlink=1 \"OLD\\n\""
+   ]
+  ],
+  "no-directory-claim": [
+   null,
+   [
+    "profiles dir 755",
+    "profiles/missing dir 755",
+    "profiles/missing/x.json file 600 nlink=1 \"{\\n  \\\"format\\\": 1\\n}\\n\""
+   ]
+  ],
+  "symlink-claim": [
+   "$T/profiles/x.json is a symbolic link, and iris never writes through one",
+   [
+    "elsewhere file 644 nlink=1 \"STRANGER\\n\"",
+    "profiles dir 755",
+    "profiles/x.json link -> $T/elsewhere"
+   ]
+  ],
+  "dotfile-name": [
+   null,
+   [
+    "profiles dir 755",
+    "profiles/.hidden.json file 600 nlink=1 \"{\\n  \\\"format\\\": 1\\n}\\n\""
+   ]
+  ],
+  "dangling-claim": [
+   "$T/profiles/x.json is a symbolic link, and iris never writes through one",
+   [
+    "profiles dir 755",
+    "profiles/x.json link -> $T/nowhere"
+   ]
+  ],
+  "name-too-long-replace": [
+   "could not write $T/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ([Errno 36] File name too long: '$T/profiles/.iris-X.tmp' -> '$T/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')",
+   [
+    "profiles dir 755"
+   ]
+  ],
+  "dir-claim": [
+   "$T/profiles/x.json already exists, and iris will not replace it",
+   [
+    "profiles dir 755",
+    "profiles/x.json dir 755"
+   ]
+  ],
+  "name-too-long-claim": [
+   "could not write $T/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ([Errno 36] File name too long: '$T/profiles/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')",
+   [
+    "profiles dir 755"
+   ]
+  ],
+  "hardlink-claim": [
+   "$T/profiles/x.json already exists, and iris will not replace it",
+   [
+    "original file 644 nlink=2 \"OLD\\n\"",
+    "profiles dir 755",
+    "profiles/x.json file 644 nlink=2 \"OLD\\n\""
+   ]
+  ],
+  "fifo-claim": [
+   "$T/profiles/x.json already exists, and iris will not replace it",
+   [
+    "profiles dir 755",
+    "profiles/x.json fifo"
+   ]
+  ]
+ }
+}

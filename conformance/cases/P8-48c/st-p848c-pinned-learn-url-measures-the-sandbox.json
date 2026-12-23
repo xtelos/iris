@@ -1,0 +1,81 @@
+{
+ "argv": [
+  "learn",
+  "https://remote-demo.example.test:$FIXTURE_PORT/p.html",
+  "--depth",
+  "0",
+  "--samples",
+  "1",
+  "--film-seconds",
+  "3",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "app.js": "setTimeout(function(){document.getElementById('root').innerHTML='<h1>Dashboard</h1><p>Real content that renders every time.</p>'},500);",
+   "p.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><div id=root></div><script src='/app.js'></script>"
+  },
+  "tls": "devhost"
+ },
+ "id": "st-p848c-pinned-learn-url-measures-the-sandbox",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` of an https page on the remote host's name and a sandbox's port: the preflight dials the declared loopback address, the crawl and the film reach the page through the pin, and the evidence and the stanza are the Python's (mount seconds are ranges)",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   },
+   "$CFG/iris/sandboxes.json": "{\"p5\": {\"base\": \"remote-demo\", \"port\": $FIXTURE_PORT, \"connect\": \"127.0.0.1\", \"ca_file\": \"$FIXTURE_CA\", \"spki\": \"$FIXTURE_SPKI\"}}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/remote-demo.json": "600",
+   "$CFG/iris/sandboxes.json": "600"
+  }
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

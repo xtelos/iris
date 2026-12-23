@@ -1,0 +1,98 @@
+{
+ "case_sha256": "7f776d36e6f6bdfb985238a5a1cfdb60f130a9c0359aaf986410c3decd137769",
+ "format": 1,
+ "id": "st-p36-measure-a-locator-measures-the-node-it-names",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "closed_roots": null,
+   "count": 1,
+   "dpr": 1.0,
+   "isolation": "default",
+   "measured": 1,
+   "measures": [
+    {
+     "arm": null,
+     "class": null,
+     "clip_rect": {
+      "height": 21.0,
+      "width": 70.0,
+      "x": 300.0,
+      "y": 40.0
+     },
+     "clip_unknown": null,
+     "clipped": false,
+     "fractions": [
+      0.234375,
+      0.05,
+      0.054688,
+      0.02625
+     ],
+     "frame": null,
+     "id": null,
+     "in_viewport": true,
+     "quads": [
+      [
+       300.0,
+       40.0,
+       370.0,
+       40.0,
+       370.0,
+       61.0,
+       300.0,
+       61.0
+      ]
+     ],
+     "quads_total": 1,
+     "reason": null,
+     "rect": {
+      "height": 21.0,
+      "width": 70.0,
+      "x": 300.0,
+      "y": 40.0
+     },
+     "scroll": {
+      "container": null,
+      "frame": null
+     },
+     "state": "measured",
+     "style_unknown": [],
+     "styles": {},
+     "tag": "button",
+     "target": {
+      "locator": {
+       "name": "Approve",
+       "nth": null,
+       "role": "button"
+      }
+     },
+     "visible": true
+    }
+   ],
+   "notes": [],
+   "reason": "1 target(s) measured; this is a reading, not a verdict",
+   "scroll": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "session": null,
+   "state": "measured",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": {
+    "height": 800.0,
+    "width": 1280.0
+   }
+  }
+ },
+ "owner": "P8-36",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

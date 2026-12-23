@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "shoot",
+  "https://localhost:$FIXTURE_PORT/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "SSL_CERT_FILE": "$FIXTURE_CA"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>TLS fixture</title><h1>TLS fixture</h1><p>Real text, so the capture clears the blank floor.</p>"
+  },
+  "tls": "wrongname"
+ },
+ "id": "tls-wrong-host-name",
+ "needs": [
+  "browser"
+ ],
+ "note": "a certificate that names other.test, asked for as localhost: OpenSSL's host name check says `Hostname mismatch, certificate is not valid for 'localhost'.`",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "preflight",
+ "timeout_s": 180
+}

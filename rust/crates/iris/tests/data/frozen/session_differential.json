@@ -1,0 +1,196 @@
+{
+ "_about": "What the frozen Python (recorded at the cutover) answered to each of the 38 session invocations rust/crates/iris/tests/session_differential.rs makes, in a private root of its own, keyed by <test thread name>#<nth call>; the root, the page's port, the session id and the pids and clocks are written as tokens by the test's own scrub. No Python runs in the test. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "_rederived": "2026-12-18, iris ships no profile: answer #19 of the one test (`session open --repo nope`) lists no known repo, so its `known:` is empty where the frozen Python listed built-in profile names; re-derived from the Rust front. Every other answer is still the frozen Python's.",
+ "answers": {
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#1": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"probed\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/ and closed it again (closed). A session dies with the process holding its CDP pipe, so a one-shot CLI process cannot leave you one: pass --hold to keep this process alive around it, or use iris_open over MCP, where the server process is the holder.\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#2": {
+   "code": 0,
+   "stdout": "state            probed\narm              None\nsession          $SID\nurl              http://127.0.0.1:$PORT/\nreason           opened a session on http://127.0.0.1:$PORT/ and closed it again (closed). A session dies with the process holding its CDP pipe, so a one-shot CLI process cannot leave you one: pass --hold to keep this process alive around it, or use iris_open over MCP, where the server process is the holder.\npid N\nartifact_dir     $ROOT/state/artifacts/$SID\ndeadline N\nholder           None\nlogin            None\nblackhole        True\nmoved            None\nowner            None\nopen_sessions    None\nbusy             None\nslots_unavailable None\ndialog_open      None\nallow_hosts      []\nresolver_rule    MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\nisolation        default\ndevice           None\nkeep_tabs        False\ndownloads        {'allowed': False}\nuploads          {'allowed': False}\nallow_host_sources {}\nlive_take        None",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#3": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"opened\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/; idle TTL 600s\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#4": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"opened\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/; idle TTL 1s\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}\n{\n  \"state\": \"closed\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"closed the session this process opened\",\n  \"pid\": N,\n  \"artifact_dir\": null,\n  \"deadline\": N,\n  \"holder\": \"cli pid N\",\n  \"login\": null,\n  \"blackhole\": null,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": null,\n  \"resolver_rule\": null,\n  \"isolation\": null,\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": null,\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#5": {
+   "code": 0,
+   "stdout": "state            opened\narm              None\nsession          $SID\nurl              http://127.0.0.1:$PORT/\nreason           opened a session on http://127.0.0.1:$PORT/; idle TTL 1s\npid N\nartifact_dir     $ROOT/state/artifacts/$SID\ndeadline N\nholder           None\nlogin            None\nblackhole        True\nmoved            None\nowner            None\nopen_sessions    None\nbusy             None\nslots_unavailable None\ndialog_open      None\nallow_hosts      []\nresolver_rule    MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\nisolation        default\ndevice           None\nkeep_tabs        False\ndownloads        {'allowed': False}\nuploads          {'allowed': False}\nallow_host_sources {}\nlive_take        None\nstate            closed\narm              None\nsession          $SID\nurl              http://127.0.0.1:$PORT/\nreason           closed the session this process opened\npid N\nartifact_dir     None\ndeadline N\nholder           cli pid N\nlogin            None\nblackhole        None\nmoved            None\nowner            None\nopen_sessions    None\nbusy             None\nslots_unavailable None\ndialog_open      None\nallow_hosts      None\nresolver_rule    None\nisolation        None\ndevice           None\nkeep_tabs        None\ndownloads        None\nuploads          None\nallow_host_sources None\nlive_take        None",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#6": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"probed\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/ and closed it again (closed). A session dies with the process holding its CDP pipe, so a one-shot CLI process cannot leave you one: pass --hold to keep this process alive around it, or use iris_open over MCP, where the server process is the holder.\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [\n    \"localhost\"\n  ],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost\",\n  \"isolation\": \"widened-to-internal\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {\n    \"localhost\": \"call\"\n  },\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#7": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"opened\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/; idle TTL 600s (--allow-host localhost was moot: --allow-all-hosts already lets every host resolve) (iris did NOT blackhole third-party hosts for this run (--allow-all-hosts), so the page loaded whatever it asked for and this capture is NOT isolated from anybody else's CDN, fonts, trackers or flakes)\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": false,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [\n    \"localhost\"\n  ],\n  \"resolver_rule\": null,\n  \"isolation\": \"off\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {\n    \"localhost\": \"call\"\n  },\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#8": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"opened\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/; idle TTL 600s\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": \"t1\",\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#9": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"probed\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/ and closed it again (closed). A session dies with the process holding its CDP pipe, so a one-shot CLI process cannot leave you one: pass --hold to keep this process alive around it, or use iris_open over MCP, where the server process is the holder.\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": {\n    \"asked\": {\n      \"name\": \"iphone-se\",\n      \"width\": 375,\n      \"height\": 667,\n      \"dpr\": 2,\n      \"mobile\": true,\n      \"touch_points\": 5,\n      \"platform\": \"iPhone\",\n      \"user_agent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1\"\n    },\n    \"applied\": true,\n    \"error\": null,\n    \"read_back\": true,\n    \"read\": {\n      \"width\": 375,\n      \"height\": 667,\n      \"dpr\": 2,\n      \"touch_points\": 5,\n      \"pointer_coarse\": true,\n      \"user_agent_is_asked\": true,\n      \"platform_is_asked\": true,\n      \"client_hints_mobile\": null\n    },\n    \"reason\": null,\n    \"note\": \"read_back means the browser reported this device's size, pixel ratio, user agent, platform and touch to the document; the mobile viewport behaviour (a page with no viewport meta laid out at 980, overlay scrollbars) is measured on this binary, not read per document, and whether the site's own styles or server treat it as a phone is the site's\",\n    \"checks_skipped\": []\n  },\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#10": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"probed\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/ and closed it again (closed). A session dies with the process holding its CDP pipe, so a one-shot CLI process cannot leave you one: pass --hold to keep this process alive around it, or use iris_open over MCP, where the server process is the holder.\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#11": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"opened\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/alert\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/alert; idle TTL 600s; the page opened alert('hi') on load and iris dismissed it\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#12": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"opened\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/confirm\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/confirm; idle TTL 600s; the page raised a confirm dialog ('sure?') while it loaded and it is OPEN: nothing else can run until you answer it with the `dialog` verb (accept or dismiss)\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": {\n    \"type\": \"confirm\",\n    \"message\": \"sure?\"\n  },\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#13": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"probed\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/confirm\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/confirm and closed it again (closed). A session dies with the process holding its CDP pipe, so a one-shot CLI process cannot leave you one: pass --hold to keep this process alive around it, or use iris_open over MCP, where the server process is the holder.\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#14": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"opened\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/redir\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/redir; idle TTL 600s (the document ended on http://127.0.0.1:$PORT/landing.html, not http://127.0.0.1:$PORT/redir; the session is on the page it ended on)\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": {\n    \"asked\": \"http://127.0.0.1:$PORT/redir\",\n    \"ended\": \"http://127.0.0.1:$PORT/landing.html\"\n  },\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#15": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:no-document\",\n  \"arm\": \"refused:no-document\",\n  \"session\": null,\n  \"url\": \"http://127.0.0.1:$PORT/nc\",\n  \"reason\": \"Chrome loaded no document from http://127.0.0.1:$PORT/nc (net::ERR_ABORTED) and it is not a download: a 204 No Content answers this way, and so does a URL scheme Chrome hands to another application, so there is no page to look at; no session was opened\",\n  \"pid\": N,\n  \"artifact_dir\": null,\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": null,\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#16": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"opened\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/; idle TTL 600s (ttl was not finite, using 600.0)\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#17": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"probed\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/ and closed it again (closed). A session dies with the process holding its CDP pipe, so a one-shot CLI process cannot leave you one: pass --hold to keep this process alive around it, or use iris_open over MCP, where the server process is the holder.\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#18": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreachable\",\n  \"arm\": \"unreachable\",\n  \"session\": null,\n  \"url\": \"http://127.0.0.1:1/\",\n  \"reason\": \"nothing listening on :1 (TimeoutError: timed out)\",\n  \"pid\": N,\n  \"artifact_dir\": null,\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": null,\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#19": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"session\": null,\n  \"url\": null,\n  \"reason\": \"unknown repo 'nope'; known: \",\n  \"arm\": \"unknown-repo\"\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#20": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"probed\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"opened a session on http://127.0.0.1:$PORT/ and closed it again (closed). A session dies with the process holding its CDP pipe, so a one-shot CLI process cannot leave you one: pass --hold to keep this process alive around it, or use iris_open over MCP, where the server process is the holder.\",\n  \"pid\": N,\n  \"artifact_dir\": \"$ROOT/state/artifacts/$SID\",\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": \"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\",\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#21": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:scheme\",\n  \"arm\": \"refused:scheme\",\n  \"session\": null,\n  \"url\": \"file:///etc/hostname\",\n  \"reason\": \"refused:scheme: file: is not a web target; pass --allow-scheme file (or set IRIS_ALLOW_SCHEMES=file in the environment of whoever launched iris) to allow it. iris opens http and https urls by default\",\n  \"pid\": N,\n  \"artifact_dir\": null,\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": null,\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#22": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:allow-host\",\n  \"arm\": \"refused:allow-host\",\n  \"session\": null,\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"refused:allow-host: allow-host * is refused: that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs\",\n  \"pid\": N,\n  \"artifact_dir\": null,\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": null,\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#23": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]\n                         [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]\n                         [--window WxH] [--device NAME] [--allow-all-hosts]\n                         [--allow-host HOST] [--allow-internal-hosts] [--hold]\n                         [--keep-open] [--login] [--settle SETTLE]\n                         [--keep-tabs] [--allow-downloads]\n                         [--max-download-mb MB] [--allow-uploads DIR]\n                         [--max-upload-mb MB] [--owner TAG] [--json]\niris session open: error: argument --owner: expected one argument"
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#24": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:keep-tabs\",\n  \"arm\": \"refused:keep-tabs\",\n  \"session\": null,\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"keep_tabs cannot be combined with a device: the device override belongs to ONE page and a tab the page opened would not carry it, so a session that claims to be a phone would drive a desktop tab. Open the session without one of them\",\n  \"pid\": N,\n  \"artifact_dir\": null,\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": null,\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#25": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:downloads\",\n  \"arm\": \"refused:downloads\",\n  \"session\": null,\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"--max-download-mb only means something with --allow-downloads: downloads are refused unless the session opts into saving them\",\n  \"pid\": N,\n  \"artifact_dir\": null,\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": null,\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#26": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:upload-root\",\n  \"arm\": \"refused:upload-root\",\n  \"session\": null,\n  \"url\": \"http://127.0.0.1:$PORT/\",\n  \"reason\": \"--max-upload-mb only means something with --allow-uploads DIR: the upload verb is off unless the session names the directory files may come from\",\n  \"pid\": N,\n  \"artifact_dir\": null,\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"resolver_rule\": null,\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#27": {
+   "code": 2,
+   "stdout": "{\n  \"state\": \"nothing-asked-for\",\n  \"session\": null,\n  \"url\": null,\n  \"reason\": \"name a session id, or pass --all (this process's sessions) or --everyone (every session on the box)\",\n  \"arm\": \"nothing-asked-for\"\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#28": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"closed\",\n  \"session\": null,\n  \"url\": null,\n  \"reason\": \"closed 0 session(s)\",\n  \"scope\": \"every recorded session\",\n  \"owner\": null,\n  \"holders\": [],\n  \"sessions_closed\": 0,\n  \"sessions\": [],\n  \"skipped_count\": 0,\n  \"skipped\": [],\n  \"arm\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#29": {
+   "code": 0,
+   "stdout": "state            closed\nsession          None\nurl              None\nreason           closed 0 session(s)\nscope            this process's untagged sessions\nowner            None\nholders          []\nsessions_closed  0\nskipped_count    0\nskipped          []",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#30": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"closed\",\n  \"session\": null,\n  \"url\": null,\n  \"reason\": \"closed 0 session(s)\",\n  \"scope\": \"this process's sessions tagged 'a'\",\n  \"owner\": \"a\",\n  \"holders\": [],\n  \"sessions_closed\": 0,\n  \"sessions\": [],\n  \"skipped_count\": 0,\n  \"skipped\": [],\n  \"arm\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#31": {
+   "code": 1,
+   "stdout": "state            not-recorded\narm              not-recorded\nsession          s1\nurl              None\nreason           iris has no record of a session 's1'; it will not go hunting for a browser to kill\npid N\nartifact_dir     None\ndeadline N\nholder           None\nlogin            None\nblackhole        None\nmoved            None\nowner            None\nopen_sessions    None\nbusy             None\nslots_unavailable None\ndialog_open      None\nallow_hosts      None\nresolver_rule    None\nisolation        None\ndevice           None\nkeep_tabs        None\ndownloads        None\nuploads          None\nallow_host_sources None\nlive_take        None",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#32": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"not-recorded\",\n  \"arm\": \"not-recorded\",\n  \"session\": \"s1\",\n  \"url\": null,\n  \"reason\": \"iris has no record of a session 's1'; it will not go hunting for a browser to kill\",\n  \"pid\": N,\n  \"artifact_dir\": null,\n  \"deadline\": N,\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": null,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": null,\n  \"resolver_rule\": null,\n  \"isolation\": null,\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": null,\n  \"live_take\": null\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#33": {
+   "code": 0,
+   "stdout": "count            0\nstate_file       $ROOT/state/sessions.json\nslots            {'slots': 4, 'wait': 30.0, 'dir': '$ROOT/state/slots', 'state': 'not-created', 'occupied': 0, 'free': 4, 'holders': [], 'beyond_k': [], 'unusable': {}, 'reason': None, 'fix': None, 'note': None, 'held_sessions': 0}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#34": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 0,\n  \"state_file\": \"$ROOT/state/sessions.json\",\n  \"slots\": {\n    \"slots\": 4,\n    \"wait\": 30.0,\n    \"dir\": \"$ROOT/state/slots\",\n    \"state\": \"not-created\",\n    \"occupied\": 0,\n    \"free\": 4,\n    \"holders\": [],\n    \"beyond_k\": [],\n    \"unusable\": {},\n    \"reason\": null,\n    \"fix\": null,\n    \"note\": null,\n    \"held_sessions\": 0,\n    \"arm\": null\n  },\n  \"sessions\": []\n}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#35": {
+   "code": 0,
+   "stdout": "count            0\nstate_file       $ROOT/state/sessions.json\nslots            {'slots': 4, 'wait': 30.0, 'dir': '$ROOT/state/slots', 'state': 'not-created', 'occupied': 0, 'free': 4, 'holders': [], 'beyond_k': [], 'unusable': {}, 'reason': None, 'fix': None, 'note': None, 'held_sessions': 0}",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#36": {
+   "code": 2,
+   "stdout": "usage: iris session [-h] {open,close,list} ...",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#37": {
+   "code": 2,
+   "stdout": "usage: iris media [-h] {remux} ...",
+   "stderr": ""
+  },
+  "the_session_verbs_answer_what_the_frozen_python_answered_byte_for_byte#38": {
+   "code": 2,
+   "stdout": "usage: iris tab [-h] {switch,close} ...",
+   "stderr": ""
+  }
+ }
+}

@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font-family:sans-serif}p{margin:0;padding:8px;font-size:16px}</style>
+<p id=black style="color:#000000">Black on white</p>
+<p id=grey59 style="color:#595959">Grey 59 on white</p>
+<p id=grey76 style="color:#767676">Grey 76 on white</p>
+<p id=grey77 style="color:#777777">Grey 77 on white</p>
+<p id=grey94 style="color:#949494">Grey 94 on white</p>
+<p id=greycc style="color:#cccccc">Grey cc on white</p>

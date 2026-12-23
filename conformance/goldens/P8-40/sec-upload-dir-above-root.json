@@ -1,0 +1,74 @@
+{
+ "case_sha256": "b3ee57a61373254c4fcc632c458908bd72274c11dfdedfce8f9c89936a7ae1ef",
+ "format": 1,
+ "id": "sec-upload-dir-above-root",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": "refused:upload-root-not-allowed",
+     "artifact_dir": null,
+     "blackhole": true,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "this server only honours an upload root that the human listed in IRIS_UPLOAD_ROOTS in the environment of the MCP server (a directory equal to, or containing, the one you named); nothing was opened. A person at a shell can open a session with `iris session open --allow-uploads DIR`",
+     "resolver_rule": null,
+     "session": null,
+     "slots_unavailable": null,
+     "state": "refused:upload-root-not-allowed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/up.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

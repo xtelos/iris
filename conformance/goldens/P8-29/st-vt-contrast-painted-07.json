@@ -1,0 +1,218 @@
+{
+ "case_sha256": "190e6b452788778ca981db0502e46daeff3e79a7d3ae03727e47410fd85d6965",
+ "format": 1,
+ "id": "st-vt-contrast-painted-07",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "a11y": {
+    "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+    "read": false
+   },
+   "after": null,
+   "allow_hosts": [],
+   "arm": "unverified:unmeasured",
+   "blackhole": true,
+   "blackholed": [],
+   "bounce_tested": false,
+   "busy": null,
+   "canvas_unread_scopes": 0,
+   "canvases": 0,
+   "clipping": {
+    "by_kind": {
+     "collapsed": 0,
+     "non_scrolling": 0,
+     "scroller": 0
+    },
+    "controls_total": 0,
+    "document": {
+     "overflow": 0,
+     "reachable": true
+    },
+    "examples": [],
+    "fully_clipped": 0,
+    "measured": true,
+    "not_rendered": 0,
+    "partly_clipped": 0,
+    "reason": "0 of 0 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+    "scanned": 0,
+    "tiny_skipped": 0,
+    "truncated": false,
+    "unknown_clip": 0,
+    "unread_frames": 0,
+    "unscanned": 0,
+    "unscanned_at_least": false
+   },
+   "console_errors": [],
+   "console_events": [],
+   "contrast": {
+    "candidates": 1,
+    "failing": [],
+    "failing_total": 0,
+    "harvested": 1,
+    "measured": 0,
+    "minimum_large": 3.0,
+    "minimum_normal": 4.5,
+    "not_measured": 0,
+    "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+    "truncated": false,
+    "unexamined": 0,
+    "unmeasured": 1,
+    "unmeasured_nodes": [
+     {
+      "name": "p#thinonly",
+      "text": "The only text on the page, thin, claimin",
+      "why": "the page claims a colour that passes (rgb(118, 118, 118) is 4.54:1 against a minimum of 4.5) but the pixels do not reach it: the glyph pixel furthest from the backdrop rgb(255, 255, 255) is rgb(155, 155, 155), 73% of the way to the claim and 2.78:1, so a veil, a filter or a stroke thinner than a pixel is in the way and iris does not guess which, and does not pass it"
+     }
+    ],
+    "walk_truncated": false
+   },
+   "dialogs": [],
+   "film": null,
+   "final_url": "http://127.0.0.1:$FIXTURE_PORT/thin_only.html",
+   "frames": {
+    "capped": false,
+    "checks_asked": [],
+    "count": 0,
+    "dominates": false,
+    "frames": [],
+    "inside_unread": 0,
+    "measured": true,
+    "not_shown": 0,
+    "read": 0,
+    "reason": null,
+    "shown": 0,
+    "threshold": 0.25,
+    "unexamined": 0,
+    "union": null,
+    "unplaced": 0,
+    "unread": 0,
+    "viewport": null
+   },
+   "hover": {
+    "gated": 0,
+    "hover_media_matches": false,
+    "media": [],
+    "not_gated": [],
+    "plain": [],
+    "sampled": {},
+    "samples": [],
+    "sheets_read": 1,
+    "sheets_unreadable": 0,
+    "still_hidden": [],
+    "verified": [],
+    "why": {}
+   },
+   "images": {
+    "broken": [],
+    "broken_total": 0,
+    "hidden": 0,
+    "loading": 0,
+    "sourceless": 0,
+    "third_party": [],
+    "third_party_total": 0,
+    "third_party_truncated": false,
+    "total": 0,
+    "truncated": false,
+    "unread_scopes": 0
+   },
+   "ink": 0.001068,
+   "isolation": "default",
+   "login": null,
+   "moved": null,
+   "navigation": null,
+   "network": {
+    "arm": null,
+    "blocked": [],
+    "counted": 1,
+    "dropped": 0,
+    "excused": [],
+    "failures": [],
+    "navigated_away": [],
+    "origin": "127.0.0.1",
+    "policy": "target",
+    "reason": "1 in-scope request(s), none failed",
+    "state": "network-clean",
+    "total": 1
+   },
+   "occlusion": {
+    "below_fold": 0,
+    "controls": 0,
+    "hit_testable": 0,
+    "in_view": 0,
+    "not_interactive": 0,
+    "occluded": [],
+    "occluded_total": 0,
+    "scroll_clears": [],
+    "scroll_clears_total": 0,
+    "tested": 0,
+    "truncated": false,
+    "unmeasured": 0,
+    "unreached": 0,
+    "unread_scopes": 0
+   },
+   "offscreen": {
+    "above": [],
+    "below_fold": 0,
+    "examined": 1,
+    "n_above": 0,
+    "n_off_left": 0,
+    "n_off_right": 0,
+    "off_canvas": 0,
+    "off_left": [],
+    "off_right": [],
+    "on_screen": 1,
+    "sr_only": 0,
+    "truncated": false,
+    "viewport": [
+     900,
+     700
+    ]
+   },
+   "overflow": {
+    "client_width": 900,
+    "culprits": [],
+    "overflow": 0,
+    "reachable": true,
+    "scanned": 0,
+    "scroll_width": 900,
+    "scrollbar_width": 0,
+    "truncated": false,
+    "viewport_width": 900
+   },
+   "png_bytes": 5421,
+   "preflight": {
+    "host": "127.0.0.1",
+    "ok": true,
+    "port": 45509,
+    "reason": null,
+    "status": 200
+   },
+   "ready": null,
+   "reason": "contrast was asked for and iris measured nothing: 1 text node(s) were candidates, 1 reached the pixels and could not be measured there; the page claims a colour that passes (rgb(118, 118, 118) is 4.54:1 against a minimum of 4.5) but the pixels do not reach...(+248 chars), and 0 never reached them (invisible, tiny, clipped away, or outside the capture), so this is not a pass; the reading is under the `contrast` and `a11y` keys",
+   "recurrence": null,
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "settled": null,
+   "slots_unavailable": null,
+   "stability": null,
+   "status_withdrawn": null,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/thin_only.html",
+   "verdict": "unverified",
+   "viewport": [
+    900,
+    700
+   ],
+   "watched": 0.3,
+   "widths": null
+  }
+ },
+ "owner": "P8-29",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--verb",
+  "click",
+  "--steps",
+  "[]",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-act-steps-beats-the-verb",
+ "note": "`--verb click` beside `--steps`: the refusal names `steps`, not `click`",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-steps"
+}

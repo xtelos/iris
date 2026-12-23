@@ -1,0 +1,67 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "forbid": [
+  {
+   "regex": "[\\x1b\\x07\u202e]"
+  }
+ ],
+ "id": "bt-sbx-mcp-hostile-name",
+ "note": "a hostile sandbox name over MCP is escaped: no control character from the name, no line it can start",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "remote-demo@p5\u001b[31m\u202eevil\u0007\nFORGED"
+    },
+    "name": "iris_open"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/remote-demo.json": "600"
+  }
+ },
+ "tag": "mcp-face"
+}

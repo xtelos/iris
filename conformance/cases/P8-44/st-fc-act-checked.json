@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--json",
+  "--rehearse"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>c</title><form role=checkbox tabindex=0 aria-checked=false aria-label=Agree style='display:block;width:200px;height:40px' onclick=\"this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true')\"><input type=hidden name=checked> Agree</form>"
+  }
+ },
+ "id": "st-fc-act-checked",
+ "needs": [
+  "browser"
+ ],
+ "note": "C-10 (T-13, 2026-12-03): a control named `checked`: `this.checked` was the input, truthy, the box read already ticked and `check` answered `acted` over an unticked box; it is `unverified:effect`. Recorded from the fixed frozen Python (a rehearse dispatches the verb and films nothing).",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": "{\"format\": 2, \"header\": {\"route\": \"$FIXTURE_URL/page.html\", \"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"act\", \"verb\": \"check\", \"locator\": {\"role\": \"checkbox\", \"name\": \"Agree\"}}]}"
+  }
+ },
+ "tag": "rehearse",
+ "timeout_s": 180
+}

@@ -1,0 +1,59 @@
+{
+ "case_sha256": "9f11f02c40fb8ea616f31b5551500549d127183dddded7d4e5597e8e197d09cd",
+ "format": 1,
+ "id": "st-p833-baseline-compare-sized-one-shot",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unverified:no-baseline",
+   "baseline": null,
+   "bbox": null,
+   "changed": 0,
+   "comparison": "unverified:no-baseline",
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": "nm",
+   "out_error": null,
+   "reason": "there is no baseline for 'nm', so iris has nothing to compare against and will not invent one by storing this capture; record it deliberately if this render is correct",
+   "session": "s1686279",
+   "state": "unverified:no-baseline",
+   "teardown": "closed",
+   "tolerance": {
+    "channel": 8,
+    "fraction": 0.001
+   },
+   "total": 0,
+   "viewport": {
+    "applied": true,
+    "asked": {
+     "dpr": 1,
+     "height": 700,
+     "width": 390
+    },
+    "capture": null,
+    "error": null,
+    "mobile": false,
+    "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+    "reached": "launch",
+    "read": {
+     "dpr": 1,
+     "height": 700,
+     "width": 390
+    },
+    "read_back": true,
+    "reason": null
+   }
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

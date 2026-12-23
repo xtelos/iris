@@ -1,0 +1,45 @@
+{
+ "case_sha256": "d15c983c134293b4b37478789e669546c65aa156cb05941dcae94a35bd1e9f8f",
+ "format": 1,
+ "id": "bt-os-cli-bad-owner-beside-a-sid-refused-too-long",
+ "observed": {
+  "exit": 2,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": null,
+   "allow_hosts": null,
+   "arm": "refused:owner",
+   "artifact_dir": null,
+   "blackhole": null,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": null,
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "owner must be 1 to 64 characters from A-Z a-z 0-9 _ . - starting with a letter, digit or _ (got 65 characters, at least one outside that set, a leading dash or dot, or past the limit)",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": null,
+   "state": "refused:owner",
+   "uploads": null,
+   "url": null
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

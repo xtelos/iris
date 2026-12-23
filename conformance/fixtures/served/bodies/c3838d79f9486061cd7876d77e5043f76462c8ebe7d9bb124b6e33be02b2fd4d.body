@@ -1,0 +1,1 @@
+<!doctype html><title>Login</title><label for=u>User</label><input id=u name=user autocomplete=username><label for=p>Password</label><input id=p type=password name=pw autocomplete=current-password><button id=go type=button>Sign in</button>

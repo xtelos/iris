@@ -1,0 +1,30 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-init-echoes-version",
+ "note": "initialize echoes a legacy version the client asked for, instead of answering with the server's own",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2025-11-25"
+   }
+  },
+  {
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2025-03-26"
+   }
+  },
+  {
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2024-11-05"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

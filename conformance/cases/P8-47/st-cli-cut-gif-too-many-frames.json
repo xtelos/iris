@@ -1,0 +1,259 @@
+{
+ "argv": [
+  "cut",
+  "--aspect",
+  "16:9",
+  "--out",
+  "$TMP/artifacts/cut.gif",
+  "--gif",
+  "--gif-fps",
+  "10",
+  "$TMP/artifacts/take.mp4",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "id": "st-cli-cut-gif-too-many-frames",
+ "note": "a 100 s film as a GIF at 10 fps (1000 frames) is more frames than a GIF may hold: `refused:gif-frames`, before the real-time pass",
+ "owner": "P8-47",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/artifacts/take.mp4": {
+    "base64": "AAAAGGZ0eXBpc29tAAACAGlzb21pc28yAAAA2G1vb3YAAABsbXZoZAAAAAAAAAAAAAAAAAAAAGQAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkdHJhawAAAFx0a2hkAAAAAwAAAAAAAAAAAAAAAQAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAGG1kYXQAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "$TMP/artifacts/take.mp4.json": {
+    "json": {
+     "file": {
+      "bytes": 264,
+      "kept": "take.mp4",
+      "partial": null,
+      "recorder_mime_type": "video/mp4;codecs=avc1.420020",
+      "recorder_span_seconds": 100.0,
+      "sha256": "20ddeec74722aaa68173f3e5ba21494b463ec8394be1851bb834c4ba9af25423"
+     },
+     "iris_version": "0.3.0.dev0",
+     "recorded_at_unix": 1.0,
+     "screenplay": {},
+     "take": {
+      "film_state": "recorded",
+      "height": 256,
+      "verdict": "acted",
+      "width": 512
+     },
+     "timeline": {
+      "chapters": [],
+      "clock": {
+       "basis": "compositor",
+       "origin": "MediaRecorder.start()",
+       "source": "stubbed",
+       "stamp_jitter_s": 0.0,
+       "unit": "seconds"
+      },
+      "cursor": {
+       "clicks": [],
+       "samples": [],
+       "thinned": false
+      },
+      "derived_from": "a stub timeline a test wrote",
+      "film": {
+       "bytes": 264,
+       "mime_type": "video/mp4;codecs=avc1.420020",
+       "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+       "reason": null,
+       "seconds": 100.0,
+       "sha256": "20ddeec74722aaa68173f3e5ba21494b463ec8394be1851bb834c4ba9af25423"
+      },
+      "film_gaps": [],
+      "film_gaps_capped": false,
+      "film_gaps_reason": null,
+      "film_gaps_threshold_s": 1.0,
+      "frame": {
+       "height": 256,
+       "width": 512
+      },
+      "marks": [],
+      "reserved": [
+       "steps[].hidden"
+      ],
+      "steps": [
+       {
+        "caption": null,
+        "end": 4.5,
+        "id": "a",
+        "id_source": "author",
+        "kind": "act",
+        "motion": null,
+        "n": 1,
+        "ran": true,
+        "reason": null,
+        "regions": [],
+        "start": 2.0,
+        "state": "acted",
+        "still": null,
+        "still_reason": null,
+        "t_acted": 2.5,
+        "t_action": null,
+        "target": {
+         "moment": "after-act",
+         "reason": null,
+         "rect": {
+          "clipped": false,
+          "css": [
+           500.0,
+           100.0,
+           64.0,
+           64.0
+          ],
+          "dpr": 1.0,
+          "fractions": [
+           0.520833,
+           0.166667,
+           0.066667,
+           0.106667
+          ],
+          "frame": {
+           "height": 600,
+           "width": 960
+          },
+          "scroll": [
+           0.0,
+           0.0
+          ],
+          "viewport_css": {
+           "height": 600.0,
+           "width": 960.0
+          }
+         },
+         "source": "locator",
+         "t": 2.5
+        },
+        "verb": "click",
+        "zoom": null
+       },
+       {
+        "caption": null,
+        "end": 8.0,
+        "id": "b",
+        "id_source": "author",
+        "kind": "act",
+        "motion": null,
+        "n": 2,
+        "ran": true,
+        "reason": null,
+        "regions": [],
+        "start": 5.0,
+        "state": "acted",
+        "still": null,
+        "still_reason": null,
+        "t_acted": 5.5,
+        "t_action": null,
+        "target": {
+         "moment": "after-act",
+         "reason": null,
+         "rect": {
+          "clipped": false,
+          "css": [
+           860.0,
+           420.0,
+           64.0,
+           64.0
+          ],
+          "dpr": 1.0,
+          "fractions": [
+           0.895833,
+           0.7,
+           0.066667,
+           0.106667
+          ],
+          "frame": {
+           "height": 600,
+           "width": 960
+          },
+          "scroll": [
+           0.0,
+           0.0
+          ],
+          "viewport_css": {
+           "height": 600.0,
+           "width": 960.0
+          }
+         },
+         "source": "locator",
+         "t": 5.5
+        },
+        "verb": "click",
+        "zoom": null
+       },
+       {
+        "caption": null,
+        "end": 11.5,
+        "id": "c",
+        "id_source": "author",
+        "kind": "act",
+        "motion": null,
+        "n": 3,
+        "ran": true,
+        "reason": null,
+        "regions": [],
+        "start": 8.5,
+        "state": "acted",
+        "still": null,
+        "still_reason": null,
+        "t_acted": 8.8,
+        "t_action": null,
+        "target": {
+         "moment": "after-act",
+         "reason": null,
+         "rect": {
+          "clipped": false,
+          "css": [
+           80.0,
+           420.0,
+           64.0,
+           64.0
+          ],
+          "dpr": 1.0,
+          "fractions": [
+           0.083333,
+           0.7,
+           0.066667,
+           0.106667
+          ],
+          "frame": {
+           "height": 600,
+           "width": 960
+          },
+          "scroll": [
+           0.0,
+           0.0
+          ],
+          "viewport_css": {
+           "height": 600.0,
+           "width": 960.0
+          }
+         },
+         "source": "locator",
+         "t": 8.8
+        },
+        "verb": "click",
+        "zoom": null
+       }
+      ],
+      "version": 1
+     }
+    }
+   }
+  }
+ },
+ "tag": "cut-gif"
+}

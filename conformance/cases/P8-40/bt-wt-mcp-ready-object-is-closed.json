@@ -1,0 +1,99 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "now.html": "<!doctype html><meta charset=utf-8><title>now</title><style>body{font-family:sans-serif;margin:24px}</style><h1>now</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><button>Go</button>"
+  }
+ },
+ "id": "bt-wt-mcp-ready-object-is-closed",
+ "note": "the `ready` object is closed: an empty one, an unknown key, a string, a list, a number and a known key beside an extra one are each an `isError` answer that names `ready`",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": {},
+     "url": "$FIXTURE_URL/now.html"
+    },
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": {
+      "bogus": 1
+     },
+     "url": "$FIXTURE_URL/now.html"
+    },
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": "button",
+     "url": "$FIXTURE_URL/now.html"
+    },
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": [
+      "button"
+     ],
+     "url": "$FIXTURE_URL/now.html"
+    },
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": 5,
+     "url": "$FIXTURE_URL/now.html"
+    },
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ready": {
+      "also": 1,
+      "name": "Go",
+      "role": "button"
+     },
+     "url": "$FIXTURE_URL/now.html"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "shoot-default"
+}

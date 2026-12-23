@@ -1,0 +1,38 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "sec-policy-mcp-allow-hosts-metadata",
+ "note": "iris_shoot refuses a cloud metadata name in `allow_hosts`",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "allow_hosts": [
+      "metadata.google.internal"
+     ],
+     "url": "http://localhost:1/"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "security-policy"
+}

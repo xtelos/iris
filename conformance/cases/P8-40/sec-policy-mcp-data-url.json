@@ -1,0 +1,40 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "mcp",
+ "held_on": "Q-7",
+ "id": "sec-policy-mcp-data-url",
+ "needs": [
+  "browser"
+ ],
+ "note": "Q-7: over MCP a `data:` URL answers `unreachable` (no host in url) although the CLI help lists `data:` as allowed by default. This is the frozen Python's answer, recorded as the oracle and not as the intended rule",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "url": "data:text/html,<h1>x</h1>"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "security-policy",
+ "timeout_s": 90
+}

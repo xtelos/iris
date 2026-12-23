@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "tabs",
+  "--session",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-tabs-a-long-name-is-cut-in-the-sentence",
+ "note": "a 120 character session name: the refusal shows it through `printable(sid, 80)`",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "tabs"
+}

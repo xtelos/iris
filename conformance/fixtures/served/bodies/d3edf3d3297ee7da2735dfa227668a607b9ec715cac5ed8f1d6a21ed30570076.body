@@ -1,0 +1,6 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Origin Fixture</title>
+<h1>Origin Fixture</h1>
+<p>This page's own script throws.</p>
+<script src="app.js"></script>

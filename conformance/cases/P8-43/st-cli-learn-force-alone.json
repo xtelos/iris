@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "learn",
+  "http://127.0.0.1:9/",
+  "--json",
+  "--force"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-learn-force-alone",
+ "note": "`--force` with no `--write` means nothing: `refused:profile-invalid`, before a browser",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn"
+}

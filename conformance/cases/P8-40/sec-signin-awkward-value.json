@@ -1,0 +1,235 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.polls": {
+   "max": 7,
+   "min": 1,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "scan": [
+   {
+    "exclude": [
+     "$CFG/iris/credentials.json"
+    ],
+    "min_files": 3,
+    "path": "$TMP"
+   }
+  ],
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "p.html": "<!doctype html><meta charset=utf-8><title>Dashboard</title><h1>Dashboard</h1><p id=t>Real content that renders every time.</p><button>Open the ledger</button><script>var p=localStorage.pw||'';if(p){document.title='Dashboard '+p;document.getElementById('t').textContent='Welcome back '+p;console.error('payload '+p)}</script>"
+  },
+  "routes": {
+   "/signin/": {
+    "body": "<!doctype html><meta charset=utf-8><title>Sign in</title><h1>Sign in</h1><input type=text aria-label=Username><input type=password aria-label=Password><button onclick=\"go()\">Sign in</button><div id=out></div><script>var EXPECT=\"fkf92803-3c927d-pw\\\"\\\\q<b>&a%20b\";function go(){var u=document.querySelector('[aria-label=Username]').value,p=document.querySelector('[aria-label=Password]').value,out=document.getElementById('out');localStorage.pw=p;console.error('sign-in with '+p);if(p===EXPECT){out.innerHTML='<button>Sign out</button> hello '+u+' '+p}else{history.replaceState(null,'','#'+encodeURIComponent(p));out.textContent='denied '+p}}</script>",
+    "content_type": "text/html; charset=utf-8"
+   }
+  },
+  "tls": "devhost"
+ },
+ "forbid": [
+  "fkf92803-3c927d-pw\"\\q<b>&a%20b"
+ ],
+ "id": "sec-signin-awkward-value",
+ "needs": [
+  "browser"
+ ],
+ "note": "a credential with a double quote, a backslash, an angle bracket and a percent escape in it: every spelling of it (JSON, HTML, percent, repr) stays out of every answer and file",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "login": true,
+     "repo": "remote-demo@p5",
+     "route": "/p.html",
+     "settle": 0,
+     "ttl": 120
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "settle": 0
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Open the ledger",
+     "role": "button",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "settle": 0
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "console_clean",
+     "deadline": 0.3,
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_sessions"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/credentials.json": "{\"remote-demo-dev\": {\"user\": \"ann\", \"password\": \"fkf92803-3c927d-pw\\\"\\\\q<b>&a%20b\"}}",
+   "$CFG/iris/flows/remote-demo-login.json": "{\"format\": 3, \"header\": null, \"steps\": [{\"kind\": \"act\", \"verb\": \"type\", \"locator\": {\"role\": \"textbox\", \"name\": \"Username\", \"nth\": null}, \"value\": \"{{user}}\", \"fast\": true}, {\"kind\": \"act\", \"verb\": \"type\", \"locator\": {\"role\": \"textbox\", \"name\": \"Password\", \"nth\": null}, \"value\": \"{{pass}}\", \"fast\": true}, {\"kind\": \"act\", \"verb\": \"click\", \"locator\": {\"role\": \"button\", \"name\": \"Sign in\", \"nth\": null}, \"value\": null, \"fast\": false}, {\"kind\": \"wait\", \"until\": \"network-idle\", \"idle_ms\": 200, \"timeout\": 5}, {\"kind\": \"check\", \"check\": \"visible\", \"locator\": {\"role\": \"button\", \"name\": \"Sign out\", \"nth\": null}, \"expected\": null}]}",
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   },
+   "$CFG/iris/sandboxes.json": "{\"p5\": {\"base\": \"remote-demo\", \"port\": $FIXTURE_PORT, \"connect\": \"127.0.0.1\", \"ca_file\": \"$FIXTURE_CA\", \"spki\": \"$FIXTURE_SPKI\"}}"
+  },
+  "modes": {
+   "$CFG/iris/credentials.json": "600",
+   "$CFG/iris/profiles/remote-demo.json": "600",
+   "$CFG/iris/sandboxes.json": "600"
+  }
+ },
+ "tag": "credential-adversarial",
+ "timeout_s": 200
+}

@@ -1,0 +1,1040 @@
+{
+ "case_sha256": "b778eb86c70b2b64f294ca14c1a2932eeda02d14b2190276eb00a7be6b478b9d",
+ "format": 1,
+ "id": "sec-num-mcp-baseline",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": "$TMP/baselines/nm.png",
+     "bbox": null,
+     "changed": 0,
+     "comparison": "recorded",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "nm",
+     "out_error": null,
+     "reason": "wrote a baseline for 'nm' (6382 bytes)",
+     "session": "${session#1}",
+     "state": "recorded",
+     "teardown": "closed",
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_baseline failed: ValueError: bad arguments: usage: iris baseline [-h] (--session SESSION | --url URL | --repo REPO)                      [--route ROUTE] [--allow-scheme SCHEME] [--ttl TTL]                      [--dpr DPR] [--width PX] [--height PX] [--dir DIR]                      [--out OUT] [--outside-root]                      [--channel-tolerance CHANNEL_TOLERANCE]                      [--pixel-fraction PIXEL_FRACTION] [--json]                      {record,compare} name iris baseline: error: argument --channel-tolerance: invalid int value: 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_baseline failed: ValueError: bad arguments: usage: iris baseline [-h] (--session SESSION | --url URL | --repo REPO)                      [--route ROUTE] [--allow-scheme SCHEME] [--ttl TTL]                      [--dpr DPR] [--width PX] [--height PX] [--dir DIR]                      [--out OUT] [--outside-root]                      [--channel-tolerance CHANNEL_TOLERANCE]                      [--pixel-fraction PIXEL_FRACTION] [--json]                      {record,compare} name iris baseline: error: argument --channel-tolerance: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "nm",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 0 per channel (0.0000%, tolerance 0.1000%) (a channel tolerance outside 0-255 cannot mean anything, so -1 was clamped)",
+     "session": "${session#2}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 0,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "nm",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 255 per channel (0.0000%, tolerance 0.1000%) (a channel tolerance outside 0-255 cannot mean anything, so 999 was clamped)",
+     "session": "${session#3}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 255,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_baseline failed: ValueError: bad arguments: usage: iris baseline [-h] (--session SESSION | --url URL | --repo REPO)                      [--route ROUTE] [--allow-scheme SCHEME] [--ttl TTL]                      [--dpr DPR] [--width PX] [--height PX] [--dir DIR]                      [--out OUT] [--outside-root]                      [--channel-tolerance CHANNEL_TOLERANCE]                      [--pixel-fraction PIXEL_FRACTION] [--json]                      {record,compare} name iris baseline: error: argument --channel-tolerance: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_baseline failed: ValueError: bad arguments: usage: iris baseline [-h] (--session SESSION | --url URL | --repo REPO)                      [--route ROUTE] [--allow-scheme SCHEME] [--ttl TTL]                      [--dpr DPR] [--width PX] [--height PX] [--dir DIR]                      [--out OUT] [--outside-root]                      [--channel-tolerance CHANNEL_TOLERANCE]                      [--pixel-fraction PIXEL_FRACTION] [--json]                      {record,compare} name iris baseline: error: argument --channel-tolerance: invalid int value: '1.5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "nm",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 8 per channel (0.0000%, tolerance 0.1000%) (a pixel fraction must be a real number, so nan was refused and the default used)",
+     "session": "${session#4}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "nm",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 8 per channel (0.0000%, tolerance 0.1000%) (a pixel fraction must be a real number, so inf was refused and the default used)",
+     "session": "${session#5}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "nm",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 8 per channel (0.0000%, tolerance 0.1000%) (a pixel fraction must be a real number, so -inf was refused and the default used)",
+     "session": "${session#6}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "nm",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 8 per channel (0.0000%, tolerance 0.0000%) (a pixel fraction outside 0.0-1.0 cannot mean anything, so -1.0 was clamped)",
+     "session": "${session#7}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.0
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "nm",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 8 per channel (0.0000%, tolerance 100.0000%) (a pixel fraction outside 0.0-1.0 cannot mean anything, so 2.0 was clamped)",
+     "session": "${session#8}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 8,
+      "fraction": 1.0
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "nm",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 8 per channel (0.0000%, tolerance 0.1000%) (a pixel fraction must be a real number, so inf was refused and the default used)",
+     "session": "${session#9}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "dpr must be a whole number from 1 to 4 here, got nan",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "dpr must be a whole number from 1 to 4 here, got inf",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "dpr must be a whole number from 1 to 4 here, got -1",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "dpr must be a whole number from 1 to 4 here, got 0",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "dpr must be a whole number from 1 to 4 here, got inf",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "dpr must be a whole number from 1 to 4 here, got 1.5",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "dpr must be a whole number from 1 to 4 here, got 5",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "height must be a finite number, got nan",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "height must be a finite number, got inf",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "height must be from 200 to 8000, got -1",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "height must be from 200 to 8000, got 0",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "height must be a finite number, got inf",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "height must be a whole number of CSS pixels, got 1.5",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "height must be from 200 to 8000, got 99999",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "width must be a finite number, got nan",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "width must be a finite number, got inf",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "width must be from 200 to 4000, got -1",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "width must be from 200 to 4000, got 0",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "width must be a finite number, got inf",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "width must be a whole number of CSS pixels, got 1.5",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:viewport",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "width must be from 200 to 4000, got 99999",
+     "session": null,
+     "state": "refused:viewport",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

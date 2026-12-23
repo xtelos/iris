@@ -1,0 +1,46 @@
+{
+ "case_sha256": "9e8f492fe75e32e8e733aa6b29b08b2940f794fed481293aeb650cb3e963d0a5",
+ "format": 1,
+ "id": "st-p36-look-a-point-over-a-card",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "boxes": [
+    {
+     "addressable": false,
+     "frame": false,
+     "under": "div#card text \"Card\"",
+     "x": 350,
+     "y": 120
+    }
+   ],
+   "counts": {},
+   "dpr": 1.0,
+   "drawn": 1,
+   "grid": 100,
+   "isolation": "default",
+   "legend": null,
+   "observation": null,
+   "omitted": 0,
+   "out": null,
+   "reason": "div#card text \"Card\"",
+   "state": "looked",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": [
+    1280,
+    800
+   ]
+  }
+ },
+ "owner": "P8-36",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "tab",
+  "nope"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-an-invalid-sub-verb",
+ "note": "`tab nope`: the sub-parser's own `invalid choice` (`tab_cmd`), not the root's",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

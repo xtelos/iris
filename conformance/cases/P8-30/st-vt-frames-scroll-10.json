@@ -1,0 +1,72 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650",
+  "--settle",
+  "3"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<style>body{margin:0;font:20px sans-serif}</style><h1>Welcome home</h1><p>This page has its own content, written in the document itself.</p><div id=m></div><script>setTimeout(function(){document.getElementById('m').textContent='Mounted late by a script.'}, 300)</script><div id=shell style='position:absolute;left:0;top:200px;width:760px;height:430px;overflow:hidden'><div style='height:50px'></div><div id=pane style='width:700px;height:300px;overflow:auto'><div style='height:400px'></div><iframe src='/tall.html' style='display:block;width:600px;height:200px;border:0'></iframe><div style='height:800px'></div></div><div style='height:900px'></div></div><script>document.getElementById('pane').scrollTop = 300;document.getElementById('shell').scrollTop = 40;</script><style id=sm></style><script>setTimeout(function(){document.getElementById('sm').textContent = 'html,#pane,#shell{scroll-behavior:smooth}';}, 20);</script>",
+    "content_type": "text/html",
+    "status": 200
+   },
+   "/tall.html": {
+    "body": "<style>body{margin:0}</style><div style='height:1200px'></div><button id=far style='width:120px;height:40px'>Pay</button><div style='height:300px'></div>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-frames-scroll-10",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestTheLedgerItself.test_a_page_that_scrolls_smoothly_is_still_put_back_at_once): `ritual.verify` of `/` with `--window 900x650 --settle 3`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "frames",
+ "timeout_s": 180
+}

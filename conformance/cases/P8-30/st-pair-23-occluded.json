@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/occluded-unlabeled.html",
+  "--json",
+  "--a11y"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "occluded-unlabeled.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML=\"<button style='position:absolute;left:20px;top:100px;width:120px;height:40px'>Pay now</button><div style='position:absolute;left:0;top:90px;width:300px;height:80px;background:rgba(0,0,0,.5)'>cover</div><button style='position:absolute;left:400px;top:300px;width:120px;height:40px;background:#369'></button><p>Loaded content</p>\"},300)</script>"
+  }
+ },
+ "id": "st-pair-23-occluded",
+ "needs": [
+  "browser"
+ ],
+ "note": "NOT pair 23 (`unverified:occluded` over `fail:unlabeled` cannot be planted: the two arms are read from opposite sides of `ev.settled`, see the table of the coverage report): this page shows `unverified:occluded` over `unverified:unlabeled` (pair 25). The lower arm alone is `st-twin-unlabeled-unwatched`",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 180
+}

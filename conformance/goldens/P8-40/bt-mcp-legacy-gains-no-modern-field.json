@@ -1,0 +1,1616 @@
+{
+ "case_sha256": "fc190a31f85ea97298248c4ba8e085d0d011561674192743a1389b6a48ff0d40",
+ "format": 1,
+ "id": "bt-mcp-legacy-gains-no-modern-field",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/list",
+    "result": {
+     "tools": [
+      {
+       "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+       },
+       "description": "What can this box actually do? Reports which headless browser binary is installed and usable, the one-shot browser slots (occupied, free, holders by pid and age) beside the held-session count, the target policy (which url schemes iris opens) and the box's own profile files (local-only, shadowing, widening, refused). Call this FIRST when any visual verification misbehaves, before concluding headless is broken. Returns JSON.",
+       "inputSchema": {
+        "properties": {},
+        "type": "object"
+       },
+       "name": "iris_doctor"
+      },
+      {
+       "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+       },
+       "description": "What is listening on a port. Use to diagnose port drift: a stale dev server keeps the default port and the new one lands one port up, so screenshots hit stale code. Returns JSON.",
+       "inputSchema": {
+        "properties": {
+         "port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+         }
+        },
+        "required": [
+         "port"
+        ],
+        "type": "object"
+       },
+       "name": "iris_ports"
+      },
+      {
+       "description": "Capture a URL headless and judge the result. Reaches any http(s) host, loopback too; file:, chrome:, view-source: are refused:scheme. Spawns a browser and writes a PNG, so it is not read-only. Returns pass, fail:blank, fail:invisible, fail:console, fail:network, fail:remount, fail:status, unverifiable:hover, unreachable (a dead server, in a second), or unverified; unverified is NEVER a pass. With every box-wide browser slot busy for 30s it answers unverified, reason refused:busy (no browser started, key busy): retry. A STATIC page never settles: with 'settle' above 0 it reads unverified:unsettled (nothing changed during the budget), so leave 'settle' off unless the app mounts content after load. BLACKHOLE: by default every host EXCEPT the target's fails to resolve, so a stranger's CDN logo, hero image, fonts and scripts are DELETED and the damage looks like the page's; 'blackholed' lists the hosts killed and the reason says so, so a pass may look degraded. For somebody else's site pass 'allow_all_hosts': true (blackhole: false; widens resolution only, network scope stays 'target') or 'allow_hosts' for named hosts. Two costs when on: a third party that THROWS is a genuine fail:console on a page whose own code is fine, so read 'console_events' (source 'url', tri-state 'third_party') before blaming the page; one that STALLS holds the load a hard 30 seconds and returns unverified naming the hosts in flight. Every verdict reports 'canvases', 'bounce_tested' and 'canvas_unread_scopes'; a pass over canvases not bounce-tested, or a scope iris could not read, says so. Options ('window', film, recurrence, widths, contrast, a11y, stay, bounce): see their properties. A check neither graduated nor grandfathered reports its fail as ADVISORY ('advisories' and 'reason', never the verdict); the five shipped checks still block. A page's alert, confirm or prompt reads unverified and is named in 'dialogs': iris answers it, never accepts it.",
+       "inputSchema": {
+        "properties": {
+         "a11y": {
+          "default": false,
+          "description": "true lets an unlabeled control or image refuse the verdict. OFF by default (3 of 6 ordinary sites fail it); without it a11y is {\"read\": false}: iris did NOT look, not 'no problems'; null means iris could not ask.",
+          "type": "boolean"
+         },
+         "allow_all_hosts": {
+          "default": false,
+          "type": "boolean"
+         },
+         "allow_hosts": {
+          "description": "Hosts to let resolve while the blackhole stays on: hostnames or *.example.com. '*', *.com and IPs are refused:allow-host; the reason names the widening.",
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+         },
+         "allow_internal_hosts": {
+          "default": false,
+          "description": "true lets allow_hosts name an internal host (localhost, x.local); isolation then reads widened-to-internal.",
+          "type": "boolean"
+         },
+         "bounce": {
+          "default": false,
+          "description": "Remount test; triples the loads, so it is opt-in.",
+          "type": "boolean"
+         },
+         "contrast": {
+          "default": false,
+          "description": "true lets a WCAG contrast failure refuse the verdict. OFF by default: real apps carry many genuine findings. The reading is under 'contrast' either way.",
+          "type": "boolean"
+         },
+         "device": {
+          "description": "A named phone or tablet (size, ratio, user agent, touch, mobile viewport), READ BACK in 'device'; unverified:device if not taken. Not with window, widths or a dpr other than 1.",
+          "enum": [
+           "iphone-se",
+           "iphone-15",
+           "pixel-8",
+           "ipad-mini"
+          ],
+          "type": "string"
+         },
+         "dpr": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "film": {
+          "description": "A path: a contact sheet filmed AFTER the verdict, which it NEVER changes (per-frame reading under 'film'; a film iris could not take says so on 'film.state').",
+          "type": "string"
+         },
+         "film_seconds": {
+          "description": "Seconds of film; a long one is SUBSAMPLED, not truncated.",
+          "maximum": 30.0,
+          "minimum": 0.1,
+          "type": "number"
+         },
+         "keyboard": {
+          "default": false,
+          "description": "true presses Tab through the page after the verdict and reports 'keyboard': controls never focused and cursor:pointer ones Tab cannot reach. NOT a verdict. OFF by default (it presses keys into the page); unfinished means no count, not 'none'.",
+          "type": "boolean"
+         },
+         "out": {
+          "description": "Write the judged PNG here, to look at it yourself (a relative path lands in iris's artifact root).",
+          "type": "string"
+         },
+         "outside_root": {
+          "description": "Allow a path outside iris's artifact root (refused by default).",
+          "type": "boolean"
+         },
+         "ready": {
+          "additionalProperties": false,
+          "description": "wait for a control {role, name[, nth]} or a page text {text} to be present and rendered before the capture is judged; 'timeout' seconds. Unmet is unverified:not-ready (the PNG is still written); a met one never lifts unverified:unsettled.",
+          "properties": {
+           "name": {
+            "type": "string"
+           },
+           "nth": {
+            "maximum": 99,
+            "minimum": 0,
+            "type": "integer"
+           },
+           "role": {
+            "type": "string"
+           },
+           "text": {
+            "type": "string"
+           },
+           "timeout": {
+            "maximum": 30.0,
+            "minimum": 0,
+            "type": "number"
+           }
+          },
+          "type": "object"
+         },
+         "recurrence": {
+          "default": false,
+          "description": "true lets a page that returns to a frame it already showed refuse a settle (the spinner guard). OFF by default: a looping decoration trips it. Finding under 'recurrence'.",
+          "type": "boolean"
+         },
+         "repeat": {
+          "maximum": 50,
+          "minimum": 1,
+          "type": "number"
+         },
+         "settle": {
+          "description": "Seconds to watch the page hold still before capturing (apps that mount after load). One that never does, or never changes, is unverified.",
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "stay": {
+          "default": false,
+          "description": "true reads a moved path of the same origin as unverified; by default it is judged and the move is named in 'moved'.",
+          "type": "boolean"
+         },
+         "url": {
+          "type": "string"
+         },
+         "widths": {
+          "description": "e.g. \"390,768,1440\": the ritual at each width, WORST verdict wins, breakdown under 'widths'. 'overflow' is on every verdict.",
+          "type": "string"
+         },
+         "window": {
+          "description": "'WIDTHxHEIGHT' (like '390x844'), reported as 'viewport'. A SIZE and NOT a device: the user agent stays desktop HeadlessChrome with no touch, so a user-agent-themed site renders its DESKTOP theme narrow (phone: 'device'). Default 1280x800.",
+          "type": "string"
+         }
+        },
+        "required": [
+         "url"
+        ],
+        "type": "object"
+       },
+       "name": "iris_shoot"
+      },
+      {
+       "description": "Run the full ritual against a known repo route: preflight, arm the console collector before first mount, capture at DPR 1, bounce-test canvas routes across 3 round trips, tear down by PID. Spawns processes, so it is not read-only. Returns a verdict; unverified is NEVER a pass. Options (film, recurrence, widths, contrast, a11y, stay, after, repeat) are described on their properties. A check neither graduated nor grandfathered reports its fail as ADVISORY ('advisories' and 'reason', never the verdict); the five shipped checks still block. A page's alert, confirm or prompt reads unverified and is named in 'dialogs': iris answers it, never accepts it.",
+       "inputSchema": {
+        "properties": {
+         "a11y": {
+          "default": false,
+          "description": "true lets an unlabeled control or image refuse the verdict. OFF by default (3 of 6 ordinary sites fail it); without it a11y is {\"read\": false}: iris did NOT look, not 'no problems'; null means iris could not ask.",
+          "type": "boolean"
+         },
+         "after": {
+          "description": "A recorded flow path replayed AFTER navigating and BEFORE capturing, so the verdict is about that state. A flow that does not complete is unverified with the failing step named. Its result is on 'after' either way.",
+          "type": "string"
+         },
+         "allow_hosts": {
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+         },
+         "allow_internal_hosts": {
+          "default": false,
+          "type": "boolean"
+         },
+         "contrast": {
+          "default": false,
+          "description": "true lets a WCAG contrast failure refuse the verdict. OFF by default: real apps carry many genuine findings. The reading is under 'contrast' either way.",
+          "type": "boolean"
+         },
+         "device": {
+          "enum": [
+           "iphone-se",
+           "iphone-15",
+           "pixel-8",
+           "ipad-mini"
+          ],
+          "type": "string"
+         },
+         "dpr": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "film": {
+          "description": "A path: a contact sheet filmed AFTER the verdict, which it NEVER changes (per-frame reading under 'film'; a film iris could not take says so on 'film.state').",
+          "type": "string"
+         },
+         "film_seconds": {
+          "description": "Seconds of film; a long one is SUBSAMPLED, not truncated.",
+          "maximum": 30.0,
+          "minimum": 0.1,
+          "type": "number"
+         },
+         "keyboard": {
+          "default": false,
+          "description": "true presses Tab through the page after the verdict and reports 'keyboard': controls never focused and cursor:pointer ones Tab cannot reach. NOT a verdict. OFF by default (it presses keys into the page); unfinished means no count, not 'none'.",
+          "type": "boolean"
+         },
+         "out": {
+          "description": "Write the judged PNG here, to look at it yourself (a relative path lands in iris's artifact root).",
+          "type": "string"
+         },
+         "outside_root": {
+          "description": "Allow a path outside iris's artifact root (refused by default).",
+          "type": "boolean"
+         },
+         "recurrence": {
+          "default": false,
+          "description": "true lets a page that returns to a frame it already showed refuse a settle (the spinner guard). OFF by default: a looping decoration trips it. Finding under 'recurrence'.",
+          "type": "boolean"
+         },
+         "repeat": {
+          "description": "Run N times, WORST verdict wins, distribution attached; ceiling 50, every run a cold start (blind to a flake needing a SECOND visit).",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "number"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "route": {
+          "default": "/",
+          "type": "string"
+         },
+         "settle": {
+          "description": "Seconds; overrides the profile's settle budget, 0 means do not watch.",
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "stay": {
+          "default": false,
+          "description": "true reads a moved path of the same origin as unverified; by default it is judged and the move is named in 'moved'.",
+          "type": "boolean"
+         },
+         "widths": {
+          "description": "e.g. \"390,768,1440\": the ritual at each width, WORST verdict wins, breakdown under 'widths'. 'overflow' is on every verdict.",
+          "type": "string"
+         }
+        },
+        "required": [
+         "repo"
+        ],
+        "type": "object"
+       },
+       "name": "iris_verify"
+      },
+      {
+       "description": "Every route of a known repo, in ONE browser, plus the one check no single route can reach: two different routes cannot honestly produce the same picture. Spawns a browser, so it is not read-only. Returns a verdict per route AND an 'indistinct' list of route pairs iris could not tell apart (how a shell that never mounts its route body is caught): each such route is a `pass` on its own. State is 'swept' only when no pair was found. Routes that legitimately render the same page are declared on the profile, never guessed.",
+       "inputSchema": {
+        "properties": {
+         "allow_hosts": {
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+         },
+         "allow_internal_hosts": {
+          "default": false,
+          "type": "boolean"
+         },
+         "device": {
+          "enum": [
+           "iphone-se",
+           "iphone-15",
+           "pixel-8",
+           "ipad-mini"
+          ],
+          "type": "string"
+         },
+         "dpr": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "out": {
+          "description": "A relative path lands in iris's artifact root.",
+          "type": "string"
+         },
+         "outside_root": {
+          "description": "Allow a path outside iris's artifact root (refused by default).",
+          "type": "boolean"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "settle": {
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         }
+        },
+        "required": [
+         "repo"
+        ],
+        "type": "object"
+       },
+       "name": "iris_sweep"
+      },
+      {
+       "description": "Break the page ON PURPOSE and check that iris notices. Reaches any http(s) host, loopback too; file:, chrome:, view-source: are refused:scheme. Spawns a browser and reloads the page once per fault, so it is not read-only, deliberate and not cheap. Injects faults (an uncaught throw, an emptied body, everything hidden, blocked scripts, a canvas that dies on remount) and confirms the verdict changes. An arm that does NOT fire on its own mutant is non-discriminating FOR THIS APP, and that is the finding: state is 'proven' only when every fault changed the verdict; a fault with nothing to break here is 'inert', which is UNPROVEN. It NEVER upgrades a verdict and says nothing about whether the app is good. Every fault is client-side, so a remote profile is as safe as a local one.",
+       "inputSchema": {
+        "properties": {
+         "allow_hosts": {
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+         },
+         "allow_internal_hosts": {
+          "default": false,
+          "type": "boolean"
+         },
+         "bounce": {
+          "default": false,
+          "type": "boolean"
+         },
+         "dpr": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "route": {
+          "type": "string"
+         },
+         "settle": {
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "state": {
+          "description": "A named state this profile declares (a route plus a flow that opens it), proved instead of the route as it loads. MUTUALLY EXCLUSIVE with 'route' (both is refused). The names come back on iris_sweep's 'states' key.",
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "iris_prove"
+      },
+      {
+       "description": "Start a repo's dev server, if its profile says how. Spawns a process, so it is not read-only. Refuses when something else owns the process (a systemd unit, a seeding launcher) or the checkout is absent, rather than guessing. Returns a named state: started, already-up, refused:not-ours, refused:no-repo, start-failed, or start-timeout.",
+       "inputSchema": {
+        "properties": {
+         "repo": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "repo"
+        ],
+        "type": "object"
+       },
+       "name": "iris_serve"
+      },
+      {
+       "description": "Open a live browser session against a URL or a known repo route and keep it open across tool calls, so a later observe or act drives the same page. Reaches any http(s) host, loopback too; file:, chrome:, view-source: are refused:scheme. Spawns a browser, so it is not read-only; a dead target is 'unreachable' in a second. Returns a named state: opened, unreachable, leaked-browser, open-failed, state-unreadable, or a refusal: refused:session-cap (a server holds 2 sessions by default, env IRIS_SESSION_CAP; a third names each open session's id, owner and age and never closes one to make room), refused:login, refused:owner, refused:window, refused:no-browser, refused:unrecordable, refused:no-document, refused:no-profile, refused:no-login. 'owner' is an optional tag (up to 64 of A-Za-z0-9_.-): subagents sharing this server pass the same owner to iris_open and iris_close all=true; protection is opt-in by tagging. The session is reaped after an idle TTL (default 180s, counted between calls, from 1s up to an hour) or closed with iris_close. login=true signs in first with the profile's recorded flow (needs 'repo', not 'url'); the credential never appears in the result, and a login that does not complete CLOSES the session rather than hand back a browser on the sign-in page. `settle` defaults to the PROFILE's measured budget; do not pass 0 unless you mean to skip the watch. 'window' is 'WIDTHxHEIGHT' (a size, not a device; default 1280x800); 'device' is a named phone or tablet, read back (unverified:device, no session, when the browser did not take it). 'allow_all_hosts': true stops iris blackholing third-party hosts for this session (a sign-in that hops through another host); OFF by default, like iris_shoot; the session then reports blackhole: false. A confirm or prompt on load opens with dialog_open: answer it with iris_act verb dialog. keep_tabs keeps popups as tabs (iris_tabs); allow_downloads SAVES downloads (default: refused); allow_uploads DIR turns iris_upload on.",
+       "inputSchema": {
+        "properties": {
+         "allow_all_hosts": {
+          "default": false,
+          "type": "boolean"
+         },
+         "allow_downloads": {
+          "default": false,
+          "description": "SAVE the downloads the page starts into the session's artifact directory: sanitised name, mode 0600, never opened or run, reported in download.downloaded. OFF: every download is refused, nothing is written.",
+          "type": "boolean"
+         },
+         "allow_hosts": {
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+         },
+         "allow_internal_hosts": {
+          "default": false,
+          "type": "boolean"
+         },
+         "allow_uploads": {
+          "description": "ABSOLUTE path of the ONE directory iris_upload reads from, inside a root the HUMAN listed in IRIS_UPLOAD_ROOTS in this server's environment (else refused:upload-root-not-allowed); refused:upload-root if unusable or too broad. OFF unless given.",
+          "type": "string"
+         },
+         "device": {
+          "enum": [
+           "iphone-se",
+           "iphone-15",
+           "pixel-8",
+           "ipad-mini"
+          ],
+          "type": "string"
+         },
+         "dpr": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "keep_tabs": {
+          "default": false,
+          "description": "Keep the popups the page opens as TABS (at most 8, this page included) instead of closing them; list, switch and close with iris_tabs. Not with device.",
+          "type": "boolean"
+         },
+         "login": {
+          "default": false,
+          "type": "boolean"
+         },
+         "max_download_mb": {
+          "description": "With allow_downloads: the per-file cap in MiB (default 25), enforced at every iris call and the server's idle tick (5 s); NOT a hard limit between those.",
+          "maximum": 256,
+          "minimum": 1,
+          "type": "number"
+         },
+         "max_upload_mb": {
+          "description": "Per-file cap in MiB (default 25).",
+          "maximum": 256,
+          "minimum": 1,
+          "type": "number"
+         },
+         "owner": {
+          "type": "string"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "route": {
+          "default": "/",
+          "type": "string"
+         },
+         "settle": {
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "ttl": {
+          "default": 180,
+          "maximum": 3600,
+          "minimum": 1,
+          "type": "number"
+         },
+         "url": {
+          "type": "string"
+         },
+         "window": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "iris_open"
+      },
+      {
+       "description": "Put local files into an <input type=file> of a session opened with iris_open allow_uploads DIR. It sends files into the page, so it is not read-only. OFF unless the session named a directory: refused:uploads-off. Each path must be a regular file inside it (relative paths are relative to it) or it is refused BEFORE the page is touched: refused:upload-path (see `upload.cause`) or refused:credential-path (a key, dotenv or system file, judged by name, never read). A non-multiple input takes ONE path; an input cannot be cleared. The page is given a private COPY of the file. THE PAGE CAN READ WHAT IT IS GIVEN and iris cannot see where it goes. States: uploaded (read back), unverified:upload-readback, unverified:upload-target, unverified:upload-dispatch, unverified:stale-ref. A flow never records an upload.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "paths": {
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array"
+         },
+         "ref": {
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "session",
+         "ref",
+         "paths"
+        ],
+        "type": "object"
+       },
+       "name": "iris_upload"
+      },
+      {
+       "description": "List, switch or close the tabs of a session opened with iris_open keep_tabs. It changes the session, so it is not read-only (one tool for all three actions: a list mode cannot claim the hint inside it). `switch` makes a tab the page every other tool drives: refs from the former tab go stale and the former tab stays open. `close` closes a tab (the current one by default, after switching to its opener); the LAST tab is refused:last-tab. States: listed, switched, tab-closed, refused:no-tabs (the session keeps none), refused:no-such-tab, refused:dialog-open, refused:busy, unverified:tab-switch. Tab ids are opaque (t1, t2, ...); urls and titles are the page's text, escaped and bounded.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "action": {
+          "default": "list",
+          "enum": [
+           "list",
+           "switch",
+           "close"
+          ],
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         },
+         "tab": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "session"
+        ],
+        "type": "object"
+       },
+       "name": "iris_tabs"
+      },
+      {
+       "description": "Start a LIVE TAKE on a session from iris_open: iris FILMS the drive that follows into an mp4 (chunked) with a sidecar. It is not read-only (it changes server state). OFF unless the HUMAN sets IRIS_LIVE_RECORDING=1 in this server's environment: refused:live-recording-off. Any call that can type (iris_act type, press, clear, a dialog's text; iris_flow run) is SHIELDED: frames are dropped and a card filmed. `show_typing` (default false: every typing call is shielded; true films plain-field typing under the narrow rule: ordinary text into a text or search box on a page with no password field is released before its first key, any doubt stays shielded). A credential field raises it from the gate, and it stays up until a later call loads a new document. The cursor is the session pointer's own, never invented. The sidecar gets a row per step, the gate's box and idle gaps (iris cut --trim-idle). A tab switch is FOLLOWED (one film, a tab-switch gap); frames of another viewport are dropped (a viewport gap), another session's call is a server-busy gap, not idle. It ends itself FINISHED at 1800 s (wall-cap), a film-size cap or a nearly full disk. Never evidence, no verdict. One take per session and per server. `out` defaults to take-N.mp4 in the session's artifact dir. States: take-started, refused:live-take-running, refused:live-take-elsewhere, refused:out, refused:session-id, refused:not-live-here, no-such-session.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "out": {
+          "description": "A relative path lands in iris's artifact root.",
+          "type": "string"
+         },
+         "outside_root": {
+          "description": "Allow a path outside iris's artifact root (refused by default).",
+          "type": "boolean"
+         },
+         "session": {
+          "type": "string"
+         },
+         "show_typing": {
+          "default": false,
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "session"
+        ],
+        "type": "object"
+       },
+       "name": "iris_record_start"
+      },
+      {
+       "description": "End the live take of a session and finish its film. It is not read-only (it changes server state). `recorded` (filmed true: an mp4 was written and parses; a reading, never a pass), unverified:live-take-partial (only a truncated prefix, named .partial), unverified:live-take-failed, or `logged` (the camera could not start): verdict always null. Carries `film` (path inside the artifact root, bytes, sha256, frames, film_gaps, idle and server_busy summaries), `sidecar`, `camera`, `pump`, and the steps and call spans (up to 60). A cap (wall-cap, spool-cap, disk-low), a close, reap, stdin EOF, SIGTERM or SIGINT end a take too: iris_close (or this tool, after a cap) carries it (`ended_by`, or `unverified:live-take-lost`). OFF unless the HUMAN sets IRIS_LIVE_RECORDING=1 in this server's environment: refused:live-recording-off. States: refused:no-live-take, refused:session-id, refused:not-live-here, no-such-session.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "session": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "session"
+        ],
+        "type": "object"
+       },
+       "name": "iris_record_stop"
+      },
+      {
+       "description": "What can be interacted with on a page: the accessibility tree pruned to actionable nodes, each with a ref an act can name. Reaches any http(s) host, loopback too; file:, chrome:, view-source: are refused:scheme. Drives a browser, so it is not read-only. Pass 'session' from iris_open, or 'url' or 'repo' for a one-shot. Reads EVERY frame and waits for the page to stop changing. ONLY the state 'observed' means you have seen everything the page exposes to the accessibility tree; content behind a collapsed <details>, a closed menu or any display:none is not in that tree (a DisclosureTriangle row means there is more behind it). 'observed-partial' means iris looked and cannot claim it saw everything: a frame it could not read, a page still changing, a listing the budget cut short, NOTHING TO ACT ON (iris cannot tell an empty page from one not yet rendered: raise 'settle' if the app is slow to mount), or 'offtree_clickable' nodes: clickable elements with no role, tabindex or href, NOT in the tree or the listing, with no ref you can act on (null when iris could not take the reading, which is not zero). 'truncated' is true for exactly those cases; 'watched' is the seconds iris looked. Refs go stale on the next observe or navigation, and a stale ref is refused rather than guessed. Other states: observe-failed, refused:not-live-here, no-such-session, leaked-browser, or a lifecycle state from opening.",
+       "inputSchema": {
+        "properties": {
+         "budget": {
+          "default": 2000,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "route": {
+          "default": "/",
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         },
+         "settle": {
+          "default": 2.0,
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "url": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "iris_observe"
+      },
+      {
+       "description": "Film a screenplay: drive a browser through it with a human-looking hand and write an mp4 plus a JSON sidecar. Reaches any http(s) host, loopback too; file:, chrome:, view-source: are refused:scheme. MINTS NO VERDICT and no arm reads a film: a recording is never evidence, and the step ledger is the one the identical screenplay produces with out=\"\" (empty `out`: no film, unverified:no-file). Spawns a browser and writes files, so it is not read-only. allow_all_hosts is ON by default, the opposite of iris_shoot, because a reel of a stranger's site with its logo blackholed is a false picture; pass no_allow_all_hosts to blackhole. `chunked` survives a crash and COSTS THE DURATION HEADER (mvhd 0: players report the wrong length). The screenplay is validated BEFORE a browser opens: an unknown key, a non-finite number or a credential token in a caption is refused, not filmed. DIRECTION (`caption`, `zoom`, header `title`/`end_card`) comes from the screenplay and is drawn over a frame already relayed out of the page, so it cannot reach the app or move a step's state; `no_direction` films the raw take. `repo` films a PROFILED app: iris resolves the route, starts the dev server if needed, and SIGNS IN if the profile has a login, behind a shield (frames are DROPPED while a credential is typed, so keystrokes cannot reach the file). `repo` with `url` is refused.",
+       "inputSchema": {
+        "properties": {
+         "allow_hosts": {
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+         },
+         "allow_internal_hosts": {
+          "default": false,
+          "type": "boolean"
+         },
+         "bitrate": {
+          "description": "bits per second; clamped and reported in `adjusted`, absent = the recorder's default",
+          "maximum": 16000000,
+          "minimum": 250000,
+          "type": "number"
+         },
+         "chunked": {
+          "default": false,
+          "type": "boolean"
+         },
+         "color_scheme": {
+          "description": "prefers-color-scheme; `variant.read_back` says if the browser reported it (the site's styles are not checked)",
+          "enum": [
+           "light",
+           "dark"
+          ],
+          "type": "string"
+         },
+         "cursor": {
+          "enum": [
+           "arrow",
+           "dot",
+           "ring",
+           "none"
+          ],
+          "type": "string"
+         },
+         "fps": {
+          "maximum": 120,
+          "minimum": 1,
+          "type": "number"
+         },
+         "height": {
+          "maximum": 4320,
+          "minimum": 16,
+          "type": "number"
+         },
+         "high_profile": {
+          "default": false,
+          "description": "ask for H.264 High; `quality` reports the profile the file has",
+          "type": "boolean"
+         },
+         "no_allow_all_hosts": {
+          "default": false,
+          "type": "boolean"
+         },
+         "no_direction": {
+          "default": false,
+          "type": "boolean"
+         },
+         "out": {
+          "description": "A relative path lands in iris's artifact root.",
+          "type": "string"
+         },
+         "outside_root": {
+          "description": "Allow a path outside iris's artifact root (refused by default).",
+          "type": "boolean"
+         },
+         "path": {
+          "type": "string"
+         },
+         "reduced_motion": {
+          "default": false,
+          "type": "boolean"
+         },
+         "rehearse": {
+          "default": false,
+          "description": "replay with no camera, nothing written; it DISPATCHES (not a dry run); stops at the first step not resolved, later ones not-attempted",
+          "type": "boolean"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "route": {
+          "type": "string"
+         },
+         "seed": {
+          "maximum": 9007199254740992,
+          "minimum": -9007199254740992,
+          "type": "number"
+         },
+         "stop_on_fail": {
+          "default": false,
+          "type": "boolean"
+         },
+         "url": {
+          "type": "string"
+         },
+         "width": {
+          "maximum": 7680,
+          "minimum": 16,
+          "type": "number"
+         }
+        },
+        "required": [
+         "path"
+        ],
+        "type": "object"
+       },
+       "name": "iris_record"
+      },
+      {
+       "description": "Record a beat in a live session: hold for a number of seconds and write a `pause` step into the session's log, so `iris_flow save` can carry it into a replayable flow. It writes that log, so it is not read-only, yet DISPATCHES NOTHING and touches no page. It is NOT a wait-for: iris_check already polls to a deadline and returns the moment its condition holds. A pause is for pacing a recording. Clamped to 60s per step.",
+       "inputSchema": {
+        "properties": {
+         "seconds": {
+          "default": 1.0,
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "session": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "session"
+        ],
+        "type": "object"
+       },
+       "name": "iris_pause"
+      },
+      {
+       "description": "Wait, bounded, for ONE condition on a live session: a control's state (visible, hidden, enabled, disabled), a control or page text present or absent, the page's url (exact, or a prefix; compared, never opened or matched as a pattern) or network-idle. Drives the session's browser and writes its log, so it is not read-only. Answers waited (with elapsed seconds and polls) or unverified:wait-timeout after 'timeout' seconds (default 5, at most 120): a timeout is NEVER a pass and NEVER a fail, only 'did not hold in time'. A met wait changes no verdict and never lifts unverified:unsettled. It writes a wait step into the log, so iris_flow save carries it. For a claim about the page use iris_check.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "idle_ms": {
+          "default": 500,
+          "maximum": 5000,
+          "minimum": 50,
+          "type": "number"
+         },
+         "name": {
+          "type": "string"
+         },
+         "name_mode": {
+          "description": "As iris_act's name_mode.",
+          "enum": [
+           "exact",
+           "normalised",
+           "prefix",
+           "pattern"
+          ],
+          "type": "string"
+         },
+         "nth": {
+          "maximum": 99,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "role": {
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "timeout": {
+          "default": 5.0,
+          "maximum": 120.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "until": {
+          "enum": [
+           "visible",
+           "hidden",
+           "enabled",
+           "disabled",
+           "present",
+           "absent",
+           "url",
+           "url-prefix",
+           "network-idle"
+          ],
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "session",
+         "until"
+        ],
+        "type": "object"
+       },
+       "name": "iris_wait"
+      },
+      {
+       "description": "A capture with a coordinate GRID and a labelled box around every ref, or (with `at`) a description of what sits under one point. Reaches any http(s) host, loopback too; file:, chrome:, view-source: are refused:scheme. Spawns a browser and writes a PNG, so it is not read-only. IRIS DRAWS AND YOU READ: this mints no verdict and feeds none, and iris never claims to have understood the picture. Use it when the accessibility tree has run out and you need to aim: the grid is in CSS pixels of the layout viewport, the space `iris_act`'s `at` takes; a coordinate read off it and acted on is still `unverified:pixel` (a point is not an identity). `at` DISPATCHES NOTHING, so the page it reports is the page as it was, which `iris_act` with `at` cannot promise (iris's own mouse move can reveal an overlay). `dpr` is reported: at 2 the capture is twice the CSS-pixel space in both axes.",
+       "inputSchema": {
+        "properties": {
+         "at": {
+          "type": "string"
+         },
+         "budget": {
+          "minimum": 0,
+          "type": "integer"
+         },
+         "dpr": {
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "effect": {
+          "default": false,
+          "type": "boolean"
+         },
+         "grid": {
+          "maximum": 4000,
+          "minimum": 4,
+          "type": "integer"
+         },
+         "out": {
+          "description": "A relative path lands in iris's artifact root.",
+          "type": "string"
+         },
+         "outside_root": {
+          "description": "Allow a path outside iris's artifact root (refused by default).",
+          "type": "boolean"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "route": {
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         },
+         "settle": {
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "url": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "iris_look"
+      },
+      {
+       "description": "Where things are and whether they render, as a READING: no verdict, never `pass`. Reaches any http(s) host, loopback too; file:, chrome:, view-source: are refused:scheme. It drives a browser (the one-shot spawns one, a session call extends its TTL), so it is not read-only. States: measured, fail:locator, unverified:ambiguous, unverified:stale-ref, unverified:measure, unverified:unread, refused:target, refused:selector, refused:too-large, refused:snapshot-not-built (`snapshot` is refused), refused:dialog-open, no-such-session, leaked-browser. Per target: `rect` in CSS pixels of the MAIN viewport (through frames, transforms and zoom; a zoomed frame iris cannot confirm is unverified), `quads`, `fractions` of the viewport, `clip_rect`/`clipped`, `in_viewport`, `visible` (what `iris_check visible` asks, read in iris's own world so a page cannot forge it), the computed `styles` you name, and the scroll offsets. NOTHING is scrolled, focused, hovered or changed. Targets: `refs` from iris_observe, a role/name/nth locator, or CSS `selectors` (up to 20 matches each, through open AND closed shadow roots, not a frame's document). Pass `session` or a one-shot `url`/`repo`. A display:none target has `rect` null with a reason.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "dpr": {
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "name": {
+          "maxLength": 1000,
+          "type": "string"
+         },
+         "nth": {
+          "maximum": 9999,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "refs": {
+          "items": {
+           "maxLength": 40,
+           "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "role": {
+          "maxLength": 64,
+          "type": "string"
+         },
+         "route": {
+          "default": "/",
+          "type": "string"
+         },
+         "selectors": {
+          "items": {
+           "maxLength": 512,
+           "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+         },
+         "session": {
+          "type": "string"
+         },
+         "settle": {
+          "default": 0,
+          "maximum": 30,
+          "minimum": 0,
+          "type": "number"
+         },
+         "snapshot": {
+          "default": false,
+          "type": "boolean"
+         },
+         "styles": {
+          "items": {
+           "maxLength": 64,
+           "pattern": "^[a-z-]+$",
+           "type": "string"
+          },
+          "maxItems": 24,
+          "type": "array"
+         },
+         "url": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "iris_measure"
+      },
+      {
+       "description": "Answer a JavaScript dialog with verb `dialog` (`value` accept or dismiss, `text` for a prompt, no ref): while one is open every other verb is refused:dialog-open. Otherwise do one verb to one target in a live session. Drives a browser, so it is not read-only. EVERY verb is gated on actionability first and a refusal dispatches NOTHING: fail:actionability means the control cannot receive the action, unverified:* means iris could not be sure of its aim. TARGET, EXACTLY ONE of `ref`, `role`+`name`, `offtree` or `at`. `role`+`name` (+`nth`) acts by what a control is called with NO observe first: several matches without `nth`, or none (fail:locator with `near`), dispatch nothing, and `resolved` says what was hit. `offtree` (a node with no role) marks the session `unverified:offtree` FOREVER; `at` \"x,y\" is the LAST resort, REFUSES an off-viewport point, and marks it `unverified:pixel`, sticky. `steps` (at most 20, validated whole, exclusive with the single-act arguments) STOPS at the first step that is not acted: the rest are not-attempted, and the batch is acted only if every step is. Every result carries `refs_added` and `refs_removed` (null, with `refs_reason`, when the diff could not be taken), and `opened_pages` (a popup the act opened: iris closes it, never follows it; a download is refused and named in `download`). The result reports url change, console errors and DOM change (`[href, title, element count, body text length]`: BLIND to a hidden toggle, a canvas repaint, a class change and a scroll, so pass `effect` to measure pixels). session_verdict is sticky: an earlier failure stays the answer. `contextmenu` reports `default_prevented` (alias `native_menu_suppressed`): true means the page suppressed Chrome's menu, NECESSARY but NOT SUFFICIENT for an app menu; false does NOT rule one out; null means iris could not tell, so call iris_observe and look; `iris_listener_ran` false is not proof the event missed the page. Typing fires REAL key events; fast=true uses insertText, which fires zero keydowns.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "description": "\"x,y\" in CSS pixels; click, dblclick, hover, contextmenu only.",
+          "type": "string"
+         },
+         "cadence": {
+          "default": 0.0,
+          "maximum": 2.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "deadline": {
+          "default": 3.0,
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "effect": {
+          "default": false,
+          "description": "Also measure the changed pixels.",
+          "type": "boolean"
+         },
+         "fast": {
+          "default": false,
+          "type": "boolean"
+         },
+         "hold": {
+          "description": "press: seconds to hold the key. click: a long press. Above 0; refused out of range, never clamped. A release that fails is unverified:release-failed.",
+          "exclusiveMinimum": 0,
+          "maximum": 10.0,
+          "type": "number"
+         },
+         "humanize": {
+          "default": false,
+          "description": "The cursor travels a human-looking path first, for recordings. Off, and no verification tool accepts it (a real mouseMoved can flip :hover).",
+          "type": "boolean"
+         },
+         "name": {
+          "maxLength": 1000,
+          "type": "string"
+         },
+         "name_mode": {
+          "description": "How `name` is compared: normalised (folded), prefix, or pattern (a glob: `*`, `?`, 64 characters). Default exact. Several matches stay unverified:ambiguous. `role` may be up to 5 comma-separated roles.",
+          "enum": [
+           "exact",
+           "normalised",
+           "prefix",
+           "pattern"
+          ],
+          "type": "string"
+         },
+         "nth": {
+          "maximum": 9999,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "offtree": {
+          "description": "The selector iris_observe printed.",
+          "type": "string"
+         },
+         "offtree_nth": {
+          "description": "Picks among those still matching.",
+          "minimum": 0,
+          "type": "integer"
+         },
+         "offtree_text": {
+          "description": "Picks among nodes sharing the selector.",
+          "type": "string"
+         },
+         "ref": {
+          "type": "string"
+         },
+         "role": {
+          "maxLength": 64,
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         },
+         "speed": {
+          "default": 1.0,
+          "maximum": 10.0,
+          "minimum": 0.1,
+          "type": "number"
+         },
+         "steps": {
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "cadence": {
+             "maximum": 2.0,
+             "minimum": 0,
+             "type": "number"
+            },
+            "deadline": {
+             "maximum": 60.0,
+             "minimum": 0,
+             "type": "number"
+            },
+            "fast": {
+             "type": "boolean"
+            },
+            "hold": {
+             "exclusiveMinimum": 0,
+             "maximum": 10.0,
+             "type": "number"
+            },
+            "name": {
+             "maxLength": 1000,
+             "type": "string"
+            },
+            "name_mode": {
+             "enum": [
+              "exact",
+              "normalised",
+              "prefix",
+              "pattern"
+             ],
+             "type": "string"
+            },
+            "nth": {
+             "maximum": 9999,
+             "minimum": 0,
+             "type": "integer"
+            },
+            "ref": {
+             "maxLength": 40,
+             "type": "string"
+            },
+            "role": {
+             "maxLength": 64,
+             "type": "string"
+            },
+            "text": {
+             "maxLength": 2000,
+             "type": "string"
+            },
+            "to": {
+             "maxLength": 64,
+             "type": "string"
+            },
+            "value": {
+             "maxLength": 20000,
+             "type": "string"
+            },
+            "verb": {
+             "enum": [
+              "click",
+              "dblclick",
+              "hover",
+              "type",
+              "press",
+              "clear",
+              "select",
+              "check",
+              "scroll",
+              "contextmenu",
+              "wheel",
+              "drag",
+              "dialog"
+             ],
+             "type": "string"
+            }
+           },
+           "required": [
+            "verb"
+           ],
+           "type": "object"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+         },
+         "text": {
+          "type": "string"
+         },
+         "to": {
+          "description": "drag destination: a ref or x,y (x,y does NOT taint). What elementFromPoint found there is reported; the drop is not judged.",
+          "type": "string"
+         },
+         "value": {
+          "description": "wheel: a deltaY (negative scrolls up; the scroll before and after is reported). dialog: accept or dismiss.",
+          "type": "string"
+         },
+         "verb": {
+          "enum": [
+           "click",
+           "dblclick",
+           "hover",
+           "type",
+           "press",
+           "clear",
+           "select",
+           "check",
+           "scroll",
+           "contextmenu",
+           "wheel",
+           "drag",
+           "dialog"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "session"
+        ],
+        "type": "object"
+       },
+       "name": "iris_act"
+      },
+      {
+       "description": "Assert one thing about a live session, POLLED to a deadline so a check waits for the app instead of racing it. Drives a browser, so it is not read-only. The check vocabulary is CLOSED (see `check`). fail:assert means iris looked and the app is wrong; unverified:assert means iris could not look or could not tell (an ambiguous locator is always the second). A fail on a missing locator carries `near`: up to 5 same-name other-role or near-name nodes, a hint and never a match. An ABSENT element satisfies `hidden`, and the reason says which way. `form_valid` is the only check that sees a submit blocked by NATIVE browser validation (no trace in the DOM, the accessibility tree or the console).",
+       "inputSchema": {
+        "properties": {
+         "check": {
+          "enum": [
+           "visible",
+           "hidden",
+           "text",
+           "count",
+           "attr",
+           "url",
+           "console_clean",
+           "network_ok",
+           "not_blank",
+           "form_valid"
+          ],
+          "type": "string"
+         },
+         "deadline": {
+          "default": 5.0,
+          "maximum": 60.0,
+          "minimum": 0,
+          "type": "number"
+         },
+         "expected": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "name_mode": {
+          "description": "As iris_act's name_mode.",
+          "enum": [
+           "exact",
+           "normalised",
+           "prefix",
+           "pattern"
+          ],
+          "type": "string"
+         },
+         "nth": {
+          "minimum": 0,
+          "type": "integer"
+         },
+         "role": {
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "session",
+         "check"
+        ],
+        "type": "object"
+       },
+       "name": "iris_check"
+      },
+      {
+       "description": "Save a session's steps as a replayable flow file, or replay one into a live session. Drives a browser, so it is not read-only. A flow carries LOCATORS rather than refs, so it survives to next month, and its header stamps the iris version, browser build, route, viewport, DPR and network policy: a replay whose environment disagrees SAYS SO, by field. Every step runs even after one fails, and the flow verdict is STICKY: a failure at step 3 is the answer however many clean steps follow. A step whose locator finds nothing is fail:locator and carries `near` (up to 5 candidates, never retargeted).",
+       "inputSchema": {
+        "properties": {
+         "action": {
+          "enum": [
+           "save",
+           "run"
+          ],
+          "type": "string"
+         },
+         "outside_root": {
+          "description": "Allow a path outside iris's artifact root (refused by default).",
+          "type": "boolean"
+         },
+         "path": {
+          "description": "A bare name resolves under ~/.config/iris/flows, then the checkout's flows/ (a SAVE always writes to ~/.config/iris/flows); an absolute path is used as given (a SAVE outside the flows directories and the artifact root needs outside_root).",
+          "type": "string"
+         },
+         "route": {
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "session",
+         "action",
+         "path"
+        ],
+        "type": "object"
+       },
+       "name": "iris_flow"
+      },
+      {
+       "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+       },
+       "description": "Check a flow or screenplay file WITHOUT a session, a browser or a clock: the same static check as `iris flow validate`. Returns state valid or invalid with `problems`, or unreadable (a file over 16 MiB, or not a regular file, is unreadable). Opens nothing and writes nothing, so it is read-only. A bare name resolves under the flows directories; an absolute path is read as given.",
+       "inputSchema": {
+        "properties": {
+         "path": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "path"
+        ],
+        "type": "object"
+       },
+       "name": "iris_flow_validate"
+      },
+      {
+       "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+       },
+       "description": "What iris knows how to look at: each profile's name, `kind`/`source` (shipped, local: a file in ~/.config/iris/profiles read at every call, or a sandbox copy), `remote` (served from somewhere iris cannot signal a process on, so it never starts or stops it), host, port, routes and urls. `login` is a boolean: no credential or key is ever listed. Read-only.",
+       "inputSchema": {
+        "properties": {
+         "repo": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "iris_profiles"
+      },
+      {
+       "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+       },
+       "description": "The sessions iris is holding, newest first: id, url, holder, `owner` tag, age, isolation, and `mine` (whether an untagged close `all` would take it). Pass `mine: true` for only those. A listing never reaps or closes anything and writes nothing; a state file iris cannot trust lists as empty with `persisted: false`. Read-only.",
+       "inputSchema": {
+        "properties": {
+         "mine": {
+          "default": false,
+          "type": "boolean"
+         }
+        },
+        "type": "object"
+       },
+       "name": "iris_sessions"
+      },
+      {
+       "description": "Record or compare a visual baseline for a live session. Reaches any http(s) host, loopback too; file:, chrome:, view-source: are refused:scheme. Drives a browser and writes files, so it is not read-only. A FIRST COMPARE IS NEVER A PASS: with no stored baseline it returns unverified:no-baseline and WRITES NOTHING (storing and passing would make every first run a pass, including one on an already broken page). Recording is a separate, deliberate action. A baseline captured under a different browser build, viewport, DPR or swiftshader setting returns unverified:baseline-env rather than a diff that measures the environment. A size mismatch is fail:visual reporting BOTH dimensions, never rescaled. Pass 'out' for the diff PNG, and 'session' or 'url'/'repo' (a one-shot). width, height and dpr (session: this call only, resized and settled; a one-shot loads at it; dpr whole) take it at that size, stamped, so a compare at another size or by the other route is unverified:baseline-env.",
+       "inputSchema": {
+        "properties": {
+         "action": {
+          "enum": [
+           "record",
+           "compare"
+          ],
+          "type": "string"
+         },
+         "channel_tolerance": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "dpr": {
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "height": {
+          "maximum": 8000,
+          "minimum": 200,
+          "type": "integer"
+         },
+         "name": {
+          "type": "string"
+         },
+         "out": {
+          "description": "A relative path lands in iris's artifact root.",
+          "type": "string"
+         },
+         "outside_root": {
+          "description": "Allow a path outside iris's artifact root (refused by default).",
+          "type": "boolean"
+         },
+         "pixel_fraction": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "route": {
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         },
+         "width": {
+          "maximum": 4000,
+          "minimum": 200,
+          "type": "integer"
+         }
+        },
+        "required": [
+         "action",
+         "name"
+        ],
+        "type": "object"
+       },
+       "name": "iris_baseline"
+      },
+      {
+       "description": "Photograph a session WHERE IT ALREADY IS: no navigation, no observation, nothing moved. Drives a browser and writes a PNG, so it is not read-only. This is how you see what an iris_act actually did: every other capture verb changes the page first. Session-only ('session' from iris_open). Writes to 'out', or to the session's artifact directory. Returns a named state: snapped, refused:not-live-here, no-such-session, refused:out, refused:viewport, unverified:viewport, unverified:unsettled, or failed. width, height and dpr photograph at that size for THIS call only (the picture is width x dpr pixels, taken once the page has held still); the session is put back.",
+       "inputSchema": {
+        "properties": {
+         "dpr": {
+          "maximum": 4,
+          "minimum": 1,
+          "type": "number"
+         },
+         "height": {
+          "maximum": 8000,
+          "minimum": 200,
+          "type": "integer"
+         },
+         "out": {
+          "description": "A relative path lands in iris's artifact root.",
+          "type": "string"
+         },
+         "outside_root": {
+          "description": "Allow a path outside iris's artifact root (refused by default).",
+          "type": "boolean"
+         },
+         "session": {
+          "type": "string"
+         },
+         "width": {
+          "maximum": 4000,
+          "minimum": 200,
+          "type": "integer"
+         }
+        },
+        "required": [
+         "session"
+        ],
+        "type": "object"
+       },
+       "name": "iris_snap"
+      },
+      {
+       "description": "Close a browser session iris opened by 'session' id, or with all=true the sessions THIS server holds under the same 'owner' (none means untagged only), plus any whose holder process is gone; other owners' sessions are left and named in 'skipped'. Kills the recorded process GROUP by pid, so it is not read-only, verified against the exe and start time recorded at spawn, and refuses to signal anything it cannot positively confirm is its own. everyone=true is the estate-wide verb, ignores owner, and WILL close browsers another Claude session is working in. Protection is opt-in by tagging: subagents sharing this server pass the same owner to iris_open and iris_close, and two untagged callers still close each other's. owner is a cooperation tag, not authentication: a session id or everyone=true closes any session. A NON-EMPTY artifact directory survives (it holds the evidence its verdicts pointed at); an empty one is collected. Returns a named state and, for a bulk close, the holders.",
+       "inputSchema": {
+        "properties": {
+         "all": {
+          "default": false,
+          "type": "boolean"
+         },
+         "everyone": {
+          "default": false,
+          "type": "boolean"
+         },
+         "owner": {
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "iris_close"
+      },
+      {
+       "description": "Stop a dev server iris started. Kills the recorded process GROUP by pid, so it is not read-only, verified against the exe and start time recorded at spawn; it refuses to signal anything it cannot positively confirm is its own, and never hunts for a process to kill. Returns a named state.",
+       "inputSchema": {
+        "properties": {
+         "repo": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "repo"
+        ],
+        "type": "object"
+       },
+       "name": "iris_down"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "ping",
+    "result": {}
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-11-25",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "artifact_root": {
+      "escape": "--outside-root / outside_root: true",
+      "path": "$TMP/artifacts",
+      "source": "default"
+     },
+     "chrome_error": null,
+     "chrome_exit_status": null,
+     "chrome_shell": null,
+     "chrome_shell_state": "absent",
+     "chrome_version": null,
+     "flows_dir": "$TMP/config/iris/flows",
+     "flows_fallback_dir": null,
+     "flows_in_checkout": 0,
+     "flows_in_checkout_note": "this iris reads no checkout and ships no flows of its own; every flow is read from flows_dir",
+     "full_chromium_is_not_a_fallback": "it hangs on this box even on a data: URL; iris will not use it",
+     "note": "IRIS_CHROME=/nonexistent, and iris cannot see anything there",
+     "ok": false,
+     "profiles": {
+      "arm": "absent",
+      "collisions": [],
+      "count": 0,
+      "dir": "$TMP/config/iris/profiles",
+      "invalid": [],
+      "local_only": [],
+      "note": null,
+      "shadowing": [],
+      "state": "absent",
+      "widening": []
+     },
+     "servers_state": "$TMP/servers.json",
+     "servers_state_note": null,
+     "servers_state_writable": true,
+     "sessions": [],
+     "sessions_open": 0,
+     "sessions_state": "$TMP/sessions.json",
+     "sessions_state_note": null,
+     "sessions_state_writable": true,
+     "slots": {
+      "arm": null,
+      "beyond_k": [],
+      "dir": "$TMP/slots",
+      "fix": null,
+      "free": 4,
+      "held_sessions": 0,
+      "holders": [],
+      "note": null,
+      "occupied": 0,
+      "reason": null,
+      "slots": 4,
+      "state": "not-created",
+      "unusable": {},
+      "wait": 30.0
+     },
+     "target_policy": {
+      "allowable_by_flag": [
+       "file",
+       "view-source"
+      ],
+      "allowed_schemes": [
+       "http",
+       "https",
+       "data",
+       "about:blank"
+      ],
+      "arm": "refused:scheme",
+      "env": "IRIS_ALLOW_SCHEMES",
+      "env_allowed": [],
+      "env_ignored": [],
+      "everything_else": "refused",
+      "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+      "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)",
+      "never_allowed": [
+       "javascript"
+      ],
+      "state": "refused:scheme"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: doctor's `flows_fallback_dir` is null and `flows_in_checkout_note` says the binary reads no checkout and ships no flows of its own (there are no built-in flows or fallback directory); `serverInfo.version` is the Rust build's (masked by the `mcp-server-version` entry)."
+ }
+}

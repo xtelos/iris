@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Address</title>
+<label>Hash <input id=h type=password aria-label="Hash"></label>
+<label>Path <input id=a type=password aria-label="Path"></label>
+<label>Query <input id=q type=password aria-label="Query"></label>
+<button id=go type=button>Go</button>
+<script>
+document.getElementById('h').oninput = e => { location.hash = e.target.value; };
+document.getElementById('a').oninput = e => { history.replaceState(null, '', '/x/' + e.target.value); };
+document.getElementById('q').oninput = e => { history.replaceState(null, '', '?v=' + e.target.value); };
+</script>

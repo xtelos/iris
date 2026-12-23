@@ -1,0 +1,55 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "$EXT/elsewhere/notes.txt",
+  "--outside-root"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "text",
+    "name": "notes",
+    "path": "$EXT/elsewhere/notes.txt"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><body style=\"margin:0;background:#00c800\"><h1>hello</h1></body>"
+  }
+ },
+ "id": "sec-out-existing-non-artifact-outside-root",
+ "needs": [
+  "browser"
+ ],
+ "note": "an existing file that is not an artifact (a text note), OUTSIDE the root and named with `--outside-root`, is not replaced: consent to the place is not consent to replacing a file",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/elsewhere/notes.txt": "keep me: not a png"
+  }
+ },
+ "tag": "security-out-path",
+ "timeout_s": 120
+}

@@ -1,0 +1,1 @@
+<!doctype html><title>moving</title><style>@keyframes b{from{background:#003}to{background:#fc0}}body{animation:b .5s infinite alternate;margin:0;height:100vh}</style><button>Go</button>

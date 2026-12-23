@@ -1,0 +1,56 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/nb.html",
+  "--json",
+  "--bounce",
+  "--settle",
+  "2",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "nb.html": "<!doctype html><meta charset=utf-8><title>t</title><body><h1>Dashboard</h1><div id=r>loading</div><script>var r=document.getElementById('r');if(!sessionStorage.getItem('seen')){sessionStorage.setItem('seen','1');var n=0;setInterval(function(){n++;var s='';for(var i=0;i<(n%37)+Math.floor(Math.random()*40)+5;i++)s+=String.fromCharCode(65+Math.floor(Math.random()*26));r.textContent=s;r.style.marginLeft=(Math.random()*300|0)+'px';document.body.style.background='rgb('+(Math.random()*255|0)+',200,200)';},45+Math.floor(Math.random()*30))}else{setTimeout(function(){r.textContent='Loaded content'},300)}</script>"
+  }
+ },
+ "id": "st-twin-no-baseline",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page that animates only on its first mount, `--bounce`: the first mount never held still, so there is no baseline to compare the remount against: `unverified:no-baseline` (the control of the arm-pair table: the arm is real on this kind of page)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "settle-twins",
+ "timeout_s": 180
+}

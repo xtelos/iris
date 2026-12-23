@@ -1,0 +1,86 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/a.html",
+  "--after",
+  "delete",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>Confirm</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button onclick=\"document.getElementById('out').textContent=confirm('Delete everything?')?'gone':'kept'\">Delete</button><p id=out>idle</p><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-verify-an-after-flow-whose-click-raises-a-confirm",
+ "needs": [
+  "browser"
+ ],
+ "note": "a `--after` flow whose click raises a `confirm`: the verdict path answers it at once (it dismisses, and never accepts on the flow's behalf), so the state iris was asked about is not the one it reached and the verdict is `unverified`, naming the confirm",
+ "owner": "P8-39",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/delete": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": null,
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Delete",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "flow-run",
+ "timeout_s": 240
+}

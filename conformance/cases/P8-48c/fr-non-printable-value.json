@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "ports",
+  "\u4e2d\u200b"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-non-printable-value",
+ "note": "`ports` given a CJK character and a zero-width space: `repr` keeps the printable one and escapes the other (`\\u200b`), in a message the front now answers itself",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "argv-text"
+}

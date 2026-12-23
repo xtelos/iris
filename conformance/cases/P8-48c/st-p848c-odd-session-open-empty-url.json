@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-session-open-empty-url",
+ "note": "`session open --url ''`: an empty url is not a target, `unknown-repo` over `unknown repo None`, exit 1, no browser",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open"
+}

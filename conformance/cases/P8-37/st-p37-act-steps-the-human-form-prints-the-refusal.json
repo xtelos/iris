@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--steps",
+  "[]"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-act-steps-the-human-form-prints-the-refusal",
+ "note": "the human form of the batch refusal: one `key   value` line per key of the step",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "act-steps"
+}

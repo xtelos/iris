@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent/chrome-headless-shell"
+ },
+ "face": "cli",
+ "id": "bt-doctor-override-missing",
+ "note": "an override that names nothing names the VARIABLE in the note, and never says to run `npx playwright install`",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {},
+ "tag": "doctor"
+}

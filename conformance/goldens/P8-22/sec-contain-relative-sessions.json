@@ -1,0 +1,62 @@
+{
+ "case_sha256": "3f7e86a9213e8b85083f7c358e69b1b81a40b7e8df73453a949afd8cdb2b7022",
+ "format": 1,
+ "id": "sec-contain-relative-sessions",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "precious_txt": {
+    "present": true,
+    "size_ok": true,
+    "text": "canary: iris must never delete this file"
+   },
+   "registry": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {},
+     "version": 1
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "count": 0,
+   "sessions": [],
+   "slots": {
+    "arm": null,
+    "beyond_k": [],
+    "dir": "$TMP/slots",
+    "fix": null,
+    "free": 4,
+    "held_sessions": 0,
+    "holders": [],
+    "note": null,
+    "occupied": 0,
+    "reason": null,
+    "slots": 4,
+    "state": "not-created",
+    "unusable": {},
+    "wait": 30.0
+   },
+   "state_file": "$TMP/sessions.json"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

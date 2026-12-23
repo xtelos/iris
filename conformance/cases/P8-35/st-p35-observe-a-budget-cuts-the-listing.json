@@ -1,0 +1,64 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--budget",
+  "400",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Many</h1><button>Button number 0 with a longer name</button><button>Button number 1 with a longer name</button><button>Button number 2 with a longer name</button><button>Button number 3 with a longer name</button><button>Button number 4 with a longer name</button><button>Button number 5 with a longer name</button><button>Button number 6 with a longer name</button><button>Button number 7 with a longer name</button><button>Button number 8 with a longer name</button><button>Button number 9 with a longer name</button><button>Button number 10 with a longer name</button><button>Button number 11 with a longer name</button><button>Button number 12 with a longer name</button><button>Button number 13 with a longer name</button><button>Button number 14 with a longer name</button><button>Button number 15 with a longer name</button><button>Button number 16 with a longer name</button><button>Button number 17 with a longer name</button><button>Button number 18 with a longer name</button><button>Button number 19 with a longer name</button><button>Button number 20 with a longer name</button><button>Button number 21 with a longer name</button><button>Button number 22 with a longer name</button><button>Button number 23 with a longer name</button><button>Button number 24 with a longer name</button><button>Button number 25 with a longer name</button><button>Button number 26 with a longer name</button><button>Button number 27 with a longer name</button><button>Button number 28 with a longer name</button><button>Button number 29 with a longer name</button>"
+  }
+ },
+ "id": "st-p35-observe-a-budget-cuts-the-listing",
+ "needs": [
+  "browser"
+ ],
+ "note": "thirty buttons at `--budget 400`: the listing stops at the first row that does not fit, says so, and the state is `observed-partial` naming the omitted rows",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

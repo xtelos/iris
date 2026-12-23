@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>pulse</title><style>html,body{margin:0}#c{position:fixed;left:0;top:0;right:0;bottom:0}</style><div id=c></div><p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p><script>var c=document.getElementById('c'),n=0;setInterval(function(){c.style.background='hsl('+((n++*47)%360)+',80%,50%)'},20)</script>

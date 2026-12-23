@@ -1,0 +1,54 @@
+{
+ "case_sha256": "7320a305ee043d5964951883a10e978c01af44ffffc4e913f5500f3d013ad47a",
+ "format": 1,
+ "id": "bt-pl-mcp-flag-shaped-repo",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unknown-repo",
+     "reason": "unknown repo '--everyone'; known: ",
+     "repo": "--everyone",
+     "state": "unknown-repo"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the unknown-repo sentence ends `known: ` (no profile is shipped, so no name is known); `serverInfo.version` is the Rust build's (masked by the `mcp-server-version` entry)."
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button onclick=\"document.body.insertAdjacentHTML('beforeend','<p>The opened panel says something real.</p>')\">Go</button><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-mcp-sweep-a-state-and-settle-zero",
+ "needs": [
+  "browser"
+ ],
+ "note": "`iris_sweep` with `settle: 0` (`is not None`, never truthiness: a caller saying 'do not watch') over a profile with one state that opens something: the state row beside its route, `swept`",
+ "owner": "P8-42",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "stfix",
+     "settle": 0
+    },
+    "name": "iris_sweep"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/flows/opens": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": null,
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"], \"states\": [{\"name\": \"opened\", \"route\": \"/a.html\", \"flow\": \"opens\"}]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "sweep-state",
+ "timeout_s": 300
+}

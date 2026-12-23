@@ -1,0 +1,28 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://127.0.0.1:1/x",
+  "--keep-open",
+  "--keep-tabs",
+  "--device",
+  "iphone-se",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "cli",
+ "id": "bt-tab-cli-device-refuses-keep-tabs",
+ "needs": [
+  "browser"
+ ],
+ "note": "the CLI face refuses `--keep-tabs` with a device the same way: `refused:keep-tabs`, exit 1",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "tabs",
+ "timeout_s": 60
+}

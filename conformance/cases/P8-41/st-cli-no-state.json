@@ -1,0 +1,39 @@
+{
+ "argv": [
+  "prove",
+  "--repo",
+  "demo",
+  "--state",
+  "nope",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-no-state",
+ "note": "`prove --state` names a state the profile file `demo` does not declare: `refused:no-state` (no browser, decided before anything is launched)",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 8100,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "prove-state"
+}

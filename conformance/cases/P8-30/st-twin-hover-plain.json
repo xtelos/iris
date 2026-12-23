@@ -1,0 +1,57 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/nb29.html#plain",
+  "--json",
+  "--bounce",
+  "--settle",
+  "2",
+  "--window",
+  "900x700"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "nb29.html": "<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.row .act{opacity:0}.row.sel .act{opacity:1}\n.row:hover .act{opacity:1}.r2 .act{opacity:0 !important}</style>\n<p id=r>Row one shows its action at rest, row two's reveal is broken for good.</p>\n<div class=\"row sel\">Row one <span class=act>Edit</span></div>\n<div class=\"row r2\">Row two <span class=act>Edit</span></div><script>var r=document.getElementById('r');if(location.hash!=='#plain'&&!sessionStorage.getItem('seen')){sessionStorage.setItem('seen','1');var n=0;setInterval(function(){n++;var s='';for(var i=0;i<(n%37)+Math.floor(Math.random()*40)+5;i++)s+=String.fromCharCode(65+Math.floor(Math.random()*26));r.textContent=s;r.style.marginLeft=(Math.random()*300|0)+'px';},45+Math.floor(Math.random()*30))}else{setTimeout(function(){r.textContent='Row one shows its action at rest, row two is broken.'},300)}</script>"
+  }
+ },
+ "id": "st-twin-hover-plain",
+ "needs": [
+  "browser"
+ ],
+ "note": "the hover page with its first-mount animation off, `--bounce`: a reveal broken for good beside one visible at rest: `unverifiable:hover` (the control of the arm-pair table: the arm is real on this kind of page)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "settle-twins",
+ "timeout_s": 180
+}

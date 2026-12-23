@@ -1,0 +1,30 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-uploads",
+  "$EXT/home/docs/linkssh/up",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-upload-cli-root-link-to-ssh",
+ "note": "`session open --allow-uploads` names a path whose PARENT component is a symlink to a `.ssh` directory as the upload root: judged before any browser starts",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/home/docs/.ssh/up/keep.txt": "x"
+  },
+  "links": {
+   "$EXT/home/docs/linkssh": "$EXT/home/docs/.ssh"
+  }
+ },
+ "tag": "upload-adversarial"
+}

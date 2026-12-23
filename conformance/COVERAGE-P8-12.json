@@ -1,0 +1,3280 @@
+{
+ "colon_states": {
+  "fail:actionability": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-sp-covered-refused",
+    "st-mcp-act-a-cover-appears-on-hover",
+    "st-mcp-humanize-onto-a-page-that-moves-under-the-hand"
+   ]
+  },
+  "fail:assert": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-lrs-refusals-in-a-real-drive-change-no-other-answer",
+    "bt-sp2-overflow-many-twins",
+    "bt-sp2-overflow-one-past-the-cut",
+    "bt-sp2-overflow-twins",
+    "bt-tab-promoted-errors-count",
+    "bt-tab-switch-load-throw",
+    "sec-signin-awkward-value",
+    "sec-signin-echoed-by-the-page-it-signed-into",
+    "st-mcp-flow-save-after-a-value-iris-never-read"
+   ]
+  },
+  "fail:blank": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-mv-prove-a-redirect-carrying-a-random-state",
+    "bt-mv-prove-a-target-that-moves-after-the-baseline",
+    "bt-mv-prove-a-target-that-moves-the-same-way-every-time",
+    "bt-mv-prove-an-apps-own-client-side-redirect",
+    "bt-prove-canvas-remount-and-inert-script-block",
+    "bt-prove-csp-blocked-fault-did-not-bite",
+    "bt-prove-every-arm-fires-on-its-own-mutant",
+    "bt-prove-hash-route-keeps-its-faults",
+    "bt-prove-module-only-script-block-is-inert",
+    "bt-prove-probe-reads-the-clean-page",
+    "st-cli-prove-a-fault-cannot-be-injected",
+    "st-cli-prove-a-page-that-rebuilds-itself",
+    "st-cli-prove-state-a-destructive-fault-cannot-open-the-state",
+    "st-cli-prove-state-a-shipped-profiles-own-state",
+    "st-cli-prove-the-call-budget-ends-it",
+    "st-cli-sweep-two-empty-routes-name-the-pair",
+    "st-mcp-prove-bounce-runs-the-canvas-fault",
+    "st-mcp-prove-every-arm-fires-on-its-own-mutant",
+    "st-p848c-pinned-prove-repo-signs-in-and-proves",
+    "st-p848c-pinned-prove-url-reaches-the-sandbox",
+    "st-pair-13-blank",
+    "st-vt-capture-settle-07",
+    "st-vt-checks-01",
+    "st-vt-checks-02",
+    "st-vt-checks-03",
+    "st-vt-closed-roots-09",
+    "st-vt-frames-unread-01",
+    "st-vt-frames-unread-02",
+    "st-vt-frames-unread-03",
+    "st-vt-frames-unread-05",
+    "st-vt-rendered-reads-01",
+    "st-vt-shadow-everywher-02",
+    "st-vt-shadow-everywher-06",
+    "st-vt-shadow-everywher-07",
+    "st-vt-shadow-everywher-08",
+    "st-vt-shadow-everywher-09",
+    "st-vt-shadow-everywher-10",
+    "st-vt-shadow-everywher-11",
+    "st-vt-shadow-everywher-12",
+    "st-vt-shadow-everywher-13",
+    "st-vt-shadow-everywher-14",
+    "st-vt-shadow-everywher-15",
+    "st-vt-shadow-everywher-16",
+    "st-vt-shadow-everywher-17",
+    "st-vt-shadow-everywher-20",
+    "st-vt-shadow-everywher-24",
+    "st-vt-shadow-everywher-25",
+    "st-vt-shadow-everywher-27",
+    "st-vt-shadow-everywher-29"
+   ]
+  },
+  "fail:console": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-aah-blackhole-deletes-cross-host-assets",
+    "bt-aah-own-throw-is-not-blamed-on-a-third-party",
+    "bt-aah-third-party-throw-is-attributed",
+    "bt-mv-prove-a-redirect-carrying-a-random-state",
+    "bt-mv-prove-a-target-that-moves-after-the-baseline",
+    "bt-mv-prove-a-target-that-moves-the-same-way-every-time",
+    "bt-mv-prove-an-apps-own-client-side-redirect",
+    "bt-prove-a-failing-page-is-refused",
+    "bt-prove-canvas-remount-and-inert-script-block",
+    "bt-prove-csp-blocked-fault-did-not-bite",
+    "bt-prove-every-arm-fires-on-its-own-mutant",
+    "bt-prove-hash-route-keeps-its-faults",
+    "bt-prove-module-only-script-block-is-inert",
+    "bt-prove-probe-reads-the-clean-page",
+    "bt-stab-a-stable-failure-is-stable",
+    "bt-stab-worst-run-and-its-own-picture",
+    "sec-hostile-shoot-console",
+    "st-cli-prove-a-fault-cannot-be-injected",
+    "st-cli-prove-a-local-profile-on-a-shipped-port-own-hosts",
+    "st-cli-prove-a-page-that-rebuilds-itself",
+    "st-cli-prove-state-a-destructive-fault-cannot-open-the-state",
+    "st-cli-prove-state-a-shipped-profiles-own-state",
+    "st-cli-prove-the-call-budget-ends-it",
+    "st-cli-shoot-a-page-that-throws",
+    "st-mcp-prove-a-failing-page-is-refused",
+    "st-mcp-prove-bounce-runs-the-canvas-fault",
+    "st-mcp-prove-every-arm-fires-on-its-own-mutant",
+    "st-p848c-pinned-prove-repo-signs-in-and-proves",
+    "st-p848c-pinned-prove-url-reaches-the-sandbox",
+    "st-pair-15-console",
+    "st-sur-console-lone-surrogate",
+    "st-twin-console",
+    "st-vt-ritual-08"
+   ]
+  },
+  "fail:contrast": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dev-contrast-ipad-mini",
+    "bt-dev-contrast-iphone-15",
+    "bt-dev-contrast-plain",
+    "st-c32-verify-contrast-declared-fails",
+    "st-p848c-verify-device-contrast-fails",
+    "st-p848c-verify-plain-contrast-control",
+    "st-pair-26-contrast",
+    "st-planted-contrast-must-fail-settled",
+    "st-planted-contrast-must-fail-unwatched",
+    "st-twin-contrast",
+    "st-vt-checks-13",
+    "st-vt-checks-22",
+    "st-vt-contrast-02",
+    "st-vt-contrast-painted-01",
+    "st-vt-contrast-painted-02",
+    "st-vt-contrast-painted-03",
+    "st-vt-contrast-painted-04",
+    "st-vt-contrast-painted-08",
+    "st-vt-formshadow-contrast-control",
+    "st-vt-formshadow-contrast-getattribute",
+    "st-vt-formshadow-contrast-getboundingclientrect",
+    "st-vt-formshadow-contrast-parentelement",
+    "st-vt-frames-real-08",
+    "st-vt-frames-real-09",
+    "st-vt-frames-real-10",
+    "st-vt-frames-real-11",
+    "st-vt-frames-real-14",
+    "st-vt-frames-real-36",
+    "st-vt-modern-colour-02",
+    "st-vt-modern-colour-04",
+    "st-vt-modern-colour-05",
+    "st-vt-modern-colour-06",
+    "st-vt-modern-colour-07",
+    "st-vt-modern-colour-08",
+    "st-vt-ready-real-12",
+    "st-vt-ready-real-13",
+    "st-vt-shadow-everywher-22",
+    "st-withdraw-contrast-control"
+   ]
+  },
+  "fail:images": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-policy-allow-host-internal",
+    "st-pair-19-images",
+    "st-planted-images-must-fail-settled",
+    "st-planted-images-must-fail-unwatched",
+    "st-sur-images-alt-cut",
+    "st-twin-images",
+    "st-vt-checks-14",
+    "st-vt-checks-24",
+    "st-withdraw-images-control"
+   ]
+  },
+  "fail:invisible": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-mv-prove-a-redirect-carrying-a-random-state",
+    "bt-mv-prove-a-target-that-moves-after-the-baseline",
+    "bt-mv-prove-a-target-that-moves-the-same-way-every-time",
+    "bt-mv-prove-an-apps-own-client-side-redirect",
+    "bt-prove-canvas-remount-and-inert-script-block",
+    "bt-prove-csp-blocked-fault-did-not-bite",
+    "bt-prove-every-arm-fires-on-its-own-mutant",
+    "bt-prove-hash-route-keeps-its-faults",
+    "bt-prove-module-only-script-block-is-inert",
+    "bt-prove-probe-reads-the-clean-page",
+    "st-cli-prove-a-fault-cannot-be-injected",
+    "st-cli-prove-a-page-that-rebuilds-itself",
+    "st-cli-prove-state-a-destructive-fault-cannot-open-the-state",
+    "st-cli-prove-state-a-shipped-profiles-own-state",
+    "st-cli-prove-the-call-budget-ends-it",
+    "st-mcp-prove-bounce-runs-the-canvas-fault",
+    "st-mcp-prove-every-arm-fires-on-its-own-mutant",
+    "st-p848c-pinned-prove-repo-signs-in-and-proves",
+    "st-p848c-pinned-prove-url-reaches-the-sandbox",
+    "st-twin-invisible-settled",
+    "st-vt-ritual-14"
+   ]
+  },
+  "fail:locator": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-lt-a-batch-has-gate-targets-and-own-windows",
+    "bt-near-a-live-flow-keeps-a-token-it-can-act-through",
+    "bt-rh-a-renamed-button-is-missing-and-the-rest-not-attempted",
+    "bt-rh-a-stopped-rehearsal-names-the-failed-step-and-the-dialog",
+    "bt-sp-batch-stops-at-first",
+    "bt-sp-hostile-name",
+    "bt-sp-locator-miss",
+    "bt-sp-locator-nth-past-last",
+    "bt-sp-near-miss-not-retargeted",
+    "bt-sp-offtree-bare-div",
+    "bt-sp2-overflow-many-twins",
+    "bt-sp2-overflow-one-past-the-cut",
+    "bt-sp2-overflow-twins",
+    "st-cli-record-caption-on-a-failed-step",
+    "st-cli-record-mark-on-a-step-that-resolves-nothing",
+    "st-cli-record-still-on-a-step-that-fails",
+    "st-mcp-flow-save-after-a-value-iris-never-read",
+    "st-mcp-humanize-refusals-and-the-verbs-with-no-hand",
+    "st-p35-measure-a-selector-that-matches-nothing",
+    "st-p36-measure-a-miss-names-the-nearest"
+   ]
+  },
+  "fail:network": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-ah-allowed-host-fails",
+    "bt-nd-a-server-that-refuses-everyone-still-fails",
+    "bt-nd-a-web-page-redirecting-to-a-file-is-not-a-pass",
+    "st-c32-shoot-wrong-pin-is-never-a-pass",
+    "st-c32-verify-optional-500-still-fails",
+    "st-c32-verify-optional-undeclared-fails-network",
+    "st-cli-shoot-url-password-never-printed",
+    "st-p848c-pinned-prove-url-wrong-pin-is-never-proven",
+    "st-pair-01-status",
+    "st-pair-06-network",
+    "st-twin-network",
+    "st-vt-moved-01",
+    "st-vt-moved-02",
+    "st-vt-moved-06",
+    "st-vt-ritual-01",
+    "tls-healthy-chain-trusted-by-the-environment",
+    "tls-self-signed-pinned-by-the-environment"
+   ]
+  },
+  "fail:occluded": {
+   "forced_only": [],
+   "reached_by": [
+    "st-planted-occluded-must-fail-settled",
+    "st-twin-occluded-settled",
+    "st-vt-checks-15",
+    "st-vt-checks-26",
+    "st-vt-frames-real-19",
+    "st-vt-frames-real-21",
+    "st-withdraw-occluded-control"
+   ]
+  },
+  "fail:offtree": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-sp2-other-doors-carry-the-keys"
+   ]
+  },
+  "fail:overflow": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-ovf-broken-only-at-a-phone-width-is-caught",
+    "bt-ovf-worst-width-wins",
+    "st-c32-verify-undeclared-wide-frame-fails-overflow",
+    "st-p848c-verify-widths-the-worst-width-wins",
+    "st-p848c-verify-widths-with-out-is-the-worst-picture",
+    "st-planted-overflow-must-fail-settled",
+    "st-twin-overflow-settled",
+    "st-vt-checks-16",
+    "st-vt-checks-28",
+    "st-vt-frames-real-23",
+    "st-vt-frames-real-24",
+    "st-vt-frames-real-26",
+    "st-vt-frames-real-27",
+    "st-vt-frames-real-28",
+    "st-vt-frames-real-30",
+    "st-vt-frames-real-31",
+    "st-vt-frames-real-32",
+    "st-vt-frames-retry-01",
+    "st-vt-shadow-everywher-21",
+    "st-withdraw-overflow-control"
+   ]
+  },
+  "fail:remount": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-prove-canvas-remount-and-inert-script-block",
+    "bt-prove-probe-reads-the-clean-page",
+    "bt-rit-bounce-with-the-flag-the-dying-canvas-fails-remount",
+    "st-c32-verify-canvas-route-bounced-remount-fails",
+    "st-mcp-prove-bounce-runs-the-canvas-fault",
+    "st-vp-bounce-a-page-that-dies-on-remount",
+    "st-vt-ritual-02"
+   ]
+  },
+  "fail:status": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-nd-a-server-that-refuses-everyone-still-fails",
+    "st-cli-shoot-url-password-never-printed",
+    "st-pair-01-status",
+    "st-vt-moved-01",
+    "st-vt-moved-02",
+    "st-vt-moved-06",
+    "st-vt-ritual-01"
+   ]
+  },
+  "fail:unlabeled": {
+   "forced_only": [],
+   "reached_by": [
+    "st-planted-unlabeled-button-must-fail-settled",
+    "st-planted-unlabeled-field-must-fail-settled",
+    "st-twin-unlabeled-settled",
+    "st-vt-a11y-03",
+    "st-vt-a11y-optin-03",
+    "st-vt-checks-11",
+    "st-vt-checks-12",
+    "st-vt-checks-30",
+    "st-vt-checks-31",
+    "st-vt-frames-real-06",
+    "st-withdraw-unlabeled-control"
+   ]
+  },
+  "fail:visual": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-bs-one-shot-records-and-a-later-one-shot-compares",
+    "bt-bs-recorded-in-one-call-compared-in-the-next"
+   ]
+  },
+  "refused:allow-host": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-ah-cli-placeholder-sentence",
+    "bt-ah-unicode-spelling-refused",
+    "rd-allow-host-refusal-precedes-the-readiness-refusal",
+    "sec-policy-allow-host-internal-name",
+    "sec-policy-allow-host-ip-literal",
+    "sec-policy-allow-host-link-local",
+    "sec-policy-allow-host-metadata-name",
+    "sec-policy-allow-host-rebinding-service",
+    "sec-policy-allow-host-shared-suffix",
+    "sec-policy-allow-host-wildcard-all",
+    "sec-policy-allow-host-wildcard-tld",
+    "sec-policy-mcp-allow-hosts-metadata",
+    "sec-policy-mcp-allow-hosts-not-a-list",
+    "sec-policy-mcp-allow-hosts-wildcard",
+    "sec-policy-mcp-allow-internal-without-host",
+    "sec-policy-session-allow-host-wildcard",
+    "st-cli-record-wide-host-list-refused",
+    "st-cli-sweep-a-wildcard-allow-host-is-refused",
+    "st-p38-open-the-host-list-beats-a-bad-root",
+    "st-p848c-verify-device-refused-after-a-bad-allow-host"
+   ]
+  },
+  "refused:aspect": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-film-too-small"
+   ]
+  },
+  "refused:audio": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-audio-flag-without-audio"
+   ]
+  },
+  "refused:audio-format": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-audio-not-audio"
+   ]
+  },
+  "refused:audio-offset": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-audio-offset-bad"
+   ]
+  },
+  "refused:audio-too-long": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-audio-too-long"
+   ]
+  },
+  "refused:budget": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-shoot-film-byte-budget-too-small"
+   ]
+  },
+  "refused:busy": {
+   "forced_only": [
+    "st-cli-session-open-every-slot-is-held"
+   ],
+   "reached_by": []
+  },
+  "refused:credential-path": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-upload-credential-credentials-json",
+    "sec-upload-credential-dir",
+    "sec-upload-credential-dotenv",
+    "sec-upload-credential-pem",
+    "sec-upload-credential-private-key",
+    "sec-upload-credential-secrets-txt"
+   ]
+  },
+  "refused:credential-step": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-lsh-batch-typing-a-password-is-refused-and-sticks",
+    "bt-nm-loose-locator-never-types-a-password",
+    "bt-sp-batch-credential-placeholder",
+    "bt-sp-batch-types-into-password",
+    "sec-cred-typed-in-a-batch",
+    "sec-flow-save-credential-step-alone",
+    "sec-flow-save-skips-the-credential-step",
+    "st-mcp-flow-save-after-a-prompt-answer",
+    "st-mcp-flow-save-after-a-value-iris-never-read"
+   ]
+  },
+  "refused:cursor-style": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "refused:device": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-x2-session-open-device-is-refused",
+    "st-cli-sweep-a-device-beside-a-pixel-ratio-is-refused",
+    "st-cli-sweep-an-unknown-device-is-refused",
+    "st-p833-shoot-device-beside-dpr",
+    "st-p833-shoot-device-beside-widths",
+    "st-p833-shoot-device-beside-window",
+    "st-p833-shoot-device-name-is-exact",
+    "st-p833-shoot-device-unknown-name",
+    "st-p848c-verify-device-refused-device-beside-dpr",
+    "st-p848c-verify-device-refused-device-beside-dpr-one-is-allowed",
+    "st-p848c-verify-device-refused-device-beside-widths",
+    "st-p848c-verify-device-refused-device-name-is-exact",
+    "st-p848c-verify-device-refused-plain-shape-beside-allow-host",
+    "st-p848c-verify-device-refused-unknown-device",
+    "st-p848c-verify-mcp-device-beside-widths"
+   ]
+  },
+  "refused:dialog-open": {
+   "forced_only": [
+    "st-mcp-seam-viewport-reply-trails-the-dialog-it-raised"
+   ],
+   "reached_by": [
+    "bt-dlg2-flow-run-other-first-step-refused-while-open",
+    "bt-sp2-batch-after-confirm",
+    "bt-tab-bg-confirm-accept",
+    "bt-tab-bg-confirm-dismiss",
+    "bt-tab-switch-while-dialog-held",
+    "bt-up-confirm-in-the-change-handler",
+    "bt-vp-dialog-defers-the-clear",
+    "sec-cred-echo-held-confirm",
+    "sec-signin-held-confirm-built-from-the-password"
+   ]
+  },
+  "refused:downloads": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dl-cli-max-mb-without-opt-in",
+    "bt-dl-max-mb-without-opt-in"
+   ]
+  },
+  "refused:downloads-root-no-modes": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "refused:ffmpeg-absent": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-ff-remux-refuses-by-name-without-ffmpeg",
+    "st-cli-cut-audio-normalize-ffmpeg-absent"
+   ]
+  },
+  "refused:ffmpeg-incapable": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-remux-incapable"
+   ]
+  },
+  "refused:gif-args": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-gif-flag-without-gif"
+   ]
+  },
+  "refused:gif-audio": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-gif-audio"
+   ]
+  },
+  "refused:gif-fps": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-gif-fps"
+   ]
+  },
+  "refused:gif-frames": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-gif-too-many-frames"
+   ]
+  },
+  "refused:gif-monitor-overflow": {
+   "forced_only": [
+    "st-cli-cut-gif-monitor-dropped-events"
+   ],
+   "reached_by": [
+    "st-cli-cut-gif-monitor-buffer-too-small"
+   ]
+  },
+  "refused:gif-width": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-gif-width"
+   ]
+  },
+  "refused:input": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-remux-input-missing",
+    "st-cli-remux-input-not-mp4"
+   ]
+  },
+  "refused:keep-tabs": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-tab-cli-device-refuses-keep-tabs",
+    "bt-tab-cli-record-refuses-keep-tabs",
+    "bt-tab-device-refuses-keep-tabs",
+    "st-p37-open-keep-tabs-with-a-device-is-refused-with-downloads",
+    "st-p38-open-a-good-root-then-keep-tabs-with-a-device-is-refused"
+   ]
+  },
+  "refused:last-tab": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-tab-close-current-returns-to-opener"
+   ]
+  },
+  "refused:live-recording-off": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-lrs-empty-refuses-start-and-stop",
+    "bt-lrs-off-leaves-a-live-record-alone",
+    "bt-lrs-padded-one-refuses-start-and-stop",
+    "bt-lrs-refusals-in-a-real-drive-change-no-other-answer",
+    "bt-lrs-the-switch-is-no-tool-argument",
+    "bt-lrs-true-refuses-start-and-stop",
+    "bt-lrs-two-refuses-start-and-stop",
+    "bt-lrs-unset-refuses-start-and-stop",
+    "bt-lrs-yes-refuses-start-and-stop",
+    "bt-lrs-zero-one-refuses-start-and-stop",
+    "bt-lrs-zero-refuses-start-and-stop"
+   ]
+  },
+  "refused:live-take-elsewhere": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-live-take-running-and-elsewhere"
+   ]
+  },
+  "refused:live-take-running": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-live-take-running-and-elsewhere"
+   ]
+  },
+  "refused:login": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-signin-wrong-password-alert",
+    "sec-signin-wrong-password-is-refused-and-not-repeated",
+    "st-cli-record-rehearse-no-credential-refuses-the-login",
+    "st-cli-record-shield-failed-login-is-refused-and-not-dispatched"
+   ]
+  },
+  "refused:no-browser": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-film-key-exists-on-a-path-that-never-opens-a-browser",
+    "bt-kb-no-browser-carries-the-key-when-asked",
+    "bt-kb-no-browser-without-the-flag-has-no-key",
+    "bt-mcp-tools-callable",
+    "bt-pf-verify-source-local",
+    "bt-pf-verify-source-none-for-url",
+    "bt-x2-an-abbreviation-of-json-runs-the-verb",
+    "rd-ready-role-and-name-are-read-then-no-browser",
+    "rd-ready-text-at-the-limit-is-read",
+    "rd-ready-timeout-nan-is-a-float-the-parser-takes",
+    "sec-num-baseline-channel-tolerance-999",
+    "sec-num-baseline-channel-tolerance-neg1",
+    "sec-num-baseline-pixel-fraction-nan",
+    "sec-num-baseline-pixel-fraction-neg1",
+    "sec-policy-allow-host-with-allow-all-hosts",
+    "sec-policy-scheme-env-allows-file",
+    "shoot-no-browser",
+    "st-cli-shoot-repeat-no-browser-is-not-repeated",
+    "st-p38-open-a-good-root-then-no-browser",
+    "st-p833-baseline-record-repo-remote-demo-is-the-plain-path",
+    "st-p848c-verify-no-browser-first-bad-widths-text",
+    "st-p848c-verify-no-browser-first-device-beside-widths",
+    "st-p848c-verify-no-browser-first-unknown-device"
+   ]
+  },
+  "refused:no-document": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-nd-learn-refuses-a-file-start-url",
+    "bt-nd-session-open-on-a-204-says-204",
+    "bt-nd-session-open-on-a-file-is-refused"
+   ]
+  },
+  "refused:no-downloads": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "refused:no-frames": {
+   "forced_only": [],
+   "reached_by": [
+    "si-no-frames-film"
+   ]
+  },
+  "refused:no-holder": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-x2-session-open-login-needs-a-holder"
+   ]
+  },
+  "refused:no-live-take": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-lfs-a-second-session-cannot-stop-the-first-takes-film"
+   ]
+  },
+  "refused:no-login": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-x2-session-open-login-needs-a-login"
+   ]
+  },
+  "refused:no-profile": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-early-sweep-unknown-repo",
+    "bt-kb-refusals-carry-the-key-when-asked",
+    "bt-lp-a-refused-file-for-a-shipped-name-falls-back",
+    "bt-mcp-tools-callable",
+    "bt-pf-overcap-verify",
+    "bt-pf-verify-refused-file",
+    "bt-sbx-unknown-repo-as-before",
+    "st-cli-verify-an-invalid-profile-file-over-a-shipped-one",
+    "st-mcp-prove-an-unknown-repo-is-refused",
+    "st-mcp-sweep-an-unknown-repo-is-refused"
+   ]
+  },
+  "refused:no-repo": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-no-repo"
+   ]
+  },
+  "refused:no-state": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-no-state",
+    "st-cli-prove-state-a-route-that-contradicts-the-state-is-refused",
+    "st-cli-prove-state-a-shipped-profile-names-its-states",
+    "st-cli-prove-state-an-unknown-state-names-the-known-ones",
+    "st-mcp-prove-a-shipped-profile-names-its-states",
+    "st-mcp-prove-a-state-beside-a-url-is-refused",
+    "st-mcp-prove-an-unknown-state-of-a-profile",
+    "st-p848c-odd-prove-state-with-no-target"
+   ]
+  },
+  "refused:no-such-tab": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-tab-blob-popup",
+    "bt-tab-unknown-tab"
+   ]
+  },
+  "refused:no-tabs": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-tab-no-keep-tabs"
+   ]
+  },
+  "refused:not-live-here": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-measure-not-live-here",
+    "st-cli-observe-not-live-here",
+    "st-cli-snap-not-live-here",
+    "st-p36-act-a-recorded-session-is-not-live-here",
+    "st-p37-act-steps-dialog-a-recorded-session-is-not-live-here",
+    "st-p37-act-steps-not-json-a-recorded-session-is-not-live-here",
+    "st-p37-act-steps-password-a-recorded-session-is-not-live-here",
+    "st-p37-act-steps-upload-a-recorded-session-is-not-live-here",
+    "st-p37-check-a-recorded-session-is-not-live-here",
+    "st-p37-downloads-a-recorded-session-is-not-live-here",
+    "st-p37-pause-a-recorded-session-is-not-live-here",
+    "st-p37-tab-close-a-recorded-session-is-not-live-here",
+    "st-p37-tab-switch-a-recorded-session-is-not-live-here",
+    "st-p37-tabs-a-recorded-session-is-not-live-here",
+    "st-p37-wait-a-recorded-session-is-not-live-here",
+    "st-p38-act-steps-upload-a-recorded-session-is-not-live-here",
+    "st-p38-upload-a-recorded-session-is-not-live-here"
+   ]
+  },
+  "refused:not-ours": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-early-serve-no-start"
+   ]
+  },
+  "refused:not-passing": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-nd-prove-refuses-a-pdf-baseline",
+    "bt-prove-a-failing-page-is-refused",
+    "st-cli-prove-a-local-profile-on-a-shipped-port-own-hosts",
+    "st-mcp-prove-a-failing-page-is-refused",
+    "st-p848c-odd-prove-empty-repo-with-a-browser",
+    "st-p848c-odd-prove-no-target-with-a-browser",
+    "st-p848c-pinned-prove-url-wrong-pin-is-never-proven"
+   ]
+  },
+  "refused:not-recorded": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-not-recorded"
+   ]
+  },
+  "refused:out": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-lfs-a-sensitive-location-is-refused-even-with-consent",
+    "bt-lfs-outside-the-root-needs-consent",
+    "bt-sess-snap-photographs-where-the-session-is",
+    "st-p833-baseline-record-pair-is-refused-whole"
+   ]
+  },
+  "refused:out-exists": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-out-exists",
+    "st-cli-remux-output-exists"
+   ]
+  },
+  "refused:out-extension": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-gif-extension"
+   ]
+  },
+  "refused:owner": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-os-cli-bad-owner-beside-a-sid-refused-flag",
+    "bt-os-cli-bad-owner-beside-a-sid-refused-newline",
+    "bt-os-cli-bad-owner-beside-a-sid-refused-too-long",
+    "bt-os-cli-bad-owner-with-all-refused-empty",
+    "bt-os-cli-bad-owner-with-all-refused-flag",
+    "bt-os-cli-bad-owner-with-all-refused-newline",
+    "bt-os-cli-bad-owner-with-all-refused-too-long",
+    "bt-os-hostile-owner-is-refused-nothing-opened-or-closed",
+    "st-p38-open-a-good-root-then-the-owner-is-refused",
+    "st-p38-open-the-owner-beats-a-bad-root"
+   ]
+  },
+  "refused:profile-exists": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-learn-file-exists",
+    "st-cli-learn-write-config-dir-trailing-slash",
+    "st-cli-learn-write-does-not-replace-a-taken-name"
+   ]
+  },
+  "refused:profile-invalid": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-learn-force-alone",
+    "st-cli-learn-write-needs-a-name"
+   ]
+  },
+  "refused:remote": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-remote"
+   ]
+  },
+  "refused:sandbox": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-sbx-hostile-name",
+    "bt-sbx-mcp-hostile-name",
+    "bt-sbx-mcp-other-tools",
+    "bt-sbx-mcp-verify",
+    "bt-sbx-refuse-observe",
+    "bt-sbx-refuse-profiles",
+    "bt-sbx-refuse-serve",
+    "bt-sbx-refuse-session-open",
+    "bt-sbx-refuse-sweep",
+    "bt-sbx-verify-undeclared",
+    "bt-sbx-verify-unsafe",
+    "st-c32-shoot-dev-host-no-sandbox-claims-it-is-refused",
+    "st-c32-shoot-dev-host-port-of-another-sandbox-is-refused",
+    "st-sur-look-session-beside-a-sandbox-name",
+    "st-sur-look-session-beside-the-dev-host"
+   ]
+  },
+  "refused:scheme": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-doctor-a-directory",
+    "bt-doctor-exit-0-no-version",
+    "bt-doctor-exit-127-libs",
+    "bt-doctor-exit-3",
+    "bt-doctor-exit-9-silent",
+    "bt-doctor-garbage-stderr",
+    "bt-doctor-loud-binary",
+    "bt-doctor-not-executable",
+    "bt-doctor-override-missing",
+    "bt-doctor-servers-corrupt",
+    "bt-doctor-sessions-corrupt",
+    "bt-doctor-sessions-unreadable",
+    "bt-doctor-state-dir-unwritable",
+    "bt-doctor-version-on-stderr",
+    "bt-early-doctor-root-env",
+    "bt-early-doctor-root-relative",
+    "bt-early-shoot-ftp",
+    "bt-kb-refusals-carry-the-key-when-asked",
+    "bt-mcp-initialize-beside-a-modern-call",
+    "bt-mcp-legacy-call-doors",
+    "bt-mcp-legacy-gains-no-modern-field",
+    "bt-mcp-modern-call-doors",
+    "bt-mcp-tools-callable",
+    "bt-pf-collision-replaces-by-name",
+    "bt-pf-collision-shipped-port",
+    "bt-pf-collision-two-local",
+    "bt-pf-doctor-escaped",
+    "bt-pf-doctor-lists",
+    "bt-pf-overcap-file",
+    "bt-reg-doctor-reports-a-deeply-nested-sessions-file",
+    "bt-ro-cli-doctor-real",
+    "bt-ro-cli-doctor-stub",
+    "bt-tp-doctor-env-allows-and-ignores",
+    "bt-tp-doctor-env-only-unallowable",
+    "bt-tp-file-refused",
+    "bt-tp-held-session-refused-target",
+    "bt-tp-view-source-file-needs-file",
+    "bt-tp-view-source-refused",
+    "bt-wrh-a-refused-scheme-is-a-failed-step-and-navigates-nothing",
+    "doctor-no-browser",
+    "doctor-real-browser",
+    "dr-no-browser-installed",
+    "reg-version-two-doctor",
+    "sec-policy-mcp-open-javascript",
+    "sec-policy-mcp-scheme-file",
+    "sec-policy-mcp-scheme-javascript",
+    "sec-policy-scheme-chrome",
+    "sec-policy-scheme-file",
+    "sec-policy-scheme-ftp",
+    "sec-policy-scheme-javascript",
+    "sec-policy-scheme-javascript-never-allowed",
+    "sec-policy-scheme-no-scheme-slashes",
+    "sec-policy-scheme-view-source",
+    "sec-policy-session-javascript",
+    "sec-ro-writes-nothing-doctor",
+    "shoot-scheme-ftp",
+    "si-doctor-reads-the-stand-in-version",
+    "st-cli-record-target-scheme-refused",
+    "st-cli-shoot-repeat-a-refused-scheme-is-not-repeated",
+    "st-p35-observe-a-scheme-that-is-not-allowed-is-refused",
+    "st-p848c-odd-learn-empty-url",
+    "st-p848c-odd-prove-empty-url",
+    "st-sur-argv-echo-session-open-url",
+    "st-sur-argv-url-with-the-marker"
+   ]
+  },
+  "refused:screenplay": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-record-card-a-title-with-a-token-is-refused",
+    "st-cli-record-card-an-end-card-that-is-not-text-is-refused",
+    "st-cli-record-card-seconds-above-thirty-is-refused",
+    "st-cli-record-card-seconds-below-zero-is-refused",
+    "st-cli-record-card-seconds-that-is-not-a-number-is-refused",
+    "st-cli-record-missing-screenplay",
+    "st-cli-record-placeholder-left",
+    "st-cli-record-rehearse-with-chunked-and-cursor",
+    "st-cli-record-rehearse-with-out-and-fps",
+    "st-cli-record-rehearse-with-variant",
+    "st-cli-record-repo-and-url",
+    "st-cli-record-route-without-repo",
+    "st-cli-record-start-runs-before-the-screenplay-is-judged",
+    "st-cli-record-unknown-repo",
+    "st-cli-record-unknown-step-kind",
+    "st-mcp-record-a-rehearsal-beside-a-film-output",
+    "st-mcp-record-the-early-refusals-and-tool-errors"
+   ]
+  },
+  "refused:selector": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-measure-bad-selector"
+   ]
+  },
+  "refused:session-cap": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-cap-a-third-open-is-refused-closing-one-makes-room",
+    "bt-slot-held-sessions-are-not-charged-a-slot"
+   ]
+  },
+  "refused:session-id": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-argv-cli-close-refuses-all",
+    "bt-argv-cli-close-refuses-dash-x",
+    "bt-argv-cli-close-refuses-everyone",
+    "bt-argv-cli-close-refuses-flag-after-an-id",
+    "bt-argv-flag-looking-ids-close-nothing",
+    "bt-early-mcp-close-everyone",
+    "bt-lfs-misuse-names-the-refusal",
+    "session-close-bad-id",
+    "st-sur-argv-echo-session-close-id"
+   ]
+  },
+  "refused:shadows-shipped": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "refused:slots-unavailable": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-session-open-slot-pool-unusable"
+   ]
+  },
+  "refused:snapshot-not-built": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-snapshot-not-built"
+   ]
+  },
+  "refused:steps": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-nm-batch-takes-the-mode",
+    "bt-sp-batch-bad-step-refuses-whole",
+    "bt-sp-batch-mixed-forms",
+    "bt-sp-batch-not-json",
+    "sec-cred-error-answers",
+    "st-mcp-humanize-refusals-and-the-verbs-with-no-hand"
+   ]
+  },
+  "refused:take": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-take"
+   ]
+  },
+  "refused:take-mismatch": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-take-mismatch"
+   ]
+  },
+  "refused:target": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-num-mcp-measure",
+    "st-p35-measure-a-style-name-that-is-not-a-property",
+    "st-p35-measure-no-target-is-refused",
+    "st-p35-measure-too-many-refs-is-refused",
+    "st-p36-measure-nth-alone-is-refused",
+    "st-p848c-odd-measure-empty-session-names-no-target",
+    "st-p848c-odd-measure-nth-past-64-bits",
+    "st-sur-argv-style-name-with-the-marker"
+   ]
+  },
+  "refused:test-clock": {
+   "forced_only": [],
+   "reached_by": [
+    "clk-armed-observe-spawns-nothing",
+    "clk-armed-session-open-spawns-nothing",
+    "clk-armed-shoot-spawns-nothing"
+   ]
+  },
+  "refused:timeline": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-no-sidecar",
+    "st-cli-cut-sidecar-without-a-timeline"
+   ]
+  },
+  "refused:too-large": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-measure-too-large"
+   ]
+  },
+  "refused:too-many-steps": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-sp-batch-over-twenty"
+   ]
+  },
+  "refused:unconfirmable": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "refused:unrecordable": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-session-open-state-file-unwritable"
+   ]
+  },
+  "refused:unsubstituted": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-flow-run-refuses-a-placeholder",
+    "st-mcp-flow-run-refuses-a-placeholder-in-a-prompt"
+   ]
+  },
+  "refused:upload-path": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-up-dash-path-is-a-value-not-a-flag",
+    "bt-up-no-absolute-path-in-any-result",
+    "bt-up-refusal-is-logged-so-the-session-is-not-green",
+    "sec-upload-path-absolute-outside",
+    "sec-upload-path-control-char",
+    "sec-upload-path-directory",
+    "sec-upload-path-dotdot",
+    "sec-upload-path-fifo",
+    "sec-upload-path-hard-link",
+    "sec-upload-path-missing",
+    "sec-upload-path-mixed-with-escape",
+    "sec-upload-path-sibling-prefix",
+    "sec-upload-path-symlink-escape",
+    "sec-upload-path-symlink-parent",
+    "sec-upload-path-symlink-parent-deep",
+    "sec-upload-path-symlink-parent-relative",
+    "sec-upload-paths-empty",
+    "sec-upload-paths-too-many",
+    "sec-upload-relative-path-wrong-base"
+   ]
+  },
+  "refused:upload-root": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-up-cli-max-upload-mb-without-the-flag",
+    "sec-upload-cli-root-credential-dir",
+    "sec-upload-cli-root-home",
+    "sec-upload-cli-root-link-to-home",
+    "sec-upload-cli-root-link-to-ssh",
+    "sec-upload-cli-root-link-to-state",
+    "sec-upload-cli-root-missing",
+    "sec-upload-cli-root-relative",
+    "sec-upload-cli-root-root-fs",
+    "sec-upload-cli-root-state-dir",
+    "st-p38-open-a-bad-root-beats-keep-tabs-with-a-device",
+    "st-p38-open-a-bad-root-beats-the-scheme-policy",
+    "st-p38-open-root-a-file",
+    "st-p38-open-root-dotdot",
+    "st-p38-open-root-empty",
+    "st-p38-open-root-long",
+    "st-p38-open-root-temp",
+    "st-p38-open-root-var-tmp"
+   ]
+  },
+  "refused:upload-root-not-allowed": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-upload-dir-above-root",
+    "sec-upload-dir-dotdot",
+    "sec-upload-dir-symlink-out",
+    "sec-upload-no-root-set",
+    "sec-upload-root-is-iris-state",
+    "sec-upload-root-too-broad",
+    "sec-upload-sibling-prefix-dir"
+   ]
+  },
+  "refused:upload-step": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-flow-save-after-upload"
+   ]
+  },
+  "refused:uploads-off": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-upload-uploads-off"
+   ]
+  },
+  "refused:url": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-flow-navigate-step-with-a-url-chrome-would-misread"
+   ]
+  },
+  "refused:use": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "refused:vendor-mismatch": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-gif-vendor-file-replaced"
+   ]
+  },
+  "refused:viewport": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-vp-refusals-touch-nothing",
+    "sec-num-mcp-baseline",
+    "sec-num-mcp-snap",
+    "st-p833-baseline-viewport-height-above",
+    "st-p833-baseline-viewport-width-below",
+    "st-p833-baseline-viewport-width-nan",
+    "st-p833-snap-viewport-dpr-above",
+    "st-p833-snap-viewport-dpr-below",
+    "st-p833-snap-viewport-dpr-nan",
+    "st-p833-snap-viewport-height-above",
+    "st-p833-snap-viewport-width-above",
+    "st-p833-snap-viewport-width-below",
+    "st-p833-snap-viewport-width-fractional",
+    "st-p833-snap-viewport-width-huge",
+    "st-p833-snap-viewport-width-inf",
+    "st-p833-snap-viewport-width-nan",
+    "st-p833-snap-viewport-width-text"
+   ]
+  },
+  "refused:widened-session": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-pfh-a-file-planted-mid-session-takes-effect-on-the-next-call",
+    "bt-pfh-a-one-shot-baseline-over-a-widened-origin-is-refused",
+    "bt-pfh-a-per-call-list-and-a-file-report-alike",
+    "bt-pfh-baseline-refuses-the-widened-session"
+   ]
+  },
+  "refused:window": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-aah-unparsable-window-keeps-the-policy",
+    "bt-early-shoot-window-empty",
+    "bt-early-shoot-window-garbage",
+    "sec-num-shoot-window-0x0",
+    "sec-num-shoot-window-1280x800x2",
+    "sec-num-shoot-window-1p5x2",
+    "session-open-bad-window",
+    "st-cli-shoot-repeat-a-bad-window-is-not-repeated"
+   ]
+  },
+  "refused:write": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-learn-write-never-writes-through-a-symlink",
+    "st-cli-learn-write-unwritable-profile-directory"
+   ]
+  },
+  "unverifiable:hover": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dev-hover-page-under-a-phone-is-unverifiable",
+    "st-twin-hover-plain",
+    "st-vt-hover-aim-05",
+    "st-vt-hover-aim-07",
+    "st-vt-hover-aim-09",
+    "st-vt-hover-aim-10",
+    "st-vt-hover-aim-11",
+    "st-vt-hover-aim-12",
+    "st-vt-hover-aim-13",
+    "st-vt-hover-aim-16",
+    "st-vt-hover-aim-17",
+    "st-vt-hover-aim-18",
+    "st-vt-hover-aim-19"
+   ]
+  },
+  "unverified:actionability": {
+   "forced_only": [],
+   "reached_by": [
+    "si-rehearse-click-measure-never-answers"
+   ]
+  },
+  "unverified:after": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-sweep-a-state-whose-flow-cannot-change-the-page",
+    "st-cli-verify-an-after-flow-names-the-version-drift",
+    "st-cli-verify-an-after-flow-that-answers-a-dialog",
+    "st-cli-verify-an-unopened-flow-skips-the-ready-wait",
+    "st-pair-07-after",
+    "st-twin-after"
+   ]
+  },
+  "unverified:ambiguous": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-near-a-live-flow-keeps-tokens-for-twins",
+    "bt-nm-ambiguity-is-refused",
+    "bt-rh-an-ambiguous-step-exits-one-and-stops-the-rest",
+    "bt-sp-ambiguity-refused",
+    "bt-sp-batch-twins",
+    "bt-sp2-overflow-many-twins",
+    "bt-sp2-overflow-twins",
+    "st-p36-measure-two-nodes-of-one-name-are-ambiguous"
+   ]
+  },
+  "unverified:assert": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-burn-blind-check-burns-nothing",
+    "bt-burn-check-that-never-reads-the-page-claims-no-change",
+    "bt-nm-check-visible",
+    "bt-nm-mode-needs-a-role-or-name",
+    "bt-sp2-overflow-twins",
+    "st-fc-mcp-reach-assignedslot",
+    "st-fc-mcp-reach-class-element",
+    "st-fc-mcp-reach-class-node",
+    "st-fc-mcp-reach-control",
+    "st-fc-mcp-reach-globals-control",
+    "st-fc-mcp-reach-handler-control",
+    "st-fc-mcp-reach-onclick",
+    "st-fc-mcp-reach-parentelement",
+    "st-fc-mcp-reach-shadowed-img-control",
+    "st-fc-mcp-reach-shadowed-img-onclick",
+    "st-fc-mcp-reach-shadowed-output-control",
+    "st-fc-mcp-reach-shadowed-output-onclick",
+    "st-fc-mcp-reach-shadowed-outside-control",
+    "st-fc-mcp-reach-shadowed-outside-onclick"
+   ]
+  },
+  "unverified:bad-value": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dlg-bad-value-and-ref",
+    "bt-hold-bad-hold-values",
+    "bt-hold-hold-on-hover-is-refused",
+    "bt-hold-hold-with-a-pixel-target-is-refused",
+    "bt-hold-offtree-bad-hold-is-refused",
+    "bt-nm-mode-needs-a-role-or-name",
+    "bt-wsv-bad-requests-are-refused-by-name",
+    "sec-num-mcp-wait"
+   ]
+  },
+  "unverified:baseline-env": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-vp-baseline-plain-is-not-an-override",
+    "bt-vp-baseline-ratio-in-the-stamp",
+    "bt-vp-baseline-stamp-is-the-override",
+    "bt-vp-oneshot-and-resized-baselines-are-not-compared"
+   ]
+  },
+  "unverified:batch-budget": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-seam-batch-budget-runs-out"
+   ]
+  },
+  "unverified:budget": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-prove-the-call-budget-ends-it",
+    "st-cli-sweep-the-call-budget-ends-it"
+   ]
+  },
+  "unverified:container": {
+   "forced_only": [
+    "st-cli-record-the-film-does-not-parse"
+   ],
+   "reached_by": [
+    "st-cli-record-the-box-tree-nests-deeper-than-allowed"
+   ]
+  },
+  "unverified:cross-frame": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-lsh-a-type-into-a-frame-is-refused",
+    "bt-reid-the-frame-ref-keeps-its-own-refusal"
+   ]
+  },
+  "unverified:cut-failed": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-chrome-pass-gif-undecodable",
+    "st-cli-cut-chrome-pass-undecodable"
+   ]
+  },
+  "unverified:cut-output": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-cut-real-take-box-lies"
+   ]
+  },
+  "unverified:cut-timeout": {
+   "forced_only": [
+    "st-cli-cut-chrome-pass-outlasts-its-limit"
+   ],
+   "reached_by": [
+    "st-cli-cut-gif-pass-outlasts-its-limit"
+   ]
+  },
+  "unverified:device": {
+   "forced_only": [],
+   "reached_by": [
+    "si-swallowed-override-device"
+   ]
+  },
+  "unverified:dialog": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dlg-shoot-alert-on-load",
+    "bt-dlg2-beforeunload-dirty-form-reads-unverified",
+    "bt-dlg2-confirm-on-mousedown-is-not-confirmed",
+    "bt-dlg2-drag-whose-source-raises-on-arrival",
+    "bt-dlg2-every-mouse-verb-through-a-hover-confirm",
+    "bt-dlg2-hover-confirm-means-the-click-never-happened",
+    "bt-dlg2-keydown-confirm-while-typing",
+    "bt-dlg2-mouseover-confirm-on-hover-is-not-confirmed",
+    "bt-dlg2-pixel-click-on-a-hover-confirm",
+    "bt-dlg2-pointerdown-confirm-is-not-acted",
+    "bt-hold-confirm-from-the-held-key",
+    "bt-hold-confirm-on-pointerdown",
+    "bt-hold-held-enter-keyup-raises-a-confirm",
+    "bt-mv-prove-a-redirect-carrying-a-random-state",
+    "bt-mv-prove-a-target-that-moves-the-same-way-every-time",
+    "bt-mv-prove-an-apps-own-client-side-redirect",
+    "bt-prove-canvas-remount-and-inert-script-block",
+    "bt-prove-csp-blocked-fault-did-not-bite",
+    "bt-prove-every-arm-fires-on-its-own-mutant",
+    "bt-prove-hash-route-keeps-its-faults",
+    "bt-prove-module-only-script-block-is-inert",
+    "bt-prove-probe-reads-the-clean-page",
+    "bt-up-confirm-in-the-change-handler",
+    "si-held-dialog-shoot",
+    "st-cli-prove-a-page-that-rebuilds-itself",
+    "st-cli-prove-state-a-destructive-fault-cannot-open-the-state",
+    "st-cli-prove-state-a-shipped-profiles-own-state",
+    "st-cli-verify-an-after-flow-whose-click-raises-a-confirm",
+    "st-mcp-prove-bounce-runs-the-canvas-fault",
+    "st-mcp-prove-every-arm-fires-on-its-own-mutant",
+    "st-p848c-pinned-prove-url-reaches-the-sandbox",
+    "st-pair-08-dialog",
+    "st-twin-dialog",
+    "st-vt-dialogs-01",
+    "st-vt-dialogs-02",
+    "st-vt-dialogs-03"
+   ]
+  },
+  "unverified:dialog-not-held": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-verify-an-after-flow-names-the-version-drift",
+    "st-cli-verify-an-after-flow-that-answers-a-dialog"
+   ]
+  },
+  "unverified:dispatch-failed": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-seam-the-mouse-command-is-refused"
+   ]
+  },
+  "unverified:effect": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-lsr-kennwort-masked-default",
+    "bt-lsr-kennwort-masked-opted",
+    "bt-lsr-mutate-swap-default",
+    "bt-lsr-mutate-swap-opted",
+    "bt-lsr-nickname-masked-default",
+    "bt-lsr-nickname-masked-opted",
+    "bt-red-act-type-through-mcp-for-every-password",
+    "sec-cred-echo-hash",
+    "st-fc-act-checked",
+    "st-fc-act-control",
+    "st-fc-mcp-check-checked",
+    "st-fc-mcp-check-control"
+   ]
+  },
+  "unverified:elsewhere": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-nd-a-web-page-redirecting-to-a-file-is-not-a-pass",
+    "st-c32-shoot-wrong-pin-is-never-a-pass",
+    "st-cli-shoot-a-redirect-to-another-origin",
+    "st-cli-verify-a-stay-route-that-leaves-the-origin",
+    "st-p848c-pinned-prove-url-wrong-pin-is-never-proven",
+    "st-p848c-pinned-sweep-mcp-wrong-pin-is-never-swept",
+    "st-p848c-pinned-sweep-wrong-pin-is-never-swept",
+    "st-vp-moved-another-origin-reads-elsewhere",
+    "tls-healthy-chain-trusted-by-the-environment",
+    "tls-self-signed-pinned-by-the-environment"
+   ]
+  },
+  "unverified:encoder": {
+   "forced_only": [
+    "st-cli-record-chunked-a-pull-is-lost",
+    "st-cli-record-chunked-the-recorder-does-not-stop",
+    "st-cli-record-the-recorder-does-not-stop"
+   ],
+   "reached_by": [
+    "st-cli-record-chunked-the-write-out-bound-runs-out",
+    "st-cli-record-the-write-out-bound-runs-out"
+   ]
+  },
+  "unverified:ffmpeg-failed": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-remux-ffmpeg-fails"
+   ]
+  },
+  "unverified:ffmpeg-output": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-remux-junk-output",
+    "st-cli-remux-no-output"
+   ]
+  },
+  "unverified:ffmpeg-timeout": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-remux-ffmpeg-runs-past-its-bound"
+   ]
+  },
+  "unverified:filmstrip": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-nd-film-is-not-taken-of-a-tab-with-no-page",
+    "st-cli-shoot-film-a-bounce-hop-with-no-document-says-so"
+   ]
+  },
+  "unverified:flow": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-wait-and-flow-refusals"
+   ]
+  },
+  "unverified:gif-failed": {
+   "forced_only": [
+    "st-cli-cut-gif-encoder-not-asked-in-rgb444"
+   ],
+   "reached_by": []
+  },
+  "unverified:gif-network": {
+   "forced_only": [
+    "st-cli-cut-gif-blackhole-rule-is-not-the-expected-one",
+    "st-cli-cut-gif-page-reaches-outside"
+   ],
+   "reached_by": []
+  },
+  "unverified:gif-output": {
+   "forced_only": [
+    "st-cli-cut-gif-output-is-not-what-was-asked"
+   ],
+   "reached_by": []
+  },
+  "unverified:indistinct": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-sweep-hash-routes-that-render-the-same-name-the-pair",
+    "st-cli-sweep-two-routes-one-page",
+    "st-mcp-sweep-two-routes-one-page",
+    "st-p848c-pinned-sweep-mcp-signs-in-and-sweeps",
+    "st-p848c-pinned-sweep-signs-in-and-sweeps"
+   ]
+  },
+  "unverified:intercepted": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-whl-a-recorded-pause-and-cadence-survive-save-and-replay"
+   ]
+  },
+  "unverified:invisible": {
+   "forced_only": [],
+   "reached_by": [
+    "st-pair-18-invisible",
+    "st-twin-invisible-unwatched"
+   ]
+  },
+  "unverified:live-take-failed": {
+   "forced_only": [
+    "st-mcp-live-take-the-camera-fails-while-finishing"
+   ],
+   "reached_by": []
+  },
+  "unverified:live-take-lost": {
+   "forced_only": [
+    "st-mcp-live-take-the-log-cannot-be-built-at-close"
+   ],
+   "reached_by": []
+  },
+  "unverified:live-take-partial": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-live-take-the-finish-bound-runs-out"
+   ]
+  },
+  "unverified:locator": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-nm-flow-with-an-unknown-mode",
+    "bt-sp2-overflow-many-twins",
+    "st-p36-measure-a-locator-with-no-role",
+    "st-p36-measure-a-miss-over-an-unsettled-listing-is-not-a-fail",
+    "st-p36-measure-a-role-list-is-not-one-string",
+    "st-p36-measure-a-role-that-is-not-a-role"
+   ]
+  },
+  "unverified:login": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "unverified:look": {
+   "forced_only": [
+    "st-mcp-seam-look-cannot-read-under-a-point"
+   ],
+   "reached_by": [
+    "st-mcp-seam-look-cannot-compose-the-overlay"
+   ]
+  },
+  "unverified:measure": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-measure-the-quads-call-is-refused",
+    "st-p848c-odd-measure-dpr-past-64-bits"
+   ]
+  },
+  "unverified:motion": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-shoot-film-the-screencast-is-refused"
+   ]
+  },
+  "unverified:moved": {
+   "forced_only": [],
+   "reached_by": [
+    "st-c32-shoot-stay-client-side-move",
+    "st-c32-shoot-stay-server-redirect-to-sign-in",
+    "st-c32-shoot-stay-withdrawn-status-and-move",
+    "st-c32-verify-stay-flag-without-the-field",
+    "st-cli-verify-a-stay-route-that-moves"
+   ]
+  },
+  "unverified:moved-under-cursor": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-act-a-cover-appears-on-hover",
+    "st-mcp-humanize-onto-a-page-that-moves-under-the-hand"
+   ]
+  },
+  "unverified:network": {
+   "forced_only": [],
+   "reached_by": [
+    "si-event-flood-shoot",
+    "st-pair-13-blank",
+    "st-pair-14-network"
+   ]
+  },
+  "unverified:no-baseline": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-bs-recorded-in-one-call-compared-in-the-next",
+    "st-p833-baseline-compare-sized-one-shot",
+    "st-p833-baseline-compare-tolerance-channel-high",
+    "st-p833-baseline-compare-tolerance-channel-neg",
+    "st-p833-baseline-compare-tolerance-control",
+    "st-p833-baseline-compare-tolerance-fraction-high",
+    "st-p833-baseline-compare-tolerance-fraction-inf",
+    "st-p833-baseline-compare-tolerance-fraction-nan",
+    "st-p833-baseline-compare-tolerance-fraction-neg",
+    "st-pair-29-no-baseline",
+    "st-twin-no-baseline"
+   ]
+  },
+  "unverified:no-capture": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "unverified:no-console": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "unverified:no-destination": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-reid-a-drag-destination-ref-is-refused-when-stale"
+   ]
+  },
+  "unverified:no-dialog": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dlg-nothing-open",
+    "bt-dlg2-dialog-with-nothing-open-keeps-its-own-state",
+    "st-mcp-flow-unknown-step-and-offtree-hand",
+    "st-mcp-humanize-refusals-and-the-verbs-with-no-hand"
+   ]
+  },
+  "unverified:no-document": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-nd-film-is-not-taken-of-a-tab-with-no-page",
+    "bt-nd-prove-refuses-a-pdf-baseline",
+    "bt-nd-shoot-a-pdf-is-unverified-at-exit-1",
+    "bt-nd-shoot-a-pdf-with-out-writes-no-picture",
+    "bt-nd-sweep-never-banks-a-stale-digest",
+    "st-cli-shoot-an-attachment",
+    "st-cli-shoot-film-a-bounce-hop-with-no-document-says-so",
+    "st-pair-02-no-document",
+    "st-vt-no-document-01",
+    "st-vt-no-document-03",
+    "st-vt-no-document-04",
+    "st-vt-no-document-05",
+    "st-vt-no-document-07"
+   ]
+  },
+  "unverified:no-file": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-record-chunked-with-no-out-films-and-keeps-nothing",
+    "st-cli-record-clock-page-ledger-no-direction",
+    "st-cli-record-clock-page-ledger-with-a-camera",
+    "st-cli-record-no-out-keeps-no-file",
+    "st-cli-record-still-with-an-empty-out",
+    "st-mcp-record-a-captioned-take-reads-bitrate-as-the-raw-value",
+    "st-mcp-record-a-rehearsal-dispatches-and-is-no-pass",
+    "st-mcp-record-an-empty-out-films-and-keeps-nothing",
+    "st-mcp-record-bitrate-is-the-raw-value"
+   ]
+  },
+  "unverified:no-hand-offtree": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-flow-unknown-step-and-offtree-hand"
+   ]
+  },
+  "unverified:no-option": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-act-select-and-focus-states"
+   ]
+  },
+  "unverified:no-session": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-no-session"
+   ]
+  },
+  "unverified:no-target": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dlg-bad-value-and-ref",
+    "bt-nm-mode-needs-a-role-or-name",
+    "bt-nm-pattern-over-the-cap-is-refused",
+    "bt-sp-locator-refused-forms",
+    "sec-cred-error-answers",
+    "sec-num-mcp-act",
+    "sec-num-mcp-look",
+    "st-mcp-humanize-a-ref-and-a-point-and-what-speed-means",
+    "st-mcp-humanize-refusals-and-the-verbs-with-no-hand",
+    "st-p35-look-a-grid-of-three-is-refused",
+    "st-p36-look-a-point-that-is-not-whole",
+    "st-p36-look-not-a-point",
+    "st-p848c-odd-look-grid-past-64-bits"
+   ]
+  },
+  "unverified:no-value": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-act-select-and-focus-states"
+   ]
+  },
+  "unverified:not-a-select": {
+   "forced_only": [],
+   "reached_by": [
+    "si-rehearse-select-on-a-div"
+   ]
+  },
+  "unverified:not-focusable": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-act-select-and-focus-states"
+   ]
+  },
+  "unverified:not-looked": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-kb-refusals-carry-the-key-when-asked",
+    "bt-ovf-unparseable-widths-is-refused",
+    "bt-wt-mcp-ready-object",
+    "bt-wt-ready-bad-bad-role",
+    "bt-wt-ready-bad-empty-text",
+    "bt-wt-ready-bad-role-without-name",
+    "bt-wt-ready-bad-text-and-role",
+    "bt-wt-ready-bad-timeout-alone",
+    "rd-ready-blank-text",
+    "rd-ready-empty-text",
+    "rd-ready-name-needs-a-role",
+    "rd-ready-name-too-long",
+    "rd-ready-name-with-a-bell",
+    "rd-ready-name-with-a-leading-space",
+    "rd-ready-nth-alone",
+    "rd-ready-nth-negative",
+    "rd-ready-nth-past-a-machine-word",
+    "rd-ready-nth-too-big",
+    "rd-ready-refusal-precedes-the-window",
+    "rd-ready-role-and-text-are-two-conditions",
+    "rd-ready-role-is-escaped-in-its-own-refusal",
+    "rd-ready-role-needs-a-name",
+    "rd-ready-text-too-long",
+    "rd-ready-text-with-a-bidi-override",
+    "rd-ready-text-with-a-newline",
+    "rd-ready-timeout-needs-a-condition",
+    "rd-ready-unreadable-role",
+    "si-never-answers-shoot",
+    "si-target-crash-shoot",
+    "st-cli-shoot-repeat-a-bad-ready-condition-is-not-repeated",
+    "st-p848c-verify-mcp-widths-refused",
+    "st-p848c-verify-widths-refused-beside-a-dpr",
+    "st-p848c-verify-widths-refused-fractional",
+    "st-p848c-verify-widths-refused-huge",
+    "st-p848c-verify-widths-refused-negative",
+    "st-p848c-verify-widths-refused-one-bad-of-three",
+    "st-p848c-verify-widths-refused-only-commas",
+    "st-p848c-verify-widths-refused-text",
+    "st-p848c-verify-widths-refused-too-wide",
+    "st-p848c-verify-widths-refused-zero",
+    "st-si-shoot-capture-refused",
+    "st-si-shoot-console-refused",
+    "tls-unparsable-bracket-after-the-host",
+    "tls-unparsable-https-target-is-the-pythons-raise",
+    "tls-unparsable-view-source-target"
+   ]
+  },
+  "unverified:not-ready": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-wt-mcp-ready-flag-is-not-injectable",
+    "bt-wt-mcp-ready-object",
+    "bt-wt-ready-text-unmet",
+    "bt-wt-ready-unmet",
+    "st-c32-verify-profile-ready-never-met",
+    "st-twin-not-ready"
+   ]
+  },
+  "unverified:occluded": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-clip-under-a-window-and-a-device-the-same-reading",
+    "st-pair-23-occluded",
+    "st-planted-occluded-must-fail-unwatched",
+    "st-sur-frame-occluded-label-cut",
+    "st-sur-occluded-id-lone",
+    "st-sur-occluded-label-cut",
+    "st-twin-occluded-unwatched",
+    "st-vt-hover-aim-08",
+    "st-vt-pass-rate-causes-04"
+   ]
+  },
+  "unverified:offscreen": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-act-select-and-focus-states",
+    "st-mcp-humanize-a-ref-and-a-point-and-what-speed-means",
+    "st-p36-look-a-point-off-the-screen",
+    "st-p848c-odd-look-at-past-64-bits"
+   ]
+  },
+  "unverified:offtree": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-hold-offtree-act-holds"
+   ]
+  },
+  "unverified:overflow": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-ovf-unwatched-is-unverified-at-every-width",
+    "st-pair-21-overflow",
+    "st-planted-overflow-must-fail-unwatched",
+    "st-sur-overflow-culprit-cut",
+    "st-sur-overflow-id-lone",
+    "st-twin-overflow-unwatched",
+    "st-vt-formcontrol-xhtml-root-clientwidth",
+    "st-vt-formcontrol-xhtml-root-control",
+    "st-vt-formcontrol-xhtml-root-scrollwidth",
+    "st-vt-formshadow-overflow-control",
+    "st-vt-formshadow-overflow-getattribute",
+    "st-vt-formshadow-overflow-getboundingclientrect",
+    "st-vt-formshadow-overflow-parentelement",
+    "st-vt-frames-real-35"
+   ]
+  },
+  "unverified:pixel": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dlg2-pixel-click-that-raises-a-confirm",
+    "bt-pix-a-pixel-step-lands-in-skipped-with-its-own-reason",
+    "bt-sp2-other-doors-carry-the-keys",
+    "st-mcp-humanize-a-ref-and-a-point-and-what-speed-means",
+    "st-mcp-seam-the-pixel-compare-cannot-open-its-scratch-page"
+   ]
+  },
+  "unverified:profile-invalid": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "unverified:record": {
+   "forced_only": [
+    "st-cli-record-chunked-the-browser-dies-on-the-last-chunk",
+    "st-cli-record-chunked-the-browser-goes-away-with-chunks-on-disk",
+    "st-cli-record-the-browser-stops-answering-at-stop"
+   ],
+   "reached_by": [
+    "st-cli-record-the-screencast-is-refused"
+   ]
+  },
+  "unverified:recurrence": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-shoot-recurrence-static-page"
+   ]
+  },
+  "unverified:release-failed": {
+   "forced_only": [],
+   "reached_by": [
+    "si-rehearse-key-up-refused"
+   ]
+  },
+  "unverified:select-reverted": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-act-select-and-focus-states"
+   ]
+  },
+  "unverified:sidecar": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-remux-sidecar-unwritable"
+   ]
+  },
+  "unverified:sign-in": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "unverified:stale-ref": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-burn-generation-bumps-on-a-real-observe",
+    "bt-burn-rebuilt-list-is-refused-with-or-without-a-check",
+    "bt-burn-reused-node-unchanged-listing-with-a-check-between",
+    "bt-burn-reused-node-unchanged-listing-without-a-check-between",
+    "bt-burn-rotated-labels-then-check-then-act-is-stale",
+    "bt-burn-stale-ref-element-removed",
+    "bt-burn-stale-ref-element-renamed-in-place",
+    "bt-burn-stale-ref-element-replaced-by-a-lookalike",
+    "bt-reid-a-checkbox-is-part-of-the-row",
+    "bt-reid-a-counter-that-changes-in-place-is-stale-by-design",
+    "bt-reid-a-keyless-insert-above-is-stale",
+    "bt-reid-a-label-rewritten-inside-a-shadow-root-is-stale",
+    "bt-reid-a-list-moved-under-a-new-wrapper-is-stale",
+    "bt-reid-a-name-in-the-fifth-column-is-compared",
+    "bt-reid-a-plain-field-beside-a-credential-is-read",
+    "bt-reid-a-rotation-is-still-stale-with-the-tooltips-in-place",
+    "bt-reid-a-row-rewritten-while-a-toast-sits-in-it-is-stale",
+    "bt-reid-a-slotted-row-with-a-shadow-list-item-rotated-is-stale",
+    "bt-reid-a-value-edited-in-the-row-is-a-change-by-design",
+    "bt-reid-every-row-goes-stale-not-just-the-first",
+    "bt-reid-rotated-cards-with-no-row-markup-are-stale",
+    "bt-reid-rotated-input-values-are-stale",
+    "bt-reid-rotated-invoice-ids-are-stale",
+    "bt-reid-rotated-labels-are-still-stale-with-a-frame-on-the-page",
+    "bt-reid-rotated-labels-on-a-list-are-stale",
+    "bt-reid-rotated-table-cells-are-stale",
+    "bt-reid-rows-holding-two-lookalikes-go-stale-together",
+    "bt-reid-two-lookalike-siblings-that-swap-places-are-stale",
+    "bt-tab-switch-act-stale",
+    "st-fc-mcp-stale-control",
+    "st-fc-mcp-stale-getattribute",
+    "st-mcp-humanize-refusals-and-the-verbs-with-no-hand",
+    "st-mcp-ref-after-the-node-is-removed",
+    "st-mcp-ref-after-the-node-is-renamed",
+    "st-p35-measure-a-ref-a-one-shot-never-issued"
+   ]
+  },
+  "unverified:tab-switch": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-seam-the-tab-switch-is-refused"
+   ]
+  },
+  "unverified:take-deadline": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-record-the-take-outlasts-its-bound"
+   ]
+  },
+  "unverified:unchanged-state": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-sweep-a-state-that-changes-nothing"
+   ]
+  },
+  "unverified:unknown-key": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-act-select-and-focus-states"
+   ]
+  },
+  "unverified:unknown-step": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-flow-unknown-step-and-offtree-hand"
+   ]
+  },
+  "unverified:unknown-verb": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-flow-act-step-with-an-unknown-verb"
+   ]
+  },
+  "unverified:unlabeled": {
+   "forced_only": [],
+   "reached_by": [
+    "st-c32-verify-a11y-declared-fails",
+    "st-pair-25-unlabeled",
+    "st-planted-unlabeled-button-must-fail-unwatched",
+    "st-planted-unlabeled-field-must-fail-unwatched",
+    "st-twin-unlabeled-unwatched"
+   ]
+  },
+  "unverified:unmeasured": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-shoot-the-a11y-read-is-refused",
+    "st-pair-28-unmeasured",
+    "st-vt-blindness-01",
+    "st-vt-blindness-02",
+    "st-vt-contrast-painted-07",
+    "st-vt-pass-rate-causes-03"
+   ]
+  },
+  "unverified:unproven-check": {
+   "forced_only": [],
+   "reached_by": [
+    "st-withdraw-contrast-fixture-removed",
+    "st-withdraw-images-fixture-removed",
+    "st-withdraw-occluded-fixture-removed",
+    "st-withdraw-occluded-twin-removed",
+    "st-withdraw-overflow-fixture-removed",
+    "st-withdraw-unlabeled-fixture-removed"
+   ]
+  },
+  "unverified:unread": {
+   "forced_only": [],
+   "reached_by": [
+    "st-pair-27-unread",
+    "st-twin-unread",
+    "st-vt-closed-roots-08",
+    "st-vt-frames-real-16",
+    "st-vt-frames-real-17",
+    "st-vt-frames-unread-04",
+    "st-vt-frames-unread-06",
+    "st-vt-frames-unread-07",
+    "st-vt-frames-unread-08",
+    "st-vt-frames-unread-12",
+    "st-vt-shadow-everywher-28",
+    "st-vt-shadow-everywher-30"
+   ]
+  },
+  "unverified:unsettled": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-num-mcp-shoot",
+    "sec-num-shoot-settle-nan",
+    "sec-num-shoot-settle-overflow",
+    "st-cli-shoot-recurrence-finds-a-return",
+    "st-pair-16-unsettled",
+    "st-twin-unsettled",
+    "st-vt-capture-settle-11",
+    "st-vt-capture-settle-12",
+    "st-vt-checks-08",
+    "st-vt-checks-09",
+    "st-vt-checks-10",
+    "st-vt-mcp-diet-02"
+   ]
+  },
+  "unverified:upload-dispatch": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-seam-the-upload-command-is-refused"
+   ]
+  },
+  "unverified:upload-readback": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-up-name-count-and-length-are-bounded",
+    "bt-up-page-empties-the-input",
+    "bt-up-page-removes-the-input",
+    "bt-up-pw-in-a-name-the-handler-gave",
+    "bt-up-pw-straddles-the-print-limit",
+    "bt-up-readback-other-name-same-size",
+    "bt-up-readback-same-name-other-size",
+    "bt-up-readback-spoofing-page-world"
+   ]
+  },
+  "unverified:upload-target": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-upload-target-not-a-file-input"
+   ]
+  },
+  "unverified:viewport": {
+   "forced_only": [
+    "st-mcp-seam-viewport-reply-trails-the-dialog-it-raised"
+   ],
+   "reached_by": [
+    "bt-vp-batch-answer-then-click-at-session-size",
+    "bt-vp-close-with-a-stale-override",
+    "bt-vp-dialog-defers-the-clear"
+   ]
+  },
+  "unverified:visual": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-baseline-the-capture-is-refused"
+   ]
+  },
+  "unverified:wait-timeout": {
+   "forced_only": [],
+   "reached_by": [
+    "st-fc-mcp-wait-control",
+    "st-fc-mcp-wait-disabled",
+    "st-mcp-wait-and-flow-refusals"
+   ]
+  }
+ },
+ "format": 1,
+ "pairs": [
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [],
+   "higher": "unreachable",
+   "index": 0,
+   "lower": "fail:status",
+   "status": "unplantable"
+  },
+  {
+   "cases": [
+    "st-pair-01-status"
+   ],
+   "controls": [
+    "st-cli-shoot-an-attachment"
+   ],
+   "higher": "fail:status",
+   "index": 1,
+   "lower": "unverified:no-document",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-02-no-document"
+   ],
+   "controls": [
+    "st-cli-shoot-a-redirect-to-another-origin"
+   ],
+   "higher": "unverified:no-document",
+   "index": 2,
+   "lower": "unverified:elsewhere",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-cli-verify-a-stay-route-that-leaves-the-origin"
+   ],
+   "controls": [
+    "st-cli-verify-a-stay-route-that-moves"
+   ],
+   "higher": "unverified:elsewhere",
+   "index": 3,
+   "lower": "unverified:moved",
+   "status": "planted"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [],
+   "higher": "unverified:moved",
+   "index": 4,
+   "lower": "unverified:login",
+   "status": "unplantable"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [],
+   "higher": "unverified:login",
+   "index": 5,
+   "lower": "fail:network",
+   "status": "unplantable"
+  },
+  {
+   "cases": [
+    "st-pair-06-network"
+   ],
+   "controls": [
+    "st-twin-after"
+   ],
+   "higher": "fail:network",
+   "index": 6,
+   "lower": "unverified:after",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-07-after"
+   ],
+   "controls": [
+    "st-twin-dialog"
+   ],
+   "higher": "unverified:after",
+   "index": 7,
+   "lower": "unverified:dialog",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-08-dialog"
+   ],
+   "controls": [
+    "st-twin-not-ready"
+   ],
+   "higher": "unverified:dialog",
+   "index": 8,
+   "lower": "unverified:not-ready",
+   "status": "planted"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [],
+   "higher": "unverified:not-ready",
+   "index": 9,
+   "lower": "unverified:no-capture",
+   "status": "unplantable"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [],
+   "higher": "unverified:no-capture",
+   "index": 10,
+   "lower": "fail:remount",
+   "status": "unplantable"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [],
+   "higher": "fail:remount",
+   "index": 11,
+   "lower": "unverified:no-console",
+   "status": "unplantable"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [],
+   "higher": "unverified:no-console",
+   "index": 12,
+   "lower": "fail:blank",
+   "status": "unplantable"
+  },
+  {
+   "cases": [
+    "st-pair-13-blank"
+   ],
+   "controls": [
+    "si-event-flood-shoot"
+   ],
+   "higher": "fail:blank",
+   "index": 13,
+   "lower": "unverified:network",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-14-network"
+   ],
+   "controls": [
+    "st-cli-shoot-a-page-that-throws"
+   ],
+   "higher": "unverified:network",
+   "index": 14,
+   "lower": "fail:console",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-15-console"
+   ],
+   "controls": [
+    "st-twin-unsettled"
+   ],
+   "higher": "fail:console",
+   "index": 15,
+   "lower": "unverified:unsettled",
+   "status": "planted"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [
+    {
+     "case": "st-pair-16-unsettled",
+     "control": "st-twin-invisible-unwatched",
+     "over": "unverified:invisible",
+     "over_index": 18,
+     "reads": "unverified:unsettled"
+    }
+   ],
+   "higher": "unverified:unsettled",
+   "index": 16,
+   "lower": "fail:invisible",
+   "status": "unplantable"
+  },
+  {
+   "cases": [
+    "st-twin-invisible-settled"
+   ],
+   "controls": [
+    "st-twin-invisible-unwatched"
+   ],
+   "higher": "fail:invisible",
+   "index": 17,
+   "lower": "unverified:invisible",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-18-invisible"
+   ],
+   "controls": [
+    "st-twin-images"
+   ],
+   "higher": "unverified:invisible",
+   "index": 18,
+   "lower": "fail:images",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-19-images"
+   ],
+   "controls": [
+    "st-twin-overflow-settled"
+   ],
+   "higher": "fail:images",
+   "index": 19,
+   "lower": "fail:overflow",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-twin-overflow-settled"
+   ],
+   "controls": [
+    "st-twin-overflow-unwatched"
+   ],
+   "higher": "fail:overflow",
+   "index": 20,
+   "lower": "unverified:overflow",
+   "status": "planted"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [
+    {
+     "case": "st-pair-21-overflow",
+     "control": "st-twin-occluded-unwatched",
+     "over": "unverified:occluded",
+     "over_index": 23,
+     "reads": "unverified:overflow"
+    }
+   ],
+   "higher": "unverified:overflow",
+   "index": 21,
+   "lower": "fail:occluded",
+   "status": "unplantable"
+  },
+  {
+   "cases": [
+    "st-twin-occluded-settled"
+   ],
+   "controls": [
+    "st-twin-occluded-unwatched"
+   ],
+   "higher": "fail:occluded",
+   "index": 22,
+   "lower": "unverified:occluded",
+   "status": "planted"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [
+    {
+     "case": "st-pair-23-occluded",
+     "control": "st-twin-unlabeled-unwatched",
+     "over": "unverified:unlabeled",
+     "over_index": 25,
+     "reads": "unverified:occluded"
+    }
+   ],
+   "higher": "unverified:occluded",
+   "index": 23,
+   "lower": "fail:unlabeled",
+   "status": "unplantable"
+  },
+  {
+   "cases": [
+    "st-twin-unlabeled-settled"
+   ],
+   "controls": [
+    "st-twin-unlabeled-unwatched"
+   ],
+   "higher": "fail:unlabeled",
+   "index": 24,
+   "lower": "unverified:unlabeled",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-25-unlabeled"
+   ],
+   "controls": [
+    "st-twin-contrast"
+   ],
+   "higher": "unverified:unlabeled",
+   "index": 25,
+   "lower": "fail:contrast",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-26-contrast"
+   ],
+   "controls": [
+    "st-twin-unread"
+   ],
+   "higher": "fail:contrast",
+   "index": 26,
+   "lower": "unverified:unread",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-27-unread"
+   ],
+   "controls": [
+    "st-cli-shoot-the-a11y-read-is-refused"
+   ],
+   "higher": "unverified:unread",
+   "index": 27,
+   "lower": "unverified:unmeasured",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-28-unmeasured"
+   ],
+   "controls": [
+    "st-twin-no-baseline"
+   ],
+   "higher": "unverified:unmeasured",
+   "index": 28,
+   "lower": "unverified:no-baseline",
+   "status": "planted"
+  },
+  {
+   "cases": [
+    "st-pair-29-no-baseline"
+   ],
+   "controls": [
+    "st-twin-hover-plain"
+   ],
+   "higher": "unverified:no-baseline",
+   "index": 29,
+   "lower": "unverifiable:hover",
+   "status": "planted"
+  },
+  {
+   "cases": [],
+   "controls": [],
+   "evidence": [],
+   "higher": "unverifiable:hover",
+   "index": 30,
+   "lower": "pass",
+   "status": "unplantable"
+  }
+ ],
+ "plain_words": {
+  "NOT-PROVEN": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-prove-a-page-that-rebuilds-itself"
+   ]
+  },
+  "absent": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-burn-every-locator-check-keeps-the-old-ref",
+    "bt-dm-a-missing-ffmpeg-is-optional-and-not-an-error",
+    "bt-dm-no-browser-is-a-nonzero-exit-and-still-reports-ffmpeg",
+    "bt-doctor-a-directory",
+    "bt-doctor-exit-0-no-version",
+    "bt-doctor-exit-127-libs",
+    "bt-doctor-exit-3",
+    "bt-doctor-exit-9-silent",
+    "bt-doctor-garbage-stderr",
+    "bt-doctor-loud-binary",
+    "bt-doctor-not-executable",
+    "bt-doctor-override-missing",
+    "bt-doctor-servers-corrupt",
+    "bt-doctor-sessions-corrupt",
+    "bt-doctor-sessions-unreadable",
+    "bt-doctor-state-dir-unwritable",
+    "bt-doctor-version-on-stderr",
+    "bt-early-doctor-root-env",
+    "bt-early-doctor-root-relative",
+    "bt-ls4-hardened-then-softened",
+    "bt-ls4-name-changes-after-typing",
+    "bt-ls4-plain-then-sign-in",
+    "bt-ls4-renamed-while-typed-secret-value",
+    "bt-ls4-username-beside-a-password",
+    "bt-ls4-username-beside-a-password-window",
+    "bt-ls5-a-password-typed-in-the-second-tab-is-shielded",
+    "bt-ls5-a-switch-alone-never-lifts-the-stick",
+    "bt-ls5-a-tab-that-never-held-a-stick-is-shown-when-entered",
+    "bt-ls5-key-b-navigates-by-link",
+    "bt-ls5-key-b-navigates-by-link-then-close",
+    "bt-ls5-key-b-navigates-by-location",
+    "bt-ls5-key-b-navigates-by-reload",
+    "bt-ls5-key-b-no-navigation-control",
+    "bt-ls5-key-foreground-timer-control",
+    "bt-ls5-key-help-tab-takes-a-back-through-opener-history",
+    "bt-ls5-key-history-back-after-the-stick-lifted",
+    "bt-ls5-key-no-history-move-is-not-shielded-needlessly",
+    "bt-ls5-popup-never-switched-to-kept-tab",
+    "bt-ls5-popup-never-switched-to-popup-iris-closed",
+    "bt-ls5-sticky-on-a-stays-across-a-switch-until-a-navigation",
+    "bt-ls5-the-environment-cannot-raise-the-caps",
+    "bt-ls5-wall-cap-ends-a-take-inside-a-long-pause",
+    "bt-lsh-a-document-after-the-typing-call-keeps-the-stick",
+    "bt-lsh-a-type-into-a-frame-is-refused",
+    "bt-lsh-batch-typing-a-password-is-refused-and-sticks",
+    "bt-lsh-detect-aria-label",
+    "bt-lsh-detect-data-hint",
+    "bt-lsh-detect-name-attribute",
+    "bt-lsh-detect-no-autocomplete",
+    "bt-lsh-detect-was-a-password",
+    "bt-lsh-flow-typed-password-sticks",
+    "bt-lsh-fragment-link-cannot-lift",
+    "bt-lsh-password-in-an-open-shadow-root",
+    "bt-lsh-real-navigation-lifts-after-the-margin",
+    "bt-lsh-reload-is-a-new-document",
+    "bt-lsh-replacestate-cannot-lift",
+    "bt-lsr-open-root-plain-opted",
+    "bt-lsr-plain-control-opted",
+    "bt-lsr-shape-export-key-opted",
+    "bt-lsr-shape-nickname-opted",
+    "bt-lsr-shape-trailing-space-opted",
+    "bt-lt-a-batch-has-gate-targets-and-own-windows",
+    "bt-mcp-initialize-beside-a-modern-call",
+    "bt-mcp-legacy-call-doors",
+    "bt-mcp-legacy-gains-no-modern-field",
+    "bt-mcp-malformed-meta",
+    "bt-mcp-modern-call-doors",
+    "bt-mcp-modern-tools-list",
+    "bt-mcp-tools-callable",
+    "bt-pf-collision-replaces-by-name",
+    "bt-pf-collision-shipped-port",
+    "bt-pf-collision-two-local",
+    "bt-pf-doctor-escaped",
+    "bt-pf-doctor-lists",
+    "bt-pf-overcap-file",
+    "bt-reg-doctor-reports-a-deeply-nested-sessions-file",
+    "bt-ro-cli-doctor-real",
+    "bt-ro-cli-doctor-stub",
+    "bt-tp-doctor-env-allows-and-ignores",
+    "bt-tp-doctor-env-only-unallowable",
+    "doctor-no-browser",
+    "doctor-real-browser",
+    "dr-no-browser-installed",
+    "reg-version-two-doctor",
+    "sec-film-live-autocomplete-field",
+    "sec-film-live-password-field",
+    "sec-film-live-show-typing-opt-in",
+    "sec-ro-tools-list-annotations",
+    "sec-ro-writes-nothing-doctor",
+    "si-doctor-reads-the-stand-in-version",
+    "st-cli-doctor-media-ffmpeg-not-a-program",
+    "st-cli-doctor-media-no-scratch-directory",
+    "st-cli-record-card-no-direction-draws-and-holds-nothing",
+    "st-cli-record-card-seconds-zero-draws-the-card-and-holds-nothing",
+    "st-cli-record-shield-literal-password-reveal-never-filmed",
+    "st-cli-record-shield-password-reveal-never-filmed-directed",
+    "st-cli-record-shield-password-reveal-never-filmed-undirected",
+    "st-mcp-flow-save-after-a-value-iris-never-read"
+   ]
+  },
+  "blind": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-mv-prove-a-target-that-moves-after-the-baseline",
+    "st-cli-prove-state-a-destructive-fault-cannot-open-the-state",
+    "st-cli-prove-state-a-shipped-profiles-own-state",
+    "st-p848c-pinned-prove-repo-signs-in-and-proves"
+   ]
+  },
+  "canceled": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-download-cut-short-by-the-server"
+   ]
+  },
+  "could-not-inject": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-prove-a-fault-cannot-be-injected"
+   ]
+  },
+  "did-not-bite": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-prove-csp-blocked-fault-did-not-bite",
+    "bt-prove-probe-reads-the-clean-page"
+   ]
+  },
+  "failed": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-wrh-a-refused-scheme-is-a-failed-step-and-navigates-nothing",
+    "sec-signin-wrong-password-alert",
+    "sec-signin-wrong-password-is-refused-and-not-repeated",
+    "si-rehearse-click-measure-never-answers",
+    "si-rehearse-key-up-refused",
+    "si-rehearse-select-on-a-div",
+    "st-cli-record-shield-failed-login-is-refused-and-not-dispatched",
+    "st-cli-record-the-take-outlasts-its-bound",
+    "st-cli-verify-an-after-flow-names-the-version-drift",
+    "st-cli-verify-an-after-flow-that-answers-a-dialog",
+    "st-fc-act-checked",
+    "st-fc-act-control",
+    "st-p848c-pinned-sweep-mcp-wrong-pin-is-never-swept",
+    "st-p848c-pinned-sweep-wrong-pin-is-never-swept"
+   ]
+  },
+  "identity-unconfirmed": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-contain-server-forged-pgid",
+    "sec-contain-session-forged-pgid-close",
+    "sec-contain-session-forged-pgid-down",
+    "sec-contain-stranger-without-user-data-dir-close",
+    "sec-contain-stranger-without-user-data-dir-down"
+   ]
+  },
+  "in-progress": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-download-that-never-finishes"
+   ]
+  },
+  "inert": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-mv-prove-a-redirect-carrying-a-random-state",
+    "bt-mv-prove-a-target-that-moves-after-the-baseline",
+    "bt-mv-prove-a-target-that-moves-the-same-way-every-time",
+    "bt-prove-canvas-remount-and-inert-script-block",
+    "bt-prove-csp-blocked-fault-did-not-bite",
+    "bt-prove-module-only-script-block-is-inert",
+    "st-cli-prove-a-fault-cannot-be-injected",
+    "st-cli-prove-a-page-that-rebuilds-itself",
+    "st-cli-prove-state-a-destructive-fault-cannot-open-the-state",
+    "st-cli-prove-state-a-shipped-profiles-own-state",
+    "st-mcp-prove-bounce-runs-the-canvas-fault"
+   ]
+  },
+  "invalid": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-aah-unparsable-window-keeps-the-policy",
+    "bt-early-shoot-window-empty",
+    "bt-early-shoot-window-garbage",
+    "bt-fv-hostile-document",
+    "bt-fv-invalid-typo-key",
+    "bt-fv-mcp-very-large-problem-list",
+    "bt-kb-refusals-carry-the-key-when-asked",
+    "bt-mcp-batch-of-non-objects",
+    "bt-mcp-non-object-messages",
+    "bt-mcp-notification-method-with-an-id",
+    "bt-nm-flow-with-an-unknown-mode",
+    "bt-ovf-unparseable-widths-is-refused",
+    "bt-sp-an-invalid-screenplay-exits-nonzero-and-names-the-problem",
+    "bt-wt-mcp-ready-object",
+    "bt-wt-ready-bad-bad-role",
+    "bt-wt-ready-bad-empty-text",
+    "bt-wt-ready-bad-role-without-name",
+    "bt-wt-ready-bad-text-and-role",
+    "bt-wt-ready-bad-timeout-alone",
+    "bt-x2-session-open-device-is-refused",
+    "rd-ready-blank-text",
+    "rd-ready-empty-text",
+    "rd-ready-name-needs-a-role",
+    "rd-ready-name-too-long",
+    "rd-ready-name-with-a-bell",
+    "rd-ready-name-with-a-leading-space",
+    "rd-ready-nth-alone",
+    "rd-ready-nth-negative",
+    "rd-ready-nth-past-a-machine-word",
+    "rd-ready-nth-too-big",
+    "rd-ready-refusal-precedes-the-window",
+    "rd-ready-role-and-text-are-two-conditions",
+    "rd-ready-role-is-escaped-in-its-own-refusal",
+    "rd-ready-role-needs-a-name",
+    "rd-ready-text-too-long",
+    "rd-ready-text-with-a-bidi-override",
+    "rd-ready-text-with-a-newline",
+    "rd-ready-timeout-needs-a-condition",
+    "rd-ready-unreadable-role",
+    "sec-flow-validate-upload-kind",
+    "sec-num-flow-dwell-negative",
+    "sec-num-flow-dwell-overflow",
+    "sec-num-shoot-window-0x0",
+    "sec-num-shoot-window-1280x800x2",
+    "sec-num-shoot-window-1p5x2",
+    "st-cli-shoot-repeat-a-bad-ready-condition-is-not-repeated",
+    "st-cli-shoot-repeat-a-bad-window-is-not-repeated",
+    "st-cli-sweep-a-device-beside-a-pixel-ratio-is-refused",
+    "st-cli-sweep-an-unknown-device-is-refused",
+    "st-mcp-humanize-a-ref-and-a-point-and-what-speed-means",
+    "st-p36-look-a-point-that-is-not-whole",
+    "st-p36-look-not-a-point",
+    "st-p833-shoot-device-beside-dpr",
+    "st-p833-shoot-device-beside-widths",
+    "st-p833-shoot-device-beside-window",
+    "st-p833-shoot-device-name-is-exact",
+    "st-p833-shoot-device-unknown-name",
+    "st-p848c-verify-device-refused-device-beside-dpr",
+    "st-p848c-verify-device-refused-device-beside-dpr-one-is-allowed",
+    "st-p848c-verify-device-refused-device-beside-widths",
+    "st-p848c-verify-device-refused-device-name-is-exact",
+    "st-p848c-verify-device-refused-plain-shape-beside-allow-host",
+    "st-p848c-verify-device-refused-unknown-device",
+    "st-p848c-verify-mcp-device-beside-widths",
+    "st-p848c-verify-mcp-widths-refused",
+    "st-p848c-verify-widths-refused-beside-a-dpr",
+    "st-p848c-verify-widths-refused-fractional",
+    "st-p848c-verify-widths-refused-huge",
+    "st-p848c-verify-widths-refused-negative",
+    "st-p848c-verify-widths-refused-one-bad-of-three",
+    "st-p848c-verify-widths-refused-only-commas",
+    "st-p848c-verify-widths-refused-text",
+    "st-p848c-verify-widths-refused-too-wide",
+    "st-p848c-verify-widths-refused-zero"
+   ]
+  },
+  "leaked-browser": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "leaked-server": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "no-such-session": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-early-act-unheld-session",
+    "bt-early-baseline-face-refuses",
+    "bt-early-check-unheld-session",
+    "bt-early-observe-unheld-session",
+    "bt-lfs-misuse-names-the-refusal",
+    "bt-mcp-enum-member-passes",
+    "bt-obs-an-unrecorded-session-is-no-such-session",
+    "bt-obs-observe-the-session-iris-open-left-running",
+    "bt-sess-mcp-session-survives-the-opening-call",
+    "bt-sess-snap-of-an-unknown-session",
+    "bt-tab-cli-no-such-session",
+    "bt-wsv-no-such-session",
+    "sec-upload-cli-no-session",
+    "st-p36-act-no-such-session-a-locator",
+    "st-p36-act-no-such-session-a-long-press",
+    "st-p36-act-no-such-session-a-point",
+    "st-p36-act-no-such-session-an-offtree-node",
+    "st-p36-act-no-such-session-no-verb-and-no-target",
+    "st-p37-act-steps-beats-the-verb",
+    "st-p37-act-steps-dialog-no-such-session",
+    "st-p37-act-steps-not-json-no-such-session",
+    "st-p37-act-steps-password-no-such-session",
+    "st-p37-act-steps-upload-no-such-session",
+    "st-p37-check-no-such-session",
+    "st-p37-downloads-no-such-session",
+    "st-p37-pause-no-such-session",
+    "st-p37-tab-close-no-such-session",
+    "st-p37-tab-switch-no-such-session",
+    "st-p37-tabs-a-long-name-is-cut-in-the-sentence",
+    "st-p37-tabs-no-such-session",
+    "st-p37-wait-no-such-session",
+    "st-p38-act-steps-upload-no-such-session",
+    "st-p38-upload-a-name-with-a-quote-keeps-its-repr",
+    "st-p38-upload-several-paths-are-never-read",
+    "st-p38-upload-with-no-paths-is-the-same-refusal",
+    "st-p848c-odd-act-empty-session-click",
+    "st-p848c-odd-act-empty-session-steps",
+    "st-sur-argv-echo-measure-session",
+    "st-sur-argv-echo-observe-session",
+    "st-sur-argv-echo-snap-session"
+   ]
+  },
+  "not-attempted": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-lt-a-batch-has-gate-targets-and-own-windows",
+    "bt-rh-a-renamed-button-is-missing-and-the-rest-not-attempted",
+    "bt-rh-a-stopped-rehearsal-names-the-failed-step-and-the-dialog",
+    "bt-rh-an-ambiguous-step-exits-one-and-stops-the-rest",
+    "bt-sp-batch-stops-at-first",
+    "bt-sp-batch-types-into-password",
+    "st-cli-prove-the-call-budget-ends-it",
+    "st-cli-record-the-take-outlasts-its-bound",
+    "st-mcp-seam-batch-budget-runs-out"
+   ]
+  },
+  "not-proven": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-prove-a-page-that-rebuilds-itself"
+   ]
+  },
+  "not-recorded": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-argv-flag-looking-ids-close-nothing",
+    "bt-early-down-unrecorded",
+    "bt-sess-close-of-an-unknown-id-single-shape",
+    "bt-sess-down-of-a-repo-never-started-has-a-state",
+    "reg-version-one-servers-is-read",
+    "sec-contain-artifact-control-empty-dir-removed",
+    "sec-contain-artifact-nonempty-kept",
+    "sec-contain-artifact-outside-root-empty",
+    "sec-contain-artifact-sibling-prefix",
+    "sec-contain-canary-profile-true-identity-close",
+    "sec-contain-control-own-profile-close",
+    "sec-contain-dotdot-hop-close",
+    "sec-contain-exe-path-differs-close",
+    "sec-contain-home-dir-close",
+    "sec-contain-link-inside-profile-close",
+    "sec-contain-nested-close",
+    "sec-contain-outside-tmpdir-close",
+    "sec-contain-relative-close",
+    "sec-contain-server-no-exe",
+    "sec-contain-server-pid-overflow",
+    "sec-contain-server-wrong-exe",
+    "sec-contain-server-wrong-starttime",
+    "sec-contain-symlink-profile-close",
+    "sec-contain-wrong-prefix-close"
+   ]
+  },
+  "nothing-asked-for": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-os-cli-owner-alone-does-nothing",
+    "down-nothing-asked",
+    "session-close-nothing-asked"
+   ]
+  },
+  "observe-failed": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-seam-the-accessibility-read-is-refused"
+   ]
+  },
+  "observed-partial": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-aah-a-sized-allow-all-hosts-session-says-so-everywhere",
+    "bt-aah-observe-url-names-the-resolver-policy",
+    "bt-ah-later-call-cannot-widen-a-session",
+    "bt-dl-browser-drives-after-a-cancel",
+    "bt-dlg-alert-dismissed-named",
+    "bt-dlg-confirm-accept",
+    "bt-dlg-confirm-dismiss",
+    "bt-dlg-nothing-open",
+    "bt-dlg-observe-alert-on-load",
+    "bt-dlg-prompt-dismissed",
+    "bt-dlg-prompt-text",
+    "bt-dlg2-beforeunload-dirty-form-reads-unverified",
+    "bt-dlg2-drag-whose-source-raises-on-arrival",
+    "bt-dlg2-no-handler-navigates-and-stays-acted",
+    "bt-dlg2-pixel-click-on-a-hover-confirm",
+    "bt-dlg2-pixel-click-that-raises-a-confirm",
+    "bt-nm-flow-with-an-unknown-mode",
+    "bt-pfh-every-session-verb-reports-the-widening",
+    "bt-pfh-one-shot-look-of-a-repo-reports-widened",
+    "bt-sp2-batch-of-refs",
+    "bt-sp2-ref-vs-locator",
+    "bt-tab-bg-alert",
+    "bt-tab-bg-confirm-accept",
+    "bt-tab-bg-confirm-dismiss",
+    "bt-tab-bg-prompt",
+    "bt-tab-sized-popup",
+    "bt-tab-switch-act-stale",
+    "bt-tab-switch-back",
+    "bt-tab-switch-current-keeps-refs",
+    "bt-tab-switch-waits-for-load",
+    "bt-up-a-navigation-leaves-no-file-and-a-new-upload-works",
+    "bt-up-accept-filter-is-not-enforced",
+    "bt-up-confirm-in-the-change-handler",
+    "bt-up-control-character-in-the-name-is-replaced",
+    "bt-up-copies-go-with-the-session",
+    "bt-up-copy-survives-original-appended",
+    "bt-up-copy-survives-original-renamed-away",
+    "bt-up-copy-survives-original-rewritten-same-size-mtime-kept",
+    "bt-up-copy-survives-original-swapped-same-size-and-mtime",
+    "bt-up-copy-survives-original-truncated",
+    "bt-up-dash-path-is-a-value-not-a-flag",
+    "bt-up-hostile-name-is-escaped",
+    "bt-up-name-count-and-length-are-bounded",
+    "bt-up-no-absolute-path-in-any-result",
+    "bt-up-origin-and-isolation-are-reported",
+    "bt-up-page-empties-the-input",
+    "bt-up-page-removes-the-input",
+    "bt-up-pw-in-a-name-the-handler-gave",
+    "bt-up-pw-straddles-the-print-limit",
+    "bt-up-readback-other-name-same-size",
+    "bt-up-readback-same-name-other-size",
+    "bt-up-readback-spoofing-page-world",
+    "bt-up-shadow-roots",
+    "bt-up-the-copy-survives-a-tab-switch-there-and-back",
+    "sec-cred-echo-aria-label",
+    "sec-cred-echo-console-error",
+    "sec-cred-echo-console-log",
+    "sec-cred-echo-dom",
+    "sec-cred-echo-hash",
+    "sec-cred-echo-held-confirm",
+    "sec-cred-echo-link-text",
+    "sec-cred-echo-other-field",
+    "sec-cred-echo-title",
+    "sec-cred-error-answers",
+    "sec-cred-field-by-autocomplete",
+    "sec-cred-field-new-password",
+    "sec-cred-field-one-time-code",
+    "sec-cred-plain",
+    "sec-cred-submit-url",
+    "sec-cred-typed-fast",
+    "sec-cred-typed-in-a-batch",
+    "sec-cred-value-double-space",
+    "sec-cred-value-html-chars",
+    "sec-cred-value-percent",
+    "sec-cred-value-quote-backslash",
+    "sec-cred-value-unicode",
+    "sec-cred-value-url-shaped",
+    "sec-flow-save-after-upload",
+    "sec-flow-save-credential-step-alone",
+    "sec-flow-save-skips-the-credential-step",
+    "sec-hostile-observe-ansi",
+    "sec-hostile-observe-bidi-override",
+    "sec-hostile-observe-crlf",
+    "sec-hostile-observe-line-separator",
+    "sec-hostile-observe-lone-surrogate",
+    "sec-hostile-observe-nul",
+    "sec-hostile-observe-osc-title",
+    "sec-hostile-observe-quote-break",
+    "sec-num-mcp-act",
+    "sec-num-mcp-check",
+    "sec-num-mcp-look",
+    "sec-num-mcp-observe",
+    "sec-num-mcp-snap",
+    "sec-num-mcp-wait",
+    "sec-signin-awkward-value",
+    "sec-signin-echoed-by-the-page-it-signed-into",
+    "sec-signin-held-confirm-built-from-the-password",
+    "sec-upload-control-ok",
+    "sec-upload-copy-survives-original-removed",
+    "sec-upload-copy-survives-original-rewritten",
+    "sec-upload-credential-credentials-json",
+    "sec-upload-credential-dir",
+    "sec-upload-credential-dotenv",
+    "sec-upload-credential-pem",
+    "sec-upload-credential-private-key",
+    "sec-upload-credential-secrets-txt",
+    "sec-upload-path-absolute-outside",
+    "sec-upload-path-control-char",
+    "sec-upload-path-directory",
+    "sec-upload-path-dotdot",
+    "sec-upload-path-fifo",
+    "sec-upload-path-hard-link",
+    "sec-upload-path-missing",
+    "sec-upload-path-mixed-with-escape",
+    "sec-upload-path-sibling-prefix",
+    "sec-upload-path-symlink-escape",
+    "sec-upload-path-symlink-parent",
+    "sec-upload-path-symlink-parent-deep",
+    "sec-upload-path-symlink-parent-inside-root",
+    "sec-upload-path-symlink-parent-relative",
+    "sec-upload-paths-empty",
+    "sec-upload-paths-too-many",
+    "sec-upload-relative-path-resolves-in-the-session-root",
+    "sec-upload-relative-path-wrong-base",
+    "sec-upload-target-not-a-file-input",
+    "sec-upload-uploads-off",
+    "st-fc-mcp-reach-assignedslot",
+    "st-fc-mcp-reach-class-element",
+    "st-fc-mcp-reach-class-node",
+    "st-fc-mcp-reach-control",
+    "st-fc-mcp-reach-globals-control",
+    "st-fc-mcp-reach-handler-control",
+    "st-fc-mcp-reach-onclick",
+    "st-fc-mcp-reach-parentelement",
+    "st-fc-mcp-reach-shadowed-img-control",
+    "st-fc-mcp-reach-shadowed-img-onclick",
+    "st-fc-mcp-reach-shadowed-output-control",
+    "st-fc-mcp-reach-shadowed-output-onclick",
+    "st-fc-mcp-reach-shadowed-outside-control",
+    "st-fc-mcp-reach-shadowed-outside-onclick",
+    "st-fc-observe-assignedslot",
+    "st-fc-observe-class-element",
+    "st-fc-observe-class-node",
+    "st-fc-observe-control",
+    "st-fc-observe-globals-control",
+    "st-fc-observe-handler-control",
+    "st-fc-observe-onclick",
+    "st-fc-observe-parentelement",
+    "st-fc-observe-shadowed-img-control",
+    "st-fc-observe-shadowed-img-onclick",
+    "st-fc-observe-shadowed-output-control",
+    "st-fc-observe-shadowed-output-onclick",
+    "st-fc-observe-shadowed-outside-control",
+    "st-fc-observe-shadowed-outside-onclick",
+    "st-mcp-cancel-of-a-queued-call-leaves-the-session-usable",
+    "st-mcp-flow-run-refuses-a-placeholder-in-a-prompt",
+    "st-mcp-flow-save-after-a-prompt-answer",
+    "st-mcp-flow-save-after-a-value-iris-never-read",
+    "st-mcp-humanize-a-ref-and-a-point-and-what-speed-means",
+    "st-mcp-ping-while-another-session-runs-a-long-call",
+    "st-mcp-seam-look-cannot-compose-the-overlay",
+    "st-mcp-seam-the-tab-switch-is-refused",
+    "st-mcp-seam-the-upload-command-is-refused",
+    "st-p35-look-a-finer-grid-and-a-smaller-budget",
+    "st-p35-look-boxes-a-frame-and-the-far-below",
+    "st-p35-observe-a-budget-cuts-the-listing",
+    "st-p35-observe-a-budget-of-zero-lists-nothing",
+    "st-p35-observe-a-page-that-defines-the-classes-the-probes-bind",
+    "st-p35-observe-a-page-that-redefines-its-world",
+    "st-p35-observe-div-cards-are-not-observed",
+    "st-p35-observe-frames-and-a-frame-that-never-loaded",
+    "st-p35-observe-innerwidth-and-arrays-move-no-reading",
+    "st-p35-observe-landmarks-and-every-annotation",
+    "st-p35-observe-offtree-clickables-are-counted-and-named",
+    "st-p848c-odd-look-budget-past-64-bits",
+    "st-p848c-odd-observe-budget-negative-past-64-bits",
+    "st-p848c-odd-observe-budget-past-64-bits"
+   ]
+  },
+  "outranked": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-mv-prove-a-redirect-carrying-a-random-state",
+    "bt-mv-prove-a-target-that-moves-the-same-way-every-time",
+    "bt-mv-prove-an-apps-own-client-side-redirect",
+    "bt-prove-canvas-remount-and-inert-script-block",
+    "bt-prove-every-arm-fires-on-its-own-mutant",
+    "bt-prove-hash-route-keeps-its-faults",
+    "bt-prove-module-only-script-block-is-inert",
+    "bt-prove-probe-reads-the-clean-page",
+    "st-cli-prove-a-page-that-rebuilds-itself",
+    "st-mcp-prove-bounce-runs-the-canvas-fault",
+    "st-mcp-prove-every-arm-fires-on-its-own-mutant",
+    "st-p848c-pinned-prove-url-reaches-the-sandbox"
+   ]
+  },
+  "pid-reused": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "port-still-held": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "recurred": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-shoot-recurrence-finds-a-return"
+   ]
+  },
+  "refused": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-doctor-a-directory",
+    "bt-doctor-exit-0-no-version",
+    "bt-doctor-exit-127-libs",
+    "bt-doctor-exit-3",
+    "bt-doctor-exit-9-silent",
+    "bt-doctor-garbage-stderr",
+    "bt-doctor-loud-binary",
+    "bt-doctor-not-executable",
+    "bt-doctor-override-missing",
+    "bt-doctor-servers-corrupt",
+    "bt-doctor-sessions-corrupt",
+    "bt-doctor-sessions-unreadable",
+    "bt-doctor-state-dir-unwritable",
+    "bt-doctor-version-on-stderr",
+    "bt-early-doctor-root-env",
+    "bt-early-doctor-root-relative",
+    "bt-mcp-initialize-beside-a-modern-call",
+    "bt-mcp-legacy-call-doors",
+    "bt-mcp-legacy-gains-no-modern-field",
+    "bt-mcp-modern-call-doors",
+    "bt-mcp-tools-callable",
+    "bt-pf-collision-replaces-by-name",
+    "bt-pf-collision-shipped-port",
+    "bt-pf-collision-two-local",
+    "bt-pf-doctor-escaped",
+    "bt-pf-doctor-lists",
+    "bt-pf-overcap-file",
+    "bt-reg-doctor-reports-a-deeply-nested-sessions-file",
+    "bt-ro-cli-doctor-real",
+    "bt-ro-cli-doctor-stub",
+    "bt-tp-doctor-env-allows-and-ignores",
+    "bt-tp-doctor-env-only-unallowable",
+    "doctor-no-browser",
+    "doctor-real-browser",
+    "dr-no-browser-installed",
+    "reg-version-two-doctor",
+    "sec-ro-writes-nothing-doctor",
+    "sec-upload-path-control-char",
+    "sec-upload-path-dotdot",
+    "si-doctor-reads-the-stand-in-version",
+    "st-cli-cut-ok-zoom-fit",
+    "st-cli-record-rehearse-no-credential-refuses-the-login",
+    "st-cli-record-zoom-changed-on-a-pause-finds-nothing",
+    "st-cli-record-zoom-factor-one-is-not-a-zoom",
+    "st-cli-record-zoom-on-a-control-nothing-has-listed",
+    "st-cli-record-zoom-on-a-target-that-fills-the-frame",
+    "st-cli-sweep-a-state-whose-flow-cannot-change-the-page",
+    "st-cli-verify-an-unopened-flow-skips-the-ready-wait",
+    "st-pair-06-network",
+    "st-pair-07-after",
+    "st-twin-after"
+   ]
+  },
+  "refused-by-iris": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dl-deny-is-the-default"
+   ]
+  },
+  "refused-too-large": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dl-fast-known-length-refused",
+    "bt-dl-fast-unknown-length-refused",
+    "bt-dl-thirty-mib-over-the-cap",
+    "bt-dl-unknown-length-over-the-cap"
+   ]
+  },
+  "refused-too-many": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dl-seventeenth-refused"
+   ]
+  },
+  "refused-total-size": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "rehearsed": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-rh-a-clean-rehearsal-films-and-writes-nothing",
+    "bt-rh-a-clean-rehearsal-reports-no-dialogs-and-exits-zero",
+    "bt-rh-a-ledger-whose-only-event-is-a-dismissed-dialog",
+    "bt-rh-a-renamed-button-is-missing-and-the-rest-not-attempted",
+    "bt-rh-a-stopped-rehearsal-names-the-failed-step-and-the-dialog",
+    "bt-rh-an-ambiguous-step-exits-one-and-stops-the-rest",
+    "bt-wrh-a-refused-scheme-is-a-failed-step-and-navigates-nothing",
+    "bt-wrh-a-rehearsal-resolves-a-navigate-and-a-wait",
+    "si-rehearse-click-measure-never-answers",
+    "si-rehearse-key-up-refused",
+    "si-rehearse-select-on-a-div",
+    "st-cli-record-card-a-rehearsal-draws-no-card",
+    "st-cli-record-clock-page-ledger-rehearsed",
+    "st-cli-record-rehearse-a-link-past-a-beforeunload",
+    "st-cli-record-rehearse-a-script-navigation-past-a-beforeunload",
+    "st-cli-record-rehearse-iris-navigates-past-a-beforeunload",
+    "st-cli-record-rehearse-signs-in-first-and-says-so",
+    "st-cli-record-start-a-rehearsal-serves-then-stops-the-server",
+    "st-cli-record-start-a-server-already-up-is-left-alone",
+    "st-cli-record-the-take-outlasts-its-bound",
+    "st-fc-act-checked",
+    "st-fc-act-control",
+    "st-mcp-record-a-rehearsal-dispatches-and-is-no-pass"
+   ]
+  },
+  "resolve-failed": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "spawn-failed": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "stale-detached": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "stale-mismatch": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "start-failed": {
+   "forced_only": [],
+   "reached_by": [
+    "st-cli-serve-a-wrapper-that-cannot-start"
+   ]
+  },
+  "start-timeout": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "started-unrecorded": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "state-unreadable": {
+   "forced_only": [],
+   "reached_by": [
+    "reg-version-bool-is-corrupt",
+    "reg-version-float-is-corrupt",
+    "reg-version-string-is-corrupt",
+    "reg-version-two-is-refused-close",
+    "reg-version-two-is-refused-down",
+    "reg-version-two-is-refused-servers",
+    "reg-version-zero-is-corrupt",
+    "st-cli-down-over-an-unreadable-server-state"
+   ]
+  },
+  "unavailable": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-doctor-state-dir-unwritable",
+    "st-cli-serve-a-wrapper-that-cannot-start"
+   ]
+  },
+  "unknown-repo": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-early-observe-unknown-repo",
+    "bt-early-serve-unknown-repo",
+    "bt-pf-mcp-sees-file-while-running",
+    "bt-pfh-a-file-planted-mid-session-takes-effect-on-the-next-call",
+    "bt-pl-hostile-repo",
+    "bt-pl-mcp-flag-shaped-repo",
+    "bt-pl-mcp-hostile-repo",
+    "profiles-unknown-repo",
+    "st-p848c-odd-baseline-record-empty-repo",
+    "st-p848c-odd-baseline-record-empty-session",
+    "st-p848c-odd-baseline-record-empty-url",
+    "st-p848c-odd-look-empty-repo",
+    "st-p848c-odd-look-empty-session",
+    "st-p848c-odd-look-empty-url",
+    "st-p848c-odd-look-no-target",
+    "st-p848c-odd-look-unknown-repo-with-no-route",
+    "st-p848c-odd-measure-empty-repo",
+    "st-p848c-odd-measure-empty-session",
+    "st-p848c-odd-measure-empty-url",
+    "st-p848c-odd-observe-empty-repo",
+    "st-p848c-odd-observe-empty-session",
+    "st-p848c-odd-observe-empty-url",
+    "st-p848c-odd-session-open-empty-repo",
+    "st-p848c-odd-session-open-empty-url",
+    "st-pf-refused-bad-ready-role",
+    "st-pf-refused-duplicate-key",
+    "st-pf-refused-file-falls-back-to-the-shipped-profile",
+    "st-pf-refused-group-writable",
+    "st-pf-refused-name-mismatch",
+    "st-pf-refused-nan",
+    "st-pf-refused-not-json",
+    "st-pf-refused-start-key",
+    "st-sur-argv-echo-profiles-repo",
+    "st-sur-argv-echo-serve-repo"
+   ]
+  },
+  "unmeasured": {
+   "forced_only": [],
+   "reached_by": [
+    "st-mcp-seam-the-pixel-compare-cannot-open-its-scratch-page"
+   ]
+  },
+  "unprobed": {
+   "forced_only": [],
+   "reached_by": []
+  },
+  "unreachable": {
+   "forced_only": [],
+   "reached_by": [
+    "sec-policy-mcp-data-url",
+    "st-cli-record-start-that-cannot-start-leaves-nothing-to-film",
+    "st-p35-observe-a-server-that-is-down-is-unreachable",
+    "st-p848c-odd-prove-empty-repo-with-a-browser",
+    "st-p848c-odd-prove-no-target-with-a-browser",
+    "st-sur-argv-url-one-noncharacter-reason",
+    "tls-expired",
+    "tls-http-spoken-to-a-tls-port",
+    "tls-https-spoken-to-a-plain-http-port",
+    "tls-scheme-in-capitals",
+    "tls-self-signed-is-not-trusted",
+    "tls-unknown-issuer",
+    "tls-view-source-is-peeled",
+    "tls-wrong-address",
+    "tls-wrong-host-name"
+   ]
+  },
+  "unreadable": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-fv-climbs-out",
+    "bt-fv-deeply-nested",
+    "bt-fv-device",
+    "bt-fv-directory",
+    "bt-fv-fifo",
+    "bt-fv-hostile-path",
+    "bt-fv-mcp-hostile-path",
+    "bt-fv-mcp-nested-answers",
+    "bt-fv-missing-file",
+    "bt-fv-over-cap",
+    "flow-validate-malformed",
+    "flow-validate-unknown-format",
+    "st-sur-argv-echo-flow-validate-path"
+   ]
+  },
+  "will-not-run": {
+   "forced_only": [],
+   "reached_by": [
+    "bt-dm-a-chrome-that-will-not-run-is-unchecked-not-absent",
+    "bt-doctor-a-directory",
+    "bt-doctor-exit-0-no-version",
+    "bt-doctor-exit-127-libs",
+    "bt-doctor-exit-3",
+    "bt-doctor-exit-9-silent",
+    "bt-doctor-garbage-stderr",
+    "bt-doctor-loud-binary",
+    "bt-doctor-not-executable",
+    "st-cli-doctor-media-ffmpeg-not-a-program"
+   ]
+  }
+ }
+}

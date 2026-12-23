@@ -1,0 +1,1 @@
+<style>body{margin:0;font:20px sans-serif}</style><div id=root></div><iframe src='/inner.html' style='position:fixed;right:0;bottom:0;width:60px;height:60px;border:0'></iframe><script src='/late.js'></script>

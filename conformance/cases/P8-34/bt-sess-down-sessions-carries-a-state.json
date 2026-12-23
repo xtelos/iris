@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "down",
+  "--sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-sess-down-sessions-carries-a-state",
+ "note": "`down --sessions` with nothing held returns a result with a `state` and a `reason`, not a bare count",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sessions"
+}

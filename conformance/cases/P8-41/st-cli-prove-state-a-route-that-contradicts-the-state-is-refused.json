@@ -1,0 +1,84 @@
+{
+ "argv": [
+  "prove",
+  "--repo",
+  "stfix",
+  "--state",
+  "opened",
+  "--route",
+  "/b.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout**.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><h1>Dashboard</h1><button onclick=\"document.body.insertAdjacentHTML('beforeend','<p>The opened panel says something real.</p>')\">Go</button><p>Real content that renders every time.</p>",
+   "b.html": "<!doctype html><meta charset=utf-8><title>t</title><h1>Dashboard</h1><button onclick=\"document.body.insertAdjacentHTML('beforeend','<p>The opened panel says something real.</p>')\">Go</button><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-prove-state-a-route-that-contradicts-the-state-is-refused",
+ "note": "`--state opened --route /b.html` names two routes: `refused:no-state` naming both, with `proved_state` set to the state, and no browser started",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/goes": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   },
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\", \"/b.html\"], \"states\": [{\"name\": \"opened\", \"route\": \"/a.html\", \"flow\": \"goes\"}]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "prove-state",
+ "timeout_s": 300
+}

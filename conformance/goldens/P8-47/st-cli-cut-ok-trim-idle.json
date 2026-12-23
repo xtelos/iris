@@ -1,0 +1,306 @@
+{
+ "case_sha256": "a358e1c2af7dc05f13ee20845692022601cd27a5235951012bc235d22105b54b",
+ "format": 1,
+ "id": "st-cli-cut-ok-trim-idle",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "film": {
+    "colours": {
+     "ground": {
+      "expect": "present",
+      "met": true
+     }
+    },
+    "decoded": true,
+    "frames": 26,
+    "frames_ok": true,
+    "present": true,
+    "size_ok": true
+   },
+   "sidecar": {
+    "json": {
+     "aspect": "1:1",
+     "audio": null,
+     "browser": {
+      "debugging_port": null,
+      "exe_verified": true,
+      "pid": 2653203,
+      "profile_prefix": "iris-cut-",
+      "reaped": true,
+      "version": "Google Chrome for Testing 151.0.7922.34"
+     },
+     "capture_fps_asked": 30,
+     "crop_math": {
+      "centred_for_want_of_focus": false,
+      "clamped_samples": {
+       "x_high": 23,
+       "x_low": 0,
+       "y_high": 0,
+       "y_low": 0
+      },
+      "crop_size": [
+       1080,
+       1080
+      ],
+      "crop_x_range": [
+       60,
+       796
+      ],
+      "crop_y_range": [
+       0,
+       0
+      ],
+      "cursor_skipped": 0,
+      "cursor_skipped_why": null,
+      "derived_from": "DOM rects (steps[].target.rect) and cursor samples of the timeline; never pixels",
+      "dropped_points": 0,
+      "ease_tau_s": 0.4,
+      "fit_note": "during a title or end card and a sign-in shield the whole frame is drawn scaled down inside the output with bars, so the centred text is whole; nowhere else is anything scaled",
+      "fit_rect": null,
+      "fit_spans": [],
+      "fit_spans_why": null,
+      "focus_points": 2,
+      "focus_sources": {
+       "cursor": 0,
+       "target": 2,
+       "zoom-release": 0,
+       "zoom-target": 0
+      },
+      "follow": true,
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "max_speed_crops_per_s": 2.0,
+      "model": "first-order ease toward the focus, centred, clamped inside the frame",
+      "plan_hz": 20,
+      "planner": "p7-40.1",
+      "points_in_removed_spans": 0,
+      "waypoints": 71,
+      "waypoints_sha256": "de1cc7f57a65de616ee8d9956ecb79d38cd34f413d2f9563174f7c9abc51c2ca",
+      "zoom_ignored": 0,
+      "zoom_note": "inside a settled zoom the focus is moved into the zoomed frame and goes back to the frame's own coordinates at the step's end (the recorder's release); the ease back is not modelled",
+      "zoomed_steps": 0
+     },
+     "derived_from": {
+      "note": "the crop is derived from the timeline's DOM rects and cursor samples, never from pixels",
+      "take": {
+       "bytes": 62533,
+       "name": "take.mp4",
+       "sha256": "38d5d6fd3fada494049f452b759a3ff74c5c6f90a9de247e4975da1e9c985a46"
+      },
+      "timeline": {
+       "name": "take.mp4.json",
+       "sha256": "670059ee9ad986c1133f34ca85ab51a86a15bac09ad11d037c3c70e24676eabe"
+      }
+     },
+     "drawn": [],
+     "dropped_source_fraction": 0.0506,
+     "dropped_source_frames": 4,
+     "encoder": "chrome-mediarecorder",
+     "evidence": false,
+     "generation_note": "A cut is a second lossy H.264 pass made by Chrome in real time, and it is NOT evidence. Measured (luma PSNR of each output frame against the take frame it re-encodes): about 29 to 30 dB on scrolling text or a dense page and 46 to 59 dB on a quiet one, a further 2 to 3 dB per extra encode; the source <video> presents about 15 to 19% fewer frames on busy content (0 to 1 of about 390 on a quiet page); and the output frame rate is its own (a quiet page comes out near 15 fps), so `output_fps` and `dropped_source_frames` are results, not the take's.",
+     "hidden_steps": [],
+     "hide": {
+      "drawn_frames": 75,
+      "guard_s": 0.1,
+      "note": "the live take filmed every hidden step whole; this cut removed the spans in `removed` (a hidden step that succeeded, its end plus `guard_s`) and kept every hidden step that did not, named in `kept_hidden`. A removed frame was never drawn, the recorder was paused across the span and a long span was seeked over. The sign-in shield is the take's own and is neither set nor undone by `hidden`.",
+      "seeks": 1,
+      "skipped_removed_frames": 1,
+      "source_frames_in_kept": 79,
+      "source_frames_in_kept_note": "counted from the container's sample durations, which are a frame's decode time (0 to 5 ms from its presentation time on a measured take): exact to one frame per span edge",
+      "trimmed_seconds": 0.85
+     },
+     "iris_version": "0.0.1",
+     "kept": [
+      {
+       "t0": 0.0,
+       "t1": 0.9
+      },
+      {
+       "t0": 1.75,
+       "t1": 3.5
+      }
+     ],
+     "kept_hidden": [],
+     "kind": "post-production",
+     "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+     "note": "a derived film: a recording is never evidence and no verdict reads this one",
+     "output": {
+      "avc_level": 42,
+      "avc_profile": 66,
+      "brand": "isom",
+      "bytes": 33524,
+      "sample_entry": "avc1",
+      "seconds": 2.6075333333333335,
+      "sha256": "aec356de9c3ff928d1419c8555d756d42b6435a585803cf2a39f6528a12bb534"
+     },
+     "output_clock": {
+      "exact": true,
+      "max_drift_s": 0.06,
+      "note": "a take time t inside a kept span `[t0, t1]` is `out_t0 + (t - t0)` on the output's clock, where `out_t0` is MEASURED by the pass (the wall time the recorder had been recording when it resumed for that span, less the frame's lead past `t0`), exact to about one output frame inside the span; a time inside a removed span has no output time (a span's `out_t1` is `out_t0 + (t1 - t0)` and never past the next span's `out_t0`). `out_t0_planned` is the value if every kept span lasted exactly `t1 - t0`, and `drift_s` is how far the measured start sits from it (it adds up across removed spans and grows under load, so a caption or chapter is mapped through `out_t0`, never through the plan). A span the pass did not measure has `out_t0: null` and says why, and `exact` is then false. `seconds_measured` is the container's own length",
+      "seconds_expected": 2.65,
+      "seconds_measured": 2.6075333333333335,
+      "spans": [
+       {
+        "drift_s": 0.0,
+        "first_drawn_t": 0.059,
+        "out_t0": 0.0,
+        "out_t0_planned": 0.0,
+        "out_t1": 0.84,
+        "out_t1_planned": 0.9,
+        "source": "recorder-marks",
+        "t0": 0.0,
+        "t1": 0.9,
+        "why": null
+       },
+       {
+        "drift_s": -0.06,
+        "first_drawn_t": 1.778,
+        "out_t0": 0.84,
+        "out_t0_planned": 0.9,
+        "out_t1": 2.59,
+        "out_t1_planned": 2.65,
+        "source": "recorder-marks",
+        "t0": 1.75,
+        "t1": 3.5,
+        "why": null
+       }
+      ]
+     },
+     "output_fps": 19.175210288139493,
+     "output_frames": 50,
+     "output_size": [
+      1080,
+      1080
+     ],
+     "post": [
+      {
+       "aspect": "1:1",
+       "follow": true,
+       "pass": "chrome-mediarecorder",
+       "planner": "p7-40.1",
+       "tool": "iris cut",
+       "trims": 1
+      }
+     ],
+     "presented_source_frames": 76,
+     "ramps": [],
+     "ramps_refused": [],
+     "recorder_mime_type": "video/mp4;codecs=avc1.42002a",
+     "removed": [
+      {
+       "step": null,
+       "steps": [],
+       "t0": 0.9,
+       "t1": 1.75,
+       "why": "idle"
+      }
+     ],
+     "source_decoded": {
+      "duration_s": 3.512267,
+      "height": 1080,
+      "width": 1920
+     },
+     "source_frames": 105,
+     "source_size": [
+      1920,
+      1080
+     ],
+     "source_span_check": null,
+     "take_fps": 29.908849221420432,
+     "timing": {
+      "film_seconds": 3.5,
+      "kept_seconds": 2.65,
+      "real_time_bound": "film length plus about 70 to 110 ms on 8 to 13 s films (measured: a 3.92 s film took 3.99 s); the pass plays the take once at 1x",
+      "wall_seconds": 2.809
+     },
+     "timing_trusted": null,
+     "trim_idle": {
+      "asked": true,
+      "cap": 256,
+      "dropped_by_cap": 0,
+      "idle_gaps": 1,
+      "note": null,
+      "overflow_gaps": 0,
+      "removed_rows": 1,
+      "removed_seconds": 0.85,
+      "skipped_short": 0,
+      "spans_kept": 1,
+      "spans_requested": 1,
+      "timeline_source": "live"
+     },
+     "trim_refused": [],
+     "warnings": [],
+     "written_at_unix": 1797737975.0532324
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "tree:artifacts": [
+    "cut.mp4",
+    "cut.mp4.json",
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "cut 0.0 / 3.5 s\ncut 1.8 / 3.5 s\ncut 2.8 / 3.5 s\n",
+  "stdout": {
+   "arm": null,
+   "aspect": "1:1",
+   "bytes": 33524,
+   "dropped_source_frames": 4,
+   "encoder": "chrome-mediarecorder",
+   "evidence": false,
+   "kept_hidden": [],
+   "out": "$TMP/artifacts/cut.mp4",
+   "output_fps": 19.175210288139493,
+   "output_frames": 50,
+   "output_size": [
+    1080,
+    1080
+   ],
+   "reason": null,
+   "removed": [
+    {
+     "step": null,
+     "steps": [],
+     "t0": 0.9,
+     "t1": 1.75,
+     "why": "idle"
+    }
+   ],
+   "sha256": "aec356de9c3ff928d1419c8555d756d42b6435a585803cf2a39f6528a12bb534",
+   "sidecar": "$TMP/artifacts/cut.mp4.json",
+   "state": "cut",
+   "timing_trusted": null,
+   "trim_idle": {
+    "asked": true,
+    "cap": 256,
+    "dropped_by_cap": 0,
+    "idle_gaps": 1,
+    "note": null,
+    "overflow_gaps": 0,
+    "removed_rows": 1,
+    "removed_seconds": 0.85,
+    "skipped_short": 0,
+    "spans_kept": 1,
+    "spans_requested": 1,
+    "timeline_source": "live"
+   },
+   "wall_seconds": 2.809,
+   "warnings": []
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

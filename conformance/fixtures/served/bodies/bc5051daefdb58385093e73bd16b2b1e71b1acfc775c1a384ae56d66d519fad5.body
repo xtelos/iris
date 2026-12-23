@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>iframe</title><style>body{font-family:sans-serif;margin:24px}</style><h1>iframe</h1><p>Real text, so the capture clears the blank floor.</p><iframe srcdoc="<button>Save</button>" style='width:300px;height:80px'></iframe>

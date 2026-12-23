@@ -1,0 +1,41 @@
+<!doctype html><title>scroller</title>
+<style>
+html,body{margin:0;height:3000px;font:16px monospace}
+.abs{position:absolute;margin:0}
+#panel{left:100px;top:200px;width:300px;height:100px;overflow:auto;background:#223}
+#panel p{margin:0;height:20px}
+#hid{left:500px;top:200px;width:200px;height:50px;overflow:hidden}
+#clip{left:500px;top:300px;width:200px;height:50px;overflow:clip}
+#cont{left:500px;top:400px;width:200px;height:50px;contain:paint}
+#esc{left:100px;top:400px;width:200px;height:50px;overflow:hidden}
+#esc .fx{position:fixed;left:700px;top:600px}
+#static{left:100px;top:500px;width:200px;height:30px;overflow:hidden}
+#static .ab{position:absolute;left:0;top:200px}
+</style>
+<div id=panel class=abs>
+  <p>Visiblerow text</p>
+  <div style="height:300px"></div>
+  <p>Hiddenrow text</p>
+  <p id=btnrow><button id=deep>Deep button</button></p>
+</div>
+<div id=hid class=abs><div style="height:300px"></div><p>Hiddenbox text</p></div>
+<div id=clip class=abs><div style="height:300px"></div><p>Clipbox text</p></div>
+<div id=cont class=abs><div style="height:300px"></div><p>Containbox text</p></div>
+<div style="overflow:hidden;height:20px;width:100px"><span style="position:absolute;left:650px;top:650px">Staticescape text</span></div>
+<div id=esc class=abs><span class=fx>Fixedescapes text</span></div>
+<div id=static class=abs><span class=ab>Absoluteescapes text</span></div>
+<div id=half class=abs style="left:100px;top:600px;width:300px;height:30px;overflow:hidden">
+  <div style="height:20px"></div><p style="margin:0;height:20px">Halfcut text</p></div>
+<div class=abs style="left:500px;top:640px;width:200px;height:30px;overflow:hidden">
+  <div style="height:15px"></div><button id=halfb style="height:24px">Halfbtn</button></div>
+<button id=bordered class=abs style="left:700px;top:500px;width:120px;height:40px;border:5px solid red;overflow:hidden;box-sizing:border-box">Bordered</button>
+<div class=abs style="left:800px;top:300px;width:100px;height:40px;overflow:hidden;transform:rotate(10deg)">
+  <span>Rotatedclip text</span></div>
+<div class=abs style="left:800px;top:400px;width:100px;height:40px;clip-path:circle(50%)">
+  <span>Circleclip text</span></div>
+<div id=host class=abs style="left:100px;top:660px"></div>
+<script>
+var r = document.getElementById('host').attachShadow({mode: 'open'});
+r.innerHTML = '<div style="width:100px;height:20px;overflow:hidden"><div style="height:60px"></div>' +
+              '<span>Shadowhidden text</span></div>';
+</script>

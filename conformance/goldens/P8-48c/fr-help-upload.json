@@ -1,0 +1,18 @@
+{
+ "case_sha256": "36563f4369b5e8720fb4375fbd5307369ec77ba76f6d6242af74d056c8fa9d3a",
+ "format": 1,
+ "id": "fr-help-upload",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris upload [-h] --session SESSION --ref REF [--path FILE] [--json]\n\noptions:\n  -h, --help         show this help message and exit\n  --session SESSION\n  --ref REF          the ref of the file input, from `iris observe`\n  --path FILE        a file inside the session's upload root (repeat for\n                     several: at most 8, and only into an input that takes\n                     `multiple`). Relative paths are relative to the ROOT.\n                     Chrome cannot clear an input, so there is no empty form\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "argv": [
+  "shoot",
+  "view-source:$FIXTURE_URL/short.html",
+  "--json",
+  "--allow-scheme",
+  "view-source"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.png_bytes": {
+   "min": 200,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "short.html": "<!doctype html><meta charset=utf-8><title>local</title><h1>A local page</h1><p>Enough ordinary text that the capture clears the blank floor easily.</p>"
+  }
+ },
+ "id": "bt-tp-view-source-allowed",
+ "needs": [
+  "browser"
+ ],
+ "note": "with `--allow-scheme view-source` it is read: `pass`, `preflight.via` is view-source, the probe ran on the inner port",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

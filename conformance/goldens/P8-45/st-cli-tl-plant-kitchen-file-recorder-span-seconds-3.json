@@ -1,0 +1,18 @@
+{
+ "case_sha256": "ea90f6624fc21079e87621765d357b77c2c03a88f773da179b1955e9282a446c",
+ "format": 1,
+ "id": "st-cli-tl-plant-kitchen-file-recorder-span-seconds-3",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 25 problem(s)\n  clock.span_check.recorder_span_s 12.0 is not film.seconds 0\n  steps[0]: ends at 2.5, after the film (0)\n  steps[1]: ends at 4.0, after the film (0)\n  steps[1].target: t 3.0 is after the film ends (0)\n  steps[1].regions[0]: t 4.0 is after the film ends (0)\n  steps[1].regions[1]: t 4.0 is after the film ends (0)\n  steps[1]: caption ends after the film\n  marks[0]: t_installed 2.6 is after the film (0)\n  marks[0]: t_last_absent 3.1 is after the film (0)\n  marks[0]: t_first_visible 3.3 is after the film (0)\n  marks[0]: t_watched_until 4.0 is after the film (0)\n  marks[0].track.samples[0] is outside the time the mark was watched\n  marks[1]: t_installed 2.6 is after the film (0)\n  marks[1]: t_last_absent 3.9 is after the film (0)\n  marks[1]: t_watched_until 4.0 is after the film (0)\n  film_gaps[0]: t1 1.5 is after the film (0)\n  film_gaps[1]: t1 7.5 is after the film (0)\n  film_gaps[2]: t1 9.0 is after the film (0)\n  film_gaps[3]: t1 10.5 is after the film (0)\n  film_gaps[4]: t1 1.5 is after the film (0)\n  film_gaps[5]: t1 3.5 is after the film (0)\n  film_gaps[6]: t1 4.5 is after the film (0)\n  chapters[0]: t is after the film\n  chapters[1]: t is after the film\n  cursor.samples[0] is after the film\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

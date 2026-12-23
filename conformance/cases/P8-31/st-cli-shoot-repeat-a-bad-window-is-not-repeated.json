@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1",
+  "--repeat",
+  "2",
+  "--window",
+  "bogus",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-shoot-repeat-a-bad-window-is-not-repeated",
+ "note": "`--repeat 2` over a refusal that comes before any browser starts: `cmd_shoot` answers it once and returns before `_repeat`, so `stability` is null and the reason carries no run count",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "repeat"
+}

@@ -1,0 +1,6847 @@
+{
+  "classed_states": [
+    {
+      "arm_order_index": null,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_Landing.__call__",
+          "module": "actions_gate"
+        },
+        {
+          "count": 2,
+          "function": "_refuse",
+          "module": "actions_gate"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "fail:actionability"
+    },
+    {
+      "arm_order_index": null,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_check",
+          "module": "assertions"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "fail:assert"
+    },
+    {
+      "arm_order_index": 13,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:blank"
+    },
+    {
+      "arm_order_index": 15,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:console"
+    },
+    {
+      "arm_order_index": 26,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:contrast"
+    },
+    {
+      "arm_order_index": 19,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_verify",
+          "module": "ritual_verify"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:images"
+    },
+    {
+      "arm_order_index": 17,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:invisible"
+    },
+    {
+      "arm_order_index": null,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "act_locator",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 1,
+          "function": "_resolve_one",
+          "module": "assertions"
+        },
+        {
+          "count": 1,
+          "function": "run",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 2,
+          "function": "resolve",
+          "module": "locators"
+        },
+        {
+          "count": 1,
+          "function": "_one_locator",
+          "module": "measure"
+        },
+        {
+          "count": 1,
+          "function": "_one_selector",
+          "module": "measure"
+        },
+        {
+          "count": 1,
+          "function": "_read_role",
+          "module": "presence"
+        },
+        {
+          "count": 1,
+          "function": "_replay",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "resolution_of",
+          "module": "recorder"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "fail:locator"
+    },
+    {
+      "arm_order_index": 6,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "collect",
+          "module": "netwatch"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:network"
+    },
+    {
+      "arm_order_index": 22,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:occluded"
+    },
+    {
+      "arm_order_index": null,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 3,
+          "function": "address",
+          "module": "reach"
+        },
+        {
+          "count": 1,
+          "function": "reidentify",
+          "module": "reach"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "fail:offtree"
+    },
+    {
+      "arm_order_index": 20,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:overflow"
+    },
+    {
+      "arm_order_index": 11,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:remount"
+    },
+    {
+      "arm_order_index": 1,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:status"
+    },
+    {
+      "arm_order_index": 24,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_verify",
+          "module": "ritual_verify"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "fail:unlabeled"
+    },
+    {
+      "arm_order_index": null,
+      "class": "fail",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 2,
+          "function": "compare",
+          "module": "visual"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "fail:visual"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "hostlist"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:allow-host"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_run",
+          "module": "cut"
+        },
+        {
+          "count": 2,
+          "function": "plan",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:aspect"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 12,
+          "function": "read_file",
+          "module": "audio_in"
+        },
+        {
+          "count": 1,
+          "function": "_prepare_audio",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "check_audio_args",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:audio"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_fmt",
+          "module": "audio_in"
+        },
+        {
+          "count": 2,
+          "function": "_check_decoded",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_push_audio",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:audio-format"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check_audio_args",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:audio-offset"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "judge",
+          "module": "audio_in"
+        },
+        {
+          "count": 1,
+          "function": "_push_audio",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:audio-too-long"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_capture",
+          "module": "motion"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:budget"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "SlotsBusy",
+          "module": "browser"
+        },
+        {
+          "count": 1,
+          "function": "_refusal_arm",
+          "module": "ritual_verify"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "tabs"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:busy"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:credential-path"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "actions_vocab"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "flow"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:credential-step"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check_cursor_style",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:cursor-style"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_shoot",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_sweep",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_verify",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:device"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_refused_dialog_open",
+          "module": "actions_dialogs"
+        },
+        {
+          "count": 1,
+          "function": "_measure_with",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "require_live",
+          "module": "session"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "tabs"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:dialog-open"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_open_spawned",
+          "module": "session"
+        },
+        {
+          "count": 1,
+          "function": "open_session",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:downloads"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_open_spawned",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:downloads-root-no-modes"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_pipeline",
+          "module": "ffmpeg"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:ffmpeg-absent"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_pipeline",
+          "module": "ffmpeg"
+        },
+        {
+          "count": 1,
+          "function": "_run_use",
+          "module": "ffmpeg"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:ffmpeg-incapable"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check_gif_args",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:gif-args"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check_gif_args",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:gif-audio"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check_gif_args",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:gif-fps"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_gif_stage",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_run",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:gif-frames"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_gif_stage",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:gif-monitor-overflow"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check_gif_args",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:gif-width"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_refused_input",
+          "module": "ffmpeg"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:input"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_record",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_open_spawned",
+          "module": "session"
+        },
+        {
+          "count": 1,
+          "function": "open_session",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:keep-tabs"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "tabs"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:last-tab"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "live_take"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:live-recording-off"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "live_take"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:live-take-elsewhere"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "live_take"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:live-take-running"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "cmd_session_open",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_film_take",
+          "module": "recorder"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:login"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_run",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "record",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_refusal_arm",
+          "module": "ritual_verify"
+        },
+        {
+          "count": 1,
+          "function": "open_session",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-browser"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_learn",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_film_take",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_open_spawned",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-document"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_downloads",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-downloads"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_run",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_capture",
+          "module": "motion"
+        },
+        {
+          "count": 1,
+          "function": "_film_take",
+          "module": "recorder"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-frames"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-holder"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "live_take"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-live-take"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-login"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_prove",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_sweep",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_verify",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-profile"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "start",
+          "module": "servers"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-repo"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 3,
+          "function": "cmd_prove",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-state"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "tabs"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-such-tab"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "tabs"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:no-tabs"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_tab_gate",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_act",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_baseline",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_check",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_flow",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_measure",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_observe",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_pause",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_snap",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_upload",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_wait",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_live_take_session",
+          "module": "mcp_server"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:not-live-here"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "start",
+          "module": "servers"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:not-ours"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_prove",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:not-passing"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_run",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:not-recorded"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_baseline_core",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_look_with",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_flow",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "cmd_snap",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_finish",
+          "module": "cut"
+        },
+        {
+          "count": 3,
+          "function": "_run",
+          "module": "cut"
+        },
+        {
+          "count": 3,
+          "function": "_pipeline",
+          "module": "ffmpeg"
+        },
+        {
+          "count": 1,
+          "function": "_run_use",
+          "module": "ffmpeg"
+        },
+        {
+          "count": 3,
+          "function": "_record_start",
+          "module": "mcp_server"
+        },
+        {
+          "count": 1,
+          "function": "_film_fault",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "record",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "record",
+          "module": "visual"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:out"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_finish",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_run",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_pipeline",
+          "module": "ffmpeg"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:out-exists"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "check_gif_args",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:out-extension"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_session_close",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "close_scoped",
+          "module": "session"
+        },
+        {
+          "count": 1,
+          "function": "open_session",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:owner"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check_write",
+          "module": "localprofiles"
+        },
+        {
+          "count": 2,
+          "function": "write",
+          "module": "localprofiles"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:profile-exists"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_learn_write_gate",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "localprofiles"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:profile-invalid"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "start",
+          "module": "servers"
+        },
+        {
+          "count": 1,
+          "function": "stop",
+          "module": "servers"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:remote"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_verify",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "sandbox_refusal",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:sandbox"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_sweep",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "policy"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:scheme"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 3,
+          "function": "cmd_record",
+          "module": "cli"
+        },
+        {
+          "count": 6,
+          "function": "record",
+          "module": "recorder"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:screenplay"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_selector_nodes",
+          "module": "measure"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:selector"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_reserve_slot",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:session-cap"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_session_close",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_close",
+          "module": "mcp_server"
+        },
+        {
+          "count": 1,
+          "function": "_live_take_session",
+          "module": "mcp_server"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:session-id"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check_write",
+          "module": "localprofiles"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:shadows-shipped"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "SlotsUnavailable",
+          "module": "browser"
+        },
+        {
+          "count": 1,
+          "function": "_refusal_arm",
+          "module": "ritual_verify"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:slots-unavailable"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_measure",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:snapshot-not-built"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "batch"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:steps"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 3,
+          "function": "_run",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:take"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_push_take",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_run",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:take-mismatch"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_measure",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:target"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "testclock"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:test-clock"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 4,
+          "function": "_run",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_steps_of",
+          "module": "cut"
+        },
+        {
+          "count": 4,
+          "function": "plan",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:timeline"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_measure",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:too-large"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "batch"
+        },
+        {
+          "count": 1,
+          "function": "_steps_of",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:too-many-steps"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_open_spawned",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:unconfirmable"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_open_spawned",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:unrecordable"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "perform",
+          "module": "after"
+        },
+        {
+          "count": 1,
+          "function": "run",
+          "module": "flow"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:unsubstituted"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:upload-path"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:upload-root"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:upload-root-not-allowed"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "flow"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:upload-step"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:uploads-off"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "waits"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:url"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_pipeline",
+          "module": "ffmpeg"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:use"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "load_gifenc.refuse",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:vendor-mismatch"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_baseline",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_snap",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_baseline",
+          "module": "mcp_server"
+        },
+        {
+          "count": 1,
+          "function": "_snap",
+          "module": "mcp_server"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:viewport"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "cmd_baseline",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:widened-session"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_shoot",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:window"
+    },
+    {
+      "arm_order_index": null,
+      "class": "refused",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "write",
+          "module": "localprofiles"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "refused:write"
+    },
+    {
+      "arm_order_index": 30,
+      "class": "unverifiable",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 3,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverifiable:hover"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check",
+          "module": "actions_gate"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:actionability"
+    },
+    {
+      "arm_order_index": 7,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:after"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "resolve",
+          "module": "locators"
+        },
+        {
+          "count": 2,
+          "function": "_read_role",
+          "module": "presence"
+        },
+        {
+          "count": 1,
+          "function": "address",
+          "module": "reach"
+        },
+        {
+          "count": 1,
+          "function": "reidentify",
+          "module": "reach"
+        },
+        {
+          "count": 1,
+          "function": "resolution_of",
+          "module": "recorder"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:ambiguous"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 6,
+          "function": "_check",
+          "module": "assertions"
+        },
+        {
+          "count": 1,
+          "function": "cmd_check",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:assert"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_act",
+          "module": "actions_act"
+        },
+        {
+          "count": 1,
+          "function": "act",
+          "module": "actions_act"
+        },
+        {
+          "count": 1,
+          "function": "answer_dialog",
+          "module": "actions_dialogs"
+        },
+        {
+          "count": 1,
+          "function": "act_locator",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 1,
+          "function": "act_offtree",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 1,
+          "function": "act_at",
+          "module": "actions_pixel"
+        },
+        {
+          "count": 1,
+          "function": "_dialog_once",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_act",
+          "module": "cli"
+        },
+        {
+          "count": 3,
+          "function": "cmd_wait",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "navigate_step",
+          "module": "waits"
+        },
+        {
+          "count": 1,
+          "function": "run_step",
+          "module": "waits"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:bad-value"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "compare",
+          "module": "visual"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:baseline-env"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "batch"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:batch-budget"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:budget"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_film_fault",
+          "module": "recorder"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:container"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check",
+          "module": "actions_gate"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:cross-frame"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_Scratch.eval",
+          "module": "cut"
+        },
+        {
+          "count": 5,
+          "function": "_chrome_pass",
+          "module": "cut"
+        },
+        {
+          "count": 4,
+          "function": "_gif_pass",
+          "module": "cut"
+        },
+        {
+          "count": 5,
+          "function": "_push_audio",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_run",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "run",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:cut-failed"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 4,
+          "function": "_finish",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_gif_pass",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_gif_stage",
+          "module": "cut"
+        },
+        {
+          "count": 3,
+          "function": "_pull_output",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:cut-output"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_chrome_pass",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_gif_pass",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:cut-timeout"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_act_at",
+          "module": "actions_pixel"
+        },
+        {
+          "count": 1,
+          "function": "_run_browser",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_sweep",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "describe_at",
+          "module": "look"
+        },
+        {
+          "count": 1,
+          "function": "look",
+          "module": "look"
+        },
+        {
+          "count": 1,
+          "function": "_open_spawned",
+          "module": "session"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:device"
+    },
+    {
+      "arm_order_index": 8,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_dialog_step",
+          "module": "actions_dialogs"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "actions_vocab"
+        },
+        {
+          "count": 1,
+          "function": "_dismiss_unanswered",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:dialog"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "actions_vocab"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:dialog-not-held"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_act",
+          "module": "actions_act"
+        },
+        {
+          "count": 1,
+          "function": "answer_dialog",
+          "module": "actions_dialogs"
+        },
+        {
+          "count": 1,
+          "function": "_act_at",
+          "module": "actions_pixel"
+        },
+        {
+          "count": 1,
+          "function": "navigate_step",
+          "module": "waits"
+        },
+        {
+          "count": 1,
+          "function": "run",
+          "module": "waits"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:dispatch-failed"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 8,
+          "function": "_effect_verdict",
+          "module": "actions_readbacks"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:effect"
+    },
+    {
+      "arm_order_index": 3,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "navigate_step",
+          "module": "waits"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:elsewhere"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 5,
+          "function": "_film_fault",
+          "module": "recorder"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:encoder"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_prepare_audio",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_pipeline",
+          "module": "ffmpeg"
+        },
+        {
+          "count": 4,
+          "function": "_run_use",
+          "module": "ffmpeg"
+        },
+        {
+          "count": 1,
+          "function": "_use",
+          "module": "ffmpeg"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:ffmpeg-failed"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_run_use",
+          "module": "ffmpeg"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:ffmpeg-output"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_run_use",
+          "module": "ffmpeg"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:ffmpeg-timeout"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_finish",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "_run_browser",
+          "module": "cli"
+        },
+        {
+          "count": 6,
+          "function": "build",
+          "module": "filmstrip"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:filmstrip"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "cmd_flow",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "run",
+          "module": "flow"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:flow"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_finish",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_gif_pass",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_gif_stage",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:gif-failed"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_gif_stage",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:gif-network"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_gif_stage",
+          "module": "cut"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:gif-output"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "sweep"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:indistinct"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "receipt"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:intercepted"
+    },
+    {
+      "arm_order_index": 18,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:invisible"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "live_take"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:live-take-failed"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "live_take"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:live-take-lost"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "live_take"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:live-take-partial"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "act_locator",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 9,
+          "function": "resolve",
+          "module": "locators"
+        },
+        {
+          "count": 1,
+          "function": "_one_locator",
+          "module": "measure"
+        },
+        {
+          "count": 1,
+          "function": "_read_role",
+          "module": "presence"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:locator"
+    },
+    {
+      "arm_order_index": 5,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:login"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "describe_at",
+          "module": "look"
+        },
+        {
+          "count": 1,
+          "function": "look",
+          "module": "look"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:look"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_aggregate",
+          "module": "measure"
+        },
+        {
+          "count": 2,
+          "function": "_node_entry",
+          "module": "measure"
+        },
+        {
+          "count": 5,
+          "function": "_selector_nodes",
+          "module": "measure"
+        },
+        {
+          "count": 4,
+          "function": "read",
+          "module": "measure"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:measure"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_capture",
+          "module": "motion"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:motion"
+    },
+    {
+      "arm_order_index": 4,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:moved"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_act",
+          "module": "actions_act"
+        },
+        {
+          "count": 1,
+          "function": "_act_at",
+          "module": "actions_pixel"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:moved-under-cursor"
+    },
+    {
+      "arm_order_index": 14,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_evaluate",
+          "module": "assertions"
+        },
+        {
+          "count": 2,
+          "function": "collect",
+          "module": "netwatch"
+        },
+        {
+          "count": 1,
+          "function": "network_blind",
+          "module": "ritual_attribution"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_verify",
+          "module": "ritual_verify"
+        },
+        {
+          "count": 1,
+          "function": "chrome_served_the_document",
+          "module": "ritual_verify"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:network"
+    },
+    {
+      "arm_order_index": 29,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "compare",
+          "module": "visual"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:no-baseline"
+    },
+    {
+      "arm_order_index": 10,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:no-capture"
+    },
+    {
+      "arm_order_index": 12,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:no-console"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_act",
+          "module": "actions_act"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:no-destination"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "answer_dialog",
+          "module": "actions_dialogs"
+        },
+        {
+          "count": 1,
+          "function": "_dialog_once",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:no-dialog"
+    },
+    {
+      "arm_order_index": 2,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "navigate_step",
+          "module": "waits"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:no-document"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_film_take",
+          "module": "recorder"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:no-file"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_act",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:no-hand-offtree"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_select_refusal",
+          "module": "actions_readbacks"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:no-option"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_flow",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:no-session"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "act_locator",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 1,
+          "function": "act_offtree",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 4,
+          "function": "_act_at",
+          "module": "actions_pixel"
+        },
+        {
+          "count": 1,
+          "function": "_act_dialog",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "_act_once",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_look_with",
+          "module": "cli"
+        },
+        {
+          "count": 3,
+          "function": "cmd_act",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "describe_at",
+          "module": "look"
+        },
+        {
+          "count": 1,
+          "function": "look",
+          "module": "look"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:no-target"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_act",
+          "module": "actions_act"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:no-value"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_select_refusal",
+          "module": "actions_readbacks"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:not-a-select"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_focus",
+          "module": "actions_readbacks"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:not-focusable"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_refusal_arm",
+          "module": "ritual_verify"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:not-looked"
+    },
+    {
+      "arm_order_index": 9,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:not-ready"
+    },
+    {
+      "arm_order_index": 23,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:occluded"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_refuse",
+          "module": "actions_gate"
+        },
+        {
+          "count": 1,
+          "function": "_act_at",
+          "module": "actions_pixel"
+        },
+        {
+          "count": 1,
+          "function": "describe_at",
+          "module": "look"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:offscreen"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "actions_vocab"
+        },
+        {
+          "count": 4,
+          "function": "address",
+          "module": "reach"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:offtree"
+    },
+    {
+      "arm_order_index": 21,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:overflow"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check",
+          "module": "actions_gate"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "pixel"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:pixel"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "profiles"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:profile-invalid"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_film_fault",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_run_take",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "record",
+          "module": "recorder"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:record"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check",
+          "module": "recurrence"
+        },
+        {
+          "count": 5,
+          "function": "sweep",
+          "module": "recurrence"
+        },
+        {
+          "count": 2,
+          "function": "_recurrence_check",
+          "module": "ritual_capture"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:recurrence"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "actions_vocab"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:release-failed"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_select_refusal",
+          "module": "actions_readbacks"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:select-reverted"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_finish",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_run_use",
+          "module": "ffmpeg"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:sidecar"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:sign-in"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "check",
+          "module": "actions_gate"
+        },
+        {
+          "count": 1,
+          "function": "_one_ref",
+          "module": "measure"
+        },
+        {
+          "count": 1,
+          "function": "_drive",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:stale-ref"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "tabs"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:tab-switch"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_replay",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "timeline_schema"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:take-deadline"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "sweep"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:unchanged-state"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_act",
+          "module": "actions_act"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:unknown-key"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "run",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "_replay",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "timeline_schema"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:unknown-step"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_act",
+          "module": "actions_act"
+        },
+        {
+          "count": 1,
+          "function": "act_locator",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 1,
+          "function": "act_offtree",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 1,
+          "function": "_act_at",
+          "module": "actions_pixel"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:unknown-verb"
+    },
+    {
+      "arm_order_index": 25,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:unlabeled"
+    },
+    {
+      "arm_order_index": 28,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:unmeasured"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "Registry.gate",
+          "module": "checks"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 2,
+      "registry": "STATE_ARMS",
+      "state": "unverified:unproven-check"
+    },
+    {
+      "arm_order_index": 27,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_one_selector",
+          "module": "measure"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "waits"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:unread"
+    },
+    {
+      "arm_order_index": 16,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_baseline_on",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_snap",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "literal_in_arms_py": 1,
+      "registry": "JUDGE_ARMS",
+      "state": "unverified:unsettled"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:upload-dispatch"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:upload-readback"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:upload-target"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "_baseline_on",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_snap",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:viewport"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "_capture",
+          "module": "visual"
+        },
+        {
+          "count": 1,
+          "function": "compare",
+          "module": "visual"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:visual"
+    },
+    {
+      "arm_order_index": null,
+      "class": "unverified",
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "waits"
+        }
+      ],
+      "in_arm_order": false,
+      "literal_in_arms_py": 1,
+      "registry": "STATE_ARMS",
+      "state": "unverified:wait-timeout"
+    }
+  ],
+  "classed_states_with_no_literal_outside_arms_py": [
+    "unverified:sign-in"
+  ],
+  "meta": {
+    "counts": {
+      "classed_by_class": {
+        "fail": 16,
+        "refused": 85,
+        "unverifiable": 1,
+        "unverified": 88
+      },
+      "classed_states": 190,
+      "judge_arms": 32,
+      "known_arms": 235,
+      "plain_non_pass_words": 45,
+      "state_arms": 159,
+      "static_scan_classed_literals": 190,
+      "success_words": 57,
+      "verdict_words": 15
+    },
+    "definitions": {
+      "classed_states": "every `<class>:<name>` in `arms.KNOWN_ARMS` (the registry: JUDGE_ARMS | STATE_ARMS), classes fail, refused, unverified, unverifiable. CROSS-CHECKED against a static scan of every exact string literal of that shape in `iris/*.py` (docstrings skipped): `registry_minus_scan` and `scan_minus_registry` below must both be empty",
+      "emitted_by": "classed states: every exact string literal of the state outside `arms.py`, as module, enclosing function and count (a line number would move on every unrelated edit); plus every reference to `arms.UNPROVEN_CHECK_ARM`, which is the only way `unverified:unproven-check` is written",
+      "exact_literal_sites_instead": "only for a bare word with no state-shaped site: every exact literal of the word outside `arms.py`, which may be unrelated text",
+      "plain_non_pass_words": "`arms.PLAIN_ARMS`, the colon-free non-pass words (`blind`, `NOT-PROVEN`, `unreachable`, ...); `unreachable` is also a judge arm",
+      "state_sites": "bare words: the sites where a result's `state` or `verdict` is set to, compared with or built from the word (the reading `tests/test_arms.py` uses), as module, enclosing function and count. A bare word such as `ok` or `off` also appears in unrelated literals, so this list is where a result is shaped, not every occurrence",
+      "success_words": "`arms.OK_STATES`, the words that stamp `arm: null` (includes `pass`)",
+      "verdict_words": "`ritual_judge.VERDICTS` (includes `pass`, the bare `unverified` and `unreachable`)"
+    },
+    "file": "states.json",
+    "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+    "frozen_commit_note": "iris/ and bin/iris equal this commit (SPEC D-7) plus the two port-support changes of P8-13 (SPEC D-9: the test clock seam and the registry format version) and the four C-10 fixes (`iris/emulation.py`: `apply_viewport` keeps the size it came from before its send; `iris/servers.py`: `appearing` and `_await_start` time their waits on `time.monotonic()`; the in-page probes read DOM members through the isolated world's own prototypes, `iris/jsprelude.py` piece `own` and the probes of the shoot arms, and a null overflow reading on a page that was looked at is `unverified:overflow`, `iris/ritual_judge.py`; `iris/procs.py` and `iris/session.py`: a recorded session is signalled only if its process's own command line carries the recorded `--user-data-dir`; a record that fails the check is kept and listed as before, never dropped), and nothing else; iris_tree_sha256 is the proof a later reader can recompute",
+    "generator": "conformance/tools/extract_contract.py",
+    "generator_version": 1,
+    "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+    "iris_version": "0.3.0.dev0",
+    "method": {
+      "registry": "iris/arms.py: OK_STATES, PLAIN_ARMS, JUDGE_ARMS, STATE_ARMS, KNOWN_ARMS (`producers.py` is the registry of text producers and holds no states)",
+      "static_scan": "ast walk of every iris/*.py for an exact string literal matching `^(unverified|fail|refused|unverifiable):[a-z][a-z0-9-]*$`",
+      "static_scan_can_miss": [
+        "a state built at run time from a prefix and a variable (the one such site today is `graduation` returning `\"fail:\" + name` for an unregistered check name, listed in `prefix_literals`)",
+        "a state read from data (a flow or sidecar file) rather than written in code",
+        "a state written only inside a JavaScript string that the page returns; none was found",
+        "a bare word's real emitters: a bare word is a common English token, so its sites come from the state-shaped reading and can miss a result built through an unusual helper"
+      ]
+    }
+  },
+  "not_result_keys": [
+    "direction",
+    "downloaded",
+    "downloads",
+    "opened_pages",
+    "timeline",
+    "unchanged_states"
+  ],
+  "plain_non_pass_words": [
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "judge_fault",
+          "module": "prove"
+        },
+        {
+          "count": 1,
+          "function": "summarise",
+          "module": "prove"
+        }
+      ],
+      "word": "NOT-PROVEN"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_doctor",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "read",
+          "module": "localprofiles"
+        }
+      ],
+      "word": "absent"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "run_proofs",
+          "module": "checks"
+        },
+        {
+          "count": 4,
+          "function": "judge_fault",
+          "module": "prove"
+        },
+        {
+          "count": 1,
+          "function": "moved_row",
+          "module": "prove"
+        },
+        {
+          "count": 1,
+          "function": "summarise",
+          "module": "prove"
+        }
+      ],
+      "word": "blind"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 3,
+          "function": "Tracker._progress",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "_settle",
+          "module": "downloads"
+        }
+      ],
+      "word": "canceled"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "cmd_prove",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "summarise",
+          "module": "prove"
+        }
+      ],
+      "word": "could-not-inject"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_prove",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "summarise",
+          "module": "prove"
+        }
+      ],
+      "word": "did-not-bite"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "perform",
+          "module": "after"
+        },
+        {
+          "count": 3,
+          "function": "_sign_in_session",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_chrome_pass",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_gif_pass",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_push_audio",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_adopt",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "_settle",
+          "module": "downloads"
+        },
+        {
+          "count": 4,
+          "function": "_sign_in",
+          "module": "recorder"
+        },
+        {
+          "count": 2,
+          "function": "_verify",
+          "module": "ritual_verify"
+        },
+        {
+          "count": 1,
+          "function": "perform",
+          "module": "signin"
+        }
+      ],
+      "word": "failed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 4,
+          "function": "Registry._kill",
+          "module": "procs"
+        },
+        {
+          "count": 1,
+          "function": "_abandon_open",
+          "module": "session"
+        }
+      ],
+      "word": "identity-unconfirmed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_downloads_since",
+          "module": "actions_readbacks"
+        },
+        {
+          "count": 1,
+          "function": "Tracker._add",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "Tracker._begin",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "Tracker._judge",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "Tracker._live",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "Tracker._progress",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "Tracker.poll_disk",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "_settle",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "finish",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "outcome_note",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "service",
+          "module": "downloads"
+        }
+      ],
+      "word": "in-progress"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "inert",
+          "module": "prove"
+        },
+        {
+          "count": 1,
+          "function": "summarise",
+          "module": "prove"
+        }
+      ],
+      "word": "inert"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_result",
+          "module": "screenplay"
+        }
+      ],
+      "word": "invalid"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_baseline",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_look",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_measure",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_observe",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        }
+      ],
+      "word": "leaked-browser"
+    },
+    {
+      "exact_literal_sites_instead": [
+        {
+          "count": 1,
+          "function": "_server_leak",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [],
+      "word": "leaked-server"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_tab_gate",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_act",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_baseline",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_check",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_flow",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_look",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_observe",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_pause",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_upload",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_wait",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_live_take_session",
+          "module": "mcp_server"
+        }
+      ],
+      "word": "no-such-session"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "not_attempted",
+          "module": "prove"
+        },
+        {
+          "count": 1,
+          "function": "summarise",
+          "module": "prove"
+        }
+      ],
+      "word": "not-attempted"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "summarise",
+          "module": "prove"
+        }
+      ],
+      "word": "not-proven"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "stop",
+          "module": "servers"
+        },
+        {
+          "count": 1,
+          "function": "_close_session",
+          "module": "session"
+        }
+      ],
+      "word": "not-recorded"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_down",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_session_close",
+          "module": "cli"
+        }
+      ],
+      "word": "nothing-asked-for"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_evaluate",
+          "module": "assertions"
+        },
+        {
+          "count": 1,
+          "function": "resolve",
+          "module": "locators"
+        },
+        {
+          "count": 1,
+          "function": "observe",
+          "module": "observe"
+        },
+        {
+          "count": 1,
+          "function": "reading_from",
+          "module": "refsdiff"
+        }
+      ],
+      "word": "observe-failed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_render",
+          "module": "observe"
+        }
+      ],
+      "word": "observed-partial"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "judge_fault",
+          "module": "prove"
+        }
+      ],
+      "word": "outranked"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "Registry._kill",
+          "module": "procs"
+        },
+        {
+          "count": 1,
+          "function": "_abandon_open",
+          "module": "session"
+        }
+      ],
+      "word": "pid-reused"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_server_leak",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "stop",
+          "module": "servers"
+        }
+      ],
+      "word": "port-still-held"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "sweep",
+          "module": "recurrence"
+        },
+        {
+          "count": 1,
+          "function": "_verify",
+          "module": "ritual_verify"
+        }
+      ],
+      "word": "recurred"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 4,
+          "function": "perform",
+          "module": "after"
+        },
+        {
+          "count": 1,
+          "function": "_zoom_asks",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_Direction._refuse",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_Direction.report",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_verify",
+          "module": "ritual_verify"
+        },
+        {
+          "count": 7,
+          "function": "perform",
+          "module": "signin"
+        },
+        {
+          "count": 2,
+          "function": "_validate",
+          "module": "timeline_schema"
+        }
+      ],
+      "word": "refused"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_download_note",
+          "module": "actions_readbacks"
+        },
+        {
+          "count": 1,
+          "function": "_downloads_since",
+          "module": "actions_readbacks"
+        }
+      ],
+      "word": "refused-by-iris"
+    },
+    {
+      "exact_literal_sites_instead": [
+        {
+          "count": 1,
+          "function": "Tracker._judge",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "Tracker.poll_disk",
+          "module": "downloads"
+        }
+      ],
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [],
+      "word": "refused-too-large"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "Tracker._begin",
+          "module": "downloads"
+        }
+      ],
+      "word": "refused-too-many"
+    },
+    {
+      "exact_literal_sites_instead": [
+        {
+          "count": 1,
+          "function": "Tracker._judge",
+          "module": "downloads"
+        }
+      ],
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [],
+      "word": "refused-total-size"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_record",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "rehearsal_resolved",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_film_take",
+          "module": "recorder"
+        }
+      ],
+      "word": "rehearsed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "reidentify",
+          "module": "reach"
+        }
+      ],
+      "word": "resolve-failed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "_run",
+          "module": "ffmpeg"
+        }
+      ],
+      "word": "spawn-failed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "reidentify",
+          "module": "reach"
+        }
+      ],
+      "word": "stale-detached"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "reidentify",
+          "module": "reach"
+        }
+      ],
+      "word": "stale-mismatch"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "_await_start",
+          "module": "servers"
+        }
+      ],
+      "word": "start-failed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "_await_start",
+          "module": "servers"
+        }
+      ],
+      "word": "start-timeout"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_await_start",
+          "module": "servers"
+        }
+      ],
+      "word": "started-unrecorded"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "stop",
+          "module": "servers"
+        },
+        {
+          "count": 1,
+          "function": "_reserve_slot",
+          "module": "session"
+        },
+        {
+          "count": 1,
+          "function": "_unreadable_res",
+          "module": "session"
+        }
+      ],
+      "word": "state-unreadable"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_doctor",
+          "module": "cli"
+        },
+        {
+          "count": 3,
+          "function": "status",
+          "module": "slots"
+        }
+      ],
+      "word": "unavailable"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_session_url",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_profiles",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_serve",
+          "module": "cli"
+        }
+      ],
+      "word": "unknown-repo"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_calibrate",
+          "module": "cut"
+        },
+        {
+          "count": 6,
+          "function": "compare",
+          "module": "effect"
+        }
+      ],
+      "word": "unmeasured"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "cmd_doctor",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "probe_shell",
+          "module": "paths"
+        }
+      ],
+      "word": "unprobed"
+    },
+    {
+      "in_arm_order": true,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_learn",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "record",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "word": "unreachable"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_flow",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "read",
+          "module": "localprofiles"
+        },
+        {
+          "count": 2,
+          "function": "status",
+          "module": "slots"
+        }
+      ],
+      "word": "unreadable"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "PLAIN_ARMS",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "browser_check",
+          "module": "doctor_media"
+        },
+        {
+          "count": 4,
+          "function": "probe_shell",
+          "module": "paths"
+        }
+      ],
+      "word": "will-not-run"
+    }
+  ],
+  "plain_words_with_no_state_site": [
+    "leaked-server",
+    "refused-too-large",
+    "refused-total-size"
+  ],
+  "prefix_literals": [
+    {
+      "function": "<module>",
+      "literals": [
+        "fail:",
+        "unverified:"
+      ],
+      "module": "actions_steps"
+    },
+    {
+      "function": "_specific_unverified",
+      "literals": [
+        "refused:",
+        "unverified:"
+      ],
+      "module": "arms"
+    },
+    {
+      "function": "fail_verdict_of",
+      "literals": [
+        "fail:"
+      ],
+      "module": "graduation"
+    },
+    {
+      "function": "_aggregate",
+      "literals": [
+        "fail:"
+      ],
+      "module": "measure"
+    },
+    {
+      "function": "<module>",
+      "literals": [
+        "fail:",
+        "unverifiable:"
+      ],
+      "module": "ritual_judge"
+    },
+    {
+      "function": "worst_arm",
+      "literals": [
+        "unverified:"
+      ],
+      "module": "sweep"
+    }
+  ],
+  "registry_minus_scan": [],
+  "scan_minus_registry": [],
+  "success_words": [
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_act",
+          "module": "actions_act"
+        },
+        {
+          "count": 1,
+          "function": "_dialog_step",
+          "module": "actions_dialogs"
+        },
+        {
+          "count": 1,
+          "function": "answer_dialog",
+          "module": "actions_dialogs"
+        },
+        {
+          "count": 1,
+          "function": "perform",
+          "module": "after"
+        },
+        {
+          "count": 2,
+          "function": "run",
+          "module": "batch"
+        },
+        {
+          "count": 2,
+          "function": "_act_dialog",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "_act_steps",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "cmd_act",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_check",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_flow",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_upload",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "rehearsal_resolved",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_as_ledger_state",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "_dismiss_unanswered",
+          "module": "flow"
+        },
+        {
+          "count": 3,
+          "function": "run",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "_cursor_block",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_ledger_state",
+          "module": "recorder"
+        },
+        {
+          "count": 2,
+          "function": "_replay",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_verdict_of",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "resolution_of",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "perform",
+          "module": "signin"
+        }
+      ],
+      "word": "acted"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "_act",
+          "module": "actions_act"
+        },
+        {
+          "count": 1,
+          "function": "_Landing.__call__",
+          "module": "actions_gate"
+        },
+        {
+          "count": 1,
+          "function": "check",
+          "module": "actions_gate"
+        },
+        {
+          "count": 1,
+          "function": "_drag_destination",
+          "module": "actions_pacing"
+        }
+      ],
+      "word": "actionable"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "act_offtree",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 1,
+          "function": "reidentify",
+          "module": "reach"
+        }
+      ],
+      "word": "addressed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "status",
+          "module": "graduation"
+        }
+      ],
+      "word": "advisory"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "Registry._kill",
+          "module": "procs"
+        }
+      ],
+      "word": "already-gone"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_serve",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "start",
+          "module": "servers"
+        }
+      ],
+      "word": "already-up"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_check",
+          "module": "assertions"
+        },
+        {
+          "count": 1,
+          "function": "cmd_check",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_as_ledger_state",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "_dismiss_unanswered",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "run",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "_ledger_state",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_replay",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "resolution_of",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_already_true",
+          "module": "signin"
+        }
+      ],
+      "word": "assert-ok"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_down",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_session_close",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "_close_session",
+          "module": "session"
+        }
+      ],
+      "word": "closed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "Tracker._add",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "Tracker._live",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "Tracker._progress",
+          "module": "downloads"
+        },
+        {
+          "count": 1,
+          "function": "_adopt",
+          "module": "downloads"
+        }
+      ],
+      "word": "completed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "check",
+          "module": "actions_gate"
+        },
+        {
+          "count": 1,
+          "function": "_one_ref",
+          "module": "measure"
+        },
+        {
+          "count": 1,
+          "function": "resolve",
+          "module": "observe"
+        },
+        {
+          "count": 1,
+          "function": "reidentify",
+          "module": "reach"
+        },
+        {
+          "count": 1,
+          "function": "_drive",
+          "module": "uploads"
+        }
+      ],
+      "word": "current"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_cut",
+          "module": "cli"
+        }
+      ],
+      "word": "cut"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 3,
+          "function": "build",
+          "module": "filmstrip"
+        },
+        {
+          "count": 1,
+          "function": "mount_seconds",
+          "module": "learn"
+        },
+        {
+          "count": 1,
+          "function": "sweep",
+          "module": "recurrence"
+        }
+      ],
+      "word": "filmed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_ports",
+          "module": "cli"
+        }
+      ],
+      "word": "free"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "Check.graduated",
+          "module": "checks"
+        },
+        {
+          "count": 1,
+          "function": "status",
+          "module": "graduation"
+        }
+      ],
+      "word": "graduated"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 6,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "status",
+          "module": "graduation"
+        }
+      ],
+      "word": "grandfathered"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_ports",
+          "module": "cli"
+        }
+      ],
+      "word": "in-use"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "Registry._kill",
+          "module": "procs"
+        }
+      ],
+      "word": "killed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_learn",
+          "module": "cli"
+        }
+      ],
+      "word": "learned"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_emit_tabs",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_downloads",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_listing",
+          "module": "tabs"
+        }
+      ],
+      "word": "listed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "act_locator",
+          "module": "actions_offtree"
+        },
+        {
+          "count": 1,
+          "function": "_resolve_one",
+          "module": "assertions"
+        },
+        {
+          "count": 1,
+          "function": "run",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "matched_keys",
+          "module": "locators"
+        },
+        {
+          "count": 2,
+          "function": "resolve",
+          "module": "locators"
+        },
+        {
+          "count": 1,
+          "function": "_one_locator",
+          "module": "measure"
+        },
+        {
+          "count": 1,
+          "function": "_nodes_of",
+          "module": "presence"
+        },
+        {
+          "count": 1,
+          "function": "_read_role",
+          "module": "presence"
+        },
+        {
+          "count": 1,
+          "function": "_replay",
+          "module": "recorder"
+        }
+      ],
+      "word": "located"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "step_facts",
+          "module": "live_timeline"
+        }
+      ],
+      "word": "logged"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 4,
+          "function": "_look_with",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "cmd_look",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "describe_at",
+          "module": "look"
+        },
+        {
+          "count": 1,
+          "function": "look",
+          "module": "look"
+        }
+      ],
+      "word": "looked"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_calibrate",
+          "module": "cut"
+        }
+      ],
+      "word": "measured"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_pixel_effect_note",
+          "module": "actions_pixel"
+        },
+        {
+          "count": 1,
+          "function": "compare",
+          "module": "effect"
+        }
+      ],
+      "word": "moved"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "resolution_of",
+          "module": "recorder"
+        }
+      ],
+      "word": "navigated"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_evaluate",
+          "module": "assertions"
+        },
+        {
+          "count": 1,
+          "function": "collect",
+          "module": "netwatch"
+        }
+      ],
+      "word": "network-clean"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_prepare_audio",
+          "module": "cut"
+        }
+      ],
+      "word": "normalised"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "status",
+          "module": "slots"
+        }
+      ],
+      "word": "not-created"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "cmd_observe",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "listing_complete",
+          "module": "locators"
+        },
+        {
+          "count": 1,
+          "function": "_render",
+          "module": "observe"
+        }
+      ],
+      "word": "observed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_doctor",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "status",
+          "module": "slots"
+        }
+      ],
+      "word": "off"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "cmd_doctor",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_run",
+          "module": "cut"
+        },
+        {
+          "count": 2,
+          "function": "browser_check",
+          "module": "doctor_media"
+        },
+        {
+          "count": 1,
+          "function": "media_report",
+          "module": "doctor_media"
+        },
+        {
+          "count": 1,
+          "function": "render",
+          "module": "doctor_media"
+        },
+        {
+          "count": 1,
+          "function": "_probe",
+          "module": "ffmpeg"
+        },
+        {
+          "count": 1,
+          "function": "probe_shell",
+          "module": "paths"
+        },
+        {
+          "count": 1,
+          "function": "status",
+          "module": "slots"
+        }
+      ],
+      "word": "ok"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "perform",
+          "module": "after"
+        },
+        {
+          "count": 1,
+          "function": "cmd_baseline",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_look",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_measure",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_observe",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_prove",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_sweep",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_verify",
+          "module": "ritual_verify"
+        },
+        {
+          "count": 1,
+          "function": "open_session.res",
+          "module": "session"
+        }
+      ],
+      "word": "opened"
+    },
+    {
+      "in_arm_order": true,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "judge_proof",
+          "module": "checks"
+        },
+        {
+          "count": 1,
+          "function": "_finish",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_prove",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "fired_from",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "demote_fallback",
+          "module": "profiles"
+        },
+        {
+          "count": 1,
+          "function": "judge_fault",
+          "module": "prove"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "verdict_severity",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "downgrade_rows",
+          "module": "sweep"
+        }
+      ],
+      "word": "pass"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "cmd_pause",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_dismiss_unanswered",
+          "module": "flow"
+        },
+        {
+          "count": 2,
+          "function": "run",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "_replay",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "resolution_of",
+          "module": "recorder"
+        }
+      ],
+      "word": "paused"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        }
+      ],
+      "word": "probed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 2,
+          "function": "sweep",
+          "module": "recurrence"
+        }
+      ],
+      "word": "progressing"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_prove",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "judge_fault",
+          "module": "prove"
+        },
+        {
+          "count": 1,
+          "function": "summarise",
+          "module": "prove"
+        }
+      ],
+      "word": "proven"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_record",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_run",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_film_take",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_remove_stale_lost_ledger",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "record",
+          "module": "visual"
+        }
+      ],
+      "word": "recorded"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_media_remux",
+          "module": "cli"
+        }
+      ],
+      "word": "remuxed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "perform",
+          "module": "after"
+        },
+        {
+          "count": 1,
+          "function": "run",
+          "module": "flow"
+        },
+        {
+          "count": 1,
+          "function": "perform",
+          "module": "signin"
+        }
+      ],
+      "word": "replayed"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_flow",
+          "module": "cli"
+        }
+      ],
+      "word": "saved"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_sign_in_session",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_prove.run",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_session_open",
+          "module": "cli"
+        },
+        {
+          "count": 3,
+          "function": "cmd_sweep",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "_film_take",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 4,
+          "function": "_verify",
+          "module": "ritual_verify"
+        },
+        {
+          "count": 2,
+          "function": "perform",
+          "module": "signin"
+        }
+      ],
+      "word": "signed-in"
+    },
+    {
+      "exact_literal_sites_instead": [
+        {
+          "count": 1,
+          "function": "cmd_snap",
+          "module": "cli"
+        }
+      ],
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [],
+      "word": "snapped"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_record",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_serve",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_sweep",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_verify",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "_await_start",
+          "module": "servers"
+        }
+      ],
+      "word": "started"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_pixel_effect_note",
+          "module": "actions_pixel"
+        },
+        {
+          "count": 1,
+          "function": "compare",
+          "module": "effect"
+        }
+      ],
+      "word": "still"
+    },
+    {
+      "exact_literal_sites_instead": [
+        {
+          "count": 1,
+          "function": "Browser._classify",
+          "module": "browser"
+        },
+        {
+          "count": 1,
+          "function": "Browser._loader",
+          "module": "browser"
+        },
+        {
+          "count": 1,
+          "function": "Browser._track",
+          "module": "browser"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "keyboard"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "live_take"
+        },
+        {
+          "count": 1,
+          "function": "FrameTap._settle_stop",
+          "module": "live_take"
+        },
+        {
+          "count": 1,
+          "function": "rows",
+          "module": "marks"
+        },
+        {
+          "count": 1,
+          "function": "read_text",
+          "module": "regions"
+        },
+        {
+          "count": 1,
+          "function": "secret_held",
+          "module": "stills"
+        }
+      ],
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [],
+      "word": "stopped"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 3,
+          "function": "cmd_sweep",
+          "module": "cli"
+        }
+      ],
+      "word": "swept"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_emit_tabs",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_close_tab",
+          "module": "tabs"
+        },
+        {
+          "count": 2,
+          "function": "_switch",
+          "module": "tabs"
+        }
+      ],
+      "word": "switched"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_emit_tabs",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "_close_tab",
+          "module": "tabs"
+        }
+      ],
+      "word": "tab-closed"
+    },
+    {
+      "exact_literal_sites_instead": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "live_take"
+        }
+      ],
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [],
+      "word": "take-started"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "Registry._kill",
+          "module": "procs"
+        }
+      ],
+      "word": "terminated"
+    },
+    {
+      "exact_literal_sites_instead": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "actions_steps"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "uploads"
+        }
+      ],
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [],
+      "word": "uploaded"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "validate",
+          "module": "batch"
+        },
+        {
+          "count": 1,
+          "function": "cmd_flow",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "record",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_result",
+          "module": "screenplay"
+        }
+      ],
+      "word": "valid"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "compare",
+          "module": "visual"
+        }
+      ],
+      "word": "visual-match"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "resolution_of",
+          "module": "recorder"
+        }
+      ],
+      "word": "waited"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "cmd_learn",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "write",
+          "module": "localprofiles"
+        }
+      ],
+      "word": "written"
+    },
+    {
+      "in_arm_order": false,
+      "registry": "OK_STATES",
+      "state_sites": [
+        {
+          "count": 1,
+          "function": "_Views.__init__",
+          "module": "cut"
+        },
+        {
+          "count": 2,
+          "function": "_zoom_asks",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_zoom_windows",
+          "module": "cut"
+        },
+        {
+          "count": 1,
+          "function": "_Direction.report",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_Direction.zoom",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_zoom_crop_of",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_zoom_row",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_validate",
+          "module": "timeline_schema"
+        }
+      ],
+      "word": "zoomed"
+    }
+  ],
+  "success_words_with_no_state_site": [
+    "snapped",
+    "stopped",
+    "take-started",
+    "uploaded"
+  ],
+  "unknown_arm": "unknown",
+  "unproven_check_arm": "unverified:unproven-check",
+  "verdict_words": [
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "judge_proof",
+          "module": "checks"
+        },
+        {
+          "count": 1,
+          "function": "_finish",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "cmd_prove",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "fired_from",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "demote_fallback",
+          "module": "profiles"
+        },
+        {
+          "count": 1,
+          "function": "judge_fault",
+          "module": "prove"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "verdict_severity",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "downgrade_rows",
+          "module": "sweep"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "pass"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:blank"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:invisible"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "collect",
+          "module": "netwatch"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:network"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:console"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:remount"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_verify",
+          "module": "ritual_verify"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:images"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:overflow"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:occluded"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_verify",
+          "module": "ritual_verify"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:unlabeled"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 2,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:contrast"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "cmd_learn",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "record",
+          "module": "recorder"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "unreachable"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "graduation"
+        },
+        {
+          "count": 1,
+          "function": "<module>",
+          "module": "prove"
+        },
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "fail:status"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 2,
+          "function": "<module>",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 3,
+          "function": "_judge",
+          "module": "ritual_judge"
+        }
+      ],
+      "in_arm_order": true,
+      "word": "unverifiable:hover"
+    },
+    {
+      "emitted_by": [
+        {
+          "count": 1,
+          "function": "Registry.gate",
+          "module": "checks"
+        },
+        {
+          "count": 2,
+          "function": "cmd_learn",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "cmd_prove",
+          "module": "cli"
+        },
+        {
+          "count": 2,
+          "function": "cmd_sweep",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "sandbox_refusal",
+          "module": "cli"
+        },
+        {
+          "count": 1,
+          "function": "run",
+          "module": "flow"
+        },
+        {
+          "count": 2,
+          "function": "demote_fallback",
+          "module": "profiles"
+        },
+        {
+          "count": 2,
+          "function": "summarise",
+          "module": "prove"
+        },
+        {
+          "count": 21,
+          "function": "_judge",
+          "module": "ritual_judge"
+        },
+        {
+          "count": 1,
+          "function": "unverified",
+          "module": "ritual_verify"
+        },
+        {
+          "count": 2,
+          "function": "downgrade_rows",
+          "module": "sweep"
+        },
+        {
+          "count": 2,
+          "function": "worst_arm",
+          "module": "sweep"
+        }
+      ],
+      "in_arm_order": false,
+      "word": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "prove",
+  "--repo",
+  "demo-states",
+  "--state",
+  "nope",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout**.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "st-cli-prove-state-a-shipped-profile-names-its-states",
+ "note": "`--state nope` on the profile file `demo-states`: `refused:no-state` naming the one state the profile declares (`known: contact-filled`, not `known: none`) with `profile_source: local`, no browser started",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo-states.json": {
+    "json": {
+     "format": 1,
+     "name": "demo-states",
+     "port": 4173,
+     "routes": [
+      "/contact"
+     ],
+     "states": [
+      {
+       "flow": "demo-contact-filled.json",
+       "name": "contact-filled",
+       "route": "/contact"
+      }
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-states.json": "600"
+  }
+ },
+ "tag": "prove-state",
+ "timeout_s": 300
+}

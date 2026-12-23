@@ -1,0 +1,48 @@
+{
+ "case_sha256": "a25883ad61c08f953e26a5cdee2b478c31af087004a6232ba43d86c0be307632",
+ "format": 1,
+ "id": "sec-contain-outside-tmpdir-down",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "precious_txt": {
+    "present": true,
+    "size_ok": true,
+    "text": "canary: iris must never delete this file"
+   },
+   "registry": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {},
+     "version": 1
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "reason": "closed 0 session(s)",
+   "sessions": [],
+   "sessions_closed": 0,
+   "state": "closed"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

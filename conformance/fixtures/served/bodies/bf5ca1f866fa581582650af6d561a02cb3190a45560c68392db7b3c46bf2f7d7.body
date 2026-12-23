@@ -1,0 +1,1 @@
+<!doctype html><title>clicky</title><button id=go>Go</button><p id=o>x</p><script>document.getElementById('go').onclick=function(){document.getElementById('o').textContent='changed';};</script>

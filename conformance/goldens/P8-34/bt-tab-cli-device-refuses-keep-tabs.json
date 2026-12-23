@@ -1,0 +1,45 @@
+{
+ "case_sha256": "b628f053797bf9d52d39af99fc999e8de04e6c50786310ea3be3718d1faefc76",
+ "format": 1,
+ "id": "bt-tab-cli-device-refuses-keep-tabs",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": "refused:keep-tabs",
+   "artifact_dir": null,
+   "blackhole": true,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "keep_tabs cannot be combined with a device: the device override belongs to ONE page and a tab the page opened would not carry it, so a session that claims to be a phone would drive a desktop tab. Open the session without one of them",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": null,
+   "state": "refused:keep-tabs",
+   "uploads": null,
+   "url": "http://127.0.0.1:1/x"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

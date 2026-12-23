@@ -1,0 +1,49 @@
+{
+ "case_sha256": "99c28c918ee421180a3f59f07a9b5a0c75d141d9fc71af44a15669cc9ccfb29a",
+ "format": 1,
+ "id": "st-c34-keep-open-the-owner-tag-rides-the-open",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": null,
+   "artifact_dir": "$TMP/artifacts/s2003100",
+   "blackhole": true,
+   "busy": null,
+   "deadline": 1796369711.2782867,
+   "device": null,
+   "dialog_open": null,
+   "downloads": {
+    "allowed": false
+   },
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": false,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": "agent_1",
+   "pid": 2003100,
+   "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 600s",
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "session": "s2003100",
+   "slots_unavailable": null,
+   "state": "opened",
+   "uploads": {
+    "allowed": false
+   },
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

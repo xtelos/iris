@@ -1,0 +1,18 @@
+{
+ "case_sha256": "db272ba97cda82edcba5fc3142baa3311b062bdcdc5dfeedc8c518700ef7c2cc",
+ "format": 1,
+ "id": "st-cli-tl-plant-slice-b-timeline-marks-0-seen-0",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 4 problem(s)\n  marks[0]: t_first_visible 3.3 on a mark that is not seen (seen=None)\n  marks[0]: an unmeasured mark (seen null) says why in reason\n  marks[0]: a rect on a mark that is not seen\n  marks[0]: a rect_end on a mark that is not seen\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

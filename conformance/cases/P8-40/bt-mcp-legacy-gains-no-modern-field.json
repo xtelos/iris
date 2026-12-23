@@ -1,0 +1,32 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-legacy-gains-no-modern-field",
+ "note": "with no modern _meta, no answer gains resultType, ttlMs or cacheScope",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/list"
+  },
+  {
+   "method": "ping"
+  },
+  {
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2025-11-25"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_doctor"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

@@ -1,0 +1,43 @@
+{
+ "_about": "What the frozen Python's own `bin/iris baseline compare rs --url URL --json` answered (exit code 1) over a baseline the RUST front recorded as `rs` in the same private root (recorded 2026-12-16 beside `py-alt.json` and `py-alt.png`, the baseline the same Python recorded through a symlink to the browser): its answer document with the Rust sidecar's own browser path written $CHROME, its version (0.0.1 then) written $RUST_VERSION and the session id $SESSION, and then what its `baseline record rs` over that Rust sidecar did. `baseline_swap.rs` holds the Rust sidecar's two differing fields to this answer. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "compare": {
+  "code": 1,
+  "answer": {
+   "state": "unverified:baseline-env",
+   "arm": "unverified:baseline-env",
+   "reason": "the baseline for 'rs' was captured under a different environment (iris_version, browser_build), so a diff would measure that rather than the app",
+   "name": "rs",
+   "baseline": null,
+   "environment": [
+    {
+     "field": "iris_version",
+     "baseline": "$RUST_VERSION",
+     "now": "0.3.0.dev0"
+    },
+    {
+     "field": "browser_build",
+     "baseline": "$CHROME",
+     "now": null
+    }
+   ],
+   "changed": 0,
+   "total": 0,
+   "fraction": 0.0,
+   "bbox": null,
+   "tolerance": {
+    "channel": 8,
+    "fraction": 0.001
+   },
+   "dimensions": null,
+   "diff_path": null,
+   "out_error": null,
+   "session": "$SESSION",
+   "teardown": "closed",
+   "comparison": "unverified:baseline-env"
+  }
+ },
+ "record_over_the_rust_sidecar": {
+  "state": "recorded",
+  "sidecar_iris_version_after": "0.3.0.dev0"
+ }
+}

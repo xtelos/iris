@@ -1,0 +1,1 @@
+setTimeout(function(){document.getElementById('root').innerHTML='<h1>Welcome home</h1><p>Mounted late by a script.</p>'},700)

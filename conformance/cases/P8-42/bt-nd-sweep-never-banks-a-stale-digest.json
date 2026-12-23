@@ -1,0 +1,57 @@
+{
+ "argv": [
+  "sweep",
+  "nodocfix",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "nodoc"
+ },
+ "id": "bt-nd-sweep-never-banks-a-stale-digest",
+ "needs": [
+  "browser"
+ ],
+ "note": "`sweep` of a profile whose routes are a page, a PDF and an attachment: no route is `indistinct` (the PDF is not the page before it), the page passes, the PDF is `unverified` with a download reason, the attachment's `navigation.kind` is `download`, exit nonzero",
+ "owner": "P8-42",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/nodocfix.json": "{\"format\": 1, \"name\": \"nodocfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/page.html\", \"/doc.pdf\", \"/attach\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/nodocfix.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 300
+}

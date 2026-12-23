@@ -1,0 +1,45 @@
+{
+ "case_sha256": "9b2d9798741cda0a9bd000b0394ca98cad6bead9eb8ccad740e58db6cefd09bb",
+ "format": 1,
+ "id": "bt-argv-cli-close-refuses-flag-after-an-id",
+ "observed": {
+  "exit": 2,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": null,
+   "allow_hosts": null,
+   "arm": "refused:session-id",
+   "artifact_dir": null,
+   "blackhole": null,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": null,
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "session id must be the letter s and the browser's pid digits, like s12345, at most 24 characters (got s1 --everyone)",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": null,
+   "state": "refused:session-id",
+   "uploads": null,
+   "url": null
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

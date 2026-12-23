@@ -1,0 +1,45 @@
+{
+ "case_sha256": "dd537e7fbfc7179a3186072b66d35586241e95e92c2fa251f528a971a0ded1e9",
+ "format": 1,
+ "id": "st-p38-open-a-bad-root-beats-the-scheme-policy",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": "refused:upload-root",
+   "artifact_dir": null,
+   "blackhole": true,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "the upload root must be an ABSOLUTE path: a relative one would resolve against whatever directory the server happened to start in",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": null,
+   "state": "refused:upload-root",
+   "uploads": null,
+   "url": "ftp://example.test/x"
+  }
+ },
+ "owner": "P8-38",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

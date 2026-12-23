@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}nav{background:#123c66;color:#fff;padding:10px}.spin{margin:40px;color:#666}</style><nav><a href='#/one' style='color:#fff'>One</a> <a href='#/two' style='color:#fff'>Two</a></nav><div id=app><div class=spin></div></div>

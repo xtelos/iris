@@ -1,0 +1,79 @@
+{
+ "argv": [
+  "verify",
+  "wide",
+  "/p.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "p.html": "<style>body{margin:0;font:20px sans-serif}</style><h1>Welcome home</h1><p>This page has its own content, written in the document itself.</p><div id=m></div><script>setTimeout(function(){document.getElementById('m').textContent='Mounted late by a script.'}, 300)</script><iframe src='/wide.html' style='position:absolute;left:0px;top:200px;width:300px;height:100px;border:0;'></iframe>",
+   "wide.html": "<style>body{margin:0}</style><div style='width:900px;height:20px;background:#eee'>wide</div><p>hi</p>"
+  }
+ },
+ "id": "st-c32-verify-wide-by-design-frame-passes",
+ "needs": [
+  "browser"
+ ],
+ "note": "`verify` of a profile with `scrolls_horizontally: true` and a settle budget, over a page whose 300 by 100 frame pans sideways: `pass`, because the app declares it is wide by design (ported from `test_frames_real`)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/wide.json": "{\"format\": 1, \"name\": \"wide\", \"port\": $FIXTURE_PORT, \"routes\": [\"/p.html\"], \"settle\": 3, \"scrolls_horizontally\": true}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/wide.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 300
+}

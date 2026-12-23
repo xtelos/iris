@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/now.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "now.html": "<!doctype html><meta charset=utf-8><title>now</title><style>body{font-family:sans-serif;margin:24px}</style><h1>now</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><button>Go</button>"
+  }
+ },
+ "id": "bt-wt-no-ready-flags",
+ "needs": [
+  "browser"
+ ],
+ "note": "without the flags nothing changes: `ready` is null and the verdict is `pass` (a page with nothing that mounts late: the test's `/mount700` has a control that appears 0.7 s after load, so a shot without a wait counts one control or two by when it is taken, which two recordings of the same case did not agree on under load)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

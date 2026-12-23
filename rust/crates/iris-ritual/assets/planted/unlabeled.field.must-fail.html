@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- iris planted-defect fixture, check `unlabeled`, must-fail (field class). PLANTED DEFECT: a text field that assistive technology announces as nothing. The button beside it IS labelled, so this page plants exactly one defect -->
+<meta charset="utf-8">
+<title>Planted defect: unlabeled field (must-fail)</title>
+<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}</style>
+<h1>Checkout</h1>
+<div id="r"></div>
+<script>
+setTimeout(function () {
+  document.getElementById("r").innerHTML = "<p>Contact details</p><button>Save</button><input type=\"text\">";
+}, 300);
+</script>

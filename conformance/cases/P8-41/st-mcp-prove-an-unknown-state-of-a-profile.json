@@ -1,0 +1,55 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "st-mcp-prove-an-unknown-state-of-a-profile",
+ "note": "`iris_prove(repo=demo, state=nope)`: the profile file `demo` declares no state, so `refused:no-state` says `known: none` and carries `profile_source: local`",
+ "owner": "P8-41",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "demo",
+     "state": "nope"
+    },
+    "name": "iris_prove"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 8100,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "prove-state",
+ "timeout_s": 120
+}

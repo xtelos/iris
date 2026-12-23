@@ -1,0 +1,63 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/responsive",
+  "--json",
+  "--device",
+  "iphone-15",
+  "--out",
+  "$TMP/artifacts/p.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "phone",
+    "path": "$TMP/artifacts/p.png"
+   }
+  ]
+ },
+ "fixture": {
+  "server": "device"
+ },
+ "id": "bt-dev-shoot-reads-back-and-is-a-phone-picture",
+ "needs": [
+  "browser"
+ ],
+ "note": "`shoot --device iphone-15`: the viewport is [393, 852], `device.read_back` true, `checks_skipped` empty, the verdict `pass` and the picture 1179 by 2556 (read from the file)",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "device",
+ "timeout_s": 180
+}

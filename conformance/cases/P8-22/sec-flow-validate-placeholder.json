@@ -1,0 +1,24 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "ph.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-flow-validate-placeholder",
+ "note": "`flow validate` reads STRUCTURE: a flow carrying `{{pass}}` is a valid document (the refusal is `flow run`'s, above)",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/ph.json": "{\"format\": 3, \"header\": {}, \"steps\": [{\"kind\": \"act\", \"verb\": \"type\", \"value\": \"{{pass}}\", \"locator\": {\"role\": \"textbox\", \"name\": \"Password\"}}]}"
+  }
+ },
+ "tag": "credential-adversarial"
+}

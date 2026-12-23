@@ -1,0 +1,28 @@
+usage: iris snap [-h] --session SESSION [--out OUT] [--width PX] [--height PX]
+                 [--dpr RATIO] [--outside-root] [--json]
+
+options:
+  -h, --help         show this help message and exit
+  --session SESSION
+  --out OUT          where to write the PNG; defaults to the session's own
+                     artifact directory
+  --width PX         for this call only, a viewport this many CSS pixels wide
+                     (200 to 4000); the picture is width x dpr pixels, taken
+                     once the page has held still at that size (else
+                     unverified:unsettled), and the next call is the session's
+                     own size. A one-shot baseline loads at it instead
+                     (stamped applied: launch, never compared with a resize)
+  --height PX        for this call only, this many CSS pixels tall (200 to
+                     8000); omitted, the session's own
+  --dpr RATIO        for this call only, this device pixel ratio (1 to 4, may
+                     be fractional); omitted, the session's own
+  --outside-root     allow the output path (--out, --film, --dir, a flow's
+                     path) to sit OUTSIDE iris's artifact root, which is
+                     refused by default. The root is $IRIS_ARTIFACT_ROOT, else
+                     the artifacts directory beside the session state (see
+                     `iris doctor`); a RELATIVE output path resolves inside
+                     the root unless this is given, and then it resolves
+                     against the cwd. It is consent to the place, not to
+                     replacing a file that is not an artifact. The result says
+                     `outside_root: true` when a write left the root
+  --json

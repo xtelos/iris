@@ -1,0 +1,21 @@
+<!doctype html><title>Dialogs</title><style>body{margin:8px;font:16px system-ui}
+button{font-size:18px;padding:10px 20px;margin:8px}#b{width:80px;height:40px;background:#36c}</style>
+<div id=b></div><div><button id=a>Alert soon</button><button id=l>Leave soon</button><button id=q>Ask soon</button>
+<button id=n>Noop</button></div><div id=slot></div><div id=out>waiting</div>
+<script>
+var t = 0, slot = document.getElementById('slot'), out = document.getElementById('out');
+(function f() { t++; document.getElementById('b').style.transform = 'translateX(' + (t % 300) + 'px)';
+requestAnimationFrame(f); })();
+function offer(id, label, text) {
+  slot.innerHTML = '<button id=' + id + '>' + label + '</button>';
+  document.getElementById(id).onclick = function () { out.textContent = text; };
+  setTimeout(function () { slot.innerHTML = '<p>the window closed</p>'; }, 1400);
+}
+window.addEventListener('beforeunload', function (e) { e.preventDefault(); e.returnValue = 'stay'; });
+document.getElementById('a').onclick = function () {
+  setTimeout(function () { alert('between calls'); offer('confirm', 'Confirm', 'confirmed'); }, 1500); };
+document.getElementById('l').onclick = function () {
+  setTimeout(function () { location.reload(); setTimeout(function () { offer('stay', 'Stay', 'stayed'); }, 0); }, 1500); };
+document.getElementById('q').onclick = function () {
+  setTimeout(function () { confirm('really?'); offer('after', 'After', 'after'); }, 1500); };
+</script>

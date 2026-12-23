@@ -1,0 +1,31 @@
+{
+ "case_sha256": "2d2211075f7b6926a9f3a7ca53ece626e8c0ddda06e3655250fbef6a6d6e2808",
+ "format": 1,
+ "id": "st-cli-remux-output-exists",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "a.mp4",
+    "o.mp4"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:out-exists",
+   "out": null,
+   "reason": "$TMP/artifacts/o.mp4 already exists, and iris never replaces a file with a derived one; remove it (or name another output) and run this again",
+   "sidecar": null,
+   "state": "refused:out-exists",
+   "use": "remux"
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

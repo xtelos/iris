@@ -1,0 +1,64 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "app.js": "document.getElementById('root').innerHTML='<h1>Dashboard</h1><p>An ordinary healthy page.</p>';",
+   "index.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}</style><div id=root></div><script src='app.js'></script>"
+  }
+ },
+ "id": "st-cli-prove-the-call-budget-ends-it",
+ "install": {
+  "edit": {
+   "iris/cli.py": [
+    [
+     "CALL_BUDGET_SECONDS = 600.0",
+     "CALL_BUDGET_SECONDS = 0.001"
+    ]
+   ]
+  },
+  "kind": "constant"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "SEAM. `prove` of a healthy page with `cli.CALL_BUDGET_SECONDS` (600 s, no flag shortens it) swapped for a millisecond in the install copy: the baseline is taken, then no fault is run, every one is named `not-attempted` with the budget sentence, and the run is `unverified:budget`, never `proven`",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--window",
+  "-1x5",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-num-shoot-window-neg1x5",
+ "note": "`--window -1x5` is refused before a browser starts",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "security-numeric"
+}

@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><title>Downloads</title>
+<h1>Downloads</h1>
+<p>
+<a id=small href="/dl?size=1024&name=report.csv">Small</a>
+<a id=evil href="/dl?size=1024&name=../../evil.sh">Evil name</a>
+<a id=attr href="/dl?size=64&name=ignored.bin" download="from-attr.txt">Attribute</a>
+<a id=popup target=_blank href="/dl?size=2048&name=popup.csv">Popup download</a>
+<a id=big href="/dl-stream?mb=30&ms=2">Thirty MiB</a>
+<a id=hang href="/dl-hang">Hangs</a>
+<a id=same1 href="/dl?size=100&name=same.txt">Same name</a>
+<a id=unknown href="/dl-stream?mb=12&known=0&ms=2">Unknown length</a>
+<a id=fastunk href="/dl-stream?mb=60&known=0&ms=0">Fast unknown</a>
+<a id=fastknown href="/dl-stream?mb=60&known=1&ms=0">Fast known</a>
+<a id=script href="/dl-script?name=run.sh">Script</a>
+</p>
+<p>
+<label>Password <input id=pw type=password aria-label="Password"></label>
+<button id=pwname onclick="location.href='/dl?size=10&name=' + encodeURIComponent(document.getElementById('pw').value) + '.csv'">Pw in name</button>
+<button id=pwurl onclick="location.href='/dl?size=10&name=ok.csv&token=' + encodeURIComponent(document.getElementById('pw').value)">Pw in url</button>
+<button id=hex1 onclick="location.href='/dl?size=10&name=deadbee'">Hex seven</button>
+<button id=timer-unknown onclick="setTimeout(function(){location.href='/dl-stream?mb=60&ms=0&known=0'}, 700)">Timer unknown</button>
+<button id=timer-known onclick="setTimeout(function(){location.href='/dl-stream?mb=60&ms=0&known=1'}, 700)">Timer known</button>
+<button id=timer-slow onclick="setTimeout(function(){location.href='/dl-stream?mb=60&ms=15&known=0'}, 300)">Timer slow</button>
+<button id=many onclick="for (var i = 0; i < 20; i++) { var a = document.createElement('a'); a.href = '/dl?size=10&name=f' + i + '.txt'; a.download = ''; document.body.appendChild(a); a.click(); }">Twenty</button>
+</p>

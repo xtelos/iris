@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><title>Storage</title>
+<h1>Storage</h1>
+<script>
+window.storageRun = async function () {
+  var out = {};
+  var big = new Uint8Array(20 * 1024 * 1024);
+  try {
+    var db = await new Promise(function (res, rej) {
+      var r = indexedDB.open('iris-p729', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('s'); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+    await new Promise(function (res, rej) {
+      var tx = db.transaction('s', 'readwrite');
+      tx.objectStore('s').put(new Blob([big]), 'k');
+      tx.oncomplete = res;
+      tx.onabort = function () { rej(tx.error); };
+      tx.onerror = function () { rej(tx.error); };
+    });
+    out.idb = 'ok';
+  } catch (e) { out.idb = 'err ' + e.name + ' ' + e.message; }
+  try {
+    var c = await caches.open('iris-p729');
+    await c.put('/stored', new Response(big));
+    var hit = await c.match('/stored');
+    out.cache = 'ok ' + (await hit.arrayBuffer()).byteLength;
+  } catch (e) { out.cache = 'err ' + e.name + ' ' + e.message; }
+  window.__storage = out;
+};
+</script>

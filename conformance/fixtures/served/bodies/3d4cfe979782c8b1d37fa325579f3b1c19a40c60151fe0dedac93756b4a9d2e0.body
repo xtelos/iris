@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Dashboard</title>
+<style>body{margin:0;font:16px system-ui;background:#0d1117;color:#e6edf3}
+ header{background:#161b22;padding:16px 28px;font-size:20px}
+ main{padding:32px 28px} a{color:#58a6ff}</style>
+<header>Signed in as demo</header>
+<main><h1>Your orders</h1>
+<p><a id=next href="/detail.html">Open order 4021</a></p>
+<div id=panel>session established</div></main>

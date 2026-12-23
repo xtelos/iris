@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/doc.pdf",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "nodoc"
+ },
+ "id": "bt-nd-shoot-a-pdf-is-unverified-at-exit-1",
+ "needs": [
+  "browser"
+ ],
+ "note": "a PDF (headless Chrome downloads it, no document is produced) shoots `unverified`, exit 1, `navigation.kind` `download`, `png_bytes` 0 and a reason that does not quote a status it did not judge",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "no-document",
+ "timeout_s": 240
+}

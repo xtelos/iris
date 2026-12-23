@@ -1,0 +1,35 @@
+{
+ "argv": [
+  "profiles",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-list-local-only-last",
+ "note": "a local-only file `zeta` is listed, sorted by name, with source `local` (iris ships no profile, so it is the only row)",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/zeta.json": {
+    "json": {
+     "format": 1,
+     "name": "zeta",
+     "port": 43005,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/zeta.json": "600"
+  }
+ },
+ "tag": "profiles"
+}

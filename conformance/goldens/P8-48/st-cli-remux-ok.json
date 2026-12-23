@@ -1,0 +1,184 @@
+{
+ "case_sha256": "c586de5d9dad77fab0152c91e804248d1eb630d1180c7e165ba0d239d35a1457",
+ "format": 1,
+ "id": "st-cli-remux-ok",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "sidecar": {
+    "json": {
+     "derived_from": {
+      "bytes": 32,
+      "name": "a.mp4",
+      "sha256": "7ba6ce6c706a0743d5dbf8c0335a0f8ebe43f58c2d364c0dbbbf6e1b3af0b990"
+     },
+     "evidence": false,
+     "iris_version": "0.3.0.dev0",
+     "kind": "post-production",
+     "note": "a derived file: a recording is never evidence and no verdict reads this one",
+     "output": {
+      "bytes": 164,
+      "movie_duration_s": 2.5,
+      "sha256": "ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02"
+     },
+     "post": [
+      {
+       "argv_shape": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostats",
+        "-n",
+        "-filter_threads",
+        "1",
+        "-threads",
+        "1",
+        "-protocol_whitelist",
+        "file",
+        "-f",
+        "mp4",
+        "-i",
+        "file:<input>",
+        "-map",
+        "0:v?",
+        "-map",
+        "0:a?",
+        "-c",
+        "copy",
+        "-map_metadata",
+        "-1",
+        "-map_chapters",
+        "-1",
+        "-fflags",
+        "+bitexact",
+        "-threads",
+        "1",
+        "-protocol_whitelist",
+        "file",
+        "-f",
+        "mp4",
+        "file:<output>"
+       ],
+       "binary": "ffmpeg-stub",
+       "capability": {
+        "capabilities": {
+         "aac": true,
+         "loudnorm": true,
+         "remux": true
+        },
+        "decided_by": [
+         "-demuxers",
+         "-muxers",
+         "-decoders",
+         "-encoders",
+         "-filters"
+        ]
+       },
+       "input_sha256": "7ba6ce6c706a0743d5dbf8c0335a0f8ebe43f58c2d364c0dbbbf6e1b3af0b990",
+       "output_sha256": "ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02",
+       "tool": "ffmpeg",
+       "use": "remux",
+       "version": "9.9.9-stub",
+       "version_line": "ffmpeg version 9.9.9-stub Copyright (c) the stub authors"
+      }
+     ],
+     "written_at_unix": 1797126386.4196942
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "tree:artifacts": [
+    "a.mp4",
+    "o.mp4",
+    "o.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "bytes": 164,
+   "evidence": false,
+   "input_sha256": "7ba6ce6c706a0743d5dbf8c0335a0f8ebe43f58c2d364c0dbbbf6e1b3af0b990",
+   "movie_duration_s": 2.5,
+   "out": "$TMP/artifacts/o.mp4",
+   "output_sha256": "ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02",
+   "post": [
+    {
+     "argv_shape": [
+      "ffmpeg",
+      "-nostdin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostats",
+      "-n",
+      "-filter_threads",
+      "1",
+      "-threads",
+      "1",
+      "-protocol_whitelist",
+      "file",
+      "-f",
+      "mp4",
+      "-i",
+      "file:<input>",
+      "-map",
+      "0:v?",
+      "-map",
+      "0:a?",
+      "-c",
+      "copy",
+      "-map_metadata",
+      "-1",
+      "-map_chapters",
+      "-1",
+      "-fflags",
+      "+bitexact",
+      "-threads",
+      "1",
+      "-protocol_whitelist",
+      "file",
+      "-f",
+      "mp4",
+      "file:<output>"
+     ],
+     "binary": "ffmpeg-stub",
+     "capability": {
+      "capabilities": {
+       "aac": true,
+       "loudnorm": true,
+       "remux": true
+      },
+      "decided_by": [
+       "-demuxers",
+       "-muxers",
+       "-decoders",
+       "-encoders",
+       "-filters"
+      ]
+     },
+     "input_sha256": "7ba6ce6c706a0743d5dbf8c0335a0f8ebe43f58c2d364c0dbbbf6e1b3af0b990",
+     "output_sha256": "ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02",
+     "tool": "ffmpeg",
+     "use": "remux",
+     "version": "9.9.9-stub",
+     "version_line": "ffmpeg version 9.9.9-stub Copyright (c) the stub authors"
+    }
+   ],
+   "reason": null,
+   "sidecar": "$TMP/artifacts/o.mp4.json",
+   "state": "remuxed",
+   "use": "remux"
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

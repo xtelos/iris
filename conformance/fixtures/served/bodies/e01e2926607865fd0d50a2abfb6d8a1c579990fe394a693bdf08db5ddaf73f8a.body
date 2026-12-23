@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.pen{display:none}li:hover > .pen{display:inline}</style>
+<p>The navigation comes first and carries li elements of its own.</p>
+<ul class=nav><li>Home</li><li>Docs</li><li>About</li></ul>
+<ul class=list><li>Item one <span class=pen>edit</span></li></ul>

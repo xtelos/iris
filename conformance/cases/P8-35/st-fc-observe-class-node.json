@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>o</title><h1>Orders</h1><button>Real</button><div id=h></div><script>(function(){var r=document.getElementById('h').attachShadow({mode:'open'});r.innerHTML='<div>Delete everything</div>';r.firstChild.onclick=function(){window.hit=1}})()</script><script>function Node(v){this.v=v}</script>"
+  }
+ },
+ "id": "st-fc-observe-class-node",
+ "needs": [
+  "browser"
+ ],
+ "note": "C-10 (T-13, 2026-12-03): the page's own `function Node(){}`: the first fix read the sweep UNREAD; it names the clickable, `observed-partial`. Recorded from the fixed frozen Python.",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

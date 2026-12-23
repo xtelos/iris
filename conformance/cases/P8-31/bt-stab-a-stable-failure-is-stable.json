@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--repeat",
+  "3"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><h1>Dashboard</h1><p>Real content.</p><script>throw new Error('boot failure');</script>"
+  }
+ },
+ "id": "bt-stab-a-stable-failure-is-stable",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--repeat 3` on a page that throws every load: `fail:console`, `stability.stable` true over 3 runs, exit 1",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "repeat",
+ "timeout_s": 180
+}

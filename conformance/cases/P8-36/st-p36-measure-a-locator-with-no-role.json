@@ -1,0 +1,38 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--name",
+  "Approve",
+  "--settle",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><button style='position:absolute;left:30px;top:40px;width:90px;height:30px'>Save</button><button style='position:absolute;left:30px;top:100px'>Save</button><button style='position:absolute;left:30px;top:160px'>Save draft (3)</button><a href='#x' style='position:absolute;left:30px;top:220px'>Save draft (4)</a><button style='position:absolute;left:300px;top:40px'>Approve</button>"
+  }
+ },
+ "id": "st-p36-measure-a-locator-with-no-role",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--name` with no `--role`: a locator that selects no role, so it matches nothing iris reads",
+ "owner": "P8-36",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-locators",
+ "timeout_s": 180
+}

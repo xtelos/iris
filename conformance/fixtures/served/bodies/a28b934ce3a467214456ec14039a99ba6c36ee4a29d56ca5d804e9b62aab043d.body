@@ -1,0 +1,9 @@
+<!doctype html><title>Variant</title>
+<style>html,body{margin:0;height:100%}body{background:#f0e0d0;font:20px system-ui}
+@media (prefers-color-scheme: dark){body{background:#123456}}
+@media (prefers-reduced-motion: reduce){body{background:#654321}}
+@keyframes s{to{transform:rotate(360deg)}}
+.spin{position:fixed;right:20px;bottom:20px;width:40px;height:40px;background:#e00;
+      animation:s 1s linear infinite}
+@media (prefers-reduced-motion: reduce){.spin{animation:none}}</style>
+<div class=spin id=spin></div><p>variant fixture</p>

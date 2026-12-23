@@ -1,0 +1,380 @@
+{
+ "case_sha256": "d36e2f5407f5012e1adfffc8a72da7f0cb39d2889e0b97979f4f36b5a4ab3495",
+ "format": 1,
+ "id": "bt-bs-recorded-in-one-call-compared-in-the-next",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "diff": {
+    "decoded": true,
+    "dominant": "#ff0000",
+    "height": 800,
+    "png": true,
+    "present": true,
+    "size_ok": true,
+    "width": 1280
+   },
+   "img-home": {
+    "decoded": true,
+    "dominant": "#ffffff",
+    "height": 800,
+    "png": true,
+    "present": true,
+    "size_ok": true,
+    "width": 1280
+   },
+   "stamp-home": {
+    "json": {
+     "bytes": 8977,
+     "environment": {
+      "applied": "launch",
+      "browser_build": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "os": "Linux",
+      "swiftshader": true,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "name": "home"
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794808799.0243993,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 972827,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#2}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794808799.1898,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 973182,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/other.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/other.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unverified:no-baseline",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "home",
+     "out_error": null,
+     "reason": "there is no baseline for 'home', so iris has nothing to compare against and will not invent one by storing this capture; record it deliberately if this render is correct",
+     "session": null,
+     "state": "unverified:no-baseline",
+     "teardown": null,
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": "$TMP/baselines/home.png",
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "home",
+     "out_error": null,
+     "reason": "wrote a baseline for 'home' (8977 bytes)",
+     "session": null,
+     "state": "recorded",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "home",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 8 per channel (0.0000%, tolerance 0.1000%)",
+     "session": null,
+     "state": "visual-match",
+     "teardown": null,
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "fail:visual",
+     "baseline": null,
+     "bbox": [
+      0,
+      0,
+      1279,
+      799
+     ],
+     "changed": 1023860,
+     "comparison": null,
+     "diff_path": "$TMP/artifacts/diff.png",
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.999863,
+     "name": "home",
+     "out_error": null,
+     "reason": "1023860 of 1024000 pixel(s) differ by more than 8 per channel (99.9863%, tolerance 0.1000%)",
+     "session": null,
+     "state": "fail:visual",
+     "teardown": null,
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/other.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

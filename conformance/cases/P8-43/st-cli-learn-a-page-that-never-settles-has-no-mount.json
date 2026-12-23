@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/forever.html",
+  "--depth",
+  "0",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "forever.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Busy</h1><div id=b style=\"height:400px;width:100%;background:#000\"></div><script>var on=false;setInterval(function(){on=!on;document.getElementById('b').style.background=on?'#fff':'#000'},60);</script>"
+  }
+ },
+ "id": "st-cli-learn-a-page-that-never-settles-has-no-mount",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` of a page that repaints every 60 ms forever: NO mount (null, never a number invented for a settle budget), a note that says it is still repainting substantially, no `settle=` in the stanza, and the route is named under `skipped`",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

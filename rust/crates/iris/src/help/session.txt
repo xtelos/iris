@@ -1,0 +1,10 @@
+usage: iris session [-h] {open,close,list} ...
+
+positional arguments:
+  {open,close,list}
+    open             open a session against a URL or a repo route
+    close            close a recorded session
+    list             what sessions iris is holding
+
+options:
+  -h, --help         show this help message and exit

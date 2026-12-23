@@ -1,0 +1,71 @@
+{
+ "case_sha256": "604fcb3dcd52dcab99fdd38bea4e26c99cae56bd900897f9f3121da57f11a83d",
+ "format": 1,
+ "id": "st-cli-measure-bad-selector",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:selector",
+   "blackhole": true,
+   "closed_roots": {
+    "blind": null,
+    "found": 0,
+    "read": 0,
+    "unread": 0,
+    "why": null
+   },
+   "count": 1,
+   "dpr": 1.0,
+   "isolation": "default",
+   "measured": 0,
+   "measures": [
+    {
+     "arm": "refused:selector",
+     "class": null,
+     "clip_rect": null,
+     "clip_unknown": null,
+     "clipped": null,
+     "fractions": null,
+     "frame": null,
+     "id": null,
+     "in_viewport": null,
+     "quads": [],
+     "quads_total": 0,
+     "reason": "the selector is not valid CSS",
+     "rect": null,
+     "scroll": null,
+     "state": "refused:selector",
+     "style_unknown": [],
+     "styles": {},
+     "tag": null,
+     "target": {
+      "selector": "["
+     },
+     "visible": null
+    }
+   ],
+   "notes": [],
+   "reason": "0 of 1 target(s) measured; the rest are in `measures` (first: the selector is not valid CSS)",
+   "scroll": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "session": null,
+   "state": "refused:selector",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+   "viewport": {
+    "height": 800.0,
+    "width": 1280.0
+   }
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

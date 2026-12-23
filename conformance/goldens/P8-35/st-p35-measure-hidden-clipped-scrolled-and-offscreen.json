@@ -1,0 +1,294 @@
+{
+ "case_sha256": "2d02c0b684e28dae815cc3da687eb9d9e61a6e42dc9a83b69a82608d22029245",
+ "format": 1,
+ "id": "st-p35-measure-hidden-clipped-scrolled-and-offscreen",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "closed_roots": {
+    "blind": null,
+    "found": 0,
+    "read": 0,
+    "unread": 0,
+    "why": null
+   },
+   "count": 5,
+   "dpr": 1.0,
+   "isolation": "default",
+   "measured": 5,
+   "measures": [
+    {
+     "arm": null,
+     "class": null,
+     "clip_rect": null,
+     "clip_unknown": null,
+     "clipped": null,
+     "fractions": null,
+     "frame": null,
+     "id": "gone",
+     "in_viewport": null,
+     "quads": [],
+     "quads_total": 0,
+     "reason": "the element has no box on this page (display:none, or not laid out), so there is no rect to give",
+     "rect": null,
+     "scroll": {
+      "container": null,
+      "frame": null
+     },
+     "state": "measured",
+     "style_unknown": [],
+     "styles": {},
+     "tag": "div",
+     "target": {
+      "index": 0,
+      "selector": "#gone"
+     },
+     "visible": false
+    },
+    {
+     "arm": null,
+     "class": null,
+     "clip_rect": {
+      "height": 20.0,
+      "width": 100.0,
+      "x": 0.0,
+      "y": 101.88
+     },
+     "clip_unknown": null,
+     "clipped": true,
+     "fractions": [
+      0.0,
+      0.127344,
+      0.234375,
+      0.025
+     ],
+     "frame": null,
+     "id": "inner",
+     "in_viewport": true,
+     "quads": [
+      [
+       0.0,
+       101.88,
+       300.0,
+       101.88,
+       300.0,
+       121.88,
+       0.0,
+       121.88
+      ]
+     ],
+     "quads_total": 1,
+     "reason": null,
+     "rect": {
+      "height": 20.0,
+      "width": 300.0,
+      "x": 0.0,
+      "y": 101.88
+     },
+     "scroll": {
+      "container": {
+       "left": 0.0,
+       "tag": "div",
+       "top": 0.0
+      },
+      "frame": null
+     },
+     "state": "measured",
+     "style_unknown": [],
+     "styles": {},
+     "tag": "div",
+     "target": {
+      "index": 0,
+      "selector": "#inner"
+     },
+     "visible": true
+    },
+    {
+     "arm": null,
+     "class": null,
+     "clip_rect": null,
+     "clip_unknown": null,
+     "clipped": true,
+     "fractions": [
+      0.0,
+      0.302344,
+      0.105469,
+      0.25
+     ],
+     "frame": null,
+     "id": "deep",
+     "in_viewport": false,
+     "quads": [
+      [
+       0.0,
+       241.88,
+       135.0,
+       241.88,
+       135.0,
+       441.88,
+       0.0,
+       441.88
+      ]
+     ],
+     "quads_total": 1,
+     "reason": null,
+     "rect": {
+      "height": 200.0,
+      "width": 135.0,
+      "x": 0.0,
+      "y": 241.88
+     },
+     "scroll": {
+      "container": {
+       "left": 0.0,
+       "tag": "div",
+       "top": 0.0
+      },
+      "frame": null
+     },
+     "state": "measured",
+     "style_unknown": [],
+     "styles": {},
+     "tag": "div",
+     "target": {
+      "index": 0,
+      "selector": "#deep"
+     },
+     "visible": true
+    },
+    {
+     "arm": null,
+     "class": null,
+     "clip_rect": {
+      "height": 20.0,
+      "width": 50.0,
+      "x": 10.0,
+      "y": 2000.0
+     },
+     "clip_unknown": null,
+     "clipped": false,
+     "fractions": [
+      0.007812,
+      2.5,
+      0.039062,
+      0.025
+     ],
+     "frame": null,
+     "id": "below",
+     "in_viewport": false,
+     "quads": [
+      [
+       10.0,
+       2000.0,
+       60.0,
+       2000.0,
+       60.0,
+       2020.0,
+       10.0,
+       2020.0
+      ]
+     ],
+     "quads_total": 1,
+     "reason": null,
+     "rect": {
+      "height": 20.0,
+      "width": 50.0,
+      "x": 10.0,
+      "y": 2000.0
+     },
+     "scroll": {
+      "container": null,
+      "frame": null
+     },
+     "state": "measured",
+     "style_unknown": [],
+     "styles": {},
+     "tag": "div",
+     "target": {
+      "index": 0,
+      "selector": "#below"
+     },
+     "visible": true
+    },
+    {
+     "arm": null,
+     "class": null,
+     "clip_rect": {
+      "height": 19.0,
+      "width": 1265.0,
+      "x": 0.0,
+      "y": 217.88
+     },
+     "clip_unknown": null,
+     "clipped": false,
+     "fractions": [
+      0.0,
+      0.272344,
+      0.988281,
+      0.02375
+     ],
+     "frame": null,
+     "id": "hid",
+     "in_viewport": true,
+     "quads": [
+      [
+       0.0,
+       217.88,
+       1265.0,
+       217.88,
+       1265.0,
+       236.88,
+       0.0,
+       236.88
+      ]
+     ],
+     "quads_total": 1,
+     "reason": null,
+     "rect": {
+      "height": 19.0,
+      "width": 1265.0,
+      "x": 0.0,
+      "y": 217.88
+     },
+     "scroll": {
+      "container": null,
+      "frame": null
+     },
+     "state": "measured",
+     "style_unknown": [],
+     "styles": {},
+     "tag": "p",
+     "target": {
+      "index": 0,
+      "selector": "#hid"
+     },
+     "visible": false
+    }
+   ],
+   "notes": [],
+   "reason": "5 target(s) measured; this is a reading, not a verdict",
+   "scroll": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "session": null,
+   "state": "measured",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": {
+    "height": 800.0,
+    "width": 1280.0
+   }
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

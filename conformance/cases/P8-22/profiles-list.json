@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "profiles",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "profiles-list",
+ "note": "the shipped profile table; a private config dir has no profile files",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "profiles"
+}

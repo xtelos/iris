@@ -1,0 +1,55 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--allow-uploads",
+  "$EXT/home/docs/uproot/in",
+  "--keep-open",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>held</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p38-open-allow-uploads-says-where-from",
+ "needs": [
+  "browser"
+ ],
+ "note": "a held open with `--allow-uploads`: the `uploads` block names the root (its realpath), the 25 MiB default and 8 files, and the reason says uploads are ON",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/home/docs/uproot/in/ok.txt": "ok"
+  }
+ },
+ "tag": "upload",
+ "timeout_s": 240
+}

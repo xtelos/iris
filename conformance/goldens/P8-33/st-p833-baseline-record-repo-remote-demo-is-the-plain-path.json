@@ -1,0 +1,38 @@
+{
+ "case_sha256": "7b89b0bb6c881bf5477d3d92d62fd171a24c8d4f5a16257d66e156da0fa5dfbf",
+ "format": 1,
+ "id": "st-p833-baseline-record-repo-remote-demo-is-the-plain-path",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:no-browser",
+   "baseline": null,
+   "bbox": null,
+   "changed": 0,
+   "comparison": null,
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": null,
+   "out_error": null,
+   "profile_source": "local",
+   "reason": "chrome-headless-shell not installed: IRIS_CHROME=/nonexistent, and iris cannot see anything there",
+   "session": null,
+   "state": "refused:no-browser",
+   "teardown": null,
+   "tolerance": null,
+   "total": 0
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: new id: the repo is the seeded remote file `remote-demo`, the answer is `refused:no-browser` with `profile_source: local` where it was `shipped`. Some inputs are examples written by hand; their answers were recorded again and read field by field."
+ }
+}

@@ -1,0 +1,78 @@
+usage: iris act [-h] --session SESSION [--ref REF] [--role ROLE] [--name NAME]
+                [--nth NTH] [--name-mode MODE] [--steps STEPS]
+                [--offtree OFFTREE] [--offtree-text OFFTREE_TEXT]
+                [--offtree-nth OFFTREE_NTH] [--effect] [--at AT]
+                [--verb {click,dblclick,hover,type,press,clear,select,check,scroll,contextmenu,wheel,drag,dialog}]
+                [--value VALUE] [--text TEXT] [--to TO] [--cadence CADENCE]
+                [--hold SECONDS] [--humanize] [--speed SPEED] [--fast]
+                [--deadline DEADLINE] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --session SESSION     a session THIS process holds (MCP, not a shell)
+  --ref REF             a ref from iris observe
+  --role ROLE           act on the control with this accessibility role
+                        (button, textbox, link ...) and --name, with no
+                        observe first. Ambiguity is REFUSED, never first-
+                        match.
+  --name NAME           the accessible name of the control --role names
+  --nth NTH             which one (from 0) when --role and --name match
+                        several
+  --name-mode MODE      how --name is compared: exact (the default),
+                        normalised (case, whitespace, zero-width folded),
+                        prefix (the name starts with it) or pattern (a glob: *
+                        any run, ? one character, at most 64 characters).
+                        Ambiguity is still REFUSED in every mode. --role may
+                        list up to 5 roles, comma separated (button,link),
+                        matched as any-of.
+  --steps STEPS         a JSON list of up to 20 steps to run in order against
+                        the session, stopping at the first that is not acted;
+                        each step is {verb, ref | role+name[+nth], value,
+                        text, fast, cadence, to, deadline}. Validated whole
+                        before anything runs. Exclusive with every single-act
+                        argument but --deadline.
+  --offtree OFFTREE     drive a clickable node with NO addressable role, named
+                        by the selector iris_observe's offtree listing printed
+                        (e.g. span.step-bubble). Marks the session unverified.
+  --offtree-text OFFTREE_TEXT
+                        the text beside that selector in the offtree listing
+  --offtree-nth OFFTREE_NTH
+                        which one, when selector and text match several
+  --effect              measure whether the page's PIXELS changed, beside
+                        dom_changed, which is blind to a hidden toggle, a
+                        canvas repaint, a class change and a scroll. Evidence,
+                        never a verdict. Costs two captures and a diff.
+  --at AT               drive a POINT: x,y in CSS pixels of the layout
+                        viewport. Names nothing, survives no scroll or re-
+                        layout, and marks the session unverified:pixel. Off-
+                        viewport is refused rather than scrolled to.
+  --verb {click,dblclick,hover,type,press,clear,select,check,scroll,contextmenu,wheel,drag,dialog}
+                        required for a single act; --steps carries a verb per
+                        step
+  --value VALUE         text to type, key to press, option to select, deltaY
+                        in pixels for wheel (negative scrolls up), or accept /
+                        dismiss for the dialog verb
+  --text TEXT           for the dialog verb: the text a PROMPT takes when
+                        accepted; iris never saves it in a flow
+  --to TO               for drag: the destination, either another ref from the
+                        same observation or x,y viewport coordinates
+  --cadence CADENCE     for type: seconds between characters, shaped like a
+                        hand. 0 (the default) types as fast as the pipe
+                        allows, which is what every verdict was measured at.
+  --hold SECONDS        for press: hold the key down this many seconds (above
+                        0, at most 10) the way a held key is: repeats after
+                        0.5 s at 30 per second, `event.repeat` true. For
+                        click: a long press, the left button held down this
+                        long. The release is always sent; one that did not
+                        happen is unverified:release-failed and the next input
+                        verb releases it first. Refused, never clamped, when
+                        out of range; not for --at.
+  --humanize            move the cursor to the target along a human-looking
+                        path before acting, so a recording shows it arrive.
+                        Never available on a verification path.
+  --speed SPEED         how fast the humanized cursor travels; higher is
+                        faster (default 1.0)
+  --fast                type with Input.insertText, which fires NO key events;
+                        recorded in the step so a replay cannot change meaning
+  --deadline DEADLINE
+  --json

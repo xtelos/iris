@@ -1,0 +1,16 @@
+{
+ "argv": [
+  "media"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-x2-media-alone-is-usage",
+ "note": "`media` with no sub-verb is the parser's usage refusal: exit 2 and the usage signature. It is a verb whose handler prints the usage, so `cli.main` runs `session.reap_expired()` BEFORE it: moved from P8-20 to the row that ports the reaper (C-16), because the Rust front must not answer what the Python does work for first",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "session-reaper"
+}

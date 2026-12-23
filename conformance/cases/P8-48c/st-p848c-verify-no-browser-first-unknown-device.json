@@ -1,0 +1,47 @@
+{
+ "argv": [
+  "verify",
+  "demo",
+  "/",
+  "--json",
+  "--device",
+  "nokia"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "st-p848c-verify-no-browser-first-unknown-device",
+ "note": "`verify demo / --device nokia` with no browser: `refused:no-browser`, never `refused:device` (the browser is asked for first, so a device iris would refuse is not judged)",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 8100,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "verify-device"
+}

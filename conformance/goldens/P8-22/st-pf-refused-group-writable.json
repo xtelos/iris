@@ -1,0 +1,25 @@
+{
+ "case_sha256": "784ead9603da417db4d35c3241340122af8e1dc8ae642da8e4cd18ae92f9daed",
+ "format": 1,
+ "id": "st-pf-refused-group-writable",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unknown-repo",
+   "reason": "unknown repo 'wide'; known: ; a local profile file for it (wide.json) was skipped: is writable by group or others (mode 0666): chmod 600 it",
+   "repo": "wide",
+   "state": "unknown-repo"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the unknown-repo sentence ends `known: ` (no profile is shipped, so no name is known)."
+ }
+}

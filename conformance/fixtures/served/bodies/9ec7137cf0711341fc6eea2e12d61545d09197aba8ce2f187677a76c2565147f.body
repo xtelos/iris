@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>progressing</title>
+<style>html,body{margin:0}#b{height:60px;background:#246;width:0}</style>
+<div id=b></div><p>Working...</p>
+<script>var w=0,e=document.getElementById('b');
+setInterval(function(){w=Math.min(1200,w+7);e.style.width=w+'px';},16);</script>

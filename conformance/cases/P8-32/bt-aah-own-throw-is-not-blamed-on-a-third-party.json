@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--allow-all-hosts"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "app.js": "throw new Error(\"PROBE-OWN-BOOM: the page's own code blew up\");\n",
+   "index.html": "<!doctype html><meta charset=utf-8><title>Origin Fixture</title><h1>Origin Fixture</h1><p>This page's own script throws.</p><script src=\"app.js\"></script>"
+  }
+ },
+ "id": "bt-aah-own-throw-is-not-blamed-on-a-third-party",
+ "needs": [
+  "browser"
+ ],
+ "note": "the control for the case above: the page's OWN script throws, with the same flag: `third_party` false, no `third-party source` in the string, no `NOT ONE of them` in the reason",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "host-policy",
+ "timeout_s": 180
+}

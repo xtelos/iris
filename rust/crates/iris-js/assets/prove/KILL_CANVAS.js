@@ -1,0 +1,1 @@
+(function(){try{ var k = '__iris_seen_' + location.href;if (sessionStorage.getItem(k)) {var orig = HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext = function(){if (this.isConnected) return null;return orig.apply(this, arguments);};}sessionStorage.setItem(k,'1'); }catch(e){}})();

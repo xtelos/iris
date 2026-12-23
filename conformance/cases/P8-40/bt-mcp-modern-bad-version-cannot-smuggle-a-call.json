@@ -1,0 +1,22 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-modern-bad-version-cannot-smuggle-a-call",
+ "note": "an unsupported version is refused BEFORE dispatch: a tools/call under it is -32022 and runs nothing",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/call",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "1900-01-01"
+    },
+    "arguments": {},
+    "name": "iris_verify"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

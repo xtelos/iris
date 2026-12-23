@@ -1,0 +1,31 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "text",
+    "path": "$IRIS_STATE"
+   }
+  ]
+ },
+ "id": "bt-doctor-servers-corrupt",
+ "note": "a corrupt servers file is named per registry, and sessions are not blamed",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$IRIS_STATE": "{ truncated"
+  }
+ },
+ "tag": "doctor"
+}

@@ -1,0 +1,67 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650",
+  "--settle",
+  "6"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8>\n<style>\n body {margin:0; font-family: sans-serif; background:#fff}\n nav {background:#123c66; color:#fff; padding:10px 16px}\n nav a {color:#fff; margin-right:12px}\n .bar {height:14px; margin:10px; border-radius:7px;\n       background:linear-gradient(90deg,#e9e9e9,#f4f4f4,#e9e9e9)}\n</style>\n<nav><a href=\"#\">Home</a><a href=\"#\">Browse</a><a href=\"#\">Sign in</a></nav>\n<div id=\"app\">\n  <div class=\"bar\" style=\"width:40%\"></div>\n  <div class=\"bar\" style=\"width:70%\"></div>\n  <div class=\"bar\" style=\"width:55%\"></div>\n</div>\n<script>\nsetTimeout(function () {\n  document.getElementById('app').innerHTML =\n    '<h1>Your order summary</h1><p>Pick one to continue.</p><button>Browse</button>';\n}, 2000);\n</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-capture-settle-10",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestASpinnerCannotSatisfyAVerdict.test_a_skeleton_holding_perfectly_still_does_not_end_the_watch): `ritual.verify` of `/` with `--window 900x650 --settle 6`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

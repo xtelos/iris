@@ -1,0 +1,60 @@
+{
+ "argv": [
+  "verify",
+  "plain",
+  "/now",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "now": "<!doctype html><meta charset=utf-8><title>now</title><h1>Now</h1><p>Real text, so the capture clears the blank floor.</p>"
+  }
+ },
+ "id": "bt-lp-a-file-without-a-list-says-nothing-of-widening",
+ "needs": [
+  "browser"
+ ],
+ "note": "a file with no `allow_hosts`: `pass`, `isolation` `default`, `allow_hosts` empty and no WIDENED in the reason",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/plain.json": "{\"format\": 1, \"name\": \"plain\", \"port\": $FIXTURE_PORT, \"routes\": [\"/now\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/plain.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 240
+}

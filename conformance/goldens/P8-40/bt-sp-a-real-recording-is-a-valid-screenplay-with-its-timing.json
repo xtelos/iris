@@ -1,0 +1,708 @@
+{
+ "case_sha256": "40b265358034f7ea523893b68c7f8f81fb2c938980b4411bfcf1b83ed1e966f3",
+ "format": 1,
+ "id": "bt-sp-a-real-recording-is-a-valid-screenplay-with-its-timing",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "rec": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "recorded_at": 1794815093.951399,
+     "skipped": [],
+     "steps": [
+      {
+       "at": 1794815092.7389545,
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Search",
+        "nth": 0,
+        "role": "textbox"
+       },
+       "value": "P505",
+       "verb": "type"
+      },
+      {
+       "at": 1794815093.0502484,
+       "kind": "pause",
+       "seconds": 0.3
+      },
+      {
+       "at": 1794815093.9402356,
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "nth": 0,
+        "role": "button"
+       },
+       "value": null,
+       "verb": "click"
+      }
+     ]
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794815211.222504,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 1676114,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "budget": 2000,
+     "context": [],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 0,
+     "landmarks_shown": 0,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"Screenplay\"\n[e1]   textbox    \"Search\"\n[e2]   button     \"Go\"\n2 actionable node(s), 2 shown, 0 omitted (char budget 2000); unchanged for 0.6s after watching 0.6s",
+     "nodes": [
+      {
+       "backend_node_id": 7,
+       "frame": null,
+       "generation": 1,
+       "name": "Search",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      },
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Go",
+       "name_chars": 2,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 6,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "read the accessibility tree at generation 1",
+     "session": "${session#1}",
+     "settled": true,
+     "shown": 2,
+     "stable_for": 0.61,
+     "state": "observed",
+     "teardown": null,
+     "title": "Screenplay",
+     "total": 2,
+     "truncated": false,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.61
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        8,
+        179,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        97.5,
+        18.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#q",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       97.5,
+       18.5
+      ],
+      "reason": "textbox \"Search\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 7,
+       "frame": null,
+       "generation": 1,
+       "name": "Search",
+       "name_chars": 6,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.0
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 4,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "P505",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "P505",
+      "value_before": "",
+      "value_mid": null
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Screenplay",
+      6,
+      2
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Screenplay",
+      6,
+      2
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Search",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Search\"",
+     "ref": {
+      "backend_node_id": 7,
+      "frame": null,
+      "generation": 1,
+      "name": "Search",
+      "name_chars": 6,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e3",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Search",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e3",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": "textbox \"Search\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 0.300s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        187,
+        8,
+        34,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        204,
+        18.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button#go",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       204,
+       18.5
+      ],
+      "reason": "button \"Go\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Go",
+       "name_chars": 2,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       204.0,
+       18.5
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button#go",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button#go",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button#go",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button#go"
+      },
+      "received_by": "button#go"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Screenplay",
+      6,
+      2
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Screenplay",
+      6,
+      2
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Go",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on button \"Go\"",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 1,
+      "name": "Go",
+      "name_chars": 2,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e4",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Go",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e4",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 5,
+     "session_verdict": "acted",
+     "session_worst_step": 5,
+     "state": "acted",
+     "target": "button \"Go\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "path": "$TMP/config/iris/flows/recorded.json",
+     "reason": "wrote 3 step(s) to $TMP/config/iris/flows/recorded.json",
+     "skipped": [],
+     "state": "saved",
+     "steps": 3
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "notes": [],
+     "pacing": [
+      {
+       "dwell": 0.3113,
+       "dwell_source": "recorded",
+       "interval": 0.3113,
+       "n": 1,
+       "pace": 1.0,
+       "pace_source": "default"
+      },
+      {
+       "dwell": 0.89,
+       "dwell_source": "recorded",
+       "interval": 0.89,
+       "n": 2,
+       "pace": 1.0,
+       "pace_source": "default"
+      },
+      {
+       "dwell": 0.0,
+       "dwell_source": "default",
+       "interval": null,
+       "n": 3,
+       "pace": 1.0,
+       "pace_source": "default"
+      }
+     ],
+     "path": "$TMP/config/iris/flows/recorded.json",
+     "problems": [],
+     "reason": "the screenplay is valid",
+     "state": "valid"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

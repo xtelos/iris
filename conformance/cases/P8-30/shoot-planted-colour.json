@@ -1,0 +1,54 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "files.shot_png.dominant": {
+   "expected": "#00c800",
+   "property": "colour-near",
+   "rule": "property",
+   "tolerance": 6
+  },
+  "stdout.png_bytes": {
+   "min": 200,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "png",
+    "min_size": 200,
+    "path": "$TMP/artifacts/shot.png"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><html><head><title>planted</title></head><body style=\"margin:0;background:#00c800\"><main style=\"height:100vh\"><h1 style=\"margin:0\">planted</h1></main></body></html>"
+  }
+ },
+ "id": "shoot-planted-colour",
+ "needs": [
+  "browser"
+ ],
+ "note": "a planted solid colour page: the PNG is judged by its dominant pixel, never by bytes",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

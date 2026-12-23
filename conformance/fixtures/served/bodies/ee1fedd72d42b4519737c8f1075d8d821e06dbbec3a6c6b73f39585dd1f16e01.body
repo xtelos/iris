@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>ready</title><style>body{margin:0;font:16px sans-serif}.dot{display:inline-block;padding:6px 10px;margin:2px;cursor:pointer;background:#eee}.row{width:200px;height:40px;margin:2px;cursor:pointer;background:#ddd}</style>
+<h1>Basket</h1>
+<span class="dot" data-step="cart">Cart</span>
+<span class="dot" data-step="review">Review</span>
+<span class="dot" data-step="payment">Payment details</span>
+<button id="real">Save</button>
+<script>
+document.querySelectorAll('.dot').forEach(function(e){
+  e.addEventListener('click', function(){ document.title = 'step ' + e.dataset.step; });
+});
+document.getElementById('real').addEventListener('click', function(){
+  document.title = 'saved';
+});
+</script>

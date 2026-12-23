@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--selector",
+  "#b",
+  "--dpr=0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Measure</h1><button id=b style='margin-left:30px'>Go</button>"
+  }
+ },
+ "id": "st-sur-measure-dpr-zero",
+ "needs": [
+  "browser"
+ ],
+ "note": "`measure --dpr` with a ratio of 0: launched as given and not clamped to 1, and the `dpr` the answer reports is the browser's own (0.5 on this Chrome), which a caller multiplies a CSS rect by",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 180
+}

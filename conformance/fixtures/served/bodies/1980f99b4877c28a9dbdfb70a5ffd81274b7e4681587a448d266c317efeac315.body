@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style>
+<div style="position:relative;height:400px">
+  <button id=pay style="position:absolute;top:100px;left:40px;width:160px;
+    height:44px">Pay now</button>
+  <div id=overlay style="position:absolute;top:0;left:0;width:100%;height:400px;
+    background:rgba(0,0,0,.4)"></div>
+</div>
+<p>body text</p>

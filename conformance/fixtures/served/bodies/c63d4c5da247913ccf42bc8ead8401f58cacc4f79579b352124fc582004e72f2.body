@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.gone{display:none}.gone, .b:hover .c{opacity:1}</style>
+<p>Hidden by one half of a list, not by its hover half.</p>
+<div class=gone>gone</div><div class=b>b <span class=c>visible at rest</span></div>

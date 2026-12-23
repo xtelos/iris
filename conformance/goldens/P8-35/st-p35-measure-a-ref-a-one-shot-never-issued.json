@@ -1,0 +1,65 @@
+{
+ "case_sha256": "ba0b42fe67f4fdd1e4457e3079ecac245c2a720b3965c6530d86a5ed13e204c8",
+ "format": 1,
+ "id": "st-p35-measure-a-ref-a-one-shot-never-issued",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unverified:stale-ref",
+   "blackhole": true,
+   "closed_roots": null,
+   "count": 1,
+   "dpr": 1.0,
+   "isolation": "default",
+   "measured": 0,
+   "measures": [
+    {
+     "arm": "unverified:stale-ref",
+     "class": null,
+     "clip_rect": null,
+     "clip_unknown": null,
+     "clipped": null,
+     "fractions": null,
+     "frame": null,
+     "id": null,
+     "in_viewport": null,
+     "quads": [],
+     "quads_total": 0,
+     "reason": "iris never issued a ref 'e1' in this session, or it has aged out; observe again to get current refs",
+     "rect": null,
+     "scroll": null,
+     "state": "unverified:stale-ref",
+     "style_unknown": [],
+     "styles": {},
+     "tag": null,
+     "target": {
+      "ref": "e1"
+     },
+     "visible": null
+    }
+   ],
+   "notes": [],
+   "reason": "0 of 1 target(s) measured; the rest are in `measures` (first: iris never issued a ref 'e1' in this session, or it has aged out; observe again to get current refs)",
+   "scroll": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "session": null,
+   "state": "unverified:stale-ref",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": {
+    "height": 800.0,
+    "width": 1280.0
+   }
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

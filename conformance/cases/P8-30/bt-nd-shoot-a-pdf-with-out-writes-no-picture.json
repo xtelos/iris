@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/doc.pdf",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "server": "nodoc"
+ },
+ "id": "bt-nd-shoot-a-pdf-with-out-writes-no-picture",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--out` names no picture of a page that never loaded: exit 1 and the artifact directory holds nothing (no PNG of the old blank page)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "no-document",
+ "timeout_s": 240
+}

@@ -1,0 +1,4 @@
+<!doctype html><title>Ripple</title>
+<style>html,body{margin:0;height:600px;overflow:hidden;background:#101820}
+#t{position:absolute;left:468px;top:268px;width:24px;height:24px;background:#101820;border:0;padding:0}
+</style><button id=t aria-label="Target"></button>

@@ -1,0 +1,1 @@
+<!doctype html><title>Many</title><button id=go onclick="for(var i=0;i<60;i++){var b=document.createElement('button');b.textContent='B'+i;document.body.appendChild(b)}">Go</button>

@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "demo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-refused-file-falls-back-to-the-shipped-profile",
+ "note": "a refused file named `demo` (`recur` is not a bool) leaves NOTHING under it: iris ships no profile to fall back to, so `demo` is an unknown repo and the reason names the skipped file (the id predates the removal of the shipped profiles, when the shipped one answered)",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 43101,
+     "recur": "yes",
+     "routes": [
+      "/x"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

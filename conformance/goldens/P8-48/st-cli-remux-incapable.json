@@ -1,0 +1,63 @@
+{
+ "case_sha256": "235769272a7528469ecc0e78b435859533ad58d3e9dd0cb825fb409d867b39b8",
+ "format": 1,
+ "id": "st-cli-remux-incapable",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "a.mp4"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:ffmpeg-incapable",
+   "capability": "remux",
+   "ffmpeg": {
+    "arm": null,
+    "available": true,
+    "capabilities": {
+     "aac": false,
+     "loudnorm": false,
+     "remux": false
+    },
+    "identity": {
+     "dev": 2096,
+     "ino": 5289920,
+     "mtime_ns": 1794897583032264325,
+     "size": 1788
+    },
+    "missing": {
+     "aac": [
+      "muxer mp4"
+     ],
+     "loudnorm": [
+      "muxer mp4"
+     ],
+     "remux": [
+      "muxer mp4"
+     ]
+    },
+    "path": "$TMP/ffmpeg-stub",
+    "reason": "this ffmpeg lacks what every use needs (remux: muxer mp4, loudnorm: muxer mp4, aac: muxer mp4)",
+    "source": "env",
+    "state": "ok",
+    "version": "9.9.9-stub",
+    "version_line": "ffmpeg version 9.9.9-stub Copyright (c) the stub authors"
+   },
+   "out": null,
+   "reason": "the ffmpeg at $TMP/ffmpeg-stub cannot do `remux` (it lacks: muxer mp4), so nothing was written",
+   "sidecar": null,
+   "state": "refused:ffmpeg-incapable",
+   "use": "remux"
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

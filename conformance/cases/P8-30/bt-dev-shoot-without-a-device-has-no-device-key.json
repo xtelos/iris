@@ -1,0 +1,49 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/responsive",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "device"
+ },
+ "id": "bt-dev-shoot-without-a-device-has-no-device-key",
+ "needs": [
+  "browser"
+ ],
+ "note": "the control: with no device the answer has no `device` key and the viewport is [1280, 800]",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "device",
+ "timeout_s": 180
+}

@@ -1,0 +1,31 @@
+{
+ "case_sha256": "5471c5a0710ef6ba9f3e5d4e2784460712b212f4d0387ab349371a9cf213aa41",
+ "format": 1,
+ "id": "st-cli-cut-gif-pass-outlasts-its-limit",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "cut 0.0 / 3.5 s\ncut 1.0 / 3.5 s\ncut 2.0 / 3.5 s\ncut 3.0 / 3.5 s\n",
+  "stdout": {
+   "arm": "unverified:cut-timeout",
+   "evidence": false,
+   "out": null,
+   "reason": "the GIF pass did not finish within -974 s (35 frames)",
+   "sidecar": null,
+   "state": "unverified:cut-timeout"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

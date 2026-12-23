@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8>
+<style>
+ body {margin:0; font-family: sans-serif; background:#fff}
+ nav {background:#123c66; color:#fff; padding:10px 16px}
+ nav a {color:#fff; margin-right:12px}
+ #dim {position:fixed; top:44px; left:0; right:0; bottom:0;
+       background:linear-gradient(135deg,#1b4f82,#2a6fa8 40%,#1b4f82);}
+ .loader span {display:inline-block; width:14px; height:14px; margin:4px;
+               border-radius:50%; background:#fff}
+ footer {position:fixed; bottom:0; width:100%; text-align:center; color:#666}
+ #app h1 {color:#123c66}
+</style>
+<nav><a href="#">Home</a><a href="#">Sign in</a>
+  <svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#fff"/></svg></nav>
+<div id="app"></div>
+<div id="dim"><div class="loader"><span></span><span></span><span></span></div></div>
+<footer>&copy; 2026 fixture. All rights reserved.</footer>
+<script>
+setTimeout(function () {
+  var dim = document.getElementById('dim');
+  if (dim) dim.remove();
+  document.getElementById('app').innerHTML =
+    '<h1>Your order summary</h1><p>Pick one to continue, or search the list.</p>' +
+    '<button>Browse</button> <button>View Cart</button>';
+}, 800);
+</script>

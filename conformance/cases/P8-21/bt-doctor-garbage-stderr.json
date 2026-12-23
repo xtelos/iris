@@ -1,0 +1,26 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$TMP/stub/chrome-headless-shell"
+ },
+ "face": "cli",
+ "id": "bt-doctor-garbage-stderr",
+ "note": "non-UTF-8 bytes on a broken binary's stderr still serialise, and the STATE is `will-not-run` (not `unprobed`, which would blame iris for chrome's fault)",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/stub/chrome-headless-shell": "#!/bin/sh\nprintf '\\377\\376bad\\n' >&2\nexit 1\n"
+  },
+  "modes": {
+   "$TMP/stub/chrome-headless-shell": "755"
+  }
+ },
+ "tag": "doctor"
+}

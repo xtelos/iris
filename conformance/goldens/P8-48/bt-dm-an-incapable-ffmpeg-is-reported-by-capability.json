@@ -1,0 +1,76 @@
+{
+ "case_sha256": "7161eb4d09be760114aee1503300bbfbc173a940a5c9a821adbff11017b6f837",
+ "format": 1,
+ "id": "bt-dm-an-incapable-ffmpeg-is-reported-by-capability",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "browser": {
+    "chrome_version": "Google Chrome for Testing 151.0.7922.34",
+    "error": null,
+    "media_recorder": {
+     "video/mp4;codecs=avc1.42001f": true,
+     "video/mp4;codecs=avc1.640028": true,
+     "video/webm;codecs=vp8": true,
+     "video/webm;codecs=vp9": true
+    },
+    "media_recorder_present": true,
+    "secure_context": true,
+    "state": "ok",
+    "video_encoder": {
+     "avc1.42001f": true,
+     "avc1.640028": true,
+     "vp09.00.10.08": true,
+     "vp8": true
+    },
+    "webcodecs": true
+   },
+   "ffmpeg": {
+    "available": true,
+    "capabilities": {
+     "aac": false,
+     "loudnorm": false,
+     "remux": false
+    },
+    "identity": {
+     "dev": 2096,
+     "ino": 6882319,
+     "mtime_ns": 1795363264341500040,
+     "size": 937
+    },
+    "missing": {
+     "aac": [
+      "encoder aac",
+      "muxer mp4"
+     ],
+     "loudnorm": [
+      "encoder aac",
+      "muxer mp4",
+      "filter loudnorm"
+     ],
+     "remux": [
+      "demuxer mp4",
+      "muxer mp4"
+     ]
+    },
+    "path": "$TMP/stub/ffmpeg",
+    "reason": "this ffmpeg lacks what every use needs (remux: demuxer mp4, muxer mp4, loudnorm: encoder aac, muxer mp4, filter loudnorm, aac: encoder aac, muxer mp4)",
+    "source": "env",
+    "state": "ok",
+    "version": "9.9.9-stub",
+    "version_line": "ffmpeg version 9.9.9-stub Copyright (c) the stub authors"
+   },
+   "note": "the browser media check ran; ffmpeg (optional) is present at $TMP/stub/ffmpeg but cannot do any use, so post-production verbs will refuse",
+   "ok": true
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

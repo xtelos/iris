@@ -1,0 +1,1 @@
+<!doctype html><title>m</title><body><button id=b aria-label=Menu style='width:200px;height:60px'>menu</button><script>document.getElementById('b').addEventListener('contextmenu',function(e){e.preventDefault()});</script>

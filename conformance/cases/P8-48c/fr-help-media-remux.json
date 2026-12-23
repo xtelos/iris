@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "media",
+  "remux",
+  "-h"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-help-media-remux",
+ "note": "`iris media remux -h`: `iris media remux`'s own help text on stdout, exit 0, at the 80 columns a pipe gets (the pinned width of the front's embedded text); nothing is reaped and no verb runs",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "help"
+}

@@ -1,0 +1,44 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "expect": {
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "si-held-dialog-shoot",
+ "note": "stand-in: an alert opens on load and the page answers nothing until iris answers it (tests/test_dialogs.py:368, :679)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "stand_in": {
+  "fault": "held-dialog",
+  "params": {
+   "dialog": {
+    "message": "stand-in alert",
+    "type": "alert"
+   },
+   "on": "Page.navigate"
+  },
+  "transcript": "shoot-plain.jsonl"
+ },
+ "tag": "dialog-arms",
+ "timeout_s": 120
+}

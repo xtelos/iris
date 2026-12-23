@@ -1,0 +1,13 @@
+<!doctype html><title>Tone and flash</title>
+<style>html,body{margin:0;height:600px;overflow:hidden;background:#101820}
+#f{position:fixed;left:0;top:0;width:100%;height:100%;background:#fff;display:none;z-index:9;pointer-events:none}
+#m{position:absolute;width:64px;height:64px;background:#2080ff;border:0;padding:0;left:80px;top:260px}
+#c{position:fixed;left:140px;top:20px;font:28px monospace;color:#8f8}</style>
+<button id=m aria-label="Marker"></button><div id=f></div><div id=c></div>
+<script>
+var n=0,c=document.getElementById('c');(function tick(){n++;c.textContent=n;requestAnimationFrame(tick);})();
+var f=document.getElementById('f'), k=0;
+function flash(){f.style.display='block';setTimeout(function(){f.style.display='none';},350);}
+(function sched(){k++; setTimeout(function(){flash(); if(k<40) sched();}, 817);})();
+document.getElementById('m').onclick=function(){};
+</script>

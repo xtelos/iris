@@ -1,0 +1,1256 @@
+{
+ "case_sha256": "c78a7f1216c7bf4e3626fc078ca387d13d6ded1b14afa960f4a17d51d24e0686",
+ "format": 1,
+ "id": "bt-dlg2-every-verb-whose-own-handler-raised-the-confirm",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794805064.358579,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 687652,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/handler.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/handler.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        81.875,
+        52,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        34,
+        92.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       34,
+       92.375
+      ],
+      "reason": "button \"Twice\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 0,
+       "name": "Twice",
+       "name_chars": 5,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.01
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "interrupted": true,
+      "press_confirmed": true,
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mouseup"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup",
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": {
+      "message": "dbl?",
+      "type": "confirm"
+     },
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Twice",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "dblclick on button \"Twice\" reached the page (the receipt saw it land on the target) and the page raised a confirm dialog ('dbl?') that is OPEN now: the effect is not measured, because nothing can be read while a dialog blocks the page, and any later part of this verb (a second click, the rest of the text) was not sent. Answer it with the `dialog` verb (accept or dismiss)",
+     "ref": {
+      "backend_node_id": 9,
+      "frame": null,
+      "generation": 0,
+      "name": "Twice",
+      "name_chars": 5,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the reading after the act: a JavaScript dialog is open, so the page cannot be listed until it is answered (the `dialog` verb)",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": {
+      "matches": 1,
+      "name": "Twice",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Twice\"",
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dblclick"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "answered": "dismiss",
+      "message": "dbl?",
+      "type": "confirm"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "dismissed the confirm dialog ('dbl?')",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dialog"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/handler.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#2}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794805065.6212242,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 687880,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/handler.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/handler.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        65,
+        81.875,
+        51,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        90.5,
+        92.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       90.5,
+       92.375
+      ],
+      "reason": "button \"Menu\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 10,
+       "frame": null,
+       "generation": 0,
+       "name": "Menu",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.01
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "interrupted": true,
+      "press_confirmed": true,
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "contextmenu"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "contextmenu"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": {
+      "message": "ctx?",
+      "type": "confirm"
+     },
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Menu",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "contextmenu on button \"Menu\" reached the page (the receipt saw it land on the target) and the page raised a confirm dialog ('ctx?') that is OPEN now: the effect is not measured, because nothing can be read while a dialog blocks the page, and any later part of this verb (a second click, the rest of the text) was not sent. Answer it with the `dialog` verb (accept or dismiss)",
+     "ref": {
+      "backend_node_id": 10,
+      "frame": null,
+      "generation": 0,
+      "name": "Menu",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the reading after the act: a JavaScript dialog is open, so the page cannot be listed until it is answered (the `dialog` verb)",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": {
+      "matches": 1,
+      "name": "Menu",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Menu\"",
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "contextmenu"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "answered": "dismiss",
+      "message": "ctx?",
+      "type": "confirm"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "dismissed the confirm dialog ('ctx?')",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dialog"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/handler.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#3}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794805067.1019986,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 688346,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/handler.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#3}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/handler.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        125,
+        83.875,
+        13,
+        13
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        131.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       131.5,
+       90.375
+      ],
+      "reason": "checkbox \"Agree\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 11,
+       "frame": null,
+       "generation": 0,
+       "name": "Agree",
+       "name_chars": 5,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "checkbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.01
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "interrupted": true,
+      "press_confirmed": true,
+      "receipt": {
+       "events": [
+        {
+         "by": "input",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "input",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "input",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "input"
+      },
+      "received_by": "input"
+     },
+     "dialog_open": {
+      "message": "chk?",
+      "type": "confirm"
+     },
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Agree",
+      "nth": 0,
+      "role": "checkbox"
+     },
+     "near": [],
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "check on checkbox \"Agree\" reached the page (the receipt saw it land on the target) and the page raised a confirm dialog ('chk?') that is OPEN now: the effect is not measured, because nothing can be read while a dialog blocks the page, and any later part of this verb (a second click, the rest of the text) was not sent. Answer it with the `dialog` verb (accept or dismiss)",
+     "ref": {
+      "backend_node_id": 11,
+      "frame": null,
+      "generation": 0,
+      "name": "Agree",
+      "name_chars": 5,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "checkbox"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the reading after the act: a JavaScript dialog is open, so the page cannot be listed until it is answered (the `dialog` verb)",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": {
+      "matches": 1,
+      "name": "Agree",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "checkbox"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "checkbox \"Agree\"",
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "check"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "answered": "dismiss",
+      "message": "chk?",
+      "type": "confirm"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "dismissed the confirm dialog ('chk?')",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dialog"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#3}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/handler.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#4}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794805068.3615353,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 688661,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/handler.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#4}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/handler.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        146,
+        81.875,
+        44,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        168,
+        92.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       168,
+       92.375
+      ],
+      "reason": "button \"Spin\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 12,
+       "frame": null,
+       "generation": 0,
+       "name": "Spin",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.0
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "interrupted": true,
+      "press_confirmed": true,
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "wheel"
+        }
+       ],
+       "judged": [
+        "wheel"
+       ],
+       "on_target": true,
+       "pressed": [
+        "wheel"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": {
+      "message": "wheel?",
+      "type": "confirm"
+     },
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Spin",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "wheel on button \"Spin\" reached the page (the receipt saw it land on the target) and the page raised a confirm dialog ('wheel?') that is OPEN now: the effect is not measured, because nothing can be read while a dialog blocks the page, and any later part of this verb (a second click, the rest of the text) was not sent. Answer it with the `dialog` verb (accept or dismiss)",
+     "ref": {
+      "backend_node_id": 12,
+      "frame": null,
+      "generation": 0,
+      "name": "Spin",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the reading after the act: a JavaScript dialog is open, so the page cannot be listed until it is answered (the `dialog` verb)",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": {
+      "matches": 1,
+      "name": "Spin",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Spin\"",
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "wheel"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "answered": "dismiss",
+      "message": "wheel?",
+      "type": "confirm"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "dismissed the confirm dialog ('wheel?')",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dialog"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#4}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/handler.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

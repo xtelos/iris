@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/frame-only.html",
+  "--json",
+  "--a11y",
+  "--settle",
+  "2"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "frame-only.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML=\"<iframe src=\\\"data:text/html,%3Cp%3Einside%20the%20frame%3C%2Fp%3E\\\" style=\\\"width:1200px;height:600px;border:0\\\"></iframe>\"},300)</script>"
+  }
+ },
+ "id": "st-pair-27-unread",
+ "install": {
+  "edit": {
+   "iris/a11y.py": [
+    [
+     "nodes = b.call(\"Accessibility.getFullAXTree\", {\"frameId\": fid},",
+     "nodes = b.call(\"Accessibility.getFullAXTreeNo\", {\"frameId\": fid},"
+    ]
+   ]
+  },
+  "kind": "cdp-rename"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "pair 27, unverified:unread over unverified:unmeasured: a page whose only content is a cross-origin frame iris does not read, with `--a11y` asked and its read refused by the seam: the unread frame is stated before the check that measured nothing. The lower defect alone is `st-cli-shoot-the-a11y-read-is-refused`",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 180
+}

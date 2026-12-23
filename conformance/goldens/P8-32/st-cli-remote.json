@@ -1,0 +1,27 @@
+{
+ "case_sha256": "ae7bdd59a0727d559d244a88598e14975213c2fea23d8e99cb9c32d1fc56e664",
+ "format": 1,
+ "id": "st-cli-remote",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:remote",
+   "port": 443,
+   "profile_source": "local",
+   "reason": "remote-demo is served from remote-demo.example.test, which is not this box. iris starts a dev server with Popen and stops it by signalling the recorded pid's process group. A pid means nothing on another host, so the only thing iris could signal here is an unrelated process on THIS box. iris can look at a remote app and will not manage one.",
+   "repo": "remote-demo",
+   "state": "refused:remote"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the profile is the seeded remote file `remote-demo`: `refused:remote`, the reason and repo name it, `profile_source: local`."
+ }
+}

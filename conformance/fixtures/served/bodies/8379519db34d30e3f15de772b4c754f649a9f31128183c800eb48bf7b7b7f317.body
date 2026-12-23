@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font-family:sans-serif}p{margin:0;padding:8px;font-size:16px}</style>
+<style>.menu .drop{display:none;background:#222222;padding:8px}
+       .menu:hover .drop{display:block}</style>
+<div class=menu><span>Menu</span><div class=drop>
+  <a id=widgets href="#" style="color:#dddddd">Widgets</a></div></div>
+<p>body text</p>

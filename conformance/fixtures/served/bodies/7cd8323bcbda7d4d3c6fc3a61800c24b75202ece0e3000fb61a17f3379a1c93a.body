@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><body style='margin:0'><div id=host style='position:absolute;left:300.5px;top:400px'></div><script>document.getElementById('host').attachShadow({mode:'open'}).innerHTML="<b id=ob style='display:block;width:20px;height:20px'></b>"</script>

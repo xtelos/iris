@@ -1,0 +1,25 @@
+{
+ "case_sha256": "3d3ae045e5cf75dcef2b266c2f71c4ff633418c6c34dc36daac88efafed120a1",
+ "format": 1,
+ "id": "st-pf-refused-file-falls-back-to-the-shipped-profile",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unknown-repo",
+   "reason": "unknown repo 'demo'; known: ; a local profile file for it (demo.json) was skipped: recur: must be true or false, got a string",
+   "repo": "demo",
+   "state": "unknown-repo"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the id predates the removal: the refused file `demo.json` leaves nothing under it, so `demo` is an unknown repo naming the skipped file (exit 1) where the shipped profile of that name answered with exit 0."
+ }
+}

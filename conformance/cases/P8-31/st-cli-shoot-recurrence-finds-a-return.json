@@ -1,0 +1,98 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/a.html",
+  "--settle",
+  "3",
+  "--recurrence",
+  "--json",
+  "--out",
+  "$TMP/artifacts/shot.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.png_bytes": {
+   "min": 1000,
+   "rule": "range"
+  },
+  "stdout.recurrence.compares": {
+   "max": 450,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.recurrence.film_seconds": {
+   "max": 60,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.recurrence.fps": {
+   "max": 120,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.recurrence.frames": {
+   "max": 1000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.recurrence.seconds_apart": {
+   "max": 60,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.recurrence.swept_max_lag": {
+   "max": 150,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}#r{width:200px;height:100px}</style><h1>Dashboard</h1><div id=r></div><p id=p></p><script>setTimeout(function(){document.getElementById('p').textContent='Real content that renders every time.'},300);var on=false;setInterval(function(){on=!on;document.getElementById('r').style.background=on?'#c00':'#00c'},120)</script>"
+  }
+ },
+ "id": "st-cli-shoot-recurrence-finds-a-return",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page that paints 300 ms after load and then flips one block between two colours every 120 ms, which the settle watch does not see as change: the film finds the page back at a frame it had shown, `recurrence.state` `recurred`, and the verdict is `unverified` (a page that comes back to a picture has not finished), never a pass",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "recurrence",
+ "timeout_s": 240
+}

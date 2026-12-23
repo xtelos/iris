@@ -1,0 +1,52 @@
+{
+ "case_sha256": "4bb4f10f2563fd44617dc06db83ea99da9449f3f160356c5d6832f8da4bc3277",
+ "format": 1,
+ "id": "st-p38-open-a-non-finite-cap-is-the-default",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": null,
+   "artifact_dir": "$TMP/artifacts/s3056730",
+   "blackhole": true,
+   "busy": null,
+   "deadline": 1796702050.3559916,
+   "device": null,
+   "dialog_open": null,
+   "downloads": {
+    "allowed": false
+   },
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": false,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": 3056730,
+   "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 600s; uploads are ON (opted in): `upload` may put a file from $EXT/home/docs/uproot/in into a file input, at most 25 MiB and 8 files each time, and the PAGE can then read what it was given (max_upload_mb was not finite, using 25)",
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "session": "s3056730",
+   "slots_unavailable": null,
+   "state": "opened",
+   "uploads": {
+    "allowed": true,
+    "max_files": 8,
+    "max_mb": 25,
+    "root": "$EXT/home/docs/uproot/in"
+   },
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+  }
+ },
+ "owner": "P8-38",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

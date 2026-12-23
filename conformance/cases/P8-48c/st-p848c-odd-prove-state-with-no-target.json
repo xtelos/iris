@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "prove",
+  "--state",
+  "cart",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-prove-state-with-no-target",
+ "note": "`prove --state cart` with no target: `--state` is a profile concept and there is no profile, so `refused:no-state` over `''`, before the policy and the browser",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove"
+}

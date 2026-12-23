@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--device",
+  "iphone-15",
+  "--dpr",
+  "2",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p833-shoot-device-beside-dpr",
+ "note": "`shoot --device iphone-15 --dpr 2`: beside a `--dpr` other than 1, refused before any browser is built or any host dialled",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "device"
+}

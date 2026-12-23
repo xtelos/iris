@@ -1,0 +1,23 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-ping-both-eras",
+ "note": "ping answers in both eras, decorated only under modern _meta",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "ping"
+  },
+  {
+   "method": "ping",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    }
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

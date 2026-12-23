@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>
+<style>.row{margin:0 0 6px 10px;width:300px;background:#fff}.row p{height:30px;color:#000}</style>
+<body style="background:#555;height:700px">
+<div class=row style="height:30px;overflow:hidden"><p id=s1a>s1 visible</p><p id=s1b>s1 hidden</p></div>
+<div class=row style="height:30px;overflow:hidden"><div style="width:600px;height:200px;overflow:hidden">
+<p id=s2a>s2 visible</p><p id=s2b style="margin-left:350px">s2 outside the outer clip</p></div></div>
+<div class=row style="height:30px;contain:paint"><p id=s3a>s3 visible</p><p id=s3b>s3 hidden</p></div>
+<div class=row style="height:60px;clip-path:inset(0 0 50% 0)"><p id=s4a>s4 visible</p><p id=s4b>s4 clipped</p></div>
+<div class=row style="height:60px;clip-path:circle(40px at 50% 50%)"><p id=s5a>s5 in a circle</p></div>
+<div class=row style="height:30px"><p id=s7 style="clip-path:polygon(0 0,100% 0,50% 100%)">s7 clips itself</p></div>
+<div class=row style="height:30px;overflow:hidden"><span id=esc style="position:absolute;top:450px;left:20px;color:#888">s6 escapes</span><p id=s6a>s6 visible</p></div>
+</body>

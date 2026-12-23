@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><h1>Shop</h1><button id=ok>Fine</button><nav style='position:fixed;left:-320px;top:0;width:300px'><a href='#a'>One</a><a href='#b'>Two</a></nav>

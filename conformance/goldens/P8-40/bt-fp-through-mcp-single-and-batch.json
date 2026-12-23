@@ -1,0 +1,405 @@
+{
+ "case_sha256": "1f19f95343cc1f6de32df13f80c9b988fdf21fe959e829248d4fbdc2228f3b7a",
+ "format": 1,
+ "id": "bt-fp-through-mcp-single-and-batch",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794815056.1327605,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 1667912,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/fp.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/fp.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        99.828125,
+        20,
+        179,
+        21
+       ],
+       "credential_field": true,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        189.328125,
+        30.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#p",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       189.328125,
+       30.5
+      ],
+      "reason": "textbox \"Password\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 11,
+       "frame": null,
+       "generation": 0,
+       "name": "Password",
+       "name_chars": 8,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.01
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "chars_sent": 11,
+      "fires_key_events": false,
+      "landed": true,
+      "read_after": true,
+      "sensitive": true,
+      "tag": "input",
+      "text": "[redacted]",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "insertText",
+      "value_after": "[redacted]",
+      "value_before": ""
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/fp.html",
+      "t [redacted]",
+      18,
+      56
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/fp.html",
+      "Account",
+      18,
+      56
+     ],
+     "dom_changed": true,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Password",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Password\"",
+     "ref": {
+      "backend_node_id": 11,
+      "frame": null,
+      "generation": 0,
+      "name": "Password",
+      "name_chars": 8,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Password",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "textbox"
+     },
+     "sensitive": true,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Password\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/fp.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/fp.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "elapsed": 1.92,
+     "problems": [],
+     "reason": "2 step(s) run and every one was acted",
+     "session_steps": 4,
+     "session_verdict": "acted",
+     "session_worst_step": 4,
+     "state": "acted",
+     "steps": [
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#go"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": false,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Save",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 1,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"Save\"",
+       "ref": {
+        "frame": null,
+        "name": "Save",
+        "ref": "e2",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Save",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e2",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Save\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/fp.html",
+       "url_changed": false,
+       "verb": "click"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "received_by": "button#go"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": false,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "Save",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 2,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "hover on button \"Save\"",
+       "ref": {
+        "frame": null,
+        "name": "Save",
+        "ref": "e3",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "Save",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e3",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"Save\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/fp.html",
+       "url_changed": false,
+       "verb": "hover"
+      }
+     ],
+     "steps_run": 2,
+     "steps_total": 2,
+     "stopped_at": null,
+     "verb": "steps"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/fp.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

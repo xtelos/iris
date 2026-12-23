@@ -1,0 +1,17 @@
+[package]
+name = "iris-session"
+description = "Rules for what an iris session, profile and target may be: the host allowlist validator, the URL scheme policy and the profile files a machine declares."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# Workspace siblings only (SPEC crate table): `iris-verdict` for the one escape (`text.printable`), the Python reprs and `Value`,
+# `iris-state` for `posixpath.normpath` and the per-OS directories. No crate from crates.io, on purpose: the profile reader has to
+# agree with the frozen Python's `json` module about what a file means (its error messages are part of the answer), which a
+# general-purpose JSON crate does not.
+[dependencies]
+iris-state = { path = "../iris-state" }
+iris-verdict = { path = "../iris-verdict" }
+libc = "0.2"

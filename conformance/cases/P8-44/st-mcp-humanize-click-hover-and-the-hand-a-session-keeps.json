@@ -1,0 +1,251 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[5].payload.glide_seconds": {
+   "max": 15,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[7].payload.glide_seconds": {
+   "max": 15,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Hand</title><body style='margin:0'><button id=a style='position:absolute;left:40px;top:40px;width:120px;height:40px'>Save</button><button id=b style='position:absolute;left:520px;top:300px;width:120px;height:40px'>Cancel</button><input id=q aria-label=Search style='position:absolute;left:300px;top:60px;width:200px'><p id=w style='position:absolute;left:40px;top:560px'>moves: few</p><script>var n=0;document.addEventListener('mousemove',function(){n++;if(n>=12){w.textContent='moves: many'}});</script>"
+  }
+ },
+ "id": "st-mcp-humanize-click-hover-and-the-hand-a-session-keeps",
+ "needs": [
+  "browser"
+ ],
+ "note": "a humanised click on a locator is an `acted` answer with `humanize: true` and a null `glide_seconds` (the first act of a session has no origin to glide from, and the page saw a single `mousemove`), a second one glides from where the hand was (`glide_seconds` a measured number, `speed` 2 given, the page saw a stream of `mousemove`), a hover glides too, the FIRST humanised act of a second session on the same server is a first act again (the pointer is the session's), and an act with `humanize` absent or false answers `humanize: false`",
+ "owner": "P8-44",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "bind": {
+    "sid2": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "humanize": true,
+     "name": "Save",
+     "role": "button",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 1,
+     "expected": "moves: few",
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "humanize": true,
+     "name": "Cancel",
+     "role": "button",
+     "session": "$sid",
+     "speed": 2,
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 1,
+     "expected": "moves: many",
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "humanize": true,
+     "name": "Save",
+     "role": "button",
+     "session": "$sid",
+     "verb": "hover"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "humanize": true,
+     "name": "Save",
+     "role": "button",
+     "session": "$sid2",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Save",
+     "role": "button",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "humanize": false,
+     "name": "Save",
+     "role": "button",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid2"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "record",
+ "timeout_s": 180
+}

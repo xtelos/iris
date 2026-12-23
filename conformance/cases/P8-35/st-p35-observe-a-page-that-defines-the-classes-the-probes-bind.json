@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Classes</h1><button>Real</button><div onclick='x=1' style='width:200px;height:40px;cursor:pointer'>Card</div><script>class Element{};class Node{};class Document{};class HTMLElement{};function Event(){}</script>"
+  }
+ },
+ "id": "st-p35-observe-a-page-that-defines-the-classes-the-probes-bind",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page whose own script defines top-level `class Element {}`, `class Node {}`, `class Document {}` and `function Event(){}` (C-10 HIGH): the page-world hand-off reads nothing through them, and the off-tree clickable is still counted",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

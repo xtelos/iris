@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "wide",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-refused-group-writable",
+ "note": "a file others can write (mode 0666) is refused, so `wide` is an unknown repo and the reason names the skipped file and `chmod 600`",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/wide.json": {
+    "json": {
+     "format": 1,
+     "name": "wide",
+     "port": 43041,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/wide.json": "666"
+  }
+ },
+ "tag": "profile-files"
+}

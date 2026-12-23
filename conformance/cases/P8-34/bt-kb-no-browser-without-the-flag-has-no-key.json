@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:9/never",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-kb-no-browser-without-the-flag-has-no-key",
+ "note": "the same run without `--keyboard` has no `keyboard` key at all",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "keyboard"
+}

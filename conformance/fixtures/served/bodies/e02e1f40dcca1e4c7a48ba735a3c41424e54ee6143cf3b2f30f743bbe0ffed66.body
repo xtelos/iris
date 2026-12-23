@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Font</title><script>var b='http://localhost:'+location.port;var st=document.createElement('style');st.textContent='@font-face{font-family:Probe;src:url('+b+'/probe.ttf)} body{font-family:Probe,sans-serif}';document.head.appendChild(st);</script><h1>Font only</h1><p>text</p>

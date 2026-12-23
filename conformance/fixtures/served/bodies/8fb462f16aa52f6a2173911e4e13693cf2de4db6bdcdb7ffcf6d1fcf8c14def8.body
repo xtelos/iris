@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Draft</title><h1>Draft</h1><p role=status id=out>waiting</p><script>if (/in=1/.test(document.cookie)) {window.ok = confirm('Restore your draft?');document.getElementById('out').textContent = window.ok ? 'restored' : 'fresh'}</script>

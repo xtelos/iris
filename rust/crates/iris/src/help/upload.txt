@@ -1,0 +1,11 @@
+usage: iris upload [-h] --session SESSION --ref REF [--path FILE] [--json]
+
+options:
+  -h, --help         show this help message and exit
+  --session SESSION
+  --ref REF          the ref of the file input, from `iris observe`
+  --path FILE        a file inside the session's upload root (repeat for
+                     several: at most 8, and only into an input that takes
+                     `multiple`). Relative paths are relative to the ROOT.
+                     Chrome cannot clear an input, so there is no empty form
+  --json

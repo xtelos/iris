@@ -1,0 +1,225 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "files.wheel.json.header.iris_version": {
+   "rule": "any-string"
+  },
+  "files.wheel.json.recorded_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "files.wheel.json.skipped[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "files.wheel.json.steps[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "wheel",
+    "path": "$CFG/iris/flows/wheel.json"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Rec</title><input id=q aria-label=\"Search\"><button id=go>Search</button><div style=\"height:3000px\"></div>"
+  }
+ },
+ "id": "bt-whl-a-recorded-pause-and-cadence-survive-save-and-replay",
+ "needs": [
+  "browser"
+ ],
+ "note": "a type with `cadence 0.01`, a 0.05 s pause and a `wheel` of 600 are saved as format 3 with nothing skipped: the pause step's `seconds` is 0.05, the type step keeps its value and cadence, the wheel step its value; the field is cleared and the flow RUN: the page, read through `iris_check attr`, holds the typed text again",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "cadence": 0.01,
+     "name": "Search",
+     "role": "textbox",
+     "session": "$sid",
+     "value": "P504-MARKER",
+     "verb": "type"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 0.05,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Search",
+     "role": "button",
+     "session": "$sid",
+     "value": "600",
+     "verb": "wheel"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "save",
+     "path": "wheel.json",
+     "session": "$sid"
+    },
+    "name": "iris_flow"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Search",
+     "role": "textbox",
+     "session": "$sid",
+     "verb": "clear"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "run",
+     "path": "wheel.json",
+     "session": "$sid"
+    },
+    "name": "iris_flow"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "attr",
+     "expected": "P504-MARKER",
+     "name": "Search",
+     "role": "textbox",
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "flow-save",
+ "timeout_s": 240
+}

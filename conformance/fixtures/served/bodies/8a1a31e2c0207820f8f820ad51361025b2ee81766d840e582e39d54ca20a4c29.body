@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style>
+<style>.clip{position:absolute;width:120px;height:40px;clip:rect(0,0,0,0)}
+       .tiny{position:absolute;width:2px;height:2px;overflow:hidden}</style>
+<h1>Shop</h1>
+<span class=clip>Clipped recipe</span>
+<span class=tiny>Tiny recipe</span>

@@ -1,0 +1,49 @@
+{
+ "case_sha256": "81c8c533669598190b220c2702a9367625d10f210046255eb2af84b998fb6b70",
+ "format": 1,
+ "id": "bt-sess-profiles-repo-demo-serve-row",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "profiles": [
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "localhost",
+     "kind": "local",
+     "landing": "http://localhost:4321/",
+     "login": false,
+     "name": "demo-serve",
+     "port": 4321,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": false,
+     "routes": [
+      "/"
+     ],
+     "scheme": "http",
+     "settle": 0.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": true,
+     "urls": [
+      "http://localhost:4321/"
+     ]
+    }
+   ]
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: new id: the row is the seeded profile file `demo-serve` (start `npm run dev`, one route /) with starts_server true, kind `local`."
+ }
+}

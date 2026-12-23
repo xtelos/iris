@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style>
+<style>
+ .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+ .sr-old{position:absolute;left:-10000px;width:200px;height:20px}
+ #drawer{position:fixed;top:0;left:0;width:320px;height:100%;
+         transform:translateX(-100%);background:#eee}
+ #above{position:absolute;top:-400px;left:20px;width:200px;height:30px}
+</style>
+<a class=sr href="#main">Skip to content</a>
+<span class="sr-old">Older screen reader text</span>
+<div id=drawer><a href="#a">Drawer link one</a><a href="#b">Drawer link two</a></div>
+<div id=above>Above the document</div>
+<h1 id=title>On screen</h1>
+<p id=intro>Also on screen</p>
+<div style="height:2000px"></div>
+<p id=deep>Below the fold</p>

@@ -1,0 +1,72 @@
+{
+ "case_sha256": "577a5faef0bfe58f3622da2e80a4e10b15104a0e20d415e81fed9046a281026e",
+ "format": 1,
+ "id": "st-cli-measure-the-quads-call-is-refused",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unverified:measure",
+   "blackhole": true,
+   "closed_roots": {
+    "blind": null,
+    "found": 0,
+    "read": 0,
+    "unread": 0,
+    "why": null
+   },
+   "count": 1,
+   "dpr": 1.0,
+   "isolation": "default",
+   "measured": 0,
+   "measures": [
+    {
+     "arm": "unverified:measure",
+     "class": null,
+     "clip_rect": null,
+     "clip_unknown": null,
+     "clipped": null,
+     "fractions": null,
+     "frame": null,
+     "id": null,
+     "in_viewport": null,
+     "quads": [],
+     "quads_total": 0,
+     "reason": "iris could not measure it: DOM.getContentQuadsNo failed: {'code': -32601, 'message': \"'DOM.getContentQuadsNo' wasn't found\"}",
+     "rect": null,
+     "scroll": null,
+     "state": "unverified:measure",
+     "style_unknown": [],
+     "styles": {},
+     "tag": null,
+     "target": {
+      "index": 0,
+      "selector": "h1"
+     },
+     "visible": null
+    }
+   ],
+   "notes": [],
+   "reason": "0 of 1 target(s) measured; the rest are in `measures` (first: iris could not measure it: DOM.getContentQuadsNo failed: {'code': -32601, 'message': \"'DOM.getContentQuadsNo' wasn't found\"})",
+   "scroll": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "session": null,
+   "state": "unverified:measure",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/a.html",
+   "viewport": {
+    "height": 800.0,
+    "width": 1280.0
+   }
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

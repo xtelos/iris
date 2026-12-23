@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style>
+<h1>Orders</h1>
+<button id=a>Open shipping</button>
+<button id=b>Open billing</button>
+<div id=host></div>
+<script>
+function fill(t){ document.getElementById('host').innerHTML =
+  '<div id=panel><h2>' + t + '</h2><p>' + t + ' details for order 8891</p></div>'; }
+document.getElementById('a').addEventListener('click', function(){ fill('Shipping'); });
+document.getElementById('b').addEventListener('click', function(){ fill('Billing'); });
+</script>

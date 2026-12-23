@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/late.html",
+  "--depth",
+  "0",
+  "--film-seconds",
+  "4",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "late.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Home</h1><a href=\"/other.html\">Other</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>"
+  }
+ },
+ "id": "st-cli-learn-a-late-paint-has-a-mount-and-a-verified-budget",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` of a page that paints a line of text and a large block at 0.7 s and then stops: a mount near 0.7 s (a range), a budget of twice it rounded up, and the budget CHECKED in a second browser (`budget_check.settled` true) before `settle=` is printed",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

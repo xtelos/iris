@@ -1,0 +1,18 @@
+{
+ "case_sha256": "1530e2c9c83e74ee3814368e328dd7ad61218c2935fc9cd3fbda82a53ab5a289",
+ "format": 1,
+ "id": "fr-help-session",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris session [-h] {open,close,list} ...\n\npositional arguments:\n  {open,close,list}\n    open             open a session against a URL or a repo route\n    close            close a recorded session\n    list             what sessions iris is holding\n\noptions:\n  -h, --help         show this help message and exit\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

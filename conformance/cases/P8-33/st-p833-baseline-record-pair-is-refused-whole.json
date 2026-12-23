@@ -1,0 +1,56 @@
+{
+ "argv": [
+  "baseline",
+  "record",
+  "home",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--dir",
+  "$EXT/vis",
+  "--outside-root",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$EXT/vis/home.png"
+  ],
+  "must": [
+   {
+    "kind": "text",
+    "name": "foreign",
+    "path": "$EXT/vis/home.json"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>t</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p833-baseline-record-pair-is-refused-whole",
+ "needs": [
+  "browser"
+ ],
+ "note": "`baseline record --dir <outside> --outside-root` where `home.json` is a file iris did not write: `refused:out` naming the file, and NO `home.png` is written beside it (the pair is judged whole, with the overwrite refusal, before either file is written)",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/vis/home.json": "{\"project\": \"not an iris artifact\"}"
+  }
+ },
+ "tag": "baseline",
+ "timeout_s": 240
+}

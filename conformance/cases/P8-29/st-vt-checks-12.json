@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/unlabeled.field.must-fail.html",
+  "--json",
+  "--settle",
+  "3",
+  "--a11y"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/unlabeled.field.must-fail.html": {
+    "body": "<!doctype html>\n<!-- iris planted-defect fixture, check `unlabeled`, must-fail (field class). PLANTED DEFECT: a text field that assistive technology announces as nothing. The button beside it IS labelled, so this page plants exactly one defect -->\n<meta charset=\"utf-8\">\n<title>Planted defect: unlabeled field (must-fail)</title>\n<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}</style>\n<h1>Checkout</h1>\n<div id=\"r\"></div>\n<script>\nsetTimeout(function () {\n  document.getElementById(\"r\").innerHTML = \"<p>Contact details</p><button>Save</button><input type=\\\"text\\\">\";\n}, 300);\n</script>\n",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-checks-12",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 2 verb-shaped test(s) (TestAgainstTheRealBinary.test_each_unlabeled_page_names_only_its_own_defect_class; TestAgainstTheRealBinary.test_every_must_fail_page_returns_its_own_fail): `ritual.verify` of `/unlabeled.field.must-fail.html` with `--settle 3 --a11y`, which read `fail:unlabeled` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

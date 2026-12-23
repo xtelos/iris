@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "javascript:alert(1)",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-policy-scheme-javascript",
+ "note": "the target `javascript:alert(1)` runs script in the page: never allowed, with or without a flag: refused:scheme before any browser starts",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

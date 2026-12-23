@@ -1,0 +1,232 @@
+{
+ "case_sha256": "446e898f1c32c83186f2d5416194997b4ec15e7dd39872c4196ef6e020f87145",
+ "format": 1,
+ "id": "st-pair-14-network",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "shot.png"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "a11y": {
+    "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+    "read": false
+   },
+   "after": null,
+   "allow_hosts": [],
+   "arm": "unverified:network",
+   "blackhole": true,
+   "blackholed": [],
+   "bounce_tested": false,
+   "busy": null,
+   "canvas_unread_scopes": 0,
+   "canvases": 0,
+   "clipping": {
+    "by_kind": {
+     "collapsed": 0,
+     "non_scrolling": 0,
+     "scroller": 0
+    },
+    "controls_total": 0,
+    "document": {
+     "overflow": 0,
+     "reachable": true
+    },
+    "examples": [],
+    "fully_clipped": 0,
+    "measured": true,
+    "not_rendered": 0,
+    "partly_clipped": 0,
+    "reason": "0 of 0 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+    "scanned": 0,
+    "tiny_skipped": 0,
+    "truncated": false,
+    "unknown_clip": 0,
+    "unread_frames": 0,
+    "unscanned": 0,
+    "unscanned_at_least": false
+   },
+   "console_errors": [],
+   "console_events": [],
+   "contrast": {
+    "candidates": 2,
+    "failing": [],
+    "failing_total": 0,
+    "harvested": 2,
+    "measured": 2,
+    "minimum_large": 3.0,
+    "minimum_normal": 4.5,
+    "not_measured": 0,
+    "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+    "truncated": false,
+    "unexamined": 0,
+    "unmeasured": 0,
+    "unmeasured_nodes": [],
+    "walk_truncated": false
+   },
+   "dialogs": [],
+   "film": null,
+   "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+   "frames": {
+    "capped": false,
+    "checks_asked": [],
+    "count": 0,
+    "dominates": false,
+    "frames": [],
+    "inside_unread": 0,
+    "measured": true,
+    "not_shown": 0,
+    "read": 0,
+    "reason": null,
+    "shown": 0,
+    "threshold": 0.25,
+    "unexamined": 0,
+    "union": null,
+    "unplaced": 0,
+    "unread": 0,
+    "viewport": null
+   },
+   "hover": {
+    "gated": 0,
+    "hover_media_matches": false,
+    "media": [],
+    "not_gated": [],
+    "plain": [],
+    "sampled": {},
+    "samples": [],
+    "sheets_read": 0,
+    "sheets_unreadable": 0,
+    "still_hidden": [],
+    "verified": [],
+    "why": {}
+   },
+   "images": {
+    "broken": [],
+    "broken_total": 0,
+    "hidden": 0,
+    "loading": 0,
+    "sourceless": 0,
+    "third_party": [],
+    "third_party_total": 0,
+    "third_party_truncated": false,
+    "total": 0,
+    "truncated": false,
+    "unread_scopes": 0
+   },
+   "ink": 0.003788,
+   "isolation": "default",
+   "login": null,
+   "moved": null,
+   "navigation": null,
+   "network": {
+    "arm": "unverified:network",
+    "blocked": [],
+    "counted": 1,
+    "dropped": 218,
+    "excused": [],
+    "failures": [],
+    "navigated_away": [],
+    "origin": "127.0.0.1",
+    "policy": "target",
+    "reason": "218 event(s) were dropped from the buffer, so iris cannot say the network was clean",
+    "state": "unverified:network",
+    "total": 2
+   },
+   "occlusion": {
+    "below_fold": 0,
+    "controls": 0,
+    "hit_testable": 0,
+    "in_view": 0,
+    "not_interactive": 0,
+    "occluded": [],
+    "occluded_total": 0,
+    "scroll_clears": [],
+    "scroll_clears_total": 0,
+    "tested": 0,
+    "truncated": false,
+    "unmeasured": 0,
+    "unreached": 0,
+    "unread_scopes": 0
+   },
+   "offscreen": {
+    "above": [],
+    "below_fold": 0,
+    "examined": 2,
+    "n_above": 0,
+    "n_off_left": 0,
+    "n_off_right": 0,
+    "off_canvas": 0,
+    "off_left": [],
+    "off_right": [],
+    "on_screen": 2,
+    "sr_only": 0,
+    "truncated": false,
+    "viewport": [
+     1280,
+     800
+    ]
+   },
+   "out": "$TMP/artifacts/shot.png",
+   "overflow": {
+    "client_width": 1280,
+    "culprits": [],
+    "overflow": 0,
+    "reachable": true,
+    "scanned": 0,
+    "scroll_width": 1280,
+    "scrollbar_width": 0,
+    "truncated": false,
+    "viewport_width": 1280
+   },
+   "png_bytes": 10572,
+   "preflight": {
+    "host": "127.0.0.1",
+    "ok": true,
+    "port": 44681,
+    "reason": null,
+    "status": 200
+   },
+   "ready": null,
+   "reason": "218 CDP event(s) were dropped from iris's buffer (the cap was hit), so iris cannot say the network was clean, and the console collector reads the same buffer, so it cannot say the console was clean either; this is not a pass",
+   "recurrence": null,
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "settled": null,
+   "slots_unavailable": null,
+   "stability": null,
+   "status_withdrawn": null,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+   "verdict": "unverified",
+   "viewport": [
+    1280,
+    800
+   ],
+   "watched": 0.3,
+   "widths": null
+  }
+ },
+ "owner": "P8-30",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash).",
+  "stand_in": {
+   "fault": "event-flood",
+   "launch": "pipe",
+   "note": "a scripted stand-in, never a real-browser row (P8-11, C-28)",
+   "params": {
+    "count": 4200,
+    "on": "Page.navigate"
+   },
+   "transcript": "shoot-console.jsonl",
+   "transcript_sha256": "35a2cf48138ba77e1df217b8104d12ee28af0ee84272e6ad2b4c413cbcc01d81",
+   "version": "iris stand-in browser 1.0 (a scripted CDP replay, not Chrome)"
+  }
+ }
+}

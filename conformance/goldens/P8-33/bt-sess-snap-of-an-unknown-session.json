@@ -1,0 +1,31 @@
+{
+ "case_sha256": "32bbcf310d5ff8df58fb8337757dd1fdf09c7d9e7b0b147be475645cd7263464",
+ "format": 1,
+ "id": "bt-sess-snap-of-an-unknown-session",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": []
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "no-such-session",
+   "blackhole": null,
+   "bytes": null,
+   "isolation": null,
+   "out": null,
+   "reason": "iris has no record of a session 'nosuch'",
+   "session": "nosuch",
+   "state": "no-such-session",
+   "url": null
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

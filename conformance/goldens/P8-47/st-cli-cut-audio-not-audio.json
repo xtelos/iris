@@ -1,0 +1,32 @@
+{
+ "case_sha256": "f5fe0f301e9bbbe32f6cdd8333ae9a21a246bd5d54d617f1fe9a3f06256bcee5",
+ "format": 1,
+ "id": "st-cli-cut-audio-not-audio",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "a.mp3",
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:audio-format",
+   "evidence": false,
+   "out": null,
+   "reason": "the audio a.mp3 is not one of wav, mp3, ogg, flac, m4a, aac by its own first bytes (the name is never trusted)",
+   "sidecar": null,
+   "state": "refused:audio-format"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

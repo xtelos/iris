@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$TMP/adir"
+ },
+ "face": "cli",
+ "id": "bt-doctor-a-directory",
+ "note": "a directory is `will-not-run`, not absent: `exists` is true for it, executing it tells them apart",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$TMP/adir"
+  ]
+ },
+ "tag": "doctor"
+}

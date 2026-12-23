@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "upload",
+  "--session",
+  "it's",
+  "--ref",
+  "e1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p38-upload-a-name-with-a-quote-keeps-its-repr",
+ "note": "a session name with a quote: the reason shows it through `%r`",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "upload"
+}

@@ -1,0 +1,16 @@
+{
+ "argv": [
+  "session"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "usage-session-no-subverb",
+ "note": "a group verb with no sub-verb: usage on stdout, exit 2. `cli.main` runs `session.reap_expired()` before this verb prints it, so it moved from P8-20 to the row that ports the reaper (C-16)",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "session-reaper"
+}

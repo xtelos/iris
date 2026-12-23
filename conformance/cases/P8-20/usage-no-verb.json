@@ -1,0 +1,14 @@
+{
+ "argv": [],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "usage-no-verb",
+ "note": "no verb: usage on stdout, exit 2",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

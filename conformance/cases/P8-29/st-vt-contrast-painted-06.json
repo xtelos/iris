@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/svg_labels.html",
+  "--json",
+  "--window",
+  "900x700",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/svg_labels.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>\n<body style=\"background:#fff;color:#666\">\n<div style=\"width:420px;height:90px;background:#1e293b\">\n<svg width=\"420\" height=\"90\"><text id=opus x=\"10\" y=\"55\" font-size=\"28\" fill=\"#ffffff\">OPUS</text>\n<text id=fable x=\"210\" y=\"55\" font-size=\"28\" fill=\"#fde68a\">FABLE</text></svg></div>\n<svg width=\"300\" height=\"60\" style=\"color:#999\"><text id=black x=\"10\" y=\"40\" font-size=\"28\"\nfill=\"#000000\">Black label</text></svg>\n</body>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-contrast-painted-06",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestSvgTextIsMeasuredByItsFill.test_light_svg_labels_on_a_dark_band_are_not_a_false_red): `ritual.verify` of `/svg_labels.html` with `--window 900x700 --contrast`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

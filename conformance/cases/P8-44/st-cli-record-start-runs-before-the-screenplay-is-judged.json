@@ -1,0 +1,81 @@
+{
+ "argv": [
+  "record",
+  "$TMP/nowhere.json",
+  "--repo",
+  "demo-serve",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "id": "st-cli-record-start-runs-before-the-screenplay-is-judged",
+ "lane": "serial",
+ "needs": [],
+ "note": "`record --repo demo-serve` of a screenplay that does not exist: `cmd_record` starts the dev server FIRST and `record()` refuses the screenplay after it (`refused:screenplay`, the same sentence a run with no profile gets), and the server it started is stopped on the way out. The only trace of the order is `started.marker` in the checkout, which a refusal judged first would never have written",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$HOME/demo-serve"
+  ],
+  "files": {
+   "$CFG/iris/profiles/demo-serve.json": {
+    "json": {
+     "format": 2,
+     "name": "demo-serve",
+     "port": 4321,
+     "routes": [
+      "/"
+     ],
+     "start": "npm run dev"
+    }
+   },
+   "$HOME/demo-serve/index.html": "<!doctype html><meta charset=utf-8><title>Dev</title><style>body{margin:0;background:#fff;font:5vw sans-serif}</style><h1>Dev server</h1><button>Go</button><p>Served by the profile's own start.</p>",
+   "$TMP/bin/npm": "#!/bin/sh\n: > started.marker\nexec python3 -m http.server 4321 --bind 127.0.0.1\n"
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-serve.json": "600",
+   "$TMP/bin/npm": "755"
+  }
+ },
+ "tag": "record-start",
+ "timeout_s": 300
+}

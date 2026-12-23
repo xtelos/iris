@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "edited",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-repo-edited",
+ "note": "an edited file is what the next call reads: the routes are the file's, `/a` and `/b`",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/edited.json": {
+    "json": {
+     "format": 1,
+     "name": "edited",
+     "port": 39291,
+     "routes": [
+      "/a",
+      "/b"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/edited.json": "600"
+  }
+ },
+ "tag": "profiles"
+}

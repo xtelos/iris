@@ -1,0 +1,63 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/wall-moved",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/wall-moved": {
+    "body": "<!doctype html><meta charset=utf-8><title>Sign in</title><style>body{font-family:sans-serif;margin:24px}</style><h1>Sign in</h1><p>Real text, so the capture clears the blank floor.</p><form><input type=password name=pw aria-label=Password></form>",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-moved-11",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAgainstTheRealBinary.test_a_withdrawn_status_and_a_move_by_default_say_each_thing_once): `ritual.verify` of `/wall-moved` with `no flags`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

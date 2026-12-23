@@ -1,0 +1,140 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "film.mp4"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.dropped_frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.end": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.film_seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.forwarded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_decoded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.recorder_span_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.stamp_jitter_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.start": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t0": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t1": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].held_seconds": {
+   "max": 600,
+   "min": 0.5,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Go</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-record-the-recorder-does-not-stop",
+ "install": {
+  "edit": {
+   "iris/recorder.py": [
+    [
+     "    if not isinstance(res, dict) or res.get(\"error\"):",
+     "    if True:"
+    ]
+   ]
+  },
+  "kind": "forced"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "FORCED (the edit rewrites a condition or injects a failure, so the state is NOT credited as reached; the case records what the Python does when it is forced). A one-pause take with `--out` and the check on the recorder's stop answer swapped, in the install copy, for one that always fires: the recorder did not stop cleanly, `unverified:encoder`, no film produced and none written; the step ledger is kept beside it in a `.lost.json`",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": "{\"format\": 2, \"header\": {\"route\": \"$FIXTURE_URL/index.html\", \"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"pause\", \"seconds\": 0.5}]}"
+  }
+ },
+ "tag": "record",
+ "timeout_s": 240
+}

@@ -1,0 +1,18 @@
+{
+ "case_sha256": "97ebd6e56d4878a3cb314220759ad5ec91b88f51851da6b26dba5baf78e3c16c",
+ "format": 1,
+ "id": "usage-session-no-subverb",
+ "observed": {
+  "exit": 2,
+  "stderr": "",
+  "stdout": "usage: iris session [-h] {open,close,list} ...\n"
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--steps",
+  "[{\"verb\": \"upload\", \"role\": \"button\", \"name\": \"Pick\", \"value\": \"/etc/hostname\"}]",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-act-steps-upload-no-such-session",
+ "note": "a batch with an upload step (P8-38's, never reached from a shell) on a session nobody recorded: `no-such-session` with the verb `steps`, exit 1",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-steps"
+}

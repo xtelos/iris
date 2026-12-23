@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><body style='margin:0'><script>Document.prototype.querySelectorAll = function () { return []; };DocumentFragment.prototype.querySelectorAll = function () { return []; };Element.prototype.querySelectorAll = function () { return []; };</script><div id=real style='position:absolute;left:3px;top:4px;width:5px;height:6px'>r</div>

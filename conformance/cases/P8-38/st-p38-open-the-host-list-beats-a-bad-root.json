@@ -1,0 +1,24 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-host",
+  "bad host!",
+  "--allow-uploads",
+  "relative",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p38-open-the-host-list-beats-a-bad-root",
+ "note": "a malformed `--allow-host` and a relative upload root together: the host list is judged first (`refused:allow-host`)",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "upload"
+}

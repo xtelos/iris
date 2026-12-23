@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0}body{font:16px sans-serif;background:#fff}</style><x-live></x-live><script>customElements.define("x-live", class extends HTMLElement{constructor(){super();var root = this.attachShadow({mode:"closed"}); root.innerHTML = "<p>start<\/p>"; window.__roots = window.__roots || {}; window.__roots["x-live"] = root;}});</script>

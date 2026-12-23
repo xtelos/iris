@@ -1,0 +1,38 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "starter",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-refused-start-key",
+ "note": "a profile file is data: `start` would be a program iris runs, so the file is refused by that key",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/starter.json": {
+    "json": {
+     "format": 1,
+     "name": "starter",
+     "port": 43061,
+     "routes": [
+      "/",
+      "/about"
+     ],
+     "start": "npm run dev"
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/starter.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

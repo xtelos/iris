@@ -1,0 +1,49 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/redir-file",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "nodoc"
+ },
+ "id": "bt-nd-a-web-page-redirecting-to-a-file-is-not-a-pass",
+ "needs": [
+  "browser"
+ ],
+ "note": "a web page that redirects to `file:///etc/hostname` is `unverified` at exit 1 and the reason names Chrome's `chrome-error` page: the file is never read",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "target-policy",
+ "timeout_s": 240
+}

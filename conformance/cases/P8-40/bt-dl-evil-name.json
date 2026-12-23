@@ -1,0 +1,148 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[0].payload**.backend_node_id": {
+   "name": "node0",
+   "rule": "bind"
+  },
+  "messages[1].payload**.backend_node_id": {
+   "name": "node1",
+   "rule": "bind"
+  },
+  "messages[2].payload**.backend_node_id": {
+   "name": "node2",
+   "rule": "bind"
+  },
+  "messages[3].payload**.backend_node_id": {
+   "name": "node3",
+   "rule": "bind"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "fixture": {
+  "server": "popup"
+ },
+ "id": "bt-dl-evil-name",
+ "needs": [
+  "browser"
+ ],
+ "note": "a header naming `../../evil.sh` cannot leave the directory: the saved name ends `evil.sh.download` (not runnable by its name), and the tree holds no byte outside the downloads directory",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "allow_downloads": true,
+     "ttl": 120,
+     "url": "$FIXTURE_URL/downloads.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Evil name",
+     "role": "link",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "downloads",
+ "timeout_s": 150
+}

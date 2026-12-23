@@ -1,0 +1,20 @@
+{
+ "case_sha256": "48e37f4bea32fd5753a39d23379a0811f8039ee4daf0d8d116f019e002d8ae81",
+ "format": 1,
+ "id": "bt-pf-doctor-human",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "chrome_shell     None\nflows_dir        $TMP/config/iris/flows\nflows_fallback_dir None\nflows_in_checkout 0\nflows_in_checkout_note this iris reads no checkout and ships no flows of its own; every flow is read from flows_dir\nchrome_shell_state absent\nchrome_version   None\nchrome_exit_status None\nchrome_error     None\nok               False\nnote             IRIS_CHROME=/nonexistent, and iris cannot see anything there\nfull_chromium_is_not_a_fallback it hangs on this box even on a data: URL; iris will not use it\nsessions_open    0\nslots            {'slots': 4, 'wait': 30.0, 'dir': '$TMP/slots', 'state': 'not-created', 'occupied': 0, 'free': 4, 'holders': [], 'beyond_k': [], 'unusable': {}, 'reason': None, 'fix': None, 'note': None, 'held_sessions': 0}\nsessions_state   $TMP/sessions.json\nsessions_state_writable True\nsessions_state_note None\nservers_state    $TMP/servers.json\nservers_state_writable True\nservers_state_note None\ntarget_policy    {'allowed_schemes': ['http', 'https', 'data', 'about:blank'], 'allowable_by_flag': ['file', 'view-source'], 'never_allowed': ['javascript'], 'everything_else': 'refused', 'state': 'refused:scheme', 'flag': '--allow-scheme SCHEME (repeatable; not offered over MCP)', 'env': 'IRIS_ALLOW_SCHEMES', 'env_allowed': [], 'env_ignored': [], 'host_reach': 'any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)'}\nartifact_root    {'path': '$TMP/artifacts', 'source': 'default', 'escape': '--outside-root / outside_root: true'}\nprofiles         {'dir': '$TMP/config/iris/profiles', 'state': 'ok', 'note': None, 'count': 1, 'local_only': ['mine'], 'shadowing': [], 'widening': [], 'collisions': [], 'invalid': [{'file': 'bad.json', 'stem': 'bad', 'key': None, 'reason': 'is not valid JSON (Expecting property name enclosed in double quotes at line 1 column 2)'}]}\n"
+ },
+ "owner": "P8-21",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the two flows lines of the human listing take the doctor change (flows_fallback_dir None, the new note); every other line is equal."
+ }
+}

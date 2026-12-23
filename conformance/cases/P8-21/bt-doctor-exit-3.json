@@ -1,0 +1,26 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "$TMP/stub/chrome-headless-shell"
+ },
+ "face": "cli",
+ "id": "bt-doctor-exit-3",
+ "note": "an installed binary that exits 3 is `will-not-run`, a different state from the absent one (the absent one is `doctor-no-browser`)",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/stub/chrome-headless-shell": "#!/bin/sh\nexit 3\n"
+  },
+  "modes": {
+   "$TMP/stub/chrome-headless-shell": "755"
+  }
+ },
+ "tag": "doctor"
+}

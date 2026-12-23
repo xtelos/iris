@@ -1,0 +1,18 @@
+{
+ "case_sha256": "2d71b4797cbc50c795730e296b682efcd4550b7aba13d48db1673858d60e9ca0",
+ "format": 1,
+ "id": "st-cli-tl-real-c",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: the timeline holds the schema\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

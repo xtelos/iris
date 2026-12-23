@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "javascript:\udbff\udfff\udb80\udc00",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-sur-argv-echo-session-open-url",
+ "note": "caller text is encoded where it is printed and nowhere else: the url a `session open` refuses by scheme",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close",
+ "timeout_s": 60
+}

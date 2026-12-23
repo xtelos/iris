@@ -1,0 +1,81 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/other.html",
+  "--depth",
+  "0",
+  "--write",
+  "--name",
+  "zed",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "profile",
+    "path": "$CFG/iris/profiles/zed.json"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "other.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Other</h1><a href=\"/late.html\">Back</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},250);</script>"
+  },
+  "port": 41873
+ },
+ "id": "st-cli-learn-write-does-not-replace-a-taken-name",
+ "lane": "serial",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn --write` after a measurement when `zed.json` is already there: the check ran BEFORE the browser, so it is `refused:profile-exists` with no measurement at all, and the file is untouched",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/zed.json": {
+    "json": {
+     "format": 1,
+     "name": "zed",
+     "port": 39291,
+     "routes": [
+      "/old"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/zed.json": "600"
+  }
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

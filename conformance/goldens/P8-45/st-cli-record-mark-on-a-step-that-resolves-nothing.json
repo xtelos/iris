@@ -1,0 +1,228 @@
+{
+ "case_sha256": "c991d44b0d195a3d23811237c7e4726648f3d1a83fe3fe8f298933715da72a93",
+ "format": 1,
+ "id": "st-cli-record-mark-on-a-step-that-resolves-nothing",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "film": {
+    "colours": {
+     "white": {
+      "expect": "present",
+      "met": true
+     }
+    },
+    "decoded": true,
+    "frames": 35,
+    "frames_ok": true,
+    "present": true,
+    "size_ok": true
+   },
+   "tree:artifacts": [
+    "film.mp4",
+    "film.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "fail:locator",
+   "bytes": 25713,
+   "chunked": false,
+   "container": {
+    "avc_level": 31,
+    "avc_profile": 66,
+    "brand": "isom",
+    "complete": true,
+    "constant_frame_duration": false,
+    "duration_from_samples_s": 3.540766666666667,
+    "fps_from_samples": 29.93701928960771,
+    "fragments": 2,
+    "incomplete_reason": null,
+    "movie_duration_s": 3.543,
+    "ok": true,
+    "sample_entry": "avc1",
+    "samples": 106,
+    "size_bytes": 25713,
+    "track_height": 400.0,
+    "track_width": 640.0
+   },
+   "dialogs": [],
+   "direction": {
+    "caption_place_asked": 0,
+    "captions": 0,
+    "cards": [],
+    "on": true,
+    "zooms": [],
+    "zooms_performed": 0,
+    "zooms_refused": 0
+   },
+   "dropped_frames": 0,
+   "failed_step": 1,
+   "film_seconds": 3.541,
+   "filmed": null,
+   "forwarded": 2,
+   "frames": 2,
+   "login": null,
+   "out": "$TMP/artifacts/film.mp4",
+   "quality": {
+    "achieved_bits_per_second": 58092,
+    "avc_level": 31,
+    "avc_profile": 66,
+    "avc_profile_source": "container avcC",
+    "bitrate_requested": null,
+    "bitrate_source": "recorder default",
+    "mime_type": "video/mp4;codecs=avc1.42001f",
+    "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+    "note": "`video_bits_per_second` is the recorder's setting and `achieved_bits_per_second` (the kept file's bytes over the film's seconds) is not the setting: the real-time encoder does not spend what it is asked (below the ask on a quiet or dense page, above it on fully changing content)",
+    "profile_requested": "baseline",
+    "video_bits_per_second": 2500000,
+    "video_bits_per_second_source": "recorder read-back"
+   },
+   "reason": "2 frame(s) relayed over 0.05s into film.mp4; 1 step(s), verdict fail:locator",
+   "screenplay": "$TMP/sp.json",
+   "seconds": 0.0508,
+   "server_teardown": null,
+   "sidecar": "$TMP/artifacts/film.mp4.json",
+   "state": "recorded",
+   "steps": [
+    {
+     "arm": "fail:locator",
+     "kind": "act",
+     "locator": {
+      "name": "Nowhere",
+      "role": "button"
+     },
+     "n": 1,
+     "near": [],
+     "reason": "button \"Nowhere\" is not on this page; iris saw 2 actionable node(s) with role(s) button",
+     "state": "fail:locator",
+     "verb": "click"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": {
+    "chapters": [],
+    "clock": {
+     "basis": "compositor",
+     "origin": "MediaRecorder.start() in the compositor document (__iris.t0): film time 0",
+     "source": "performance.now() - __iris.t0, read when the compositor RAN the stamp command, so a stamp trails the host's send by the compositor's own queueing",
+     "span_check": {
+      "container_basis": "samples",
+      "container_s": 3.541,
+      "diff_s": 0.0,
+      "ok": true,
+      "reason": null,
+      "recorder_span_s": 3.541,
+      "tolerance_s": 0.25
+     },
+     "stamp_jitter_s": 0.0,
+     "unit": "seconds"
+    },
+    "cursor": {
+     "basis": "glide and drag events the compositor drew, banked on its own clock when it RAN each one; a frame's own cursor position is not a sample",
+     "capped_by_compositor": false,
+     "clicks": [],
+     "raw_count": 0,
+     "reason": "the compositor drew no glide event (the take ran with humanize off, or no step moved the hand)",
+     "samples": [],
+     "thinned": false,
+     "unit": "t in seconds of film; x and y in CSS pixels of the viewport"
+    },
+    "derived_from": "stamps the compositor banked at each step's boundaries and moments (send_no_wait), DOM rects read from the page's isolated world after each step's effect, and the glide events the compositor drew; a navigation aid, never evidence: no verdict reads it, and the film is what it is regardless",
+    "film": {
+     "bytes": 25713,
+     "mime_type": "video/mp4;codecs=avc1.42001f",
+     "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+     "reason": null,
+     "seconds": 3.541,
+     "sha256": "694654536684254c14435c20e3ba8553970f4d918f5ad5fa06eaa8d5c3551ba1"
+    },
+    "film_gaps": [
+     {
+      "t0": 0.064,
+      "t1": 3.541,
+      "why": "no-frames"
+     }
+    ],
+    "film_gaps_capped": false,
+    "film_gaps_reason": null,
+    "film_gaps_threshold_s": 1.0,
+    "frame": {
+     "height": 400,
+     "width": 640
+    },
+    "marks": [
+     {
+      "checks": null,
+      "matches": null,
+      "n": 1,
+      "name": "who",
+      "reason": "the step never reached the point where its marks are installed (it resolved no element to act on), so iris watched for nothing",
+      "rect": null,
+      "rect_end": null,
+      "seen": null,
+      "source": "text-range",
+      "step_id": "step-1",
+      "t_first_visible": null,
+      "t_installed": null,
+      "t_last_absent": null,
+      "t_stamped": null,
+      "t_watched_until": null,
+      "track": null,
+      "visible_at_install": false
+     }
+    ],
+    "reserved": [],
+    "steps": [
+     {
+      "caption": null,
+      "end": 2.536,
+      "hidden": false,
+      "id": "step-1",
+      "id_source": "position",
+      "kind": "act",
+      "motion": {
+       "frames_decoded": 0,
+       "frames_relayed": 0
+      },
+      "n": 1,
+      "ran": true,
+      "reason": null,
+      "regions": [],
+      "start": 2.002,
+      "state": "fail:locator",
+      "still": null,
+      "still_reason": null,
+      "t_acted": null,
+      "t_action": null,
+      "target": {
+       "moment": "after-act",
+       "reason": "the step resolved no element to measure",
+       "rect": null,
+       "source": "unresolved",
+       "t": null
+      },
+      "verb": "click",
+      "zoom": null
+     }
+    ],
+    "version": 1
+   },
+   "variant": null,
+   "verdict": "fail:locator",
+   "vtt": null
+  }
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

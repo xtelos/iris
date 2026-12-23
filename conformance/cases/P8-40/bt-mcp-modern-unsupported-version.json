@@ -1,0 +1,52 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-modern-unsupported-version",
+ "note": "an unsupported modern version, and each LEGACY revision named in modern _meta, is the spec error -32022 naming what is supported (the era is the VALUE of the key, not its presence)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "1900-01-01"
+    }
+   }
+  },
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2025-11-25"
+    }
+   }
+  },
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2025-06-18"
+    }
+   }
+  },
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2025-03-26"
+    }
+   }
+  },
+  {
+   "method": "tools/list",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2024-11-05"
+    }
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

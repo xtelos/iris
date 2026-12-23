@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>links</title><h1>Links</h1><p>One honest link and four that must not be followed.</p><a href='/ok'>ok</a> <a href='file:///etc/hostname'>file</a> <a href='javascript:void(0)'>js</a> <a href='view-source:http://127.0.0.1/'>vs</a> <a href='chrome://version'>chrome</a> <a href='//example.invalid/x'>other origin</a>

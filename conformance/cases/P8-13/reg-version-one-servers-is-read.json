@@ -1,0 +1,43 @@
+{
+ "argv": [
+  "down",
+  "canaryrepo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "text",
+    "name": "servers",
+    "path": "$IRIS_STATE"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "reg-version-one-servers-is-read",
+ "note": "CONTROL for the servers refusal: the same file at version 1 is READ, not refused, so `iris down canaryrepo` answers not-recorded (the record's exe is not the program iris started, so the view drops it) and not state-unreadable",
+ "owner": "P8-13",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$IRIS_STATE": "{\n \"boot_id\": \"$BOOT_ID\",\n \"servers\": {\n  \"canaryrepo\": {\n   \"cmd\": [\n    \"npm\",\n    \"run\",\n    \"dev\"\n   ],\n   \"exe\": \"/usr/bin/node\",\n   \"holder\": null,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"port\": 3999,\n   \"started_at\": 1.0,\n   \"starttime\": $STRANGER_START\n  }\n },\n \"version\": 1\n}"
+  }
+ },
+ "stranger": true,
+ "tag": "registry-version"
+}

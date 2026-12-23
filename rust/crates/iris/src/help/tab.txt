@@ -1,0 +1,11 @@
+usage: iris tab [-h] {switch,close} ...
+
+positional arguments:
+  {switch,close}
+    switch        make a tab the page the session drives; refs from the former
+                  tab go stale and the former tab stays open
+    close         close a tab (the current one by default, after switching to
+                  its opener); the last tab is refused:last-tab
+
+options:
+  -h, --help      show this help message and exit

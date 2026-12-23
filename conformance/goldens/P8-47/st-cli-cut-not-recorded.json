@@ -1,0 +1,31 @@
+{
+ "case_sha256": "664c5a45c2032fe98dd370e343fe5b6d25246b917e89dc9f79794e249290e545",
+ "format": 1,
+ "id": "st-cli-cut-not-recorded",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:not-recorded",
+   "evidence": false,
+   "out": null,
+   "reason": "the take's film_state is 'unverified:encoder' and a cut is made only from a take that was recorded and whole (no partial film, a hash on record)",
+   "sidecar": null,
+   "state": "refused:not-recorded"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

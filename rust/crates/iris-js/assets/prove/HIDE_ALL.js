@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded', function(){var s = document.createElement('style');s.textContent = 'html,body,body *{visibility:hidden !important;opacity:0 !important;background:#fff !important}';document.documentElement.appendChild(s);});

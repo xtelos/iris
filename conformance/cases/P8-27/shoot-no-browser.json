@@ -1,0 +1,26 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "shoot-no-browser",
+ "note": "refused:no-browser before any launch",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-early"
+}

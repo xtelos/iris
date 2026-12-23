@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "doctor",
+  "--media",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent",
+  "IRIS_FFMPEG": "$TMP/ffmpeg-stub"
+ },
+ "expect": {
+  "stdout.ffmpeg.identity.dev": {
+   "name": "dev",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.ino": {
+   "name": "ino",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.mtime_ns": {
+   "min": 1000000000000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "st-cli-doctor-media-ffmpeg-not-a-program",
+ "note": "`IRIS_FFMPEG` names an executable file the kernel cannot run (no interpreter line, not a binary): the probe's own spawn fails (the internal word `spawn-failed` is only in the reason) and doctor reads `will-not-run`, never `absent`",
+ "owner": "P8-48",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/ffmpeg-stub": "this is text, not a program\n"
+  },
+  "modes": {
+   "$TMP/ffmpeg-stub": "755"
+  }
+ },
+ "tag": "doctor-media"
+}

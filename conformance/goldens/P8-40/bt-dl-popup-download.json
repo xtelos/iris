@@ -1,0 +1,359 @@
+{
+ "case_sha256": "54df647cabc9bb9e03fc550f5b1efac128d4be4f3bc0e52f298cc726ee60f8b6",
+ "format": 1,
+ "id": "bt-dl-popup-download",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "tree:root": [
+    "artifacts",
+    "artifacts/${session#1}",
+    "artifacts/${session#1}/downloads",
+    "artifacts/${session#1}/downloads/popup.csv",
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794800936.4252937,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#1}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 208353,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/downloads.html; idle TTL 120s; downloads are SAVED (opted in) into $TMP/artifacts/${session#1}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/downloads.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        215,
+        80.875,
+        131,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        280.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#popup",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       280.5,
+       90.375
+      ],
+      "reason": "link \"Popup download\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 13,
+       "frame": null,
+       "generation": 0,
+       "name": "Popup download",
+       "name_chars": 14,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       280.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#popup",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#popup",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#popup",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#popup"
+      },
+      "received_by": "a#popup"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 2048,
+       "name": "popup.csv",
+       "path": "$TMP/artifacts/${session#1}/downloads/popup.csv",
+       "reason": null,
+       "rel": "${session#1}/downloads/popup.csv",
+       "renamed": false,
+       "sha256": "171d2281c7b767dc297c2f148706bfb0579fae529a6f90b0ad01b6f81d85b7c3",
+       "state": "completed",
+       "suggested": "popup.csv",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=2048&name=popup.csv"
+      },
+      "downloads": [
+       {
+        "bytes": 2048,
+        "name": "popup.csv",
+        "path": "$TMP/artifacts/${session#1}/downloads/popup.csv",
+        "reason": null,
+        "rel": "${session#1}/downloads/popup.csv",
+        "renamed": false,
+        "sha256": "171d2281c7b767dc297c2f148706bfb0579fae529a6f90b0ad01b6f81d85b7c3",
+        "state": "completed",
+        "suggested": "popup.csv",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=2048&name=popup.csv"
+       }
+      ],
+      "name": "popup.csv",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "popup.csv",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=2048&name=popup.csv",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Popup download",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [
+      {
+       "can_access_opener": false,
+       "closed_by_iris": true,
+       "nested": false,
+       "scheme": null,
+       "scheme_ok": true,
+       "state": "closed",
+       "tab": null,
+       "target": "B670E672D25E2B5E3942D304E8B2691E",
+       "title": null,
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=2048&name=popup.csv"
+      }
+     ],
+     "opened_pages_total": 1,
+     "reason": "click on link \"Popup download\"; it started a download of 'popup.csv' (http://127.0.0.1:$FIXTURE_PORT/dl?size=2048&name=popup.csv), which this session saves (downloads were opted into); it opened 1 new page(s) (the first: http://127.0.0.1:$FIXTURE_PORT/dl?size=2048&name=popup.csv), iris closed them, none was followed; iris saved the download as popup.csv (2048 bytes, sha256 171d2281c7b7...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 13,
+      "frame": null,
+      "generation": 0,
+      "name": "Popup download",
+      "name_chars": 14,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Popup download",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "link \"Popup download\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/downloads.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

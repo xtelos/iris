@@ -1,0 +1,117 @@
+{
+ "case_sha256": "87cec81cfa4612e6876beb6f67478d4f79a624d545b2a306bcc0f8e981ab2170",
+ "format": 1,
+ "id": "reg-version-two-doctor",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "servers": {
+    "present": true,
+    "size_ok": true,
+    "text": "{\n \"boot_id\": \"$BOOT_ID\",\n \"servers\": {\n  \"canaryrepo\": {\n   \"cmd\": [\n    \"npm\",\n    \"run\",\n    \"dev\"\n   ],\n   \"exe\": \"/usr/bin/node\",\n   \"holder\": null,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"port\": 3999,\n   \"started_at\": 1.0,\n   \"starttime\": $STRANGER_START\n  }\n },\n \"version\": 3\n}"
+   },
+   "sessions": {
+    "present": true,
+    "size_ok": true,
+    "text": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$TMP/stranger1/chrome-headless-shell\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-live\"\n  }\n },\n \"version\": 2\n}"
+   }
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "artifact_root": {
+    "escape": "--outside-root / outside_root: true",
+    "path": "$TMP/artifacts",
+    "source": "default"
+   },
+   "chrome_error": null,
+   "chrome_exit_status": null,
+   "chrome_shell": null,
+   "chrome_shell_state": "absent",
+   "chrome_version": null,
+   "flows_dir": "$TMP/config/iris/flows",
+   "flows_fallback_dir": null,
+   "flows_in_checkout": 0,
+   "flows_in_checkout_note": "this iris reads no checkout and ships no flows of its own; every flow is read from flows_dir",
+   "full_chromium_is_not_a_fallback": "it hangs on this box even on a data: URL; iris will not use it",
+   "note": "IRIS_CHROME=/nonexistent, and iris cannot see anything there; the state file $TMP/sessions.json is format version 2, newer than the 1 this iris understands, and iris will not write over, reap from or delete from a file it cannot read as its writer meant (that would forget or mis-handle every record in it). Use an iris that reads that version, or move the file aside yourself (iris never deletes it); moving it forgets the records it held, so close those browsers or servers first if you can, so sessions cannot be opened; the state file $TMP/servers.json is format version 3, newer than the 1 this iris understands, and iris will not write over, reap from or delete from a file it cannot read as its writer meant (that would forget or mis-handle every record in it). Use an iris that reads that version, or move the file aside yourself (iris never deletes it); moving it forgets the records it held, so close those browsers or servers first if you can, so dev servers cannot be recorded",
+   "ok": false,
+   "profiles": {
+    "arm": "absent",
+    "collisions": [],
+    "count": 0,
+    "dir": "$TMP/config/iris/profiles",
+    "invalid": [],
+    "local_only": [],
+    "note": null,
+    "shadowing": [],
+    "state": "absent",
+    "widening": []
+   },
+   "servers_state": "$TMP/servers.json",
+   "servers_state_note": "the state file is unsupported-version, so what iris lists here is not the whole truth and it will not act on it; the state file $TMP/servers.json is format version 3, newer than the 1 this iris understands, and iris will not write over, reap from or delete from a file it cannot read as its writer meant (that would forget or mis-handle every record in it). Use an iris that reads that version, or move the file aside yourself (iris never deletes it); moving it forgets the records it held, so close those browsers or servers first if you can",
+   "servers_state_writable": true,
+   "sessions": [],
+   "sessions_open": 0,
+   "sessions_state": "$TMP/sessions.json",
+   "sessions_state_note": "the state file is unsupported-version, so what iris lists here is not the whole truth and it will not act on it; the state file $TMP/sessions.json is format version 2, newer than the 1 this iris understands, and iris will not write over, reap from or delete from a file it cannot read as its writer meant (that would forget or mis-handle every record in it). Use an iris that reads that version, or move the file aside yourself (iris never deletes it); moving it forgets the records it held, so close those browsers or servers first if you can",
+   "sessions_state_writable": true,
+   "slots": {
+    "arm": null,
+    "beyond_k": [],
+    "dir": "$TMP/slots",
+    "fix": null,
+    "free": 4,
+    "held_sessions": 0,
+    "holders": [],
+    "note": null,
+    "occupied": 0,
+    "reason": null,
+    "slots": 4,
+    "state": "not-created",
+    "unusable": {},
+    "wait": 30.0
+   },
+   "target_policy": {
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "arm": "refused:scheme",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [],
+    "everything_else": "refused",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)",
+    "never_allowed": [
+     "javascript"
+    ],
+    "state": "refused:scheme"
+   }
+  }
+ },
+ "owner": "P8-13",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: doctor's `flows_fallback_dir` is null and `flows_in_checkout_note` says the binary reads no checkout and ships no flows of its own (there are no built-in flows or fallback directory)."
+ }
+}

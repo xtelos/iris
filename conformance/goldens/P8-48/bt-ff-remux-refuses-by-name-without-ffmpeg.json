@@ -1,0 +1,31 @@
+{
+ "case_sha256": "2eb3b7e649c01a4c2c603aab3b59afe50670e58a0d524a10945f6b17a65c1152",
+ "format": 1,
+ "id": "bt-ff-remux-refuses-by-name-without-ffmpeg",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "a.mp4"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:ffmpeg-absent",
+   "capability": "remux",
+   "out": null,
+   "reason": "no usable ffmpeg, so nothing was written: IRIS_FFMPEG=/nonexistent/ffmpeg: iris cannot see anything there (FileNotFoundError). ffmpeg is optional and iris writes no lesser file in its place",
+   "sidecar": null,
+   "state": "refused:ffmpeg-absent",
+   "use": "remux"
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

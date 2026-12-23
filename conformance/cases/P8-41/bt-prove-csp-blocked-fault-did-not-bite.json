@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><meta http-equiv='Content-Security-Policy' content=\"style-src 'self'\"><style>body{margin:0;font-family:sans-serif}</style><h1>Dashboard</h1><p>A page with a strict CSP.</p>"
+  }
+ },
+ "id": "bt-prove-csp-blocked-fault-did-not-bite",
+ "needs": [
+  "browser"
+ ],
+ "note": "a fault a strict CSP blocked is `did-not-bite`, not iris's blindness: hidden-content is not in `unproven` and the run is `unverified`",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

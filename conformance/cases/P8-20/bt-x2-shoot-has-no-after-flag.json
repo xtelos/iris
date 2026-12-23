@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--json",
+  "--after",
+  "x.json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-x2-shoot-has-no-after-flag",
+ "note": "`shoot` takes no `--after` (a flow is recorded against a known app, which is a profile, so it is a `verify` flag): the parser refuses it, exit 2, naming the flag",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

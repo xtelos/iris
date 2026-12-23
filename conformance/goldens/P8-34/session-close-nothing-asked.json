@@ -1,0 +1,24 @@
+{
+ "case_sha256": "0b2a2c8123b4895f51349473b29a3ee4ce194b4d06f01974d20272fd3089a6df",
+ "format": 1,
+ "id": "session-close-nothing-asked",
+ "observed": {
+  "exit": 2,
+  "stderr": "",
+  "stdout": {
+   "arm": "nothing-asked-for",
+   "reason": "name a session id, or pass --all (this process's sessions) or --everyone (every session on the box)",
+   "session": null,
+   "state": "nothing-asked-for",
+   "url": null
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

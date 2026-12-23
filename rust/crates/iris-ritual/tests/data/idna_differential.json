@@ -1,0 +1,666 @@
+{
+ "idna": [
+  {
+   "host": "example.com",
+   "out": "example.com"
+  },
+  {
+   "host": "EXAMPLE.com",
+   "out": "example.com"
+  },
+  {
+   "host": "a..b",
+   "out": "a..b"
+  },
+  {
+   "host": "a.b.",
+   "out": "a.b."
+  },
+  {
+   "host": ".a",
+   "out": ".a"
+  },
+  {
+   "host": "",
+   "out": ""
+  },
+  {
+   "host": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.example",
+   "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.example"
+  },
+  {
+   "host": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.example",
+   "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.example"
+  },
+  {
+   "host": "b\u00fccher.example",
+   "out": "xn--bcher-kva.example"
+  },
+  {
+   "host": "B\u00dcCHER.example",
+   "out": "xn--bcher-kva.example"
+  },
+  {
+   "host": "xn--bcher-kva.example",
+   "out": "xn--bcher-kva.example"
+  },
+  {
+   "host": "stra\u00dfe.example",
+   "out": "strasse.example"
+  },
+  {
+   "host": "STRA\u00dfE.example",
+   "out": "strasse.example"
+  },
+  {
+   "host": "strasse.example",
+   "out": "strasse.example"
+  },
+  {
+   "host": "xn--strae-oqa.example",
+   "out": "xn--strae-oqa.example"
+  },
+  {
+   "host": "\u03c2.example",
+   "out": "xn--4xa.example"
+  },
+  {
+   "host": "\u03c3.example",
+   "out": "xn--4xa.example"
+  },
+  {
+   "host": "a\u0350\u0323.example",
+   "out": "xn--uua990l.example"
+  },
+  {
+   "host": "a\u0323\u0350.example",
+   "out": "xn--uua990l.example"
+  },
+  {
+   "host": "\u03a3.example",
+   "out": "xn--4xa.example"
+  },
+  {
+   "host": "\u03b1\u03c2.example",
+   "out": "xn--mxa0b.example"
+  },
+  {
+   "host": "\u03b1\u03a3.example",
+   "out": "xn--mxa0b.example"
+  },
+  {
+   "host": "\u03b1\u03c3.example",
+   "out": "xn--mxa0b.example"
+  },
+  {
+   "host": "xn--3xa.example",
+   "out": "xn--3xa.example"
+  },
+  {
+   "host": "xn--4xa.example",
+   "out": "xn--4xa.example"
+  },
+  {
+   "host": "a\u200cb.example",
+   "out": "ab.example"
+  },
+  {
+   "host": "a\u200db.example",
+   "out": "ab.example"
+  },
+  {
+   "host": "a\u00adb.example",
+   "out": "ab.example"
+  },
+  {
+   "host": "a\ufeffb.example",
+   "out": "ab.example"
+  },
+  {
+   "host": "\u2060x.example",
+   "out": "x.example"
+  },
+  {
+   "host": "\ufb01sh.example",
+   "out": "fish.example"
+  },
+  {
+   "host": "\uff21\uff22\uff23.example",
+   "out": "abc.example"
+  },
+  {
+   "host": "\uff41\uff42\uff43.example",
+   "out": "abc.example"
+  },
+  {
+   "host": "abc.example",
+   "out": "abc.example"
+  },
+  {
+   "host": "\u0130stanbul.example",
+   "out": "xn--istanbul-o0e.example"
+  },
+  {
+   "host": "i\u0307stanbul.example",
+   "out": "xn--istanbul-o0e.example"
+  },
+  {
+   "host": "\u1e9e.example",
+   "out": "ss.example"
+  },
+  {
+   "host": "\u00b5.example",
+   "out": "xn--xxa.example"
+  },
+  {
+   "host": "\u03bc.example",
+   "out": "xn--xxa.example"
+  },
+  {
+   "host": "\u00bd.example",
+   "out": "xn--12-c6t.example"
+  },
+  {
+   "host": "\u2160.example",
+   "out": "i.example"
+  },
+  {
+   "host": "\u2126.example",
+   "out": "xn--bya.example"
+  },
+  {
+   "host": "\u03c9.example",
+   "out": "xn--bya.example"
+  },
+  {
+   "host": "\u212b.example",
+   "out": "xn--5ca.example"
+  },
+  {
+   "host": "\u00e5.example",
+   "out": "xn--5ca.example"
+  },
+  {
+   "host": "a\u030a.example",
+   "out": "xn--5ca.example"
+  },
+  {
+   "host": "\u00e5\u0301.example",
+   "out": "xn--3ka.example"
+  },
+  {
+   "host": "a\u030a\u0301.example",
+   "out": "xn--3ka.example"
+  },
+  {
+   "host": "\u1e69.example",
+   "out": "xn--1ig.example"
+  },
+  {
+   "host": "s\u0323\u0307.example",
+   "out": "xn--1ig.example"
+  },
+  {
+   "host": "s\u0307\u0323.example",
+   "out": "xn--1ig.example"
+  },
+  {
+   "host": "\uac00.example",
+   "out": "xn--o39a.example"
+  },
+  {
+   "host": "\u1100\u1161.example",
+   "out": "xn--o39a.example"
+  },
+  {
+   "host": "\u1100\u1161\u11a8.example",
+   "out": "xn--p39a.example"
+  },
+  {
+   "host": "\u3002.example",
+   "out": "\u3002.example"
+  },
+  {
+   "host": "a\u3002b\u3002",
+   "out": "a.b."
+  },
+  {
+   "host": "a\uff0eb.example",
+   "out": "a.b.example"
+  },
+  {
+   "host": "a\uff61b.example",
+   "out": "a.b.example"
+  },
+  {
+   "host": "\u65e5\u672c\u8a9e.jp",
+   "out": "xn--wgv71a119e.jp"
+  },
+  {
+   "host": "\u65e5\u672c\u8a9e\u3002jp",
+   "out": "xn--wgv71a119e.jp"
+  },
+  {
+   "host": "\uff0e",
+   "out": "\uff0e"
+  },
+  {
+   "host": "\u00e9",
+   "out": "xn--9ca"
+  },
+  {
+   "host": "\u00c9",
+   "out": "xn--9ca"
+  },
+  {
+   "host": "\u0000",
+   "out": "\u0000"
+  },
+  {
+   "host": "a b.example",
+   "out": "a b.example"
+  },
+  {
+   "host": "a\u00a0b.example",
+   "out": "a b.example"
+  },
+  {
+   "host": "a\u3000b.example",
+   "out": "a b.example"
+  },
+  {
+   "host": "\u0627\u0628.example",
+   "out": "xn--mgbc.example"
+  },
+  {
+   "host": "\u0627a.example",
+   "out": "\u0627a.example"
+  },
+  {
+   "host": "a\u0627.example",
+   "out": "a\u0627.example"
+  },
+  {
+   "host": "\u05d0\u05d1",
+   "out": "xn--4dbc"
+  },
+  {
+   "host": "\u05d01",
+   "out": "\u05d01"
+  },
+  {
+   "host": "1\u05d0",
+   "out": "1\u05d0"
+  },
+  {
+   "host": "\u05d0\u0627",
+   "out": "xn--4db8o"
+  },
+  {
+   "host": "\u06271\u0628",
+   "out": "xn--1-ymce"
+  },
+  {
+   "host": "\u0627\u0663\u0628",
+   "out": "xn--mgbc0p"
+  },
+  {
+   "host": "\ue000.example",
+   "out": "\ue000.example"
+  },
+  {
+   "host": "\udb80\udc00.example",
+   "out": "\udb80\udc00.example"
+  },
+  {
+   "host": "\ufffe.example",
+   "out": "\ufffe.example"
+  },
+  {
+   "host": "\ud83f\udffe.example",
+   "out": "\ud83f\udffe.example"
+  },
+  {
+   "host": "\ufdd0.example",
+   "out": "\ufdd0.example"
+  },
+  {
+   "host": "\ud7ff.example",
+   "out": "xn--hb9b.example"
+  },
+  {
+   "host": "\u2028.example",
+   "out": "\u2028.example"
+  },
+  {
+   "host": "\u202e.example",
+   "out": "\u202e.example"
+  },
+  {
+   "host": "\u0340.example",
+   "out": "xn--ksa.example"
+  },
+  {
+   "host": "\u180e.example",
+   "out": "\u180e.example"
+  },
+  {
+   "host": "\ufff9.example",
+   "out": "\ufff9.example"
+  },
+  {
+   "host": "\udb40\udc01.example",
+   "out": "\udb40\udc01.example"
+  },
+  {
+   "host": "\udb40\udc20.example",
+   "out": "\udb40\udc20.example"
+  },
+  {
+   "host": "\ud835\udfa4.example",
+   "out": "xn--6xa.example"
+  },
+  {
+   "host": "\ud835\udfbb.example",
+   "out": "xn--4xa.example"
+  },
+  {
+   "host": "\u0587.example",
+   "out": "xn--29a2d.example"
+  },
+  {
+   "host": "\u1e96.example",
+   "out": "xn--ckg.example"
+  },
+  {
+   "host": "\u0149.example",
+   "out": "xn--n-y6a.example"
+  },
+  {
+   "host": "\u01f0.example",
+   "out": "xn--ska.example"
+  },
+  {
+   "host": "\u0390.example",
+   "out": "xn--owa.example"
+  },
+  {
+   "host": "\u03b0.example",
+   "out": "xn--lxa.example"
+  },
+  {
+   "host": "\u037a.example",
+   "out": "xn-- -gmb.example"
+  },
+  {
+   "host": "\ud801\udc00.example",
+   "out": "xn--hj8c.example"
+  },
+  {
+   "host": "\ud801\udc28.example",
+   "out": "xn--hj8c.example"
+  },
+  {
+   "host": "\ud835\udc00.example",
+   "out": "a.example"
+  },
+  {
+   "host": "\u3392.example",
+   "out": "mhz.example"
+  },
+  {
+   "host": "\ufdfb.example",
+   "out": "xn-- -zmcnb2jcby.example"
+  },
+  {
+   "host": "\u2474.example",
+   "out": "(1).example"
+  },
+  {
+   "host": "\u33c2.example",
+   "out": "a.m..example"
+  },
+  {
+   "host": "\ud801\udd70.example",
+   "out": "xn--us8c.example"
+  },
+  {
+   "host": "\ud83a\udd00.example",
+   "out": "xn--9d6h.example"
+  },
+  {
+   "host": "\u0e33.example",
+   "out": "xn--g4c7c.example"
+  },
+  {
+   "host": "\u0f73.example",
+   "out": "xn--kedc.example"
+  },
+  {
+   "host": "\u0f71\u0f72.example",
+   "out": "xn--kedc.example"
+  },
+  {
+   "host": "\u2fa1d.example",
+   "out": "xn--d-633d.example"
+  },
+  {
+   "host": "\ud87e\ude1d.example",
+   "out": "xn--pu5l.example"
+  },
+  {
+   "host": "x\u00dfy\u00dfz.example",
+   "out": "xssyssz.example"
+  },
+  {
+   "host": "\u00dfa.\u00dfb.\u00dfc",
+   "out": "ssa.ssb.ssc"
+  },
+  {
+   "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u00fc.example",
+   "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u00fc.example"
+  },
+  {
+   "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u00fc.example",
+   "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u00fc.example"
+  },
+  {
+   "host": "xn--aaaaa\u00fc.example",
+   "out": "xn--aaaaa\u00fc.example"
+  },
+  {
+   "host": "xn--\u00fc.example",
+   "out": "xn--\u00fc.example"
+  },
+  {
+   "host": "xn--a.\u00fc",
+   "out": "xn--a.xn--tda"
+  },
+  {
+   "host": "\u00fc..a",
+   "out": "\u00fc..a"
+  },
+  {
+   "host": "\u00fc.a.",
+   "out": "xn--tda.a."
+  },
+  {
+   "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u00fc.example",
+   "out": "xn--aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-8yf.example"
+  },
+  {
+   "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u00fc.example",
+   "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u00fc.example"
+  },
+  {
+   "host": "\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41.example",
+   "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+  },
+  {
+   "host": "\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41.example",
+   "out": "\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41\uff41.example"
+  },
+  {
+   "host": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.\u00e9",
+   "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.xn--9ca"
+  },
+  {
+   "host": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.\u00e9",
+   "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.\u00e9"
+  },
+  {
+   "host": "a.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "out": "a.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "host": "a.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "out": "a.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "host": "\u00e9.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "out": "xn--9ca.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "host": "\u00e9.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "out": "\u00e9.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "host": "A\u00e9..B",
+   "out": "a\u00e9..b"
+  },
+  {
+   "host": "\u0627A",
+   "out": "\u0627a"
+  },
+  {
+   "host": "\u05d0A\u05d1.EXAMPLE",
+   "out": "\u05d0a\u05d1.example"
+  },
+  {
+   "host": "\u05d0a\u05d1.example",
+   "out": "\u05d0a\u05d1.example"
+  },
+  {
+   "host": "\u05d0\u05d1.example",
+   "out": "xn--4dbc.example"
+  },
+  {
+   "host": "\u05d0\u05d1\u0661",
+   "out": "\u05d0\u05d1\u0661"
+  },
+  {
+   "host": "\u05d0\u0661\u05d1",
+   "out": "xn--4dbc54b"
+  }
+ ],
+ "elsewhere": [
+  {
+   "asked": "http://stra\u00dfe.example/",
+   "ended": "http://xn--strae-oqa.example/",
+   "out": {
+    "asked": "http://strasse.example:80",
+    "ended": "http://xn--strae-oqa.example:80"
+   }
+  },
+  {
+   "asked": "http://stra\u00dfe.example/",
+   "ended": "http://strasse.example/",
+   "out": null
+  },
+  {
+   "asked": "http://strasse.example/",
+   "ended": "http://xn--strae-oqa.example/",
+   "out": {
+    "asked": "http://strasse.example:80",
+    "ended": "http://xn--strae-oqa.example:80"
+   }
+  },
+  {
+   "asked": "http://\u03c2.example/",
+   "ended": "http://xn--3xa.example/",
+   "out": {
+    "asked": "http://xn--4xa.example:80",
+    "ended": "http://xn--3xa.example:80"
+   }
+  },
+  {
+   "asked": "http://\u03c2.example/",
+   "ended": "http://xn--4xa.example/",
+   "out": null
+  },
+  {
+   "asked": "http://\u03c3.example/",
+   "ended": "http://xn--4xa.example/",
+   "out": null
+  },
+  {
+   "asked": "http://b\u00fccher.example/a",
+   "ended": "http://xn--bcher-kva.example/b",
+   "out": null
+  },
+  {
+   "asked": "http://B\u00dcCHER.example/",
+   "ended": "http://xn--bcher-kva.example/",
+   "out": null
+  },
+  {
+   "asked": "http://\uff41\uff42\uff43.example/",
+   "ended": "http://abc.example/",
+   "out": null
+  },
+  {
+   "asked": "http://\ufb01sh.example/",
+   "ended": "http://fish.example/",
+   "out": null
+  },
+  {
+   "asked": "http://a\u200cb.example/",
+   "ended": "http://ab.example/",
+   "out": null
+  },
+  {
+   "asked": "http://a\u00adb.example/",
+   "ended": "http://ab.example/",
+   "out": null
+  },
+  {
+   "asked": "http://\u0130stanbul.example/",
+   "ended": "http://xn--i\u0307stanbul-p9b.example/",
+   "out": {
+    "asked": "http://xn--istanbul-o0e.example:80",
+    "ended": "http://xn--i\u0307stanbul-p9b.example:80"
+   }
+  },
+  {
+   "asked": "http://\u65e5\u672c\u8a9e.jp/",
+   "ended": "http://xn--wgv71a119e.jp/",
+   "out": null
+  },
+  {
+   "asked": "http://\u65e5\u672c\u8a9e\u3002jp/",
+   "ended": "http://xn--wgv71a119e.jp/",
+   "out": null
+  },
+  {
+   "asked": "http://\u0627a.example/",
+   "ended": "http://\u0627a.example/",
+   "out": null
+  },
+  {
+   "asked": "http://\u0627a.example/",
+   "ended": "http://xn--a-yoc.example/",
+   "out": {
+    "asked": "http://\u0627a.example:80",
+    "ended": "http://xn--a-yoc.example:80"
+   }
+  },
+  {
+   "asked": "http://x\u00dfy.example:80/",
+   "ended": "http://xn--xy-pqa.example/",
+   "out": {
+    "asked": "http://xssy.example:80",
+    "ended": "http://xn--xy-pqa.example:80"
+   }
+  }
+ ]
+}

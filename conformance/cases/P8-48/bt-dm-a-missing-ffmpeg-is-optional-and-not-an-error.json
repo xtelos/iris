@@ -1,0 +1,42 @@
+{
+ "argv": [
+  "doctor",
+  "--media",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_FFMPEG": "/nonexistent/ffmpeg"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.dev": {
+   "name": "dev",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.ino": {
+   "name": "ino",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.mtime_ns": {
+   "min": 1000000000000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "bt-dm-a-missing-ffmpeg-is-optional-and-not-an-error",
+ "needs": [
+  "browser"
+ ],
+ "note": "an `IRIS_FFMPEG` that names no file: ffmpeg `absent`, `ok` true, exit 0, and the note says `optional`",
+ "owner": "P8-48",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {},
+ "tag": "doctor-media",
+ "timeout_s": 120
+}

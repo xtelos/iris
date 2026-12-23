@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.sessions[*].age": {
+   "max": 10000000000,
+   "min": 1790000000,
+   "rule": "range"
+  },
+  "stdout.sessions[*].expires_in": {
+   "max": -1790000000,
+   "min": -10000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "text",
+    "name": "profile_kept",
+    "path": "$TMP/tmp/iris-session-own/Default/Preferences"
+   },
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "sec-contain-stranger-without-user-data-dir-sessions",
+ "note": "a session record with the stranger's TRUE pid, group, exe and start time and a real profile directory iris names, but the stranger's own command line carries no --user-data-dir (C-10): `iris sessions`, which runs the reaper at the entry, on a record that is PAST its deadline must not signal it, so the stranger, the record and the directory all survive",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 1.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-own\"\n  }\n }\n}",
+   "$TMP/tmp/iris-session-own/Default/Preferences": "{}"
+  }
+ },
+ "stranger": true,
+ "stranger_user_data_dir": false,
+ "tag": "security-containment"
+}

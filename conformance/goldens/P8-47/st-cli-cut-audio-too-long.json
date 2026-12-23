@@ -1,0 +1,32 @@
+{
+ "case_sha256": "f7fe77a132eff1eb17b163e58c43422b13244a38b331c98245b694a09fab7397",
+ "format": 1,
+ "id": "st-cli-cut-audio-too-long",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "a.wav",
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:audio-too-long",
+   "evidence": false,
+   "out": null,
+   "reason": "the audio would decode to at most 1400.0 s, 1 channel(s) at 48000 Hz: 268800000 bytes of float PCM, past the 268435456 iris holds (the file is only 22400044 bytes: a compressed file is no bound on what it decodes to)",
+   "sidecar": null,
+   "state": "refused:audio-too-long"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

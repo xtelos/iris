@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "about:blank",
+  "--json",
+  "--out",
+  "film.mp4"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {},
+ "face": "cli",
+ "files": {
+  "must": [],
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "id": "st-cli-record-card-an-end-card-that-is-not-text-is-refused",
+ "note": "an `end_card` that is a number is refused: a card must be text",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "record": {
+       "end_card": 7,
+       "height": 400,
+       "width": 640
+      }
+     },
+     "steps": [
+      {
+       "kind": "pause",
+       "seconds": 0.6
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "timeline",
+ "timeout_s": 60
+}

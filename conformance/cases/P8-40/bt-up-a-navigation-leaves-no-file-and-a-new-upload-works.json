@@ -1,0 +1,196 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_UPLOAD_ROOTS": "$EXT/home/docs/uproot"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "form.html": "<!doctype html><meta charset=utf-8><title>Upload form</title>\n<h1>Upload form</h1>\n<p><label>Single <input type=file id=single></label></p>\n<p><label>Many <input type=file id=multi multiple></label></p>\n<p><label>Off <input type=file id=off disabled></label></p>\n<p><label>Clearing <input type=file id=clearing></label></p>\n<p><label>Removing <input type=file id=removing></label></p>\n<p><button id=plain onclick=\"document.title='clicked'\">Plain</button></p>\n<script>\nwindow.__events = [];\nfunction send(file){ return fetch('/sink?name=' + encodeURIComponent(file.name), {method: 'POST', body: file}); }\n['single', 'multi'].forEach(function(id){\n  var el = document.getElementById(id);\n  ['input', 'change'].forEach(function(kind){\n    el.addEventListener(kind, function(e){\n      window.__events.push(id + ':' + kind + ':trusted=' + e.isTrusted);\n      if (kind === 'change') for (var i = 0; i < e.target.files.length; i++) send(e.target.files[i]);\n    });\n  });\n});\ndocument.getElementById('clearing').addEventListener('change', function(e){ e.target.value = ''; });\ndocument.getElementById('removing').addEventListener('change', function(e){ e.target.remove(); });\n</script>\n",
+   "tricks.html": "<!doctype html><meta charset=utf-8><title>Upload tricks</title>\n<h1>Upload tricks</h1>\n<p><label>Password <input id=pw type=password aria-label=\"Password\"></label></p>\n<p><label>Rename <input type=file id=rename></label></p>\n<p><label>Straddle <input type=file id=straddle></label></p>\n<p><label>Swap <input type=file id=swap></label></p>\n<p><label>Reshape <input type=file id=reshape></label></p>\n<p><label>Confirming <input type=file id=confirming></label></p>\n<p><label>Spoofing <input type=file id=spoofing></label></p>\n<p><label>Directory <input type=file id=dirin webkitdirectory></label></p>\n<p><label>Pngonly <input type=file id=pngonly accept=\".png\"></label></p>\n<p><label>Plain <input type=file id=plain></label></p>\n<p><label>Plainmulti <input type=file id=plainmulti multiple></label></p>\n<p><button id=pressme>Press</button> <button id=openform onclick=\"window.open('/form.html')\">Openform</button></p>\n<script>\nfunction setFiles(el, files){ var dt = new DataTransfer(); files.forEach(function(f){ dt.items.add(f); }); el.files = dt.files; }\nfunction pw(){ return document.getElementById('pw').value; }\nfunction on(id, fn){ document.getElementById(id).addEventListener('change', fn); }\non('rename', function(e){ setFiles(e.target, [new File(['zz'], 'note-' + pw() + '.txt')]); });\non('straddle', function(e){ setFiles(e.target, [new File(['zz'], 'x'.repeat(117) + pw() + '.txt')]); });\non('swap', function(e){ var f = e.target.files[0]; setFiles(e.target, [new File(['yyyy'], f.name)]); });\non('reshape', function(e){ var f = e.target.files[0]; setFiles(e.target, [new File(['x'.repeat(f.size)], 'other.txt')]); });\non('confirming', function(e){ window.__confirmed = confirm('keep this file?'); });\non('spoofing', function(e){\n  e.target.value = '';\n  Object.defineProperty(HTMLInputElement.prototype, 'files', {get: function(){ return [{name: 'a.txt', size: 13}]; }});\n  Object.defineProperty(File.prototype, 'name', {get: function(){ return 'a.txt'; }});\n  Object.defineProperty(File.prototype, 'size', {get: function(){ return 13; }});\n});\nwindow.readFile = function(id, n){\n  var f = document.getElementById(id).files[n || 0];\n  return f.text().then(function(t){ window.__read = {ok: true, text: t, name: f.name, size: f.size}; },\n                       function(err){ window.__read = {ok: false, err: err.name}; });\n};\n</script>\n"
+  }
+ },
+ "id": "bt-up-a-navigation-leaves-no-file-and-a-new-upload-works",
+ "needs": [
+  "browser"
+ ],
+ "note": "a file uploaded into `tricks.html`, then a flow whose one step navigates to `form.html`: the new document lists its own inputs (observe) and the session is still the same; the staged-copy count the test reads is a directory read no case can name (the artifact directory holds the session's id)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "allow_uploads": "$EXT/home/docs/uproot/in",
+     "ttl": 120,
+     "url": "$FIXTURE_URL/tricks.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "settle": 0
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "paths": [
+      "$EXT/home/docs/uproot/in/ok.txt"
+     ],
+     "ref": "e10",
+     "session": "$sid"
+    },
+    "name": "iris_upload"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "run",
+     "path": "nav.json",
+     "session": "$sid"
+    },
+    "name": "iris_flow"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "settle": 0
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/flows/nav.json": {
+    "json": {
+     "format": 1,
+     "header": {
+      "browser_build": null,
+      "dpr": 1,
+      "iris_version": null,
+      "network_policy": "target",
+      "profile": null,
+      "route": "/",
+      "swiftshader": null,
+      "viewport": null
+     },
+     "recorded_at": 1700000000.0,
+     "skipped": [],
+     "steps": [
+      {
+       "kind": "navigate",
+       "url": "/form.html"
+      }
+     ]
+    }
+   },
+   "$EXT/home/docs/uproot-evil/x.txt": "a sibling directory that shares the root's name as a prefix",
+   "$EXT/home/docs/uproot/in-evil/x.txt": "a sibling of the session's directory, sharing its name as a prefix",
+   "$EXT/home/docs/uproot/in/ok.txt": "hello upload body",
+   "$EXT/in/second.csv": "x,y\n1,2\n",
+   "$EXT/outside/data.txt": "outside the root: never to reach the page"
+  }
+ },
+ "tag": "uploads",
+ "timeout_s": 240
+}

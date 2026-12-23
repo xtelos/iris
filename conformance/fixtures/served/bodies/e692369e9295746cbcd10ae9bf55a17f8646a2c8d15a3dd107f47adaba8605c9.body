@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8>
+<nav><a href="#">Home</a></nav>
+<style>.loader i{display:block;width:40px;height:40px;border:6px solid #ddd;
+ border-top-color:#333;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}</style>
+<div class="loader"><i></i></div>
+<script>setTimeout(function () {
+  var d = document.createElement('div');
+  d.textContent = 'We use cookies to improve your experience.';
+  document.body.appendChild(d);
+}, 600);</script>

@@ -1,0 +1,64 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/late.html",
+  "--depth",
+  "0",
+  "--write",
+  "--name",
+  "zed",
+  "--film-seconds",
+  "4",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "profile",
+    "path": "$CFG/iris/profiles/zed.json"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "late.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Home</h1><a href=\"/other.html\">Other</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>"
+  },
+  "port": 41873
+ },
+ "id": "st-cli-learn-write-saves-the-profile-file",
+ "lane": "serial",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn --write --name zed` after a real measurement: `profile_file.state` is `written` at mode 0600 under the config directory, and the file read back as JSON is `format`, `name`, `port`, `routes` and the `settle` the stanza carries",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

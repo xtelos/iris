@@ -1,0 +1,10 @@
+<!doctype html><title>Confirm</title>
+<style>body{margin:0;font:16px system-ui}button{font-size:18px;padding:10px;margin:8px}</style>
+<div><button id=del>Delete</button> <button id=keep>Keep</button></div>
+<div id=o>ready</div>
+<script>
+document.getElementById('del').onclick=function(){
+  document.getElementById('o').textContent = confirm('Delete?') ? 'deleted' : 'kept';};
+document.getElementById('keep').onclick=function(){
+  document.getElementById('o').textContent='keep clicked';};
+</script>

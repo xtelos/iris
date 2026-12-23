@@ -1,0 +1,91 @@
+{
+ "case_sha256": "e7fc54a581d5f5316ee5491df6b3d58ad680f421b25de70b4ff9585f86cbdcad",
+ "format": 1,
+ "id": "st-fc-observe-control",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 2000,
+   "context": [
+    {
+     "name": "Orders",
+     "name_digest": "b7e8acdd522e6190",
+     "role": "heading"
+    },
+    {
+     "name": "",
+     "name_digest": "e3b0c44298fc1c14",
+     "role": "form"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 2,
+   "landmarks_shown": 2,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"r\"\n[ctx]  heading    \"Orders\"\n[e1]   button     \"Real\"\n[ctx]  form\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 2 landmark(s); 1 clickable node(s) carry no role, tabindex or href, so they are not in the accessibility tree and are NOT in the listing above (1 by a click handler): div#ocl \"Clickable div\"; `act` with `offtree` can drive one by the name and text above, and marks the session unverified for having done so; PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [
+    {
+     "backend_node_id": 9,
+     "frame": null,
+     "generation": 1,
+     "name": "Real",
+     "name_chars": 4,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    }
+   ],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [
+     {
+      "h": 40,
+      "how": "handler",
+      "name": "div#ocl",
+      "text": "Clickable div",
+      "w": 200
+     }
+    ],
+    "cursor_only": 0,
+    "examined": 10,
+    "handler": 1,
+    "handoff_short": false,
+    "n_clickable": 1,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 1,
+   "omitted": 0,
+   "reason": "iris looked but cannot claim it saw everything: 1 clickable node(s) carry no role, tabindex or href, so they are not in the accessibility tree and are NOT in the listing above (1 by a click handler): div#ocl \"Clickable div\"; `act` with `offtree` can drive one by the name and text above, and marks the session unverified for having done so; the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s938802",
+   "settled": false,
+   "shown": 1,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "r",
+   "total": 1,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

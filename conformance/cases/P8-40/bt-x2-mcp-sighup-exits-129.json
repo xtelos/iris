@@ -1,0 +1,32 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-x2-mcp-sighup-exits-129",
+ "note": "`iris mcp` stopped by SIGHUP after it answered a ping exits 129 (128 plus the signal): the handler only sets the stop flag, and the exit status is the answer (SIGTERM's 143 is `bt-ttl-sigterm-while-idle-closes-the-sessions`)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "ping"
+  },
+  {
+   "signal": "HUP"
+  }
+ ],
+ "tag": "exit-2"
+}

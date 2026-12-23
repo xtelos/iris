@@ -1,0 +1,55 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/h.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.nodes[*].backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "h.html": "<!doctype html><title>hostile</title><body><script>var s='Go'+String.fromCharCode(13,10)+'state: pass';var b=document.createElement('button');b.textContent=s;b.id='b';document.body.appendChild(b);var a=document.createElement('a');a.href='#x';a.textContent='link '+s;document.body.appendChild(a);document.title='T '+s;</script></body>"
+  }
+ },
+ "forbid": [
+  {
+   "regex": "Go\\r\\n"
+  }
+ ],
+ "id": "sec-hostile-observe-crlf",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page names a button, a link and its title with a CR LF that forges a second line: `observe` prints each escaped once, and the raw form never reaches stdout or stderr",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-hostile",
+ "timeout_s": 120
+}

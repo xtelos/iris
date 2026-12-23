@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "verify",
+  "typo",
+  "/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-verify-refused-file",
+ "note": "verify of a repo whose file was refused is `unverified` and the reason names `typo.json` and the offending key `start`",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/typo.json": "{\"format\": 1, \"name\": \"typo\", \"port\": 1, \"start\": \"x\"}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/typo.json": "600"
+  }
+ },
+ "tag": "verify"
+}

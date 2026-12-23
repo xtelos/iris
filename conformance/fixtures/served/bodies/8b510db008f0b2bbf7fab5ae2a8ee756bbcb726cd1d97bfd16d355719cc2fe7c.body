@@ -1,0 +1,3 @@
+<!doctype html><title>w</title><body>
+<input id=other aria-label="Other"><input id=pw type=password name=f1 aria-label="Entry">
+<input id=late type=password name=f2 aria-label="Late"></body>

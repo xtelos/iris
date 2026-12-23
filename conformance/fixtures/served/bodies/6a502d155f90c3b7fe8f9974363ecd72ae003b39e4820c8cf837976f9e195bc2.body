@@ -1,0 +1,1 @@
+<!doctype html><title>o</title><h1>Orders</h1><button>Real</button><div id=h></div><script>(function(){var r=document.getElementById('h').attachShadow({mode:'open'});r.innerHTML='<div>Delete everything</div>';r.firstChild.onclick=function(){window.hit=1}})()</script><script>const Element = {}</script>

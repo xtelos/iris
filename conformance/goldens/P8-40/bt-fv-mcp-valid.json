@@ -1,0 +1,64 @@
+{
+ "case_sha256": "eb182d16f733983d685216f227c657b09aed3919f55c2d1381cd396d17432963",
+ "format": 1,
+ "id": "bt-fv-mcp-valid",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "notes": [],
+     "pacing": [
+      {
+       "dwell": 0.0,
+       "dwell_source": "default",
+       "interval": null,
+       "n": 1,
+       "pace": 1.0,
+       "pace_source": "default"
+      }
+     ],
+     "path": "$TMP/f.json",
+     "problems": [],
+     "reason": "the screenplay is valid",
+     "state": "valid"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/wall-all",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/wall-all": {
+    "body": "<!doctype html><meta charset=utf-8><title>Forbidden</title><style>body{font-family:sans-serif;margin:24px}</style><h1>Access denied</h1><p>Your request has been blocked by our security service.</p>",
+    "content_type": "text/html; charset=utf-8",
+    "status": 403
+   }
+  }
+ },
+ "id": "st-vt-moved-06",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAChallengePageCarriesStatusWithdrawn.test_a_wall_chrome_was_refused_by_too_is_still_fail_status_and_withdraws_nothing): `ritual.verify` of `/wall-all` with `no flags`, which read `fail:status` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

@@ -1,0 +1,25 @@
+{
+ "argv": [
+  "check",
+  "--session",
+  "s404",
+  "--check",
+  "visible",
+  "--role",
+  "button",
+  "--name",
+  "Save",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-check-no-such-session",
+ "note": "`check --check visible` over a button on a session nobody recorded: `no-such-session`, exit 1, before any argument is read",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "check"
+}

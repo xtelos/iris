@@ -1,0 +1,18 @@
+{
+ "case_sha256": "718ea8f38224919c245e6ce4b0aca2c7ea0489c9af062485b9e3ce075c4df58d",
+ "format": 1,
+ "id": "st-cli-tl-bytes-nan-paths",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 17 problem(s)\n  steps[0].still: evidence must be false, got None (a still is never verification evidence)\n  steps[0].still: path nan is not `<film>.stills/<NN>-<id>.png`\n  steps[0].still: width and height are whole pixels from 1\n  steps[0].still: scale_asked None is none of (1, 2, 3)\n  steps[0].still: dpr None is not a device ratio above 0 and at most 4\n  steps[0].still: scale None is not the PNG's width over the window's\n  steps[0].still: bytes None is not a size from 1 to 25165824\n  steps[0].still: sha256 must be 64 lowercase hex characters, got None\n  steps[1].still: evidence must be false, got None (a still is never verification evidence)\n  steps[1].still: path nan is not `<film>.stills/<NN>-<id>.png`\n  steps[1].still: width and height are whole pixels from 1\n  steps[1].still: scale_asked None is none of (1, 2, 3)\n  steps[1].still: dpr None is not a device ratio above 0 and at most 4\n  steps[1].still: scale None is not the PNG's width over the window's\n  steps[1].still: bytes None is not a size from 1 to 25165824\n  steps[1].still: sha256 must be 64 lowercase hex characters, got None\n  two steps share a still's path, so one would overwrite the other\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

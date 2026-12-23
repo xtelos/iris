@@ -1,0 +1,147 @@
+# cargo-deny policy for the Rust tree (P8-01). bin/gate's Rust leg runs `cargo deny check` against this
+# file on the archived tree, with cargo-deny at the version bin/gate pins (`RUST_DENY_VERSION`).
+# What each section answers: licences are SPEC D-1 (permissive only), bans are SPEC I-9 (no encoder or
+# muxer crate), sources keep the tree on crates.io, advisories are D-5's "licences and advisories".
+# Two tests beside it run in `cargo test` (the gate's Rust leg): I-8's rule that no verdict crate depends on
+# the media crate (`crates/iris/tests/dependency_graph.rs`, over `cargo metadata`), and I-9's census
+# (`crates/iris/tests/encoder_census.rs`: every package of Cargo.lock against the ban list below and name
+# patterns for encoders, muxers and codecs, failing with the package's name). `iris-media` exists since P8-47,
+# so the first judges a real crate and the second is the census that row owed.
+
+[graph]
+# Judge the dependency graph of every tier the port targets (SPEC C-23), not only this box's, so a
+# crate that is only pulled in on Windows or macOS is licence-checked on a Linux gate run too.
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+]
+all-features = true
+
+[licenses]
+# D-1: iris is MIT OR Apache-2.0, so a dependency must be at least that permissive. This list is the
+# whole of what is admitted; copyleft (GPL, LGPL, AGPL, MPL, EPL, CDDL, SSPL), proprietary and unknown
+# licences are refused by omission. A crate whose licence is not in the list fails the gate, and
+# admitting another is a reviewed edit of this file with its reason written beside it.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    # Apache-2.0 plus the LLVM runtime-library exception, which only relaxes the attribution a binary
+    # must carry. Pulled in by the low-level OS crates (rustix, linux-raw-sys, wasi). Not copyleft.
+    "Apache-2.0 WITH LLVM-exception",
+]
+# An allowed licence that no crate uses is not a defect (the list is written ahead of the tree).
+unused-allowed-license = "allow"
+# A crate with no licence field is refused, never assumed permissive: the workspace crates carry
+# `MIT OR Apache-2.0` and the gate fails one that does not say so.
+confidence-threshold = 0.9
+
+[licenses.private]
+# A workspace crate is judged like any other (our own crates are `publish = false`, and a private crate
+# is the one that would otherwise slip through with a GPL line in it).
+ignore = false
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+highlight = "all"
+# I-9: iris authors no encoder or muxer. Chrome encodes and muxes (MediaRecorder, VideoEncoder), and the
+# one optional external tool is an `ffmpeg` on PATH that iris detects and runs as a child process,
+# never as a linked library. So no crate that encodes or muxes video, audio or images, and no binding
+# to a codec library, may enter the tree. This list names the common ones: it is NOT exhaustive
+# (a crate under a name nobody listed gets through), so the census test (`crates/iris/tests/encoder_census.rs`,
+# which also matches name patterns) and a reviewer reading `cargo tree` are the other half of the rule.
+# Removing an entry needs a reason that is not "the crate is convenient".
+deny = [
+    # FFmpeg bindings and wrappers
+    { crate = "ffmpeg", reason = "I-9: no encoder or muxer" },
+    { crate = "ffmpeg-next", reason = "I-9: FFmpeg binding" },
+    { crate = "ffmpeg-sys", reason = "I-9: FFmpeg binding" },
+    { crate = "ffmpeg-sys-next", reason = "I-9: FFmpeg binding" },
+    { crate = "ffmpeg-sys-the-third", reason = "I-9: FFmpeg binding" },
+    { crate = "ffmpeg-the-third", reason = "I-9: FFmpeg binding" },
+    { crate = "ac-ffmpeg", reason = "I-9: FFmpeg binding" },
+    { crate = "rsmpeg", reason = "I-9: FFmpeg binding" },
+    { crate = "video-rs", reason = "I-9: encodes and muxes through FFmpeg" },
+    # GStreamer
+    { crate = "gstreamer", reason = "I-9: media pipeline with encoders and muxers" },
+    { crate = "gstreamer-app", reason = "I-9: media pipeline with encoders and muxers" },
+    { crate = "gstreamer-video", reason = "I-9: media pipeline with encoders and muxers" },
+    { crate = "gstreamer-audio", reason = "I-9: media pipeline with encoders and muxers" },
+    { crate = "gstreamer-sys", reason = "I-9: media pipeline with encoders and muxers" },
+    # Video encoders and codec bindings
+    { crate = "openh264", reason = "I-9: H.264 encoder" },
+    { crate = "openh264-sys2", reason = "I-9: H.264 encoder" },
+    { crate = "x264", reason = "I-9: H.264 encoder" },
+    { crate = "x264-sys", reason = "I-9: H.264 encoder" },
+    { crate = "x265", reason = "I-9: H.265 encoder" },
+    { crate = "rav1e", reason = "I-9: AV1 encoder" },
+    { crate = "ravif", reason = "I-9: AVIF encoder" },
+    { crate = "libaom", reason = "I-9: AV1 codec binding" },
+    { crate = "libaom-sys", reason = "I-9: AV1 codec binding" },
+    { crate = "vpx-encode", reason = "I-9: VP8/VP9 encoder" },
+    { crate = "vpx-sys", reason = "I-9: VP8/VP9 codec binding" },
+    { crate = "env-libvpx-sys", reason = "I-9: VP8/VP9 codec binding" },
+    { crate = "libvpx-native-sys", reason = "I-9: VP8/VP9 codec binding" },
+    { crate = "mozjpeg", reason = "I-9: JPEG encoder" },
+    # Container writers and muxers (MP4, WebM, Matroska)
+    { crate = "mp4", reason = "I-9: MP4 muxer; the box reader stays in-house like the Python's" },
+    { crate = "mp4e", reason = "I-9: MP4 muxer" },
+    { crate = "minimp4", reason = "I-9: MP4 muxer" },
+    { crate = "muxide", reason = "I-9: muxer" },
+    { crate = "webm", reason = "I-9: WebM muxer" },
+    { crate = "libwebm", reason = "I-9: WebM muxer" },
+    { crate = "webm-sys", reason = "I-9: WebM muxer" },
+    { crate = "matroska", reason = "I-9: Matroska muxer" },
+    # Image encoders (a GIF is made by the vendored gifenc inside a scratch Chrome, never by a crate)
+    { crate = "gif", reason = "I-9: GIF encoder" },
+    { crate = "gifski", reason = "I-9: GIF encoder" },
+    { crate = "image", reason = "I-9: image encoders" },
+    { crate = "png", reason = "I-9: PNG encoder (a decode-only need is a reviewed edit with its reason)" },
+    { crate = "jpeg-encoder", reason = "I-9: JPEG encoder" },
+    { crate = "webp", reason = "I-9: WebP encoder" },
+    { crate = "libwebp-sys", reason = "I-9: WebP encoder binding" },
+    { crate = "libwebp-sys2", reason = "I-9: WebP encoder binding" },
+    { crate = "turbojpeg", reason = "I-9: JPEG encoder binding" },
+    { crate = "mozjpeg-sys", reason = "I-9: JPEG encoder binding" },
+    # Audio encoders (the caller supplies the audio for `iris cut --audio`; iris never encodes it)
+    { crate = "hound", reason = "I-9: WAV writer" },
+    { crate = "lame", reason = "I-9: MP3 encoder binding" },
+    { crate = "mp3lame-encoder", reason = "I-9: MP3 encoder" },
+    { crate = "opus", reason = "I-9: Opus codec binding" },
+    { crate = "audiopus", reason = "I-9: Opus codec binding" },
+    { crate = "fdk-aac", reason = "I-9: AAC encoder binding" },
+    { crate = "vorbis_rs", reason = "I-9: Vorbis encoder" },
+    { crate = "flac-bound", reason = "I-9: FLAC encoder binding" },
+]
+
+[sources]
+# crates.io and nothing else: no git dependency and no other registry, so Cargo.lock names every byte
+# that gets built.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+[advisories]
+# The RustSec database is fetched by bin/gate with an explicit `cargo deny fetch` that must exit 0, and the
+# check then runs `--offline` over that copy, so what is judged is the database the gate just fetched
+# (or fetched within the hour), never a silent fallback to an old one. There is no `maximum-db-staleness`
+# here: it was measured to be defeated, because a FAILED fetch moves cargo-deny's "last update" clock.
+# The gate's own rule replaces it; see docs/gotchas/testing-and-gate.md (P8-01).
+db-urls = ["https://github.com/rustsec/advisory-db"]
+# A yanked version is a build that crates.io itself withdrew.
+yanked = "deny"
+# Unmaintained and unsound crates fail wherever they sit in the tree. An advisory that cannot be acted
+# on is ignored here by id with a reason, which is a reviewed edit and so visible.
+unmaintained = "all"
+unsound = "all"
+ignore = []

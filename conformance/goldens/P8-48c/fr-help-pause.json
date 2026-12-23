@@ -1,0 +1,18 @@
+{
+ "case_sha256": "05da1554aa69840e03ea6fa454bcf9bc0c8c9cf96fe33d1659a62414526cdea0",
+ "format": 1,
+ "id": "fr-help-pause",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris pause [-h] --session SESSION [--seconds SECONDS] [--json]\n\noptions:\n  -h, --help         show this help message and exit\n  --session SESSION\n  --seconds SECONDS  how long to hold, in seconds (default 1.0, clamped to\n                     60.0)\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

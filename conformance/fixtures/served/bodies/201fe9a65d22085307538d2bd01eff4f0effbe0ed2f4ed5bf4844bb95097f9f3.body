@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>unsettled</title><style>body{font-family:sans-serif;margin:24px}</style><h1>unsettled</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><button>Go</button><p id=c>0</p><script>var n=0;setInterval(function(){n++;document.getElementById('c').textContent='tick '+n+' '+'x'.repeat(n%7)},60)</script>

@@ -1,0 +1,66 @@
+{
+ "case_sha256": "40f70b2377b4d700868f2f504cd629e0c7c7f555cac0e6ef01edad07477c6ef7",
+ "format": 1,
+ "id": "clk-armed-observe-spawns-nothing",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "forbid:spawned": {
+    "present": false
+   },
+   "tree:root": [
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "state",
+    "stub",
+    "stub/chrome",
+    "tmp"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:test-clock",
+   "blackhole": true,
+   "budget": null,
+   "context": [],
+   "frames": null,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": null,
+   "isolation": "default",
+   "landmarks": 0,
+   "landmarks_shown": 0,
+   "listing": null,
+   "nodes": [],
+   "observation": null,
+   "offtree": null,
+   "offtree_clickable": null,
+   "omitted": 0,
+   "reason": "refused:test-clock: IRIS_TEST_CLOCK is armed in this process, so the clock is virtual and iris will not start a browser (a verdict or a wait read off a virtual clock would be false). Unset IRIS_TEST_CLOCK for a real run",
+   "session": null,
+   "settled": null,
+   "shown": 0,
+   "stable_for": null,
+   "state": "refused:test-clock",
+   "teardown": null,
+   "title": null,
+   "total": 0,
+   "truncated": false,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+   "watched": null
+  }
+ },
+ "owner": "P8-13",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

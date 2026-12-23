@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "",
+  "--verb",
+  "click",
+  "--ref",
+  "e1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-act-empty-session-click",
+ "note": "`act --session '' --verb click --ref e1`: an empty session is a session nobody recorded, `no-such-session` naming `''`, exit 1 (the front used to hand it to the Python)",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act"
+}

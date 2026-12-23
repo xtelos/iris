@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-uploads",
+  "$HOME",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-upload-cli-root-home",
+ "note": "`session open --allow-uploads` names the home directory (the private one the run sets) as the upload root: judged before any browser starts",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {},
+ "tag": "upload-adversarial"
+}

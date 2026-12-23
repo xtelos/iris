@@ -1,0 +1,18 @@
+{
+ "case_sha256": "59a1141e7a868e28349d935d120f57dc79dffdf0acd15f8b06a0d905495e6d06",
+ "format": 1,
+ "id": "bt-early-check-unknown-check",
+ "observed": {
+  "exit": 2,
+  "stderr": "usage: iris check [-h] --session SESSION --check\n                  {visible,hidden,text,count,attr,url,console_clean,network_ok,not_blank,form_valid}\n                  [--role ROLE] [--name NAME] [--nth NTH] [--name-mode MODE]\n                  [--expected EXPECTED] [--deadline DEADLINE] [--json]\niris check: error: argument --check: invalid choice: 'vibes' (choose from 'visible', 'hidden', 'text', 'count', 'attr', 'url', 'console_clean', 'network_ok', 'not_blank', 'form_valid')\n",
+  "stdout": ""
+ },
+ "owner": "P8-20",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

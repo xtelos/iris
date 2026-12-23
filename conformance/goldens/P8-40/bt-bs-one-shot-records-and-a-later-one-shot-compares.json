@@ -1,0 +1,194 @@
+{
+ "case_sha256": "23df8a229d0a46341068413d881570abb0a23f22f4e96aff80033c9e19223d8d",
+ "format": 1,
+ "id": "bt-bs-one-shot-records-and-a-later-one-shot-compares",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "stamp-oneshot": {
+    "json": {
+     "bytes": 8977,
+     "environment": {
+      "applied": "launch",
+      "browser_build": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "os": "Linux",
+      "swiftshader": true,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "name": "oneshot"
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": "$TMP/baselines/oneshot.png",
+     "bbox": null,
+     "changed": 0,
+     "comparison": "recorded",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "oneshot",
+     "out_error": null,
+     "reason": "wrote a baseline for 'oneshot' (8977 bytes)",
+     "session": "${session#1}",
+     "state": "recorded",
+     "teardown": "closed",
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": "visual-match",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "oneshot",
+     "out_error": null,
+     "reason": "0 of 1024000 pixel(s) differ by more than 8 per channel (0.0000%, tolerance 0.1000%)",
+     "session": "${session#2}",
+     "state": "visual-match",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "fail:visual",
+     "baseline": null,
+     "bbox": [
+      0,
+      0,
+      1279,
+      799
+     ],
+     "changed": 1023860,
+     "comparison": "fail:visual",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.999863,
+     "name": "oneshot",
+     "out_error": null,
+     "reason": "1023860 of 1024000 pixel(s) differ by more than 8 per channel (99.9863%, tolerance 0.1000%)",
+     "session": "${session#3}",
+     "state": "fail:visual",
+     "teardown": "closed",
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 1024000
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "count": 0,
+     "persisted": true,
+     "sessions": [],
+     "slots": {
+      "arm": null,
+      "beyond_k": [],
+      "dir": "$TMP/slots",
+      "fix": null,
+      "free": 4,
+      "held_sessions": 0,
+      "holders": [],
+      "note": null,
+      "occupied": 0,
+      "reason": null,
+      "slots": 4,
+      "state": "ok",
+      "unusable": {},
+      "wait": 30.0
+     },
+     "state_file": "$TMP/sessions.json"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

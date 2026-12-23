@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Press</title><h1>Press</h1><p role=status id=out>idle</p><button onpointerdown="window.r = confirm('Really press?')" onclick="window.clicked = 1">Press</button> <div role=button tabindex=0 style='display:inline-block;padding:8px;border:1px solid #888' onmouseover="window.h = confirm('Hover?')">Hover</div>

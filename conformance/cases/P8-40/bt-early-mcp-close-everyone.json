@@ -1,0 +1,35 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-early-mcp-close-everyone",
+ "note": "a refused close carries its arm over MCP: `refused:session-id` is both the state and the arm",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "--everyone"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

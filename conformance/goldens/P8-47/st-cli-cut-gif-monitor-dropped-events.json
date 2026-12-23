@@ -1,0 +1,31 @@
+{
+ "case_sha256": "432cca7b47f6ef4a13a7204a0db9c38fc4ec743c84a57e3bc65545f90a9c01d5",
+ "format": 1,
+ "id": "st-cli-cut-gif-monitor-dropped-events",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "cut 0.0 / 3.5 s\ncut 1.0 / 3.5 s\ncut 2.0 / 3.5 s\ncut 3.0 / 3.5 s\n",
+  "stdout": {
+   "arm": "refused:gif-monitor-overflow",
+   "evidence": false,
+   "out": null,
+   "reason": "the network monitor dropped 0 event(s) (its buffer filled), so \"no request left the page\" cannot be shown; nothing was written",
+   "sidecar": null,
+   "state": "refused:gif-monitor-overflow"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

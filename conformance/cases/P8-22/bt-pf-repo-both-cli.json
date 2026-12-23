@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "both",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-repo-both-cli",
+ "note": "the CLI half of the CLI-and-MCP agreement on one file (`both`, port 43003); the MCP half is `bt-pf-repo-both-mcp`",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/both.json": {
+    "json": {
+     "format": 1,
+     "name": "both",
+     "port": 43003,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/both.json": "600"
+  }
+ },
+ "tag": "profiles"
+}

@@ -1,0 +1,1 @@
+<!doctype html><title>swapseen</title><button id=b>Keyed</button><script>setTimeout(function(){var o=document.getElementById('b');o.replaceWith(o.cloneNode(true));},700);</script>

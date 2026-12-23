@@ -1,0 +1,79 @@
+{
+ "case_sha256": "c3b660ff3fcdc56b96bffe45fbba463af77c30a393908ce20bd6594d7afb7489",
+ "format": 1,
+ "id": "st-p37-tab-close-a-recorded-session-is-not-live-here",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:servers_json": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "registry": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {
+      "s4242": {
+       "artifact_dir": "$TMP/artifacts/s4242",
+       "blackhole": true,
+       "deadline": 9999999999.0,
+       "exe": "$TMP/stranger1/chrome-headless-shell",
+       "holder": null,
+       "opened_at": 1.0,
+       "pgid": "$STRANGER_PID",
+       "pid": "$STRANGER_PID",
+       "starttime": "$STRANGER_START",
+       "ttl": 600,
+       "url": "http://localhost:1/",
+       "user_data_dir": "$TMP/tmp/iris-session-live"
+      }
+     }
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "snapshot:root": {
+    "added": [],
+    "changed": [],
+    "entries": 15,
+    "removed": [],
+    "same": true
+   }
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "active": null,
+   "arm": "refused:not-live-here",
+   "closed": null,
+   "count": null,
+   "loaded": null,
+   "reason": "session 's4242' is recorded but was opened by another process, and a session cannot be driven from outside the process holding its CDP pipe",
+   "session": "s4242",
+   "state": "refused:not-live-here",
+   "switched_to": null,
+   "tab": null,
+   "tabs": null
+  }
+ },
+ "owner": "P8-37",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "case_sha256": "3299bcb47dd40b8f91f6eeaa88538583f8fa4e0b9dc8d6bdd9cb382e8c881683",
+ "format": 1,
+ "id": "st-cli-learn-write-does-not-replace-a-taken-name",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "profile": {
+    "json": {
+     "format": 1,
+     "name": "zed",
+     "port": 39291,
+     "routes": [
+      "/old"
+     ]
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": "refused:profile-exists",
+   "budget_check": null,
+   "evidence": [],
+   "profile_file": {
+    "arm": "refused:profile-exists",
+    "path": "$TMP/config/iris/profiles/zed.json",
+    "reason": "$TMP/config/iris/profiles/zed.json already exists, and iris will not replace it: pass --force to replace it",
+    "shadows": false,
+    "state": "refused:profile-exists"
+   },
+   "reason": "$TMP/config/iris/profiles/zed.json already exists, and iris will not replace it: pass --force to replace it",
+   "routes": [],
+   "skipped": [],
+   "stanza": null,
+   "start": "http://127.0.0.1:$FIXTURE_PORT/other.html",
+   "state": "refused:profile-exists",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

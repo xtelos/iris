@@ -1,0 +1,65 @@
+{
+ "case_sha256": "97991c118369a1606ffbf14cc7117c506094acf913aa5a90ab3fc0c58b2f2650",
+ "format": 1,
+ "id": "reg-version-one-servers-is-read",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "servers": {
+    "present": true,
+    "size_ok": true,
+    "text": "{\n \"boot_id\": \"$BOOT_ID\",\n \"servers\": {\n  \"canaryrepo\": {\n   \"cmd\": [\n    \"npm\",\n    \"run\",\n    \"dev\"\n   ],\n   \"exe\": \"/usr/bin/node\",\n   \"holder\": null,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"port\": 3999,\n   \"started_at\": 1.0,\n   \"starttime\": $STRANGER_START\n  }\n },\n \"version\": 1\n}"
+   },
+   "snapshot:root": {
+    "added": [],
+    "changed": [],
+    "entries": 12,
+    "removed": [],
+    "same": true
+   },
+   "tree:root": [
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "servers.json",
+    "state",
+    "stranger1",
+    "stranger1/chrome-headless-shell",
+    "tmp"
+   ]
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "not-recorded",
+   "port": null,
+   "reason": "iris has no record of starting 'canaryrepo'; it will not go hunting for a process to kill",
+   "repo": "canaryrepo",
+   "state": "not-recorded"
+  }
+ },
+ "owner": "P8-13",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

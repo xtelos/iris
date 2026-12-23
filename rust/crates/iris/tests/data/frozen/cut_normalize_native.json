@@ -1,0 +1,45 @@
+{
+ "_about": "What the frozen Python (recorded at the cutover) answered to each request the test makes of it in its private root, keyed by <test thread name>#<nth call>; $ROOT is that root. No Python runs in the test. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "answers": {
+  "the_normalise_answers_are_native_and_the_frozen_pythons_own#1": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: IRIS_FFMPEG=$ROOT/bin/nope: iris cannot see anything there (FileNotFoundError). ffmpeg is optional and iris writes no lesser file in its place\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"evidence\": false,\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  },
+  "the_normalise_answers_are_native_and_the_frozen_pythons_own#2": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-incapable\",\n  \"reason\": \"the ffmpeg at $ROOT/bin/incapable-ffmpeg cannot do `loudnorm` (it lacks: filter list unreadable), so nothing was written\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"evidence\": false,\n  \"arm\": \"refused:ffmpeg-incapable\"\n}\n",
+   "stderr": ""
+  },
+  "the_normalise_answers_are_native_and_the_frozen_pythons_own#3": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unverified:ffmpeg-failed\",\n  \"reason\": \"ffmpeg exited 3: boom: the filter graph is wrong; nothing was written\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"evidence\": false,\n  \"arm\": \"unverified:ffmpeg-failed\"\n}\n",
+   "stderr": ""
+  },
+  "the_normalise_answers_are_native_and_the_frozen_pythons_own#4": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unverified:ffmpeg-failed\",\n  \"reason\": \"ffmpeg wrote more than 1048576 bytes of log and was stopped; nothing was written\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"evidence\": false,\n  \"arm\": \"unverified:ffmpeg-failed\"\n}\n",
+   "stderr": ""
+  },
+  "the_normalise_answers_are_native_and_the_frozen_pythons_own#5": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unverified:ffmpeg-output\",\n  \"reason\": \"ffmpeg exited 0 but its output is not a readable mp4 (truncated: box ' is ' runs to 1952999795, past the end at 19); nothing was written\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"evidence\": false,\n  \"arm\": \"unverified:ffmpeg-output\"\n}\n",
+   "stderr": ""
+  },
+  "the_normalise_answers_are_native_and_the_frozen_pythons_own#6": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:audio-format\",\n  \"reason\": \"the normalised file: an mp4 with 0 audio tracks (exactly one is read)\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"evidence\": false,\n  \"arm\": \"refused:audio-format\"\n}\n",
+   "stderr": ""
+  },
+  "the_normalise_answers_are_native_and_the_frozen_pythons_own#7": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:audio\",\n  \"reason\": \"the audio changed between the cut's read and the adapter's, so it was not normalised\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"evidence\": false,\n  \"arm\": \"refused:audio\"\n}\n",
+   "stderr": ""
+  },
+  "the_normalise_answers_are_native_and_the_frozen_pythons_own#8": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unverified:cut-failed\",\n  \"reason\": \"the browser could not be driven (BrowserError)\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"evidence\": false,\n  \"arm\": \"unverified:cut-failed\"\n}\n",
+   "stderr": ""
+  }
+ }
+}

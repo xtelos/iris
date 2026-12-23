@@ -1,0 +1,35 @@
+{
+ "_about": "Not a Python's answer: a fixture for the three control tests of `frozen_provenance.rs`, which hold `frozen_said::every` and `frozen_said::some` to what they promise (two answers per test name, keyed like a real recording). Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "answers": {
+  "a_test_that_leaves_an_answer_unasked_fails_at_its_end#1": {
+   "code": 0,
+   "stdout": "first",
+   "stderr": ""
+  },
+  "a_test_that_leaves_an_answer_unasked_fails_at_its_end#2": {
+   "code": 0,
+   "stdout": "second",
+   "stderr": ""
+  },
+  "a_test_that_asks_for_every_answer_passes#1": {
+   "code": 0,
+   "stdout": "first",
+   "stderr": ""
+  },
+  "a_test_that_asks_for_every_answer_passes#2": {
+   "code": 0,
+   "stdout": "second",
+   "stderr": ""
+  },
+  "a_test_that_opts_out_with_a_reason_may_leave_answers_unasked#1": {
+   "code": 0,
+   "stdout": "first",
+   "stderr": ""
+  },
+  "a_test_that_opts_out_with_a_reason_may_leave_answers_unasked#2": {
+   "code": 0,
+   "stdout": "second",
+   "stderr": ""
+  }
+ }
+}

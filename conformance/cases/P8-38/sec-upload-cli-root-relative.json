@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-uploads",
+  "docs/up",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-upload-cli-root-relative",
+ "note": "`session open --allow-uploads` names a relative path as the upload root: judged before any browser starts",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {},
+ "tag": "upload-adversarial"
+}

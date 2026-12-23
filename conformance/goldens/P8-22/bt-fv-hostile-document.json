@@ -1,0 +1,37 @@
+{
+ "case_sha256": "f1e5646ec99eb77382031136fba6187213e88cd3efff6849860b2222f889f720",
+ "format": 1,
+ "id": "bt-fv-hostile-document",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "invalid",
+   "notes": [],
+   "pacing": [
+    {
+     "dwell": 0.0,
+     "dwell_source": "default",
+     "interval": null,
+     "n": 1,
+     "pace": 1.0,
+     "pace_source": "default"
+    }
+   ],
+   "path": "$TMP/f.json",
+   "problems": [
+    "step 1: kind 'x\\x1b]0;pwn\\x07\\u202e forged line' is not one iris can replay; known: act, check, pause, dialog, wait, navigate"
+   ],
+   "reason": "1 problem(s): step 1: kind 'x\\x1b]0;pwn\\x07\\u202e forged line' is not one iris can replay; known: act, check, pause, dialog, wait, navigate",
+   "state": "invalid"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

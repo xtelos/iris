@@ -1,0 +1,143 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--repo",
+  "remote-demo@p5",
+  "--route",
+  "/p.html",
+  "--no-allow-all-hosts",
+  "--json",
+  "--rehearse"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "scan": [
+   {
+    "exclude": [
+     "$CFG/iris/credentials.json"
+    ],
+    "min_files": 3,
+    "path": "$TMP"
+   }
+  ],
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "p.html": "<!doctype html><meta charset=utf-8><title>Dashboard</title><script>var t=Date.now();while(Date.now()-t<700){}</script><style>body{margin:0;background:#fff;font:4vw sans-serif}label{display:block;margin:1vw 2vw}#f{display:block;box-sizing:border-box;width:96vw;height:16vw;margin:1vw 2vw;font-size:11vw;background:#000;color:#000;border:0;outline:none;caret-color:transparent}#f.shown{color:#00ffff}button{font-size:5vw;margin:1vw 2vw}#c{font-size:9vw;color:#ff00ff}</style><h1>Dashboard</h1><label for=f>Nickname</label><input id=f type=text><div><button id=bump>Bump</button> <span id=c>0</span></div><script>var n=0;document.getElementById('bump').onclick=function(){document.getElementById('c').textContent=String(++n)};document.getElementById('f').addEventListener('input',function(){this.className='shown'});</script>"
+  },
+  "routes": {
+   "/signin/": {
+    "body": "<!doctype html><meta charset=utf-8><title>Sign in</title><style>body{margin:0;background:#fff;font:4vw sans-serif}input{display:block;box-sizing:border-box;width:96vw;height:16vw;margin:1vw 2vw;font-size:11vw;background:#000;color:#000;border:0;outline:none;caret-color:transparent}input.shown{color:#00ffff}button{font-size:5vw;margin:1vw 2vw}</style><input type=text aria-label=Username id=u><input type=password aria-label=Password id=p><button id=go onclick=\"go()\">Sign in</button><div id=out></div><script>var EXPECT=\"fkdd98d8-8e8d7b-pw\";var p=document.getElementById('p');p.addEventListener('input',function(){p.type='text';p.className='shown'});function go(){var out=document.getElementById('out');if(p.value===EXPECT){out.innerHTML='<button>Sign out</button>'}else{out.textContent='denied'}}</script>",
+    "content_type": "text/html; charset=utf-8"
+   }
+  },
+  "tls": "devhost"
+ },
+ "forbid": [
+  "fkdd98d8-8e8d7b-pw"
+ ],
+ "id": "st-cli-record-rehearse-signs-in-first-and-says-so",
+ "needs": [
+  "browser"
+ ],
+ "note": "a REHEARSAL of a profile that signs in: it signs in (the shield is a no-op with no relay) and typed a credential, so its answer says so (`login.state` `signed-in`, the reason says iris signed in first) rather than `login: null`, which would read as 'no sign-in happened'; the credential is in no answer or file",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/credentials.json": "{\"remote-demo-dev\": {\"user\": \"ann\", \"password\": \"fkdd98d8-8e8d7b-pw\"}}",
+   "$CFG/iris/flows/remote-demo-login.json": "{\"format\": 3, \"header\": null, \"steps\": [{\"kind\": \"act\", \"verb\": \"type\", \"locator\": {\"role\": \"textbox\", \"name\": \"Username\", \"nth\": null}, \"value\": \"{{user}}\", \"fast\": true}, {\"kind\": \"act\", \"verb\": \"type\", \"locator\": {\"role\": \"textbox\", \"name\": \"Password\", \"nth\": null}, \"value\": \"{{pass}}\", \"fast\": true}, {\"kind\": \"act\", \"verb\": \"click\", \"locator\": {\"role\": \"button\", \"name\": \"Sign in\", \"nth\": null}, \"value\": null, \"fast\": false}, {\"kind\": \"wait\", \"until\": \"network-idle\", \"idle_ms\": 200, \"timeout\": 5}, {\"kind\": \"check\", \"check\": \"visible\", \"locator\": {\"role\": \"button\", \"name\": \"Sign out\", \"nth\": null}, \"expected\": null}]}",
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   },
+   "$CFG/iris/sandboxes.json": "{\"p5\": {\"base\": \"remote-demo\", \"port\": $FIXTURE_PORT, \"connect\": \"127.0.0.1\", \"ca_file\": \"$FIXTURE_CA\", \"spki\": \"$FIXTURE_SPKI\"}}",
+   "$TMP/sp.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "record": {
+       "height": 400,
+       "width": 640
+      }
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Bump",
+        "role": "button"
+       },
+       "verb": "click"
+      },
+      {
+       "kind": "pause",
+       "seconds": 1.5
+      }
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/credentials.json": "600",
+   "$CFG/iris/profiles/remote-demo.json": "600",
+   "$CFG/iris/sandboxes.json": "600"
+  }
+ },
+ "tag": "shield-film",
+ "timeout_s": 300
+}

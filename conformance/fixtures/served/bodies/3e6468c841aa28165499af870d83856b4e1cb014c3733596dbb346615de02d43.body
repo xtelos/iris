@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>kbd</title><style>body{margin:0;font:16px sans-serif}button,a,input,select,textarea{font:inherit}</style><h1>Loop</h1><button id=a>A</button><button id=b>B</button><button id=c onkeydown="if(event.key==='Tab'){event.preventDefault();document.getElementById('b').focus()}">C</button><button id=z>Z</button>

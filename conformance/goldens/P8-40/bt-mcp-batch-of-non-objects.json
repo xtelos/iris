@@ -1,0 +1,46 @@
+{
+ "case_sha256": "d0c5eaeba28070e92d53d1e2e012843b63324787b2bf99675c987e8577240af0",
+ "format": 1,
+ "id": "bt-mcp-batch-of-non-objects",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "batch": [
+     {
+      "error": {
+       "code": -32600,
+       "message": "invalid request: a message must be a JSON object"
+      },
+      "id": null,
+      "jsonrpc": "2.0"
+     },
+     {
+      "error": {
+       "code": -32600,
+       "message": "invalid request: a message must be a JSON object"
+      },
+      "id": null,
+      "jsonrpc": "2.0"
+     }
+    ],
+    "method": "raw"
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "ping",
+    "result": {}
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,414 @@
+{
+ "case_sha256": "99d1858b35e94f9e9d18a8844cd18fe48c73142718eacb3768ede172e388a9c0",
+ "format": 1,
+ "id": "sec-num-mcp-observe",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_observe failed: ValueError: bad arguments: usage: iris observe [-h] (--session SESSION | --url URL | --repo REPO)                     [--route ROUTE] [--allow-scheme SCHEME] [--budget BUDGET]                     [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris observe: error: argument --budget: invalid int value: 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": -1,
+     "context": [
+      {
+       "name": "hello",
+       "name_digest": "2cf24dba5fb0a30e",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 0,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"t\"\n1 actionable node(s), 0 shown, 1 omitted (char budget -1); 1 landmark(s), 0 shown; PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [],
+     "observation": "observed-partial",
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 7,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 1,
+     "reason": "iris looked but cannot claim it saw everything: the char budget of -1 cut the listing short (1 actionable and 1 landmark row(s) omitted); the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 0,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": "closed",
+     "title": "t",
+     "total": 1,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 0,
+     "context": [
+      {
+       "name": "hello",
+       "name_digest": "2cf24dba5fb0a30e",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 0,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"t\"\n1 actionable node(s), 0 shown, 1 omitted (char budget 0); 1 landmark(s), 0 shown; PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [],
+     "observation": "observed-partial",
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 7,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 1,
+     "reason": "iris looked but cannot claim it saw everything: the char budget of 0 cut the listing short (1 actionable and 1 landmark row(s) omitted); the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#2}",
+     "settled": false,
+     "shown": 0,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": "closed",
+     "title": "t",
+     "total": 1,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.01
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_observe failed: ValueError: bad arguments: usage: iris observe [-h] (--session SESSION | --url URL | --repo REPO)                     [--route ROUTE] [--allow-scheme SCHEME] [--budget BUDGET]                     [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris observe: error: argument --budget: invalid int value: 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_observe failed: ValueError: bad arguments: usage: iris observe [-h] (--session SESSION | --url URL | --repo REPO)                     [--route ROUTE] [--allow-scheme SCHEME] [--budget BUDGET]                     [--settle SETTLE] [--ttl TTL] [--dpr DPR] [--json] iris observe: error: argument --budget: invalid int value: '1.5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "hello",
+       "name_digest": "2cf24dba5fb0a30e",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"t\"\n[ctx]  heading    \"hello\"\n[e1]   textbox    \"Name\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      }
+     ],
+     "observation": "observed-partial",
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 7,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#3}",
+     "settled": false,
+     "shown": 1,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": "closed",
+     "title": "t",
+     "total": 1,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "hello",
+       "name_digest": "2cf24dba5fb0a30e",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"t\"\n[ctx]  heading    \"hello\"\n[e1]   textbox    \"Name\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      }
+     ],
+     "observation": "observed-partial",
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 7,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#4}",
+     "settled": false,
+     "shown": 1,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": "closed",
+     "title": "t",
+     "total": 1,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.01
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "hello",
+       "name_digest": "2cf24dba5fb0a30e",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"t\"\n[ctx]  heading    \"hello\"\n[e1]   textbox    \"Name\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Name",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      }
+     ],
+     "observation": "observed-partial",
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 7,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#5}",
+     "settled": false,
+     "shown": 1,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": "closed",
+     "title": "t",
+     "total": 1,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.04
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

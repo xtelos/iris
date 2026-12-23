@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style>
+<h1>Widget</h1><div id=w onclick="save()" style="width:120px;height:40px">
+ <sw-btn>Save</sw-btn></div>
+<script>
+ customElements.define('sw-btn', class extends HTMLElement {
+   connectedCallback(){
+     this.attachShadow({mode: 'open'}).innerHTML = '<button><slot></slot></button>';
+   }
+ });
+</script>

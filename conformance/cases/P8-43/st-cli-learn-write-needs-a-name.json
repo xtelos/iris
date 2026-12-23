@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "learn",
+  "http://127.0.0.1:9/",
+  "--json",
+  "--write"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-learn-write-needs-a-name",
+ "note": "`--write` with no `--name`: a file is named for its profile, and a name guessed from a hostname is not one to write to disk: `refused:profile-invalid`",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn"
+}

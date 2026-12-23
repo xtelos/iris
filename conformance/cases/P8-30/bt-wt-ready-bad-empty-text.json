@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/now.html",
+  "--json",
+  "--ready-text",
+  ""
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "now.html": "<!doctype html><meta charset=utf-8><title>now</title><style>body{font-family:sans-serif;margin:24px}</style><h1>now</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><button>Go</button>"
+  }
+ },
+ "id": "bt-wt-ready-bad-empty-text",
+ "needs": [],
+ "note": "an empty text: refused before any browser: `unverified` and `unverified:not-looked`, exit 1, `png_bytes` 0, the reason says `invalid --ready-`",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

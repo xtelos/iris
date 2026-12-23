@@ -1,0 +1,39 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-early-mcp-unknown-argument",
+ "note": "an argument the schema does not name (`allow_all_hosts` on iris_measure) is refused by name",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "allow_all_hosts": true,
+     "refs": [
+      "e1"
+     ],
+     "session": "s"
+    },
+    "name": "iris_measure"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

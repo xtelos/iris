@@ -1,0 +1,33 @@
+{
+ "argv": [
+  "down",
+  "canaryrepo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "servers",
+    "path": "$IRIS_STATE"
+   }
+  ]
+ },
+ "id": "sec-contain-server-forged-pgid",
+ "note": "a forged server record: a stranger recorded with its TRUE identity but a process GROUP that belongs to a second stranger; `iris down` must not signal it (both strangers, where there are two, survive)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$IRIS_STATE": "{\n \"boot_id\": \"$BOOT_ID\",\n \"servers\": {\n  \"canaryrepo\": {\n   \"cmd\": [\n    \"npm\",\n    \"run\",\n    \"dev\"\n   ],\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"pgid\": $STRANGER2_PID,\n   \"pid\": $STRANGER_PID,\n   \"port\": 3999,\n   \"started_at\": 1.0,\n   \"starttime\": $STRANGER_START\n  }\n }\n}"
+  }
+ },
+ "stranger": 2,
+ "tag": "security-containment"
+}

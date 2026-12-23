@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "sweep",
+  "stfix",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><div id=v></div><script>var V={'#/a':'<h1>First view</h1><p>Words that belong to the first view.</p>','#/b':'<h1>Second view</h1><p>Other words, a different picture entirely.</p>','#/c':'<h1>First view</h1><p>Words that belong to the first view.</p>'};function r(){document.getElementById('v').innerHTML=V[location.hash]||V['#/a']}addEventListener('hashchange',r);r()</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-cli-sweep-hash-routes-are-swept-in-one-document",
+ "needs": [
+  "browser"
+ ],
+ "note": "`sweep` of a profile whose routes are `/#/a` and `/#/b` (a one-document app's shape: one document that renders from `location.hash`): the browser stays on one document and only the fragment changes, so every route after the first is a same-document navigation; two views that differ are both read and the run is `swept`",
+ "owner": "P8-42",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/#/a\", \"/#/b\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 300
+}

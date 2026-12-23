@@ -1,0 +1,3657 @@
+{
+ "case_sha256": "e1b102a012a1b4603d57d3476aaf6ff99ad9aae62c3767940e39567ecb73f555",
+ "format": 1,
+ "id": "bt-dl-seventeenth-refused",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "tree:root": [
+    "artifacts",
+    "artifacts/${session#1}",
+    "artifacts/${session#1}/downloads",
+    "artifacts/${session#1}/downloads/same-10.txt",
+    "artifacts/${session#1}/downloads/same-11.txt",
+    "artifacts/${session#1}/downloads/same-12.txt",
+    "artifacts/${session#1}/downloads/same-13.txt",
+    "artifacts/${session#1}/downloads/same-14.txt",
+    "artifacts/${session#1}/downloads/same-15.txt",
+    "artifacts/${session#1}/downloads/same-16.txt",
+    "artifacts/${session#1}/downloads/same-2.txt",
+    "artifacts/${session#1}/downloads/same-3.txt",
+    "artifacts/${session#1}/downloads/same-4.txt",
+    "artifacts/${session#1}/downloads/same-5.txt",
+    "artifacts/${session#1}/downloads/same-6.txt",
+    "artifacts/${session#1}/downloads/same-7.txt",
+    "artifacts/${session#1}/downloads/same-8.txt",
+    "artifacts/${session#1}/downloads/same-9.txt",
+    "artifacts/${session#1}/downloads/same.txt",
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794795598.890683,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": true,
+      "dir": "$TMP/artifacts/${session#1}/downloads",
+      "max_files": 16,
+      "max_mb": 25,
+      "total_max_mb": 256
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 2977227,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/downloads.html; idle TTL 120s; downloads are SAVED (opted in) into $TMP/artifacts/${session#1}/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/downloads.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-2.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-2.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-2.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-2.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-2.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-2.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-2.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-2.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e2",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e2",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-3.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-3.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-3.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-3.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-3.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-3.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-3.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-3.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e3",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e3",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 4,
+     "session_verdict": "acted",
+     "session_worst_step": 4,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-4.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-4.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-4.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-4.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-4.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-4.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-4.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-4.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e4",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e4",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 5,
+     "session_verdict": "acted",
+     "session_worst_step": 5,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e5",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-5.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-5.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-5.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-5.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-5.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-5.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-5.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-5.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e5",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e5",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 6,
+     "session_verdict": "acted",
+     "session_worst_step": 6,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e6",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.05
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-6.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-6.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-6.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-6.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-6.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-6.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-6.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-6.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e6",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e6",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 7,
+     "session_verdict": "acted",
+     "session_worst_step": 7,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e7",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.04
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-7.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-7.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-7.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-7.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-7.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-7.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-7.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-7.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e7",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e7",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 8,
+     "session_verdict": "acted",
+     "session_worst_step": 8,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e8",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.05
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-8.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-8.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-8.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-8.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-8.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-8.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-8.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-8.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e8",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e8",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 9,
+     "session_verdict": "acted",
+     "session_worst_step": 9,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e9",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.01
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-9.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-9.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-9.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-9.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-9.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-9.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-9.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-9.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e9",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e9",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 10,
+     "session_verdict": "acted",
+     "session_worst_step": 10,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e10",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-10.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-10.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-10.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-10.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-10.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-10.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-10.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-10.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e10",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e10",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 11,
+     "session_verdict": "acted",
+     "session_worst_step": 11,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e11",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.04
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-11.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-11.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-11.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-11.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-11.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-11.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-11.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-11.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e11",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e11",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 12,
+     "session_verdict": "acted",
+     "session_worst_step": 12,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e12",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-12.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-12.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-12.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-12.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-12.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-12.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-12.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-12.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e12",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e12",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 13,
+     "session_verdict": "acted",
+     "session_worst_step": 13,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e13",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-13.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-13.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-13.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-13.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-13.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-13.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-13.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-13.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e13",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e13",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 14,
+     "session_verdict": "acted",
+     "session_worst_step": 14,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e14",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-14.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-14.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-14.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-14.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-14.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-14.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-14.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-14.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e14",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e14",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 15,
+     "session_verdict": "acted",
+     "session_worst_step": 15,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e15",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-15.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-15.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-15.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-15.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-15.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-15.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-15.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-15.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e15",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e15",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 16,
+     "session_verdict": "acted",
+     "session_worst_step": 16,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e16",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": null,
+      "count": 1,
+      "downloaded": {
+       "bytes": 100,
+       "name": "same-16.txt",
+       "path": "$TMP/artifacts/${session#1}/downloads/same-16.txt",
+       "reason": null,
+       "rel": "${session#1}/downloads/same-16.txt",
+       "renamed": false,
+       "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+       "state": "completed",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 100,
+        "name": "same-16.txt",
+        "path": "$TMP/artifacts/${session#1}/downloads/same-16.txt",
+        "reason": null,
+        "rel": "${session#1}/downloads/same-16.txt",
+        "renamed": false,
+        "sha256": "ce39ade291371cc06b83e795727f24b0bd6471e97a54a67ba63f1157100b838f",
+        "state": "completed",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same-16.txt",
+      "started": true,
+      "state": "completed",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": true
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); iris saved the download as same-16.txt (100 bytes, sha256 ce39ade29137...) in the session's downloads directory, mode 0600, never opened or run",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e16",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e16",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 17,
+     "session_verdict": "acted",
+     "session_worst_step": 17,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        491,
+        80.875,
+        97,
+        19
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        539.5,
+        90.375
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#same1",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "reason": "link \"Same name\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 0,
+       "name": "Same name",
+       "name_chars": 9,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e17",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.05
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       539.5,
+       90.375
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#same1",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#same1"
+      },
+      "received_by": "a#same1"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+      "Downloads",
+      28,
+      213
+     ],
+     "dom_changed": false,
+     "download": {
+      "arm": "refused-too-many",
+      "count": 1,
+      "downloaded": {
+       "bytes": 0,
+       "name": null,
+       "path": null,
+       "reason": "this session already holds 16 downloads (the cap)",
+       "rel": null,
+       "renamed": false,
+       "sha256": null,
+       "state": "refused-too-many",
+       "suggested": "same.txt",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+      },
+      "downloads": [
+       {
+        "bytes": 0,
+        "name": null,
+        "path": null,
+        "reason": "this session already holds 16 downloads (the cap)",
+        "rel": null,
+        "renamed": false,
+        "sha256": null,
+        "state": "refused-too-many",
+        "suggested": "same.txt",
+        "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt"
+       }
+      ],
+      "name": "same.txt",
+      "started": true,
+      "state": "refused-too-many",
+      "suggestedFilename": "same.txt",
+      "url": "http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt",
+      "written": false
+     },
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Same name",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Same name\"; it started a download of 'same.txt' (http://127.0.0.1:$FIXTURE_PORT/dl?size=100&name=same.txt), which this session saves (downloads were opted into); the download was not saved (refused-too-many: this session already holds 16 downloads (the cap))",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 0,
+      "name": "Same name",
+      "name_chars": 9,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e17",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Same name",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e17",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 18,
+     "session_verdict": "acted",
+     "session_worst_step": 18,
+     "state": "acted",
+     "target": "link \"Same name\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/downloads.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/downloads.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

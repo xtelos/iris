@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "tabs",
+  "--session",
+  "s404",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-tabs-no-such-session",
+ "note": "`tabs` on a session nobody recorded: `no-such-session`, exit 1, before any argument is read",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "tabs"
+}

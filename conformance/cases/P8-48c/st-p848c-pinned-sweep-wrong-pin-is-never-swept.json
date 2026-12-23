@@ -1,0 +1,132 @@
+{
+ "argv": [
+  "sweep",
+  "remote-demo@p5",
+  "--json",
+  "--settle",
+  "0"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout**.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "scan": [
+   {
+    "exclude": [
+     "$CFG/iris/credentials.json"
+    ],
+    "min_files": 3,
+    "path": "$TMP"
+   }
+  ],
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache",
+   "home/.local"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "app.js": "setTimeout(function(){document.getElementById('root').innerHTML='<h1>Dashboard</h1><p>Real content that renders every time.</p>'},500);",
+   "p.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><div id=root></div><script src='/app.js'></script>"
+  },
+  "routes": {
+   "/signin/": {
+    "body": "<!doctype html><meta charset=utf-8><title>Sign in</title><h1>Sign in</h1><input type=text aria-label=Username><input type=password aria-label=Password><button onclick=\"go()\">Sign in</button><div id=out></div><script>function go(){var u=document.querySelector('[aria-label=Username]').value,p=document.querySelector('[aria-label=Password]').value,out=document.getElementById('out');if(p==='pinned-case-pw-4Zq'){out.innerHTML='<button>Sign out</button> hello '+u}else{out.textContent='denied'}}</script>",
+    "content_type": "text/html; charset=utf-8"
+   }
+  },
+  "tls": "devhost"
+ },
+ "forbid": [
+  "pinned-case-pw-4Zq"
+ ],
+ "id": "st-p848c-pinned-sweep-wrong-pin-is-never-swept",
+ "needs": [
+  "browser"
+ ],
+ "note": "the control: the sandbox pins ANOTHER key, so Chrome refuses the certificate in both implementations: the sign-in page is not the page, the rows are not passes and the sweep is not `swept`",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/credentials.json": "{\"remote-demo-dev\": {\"user\": \"ann\", \"password\": \"pinned-case-pw-4Zq\"}}",
+   "$CFG/iris/flows/remote-demo-login.json": "{\"format\": 3, \"header\": null, \"steps\": [{\"kind\": \"act\", \"verb\": \"type\", \"locator\": {\"role\": \"textbox\", \"name\": \"Username\", \"nth\": null}, \"value\": \"{{user}}\", \"fast\": true}, {\"kind\": \"act\", \"verb\": \"type\", \"locator\": {\"role\": \"textbox\", \"name\": \"Password\", \"nth\": null}, \"value\": \"{{pass}}\", \"fast\": true}, {\"kind\": \"act\", \"verb\": \"click\", \"locator\": {\"role\": \"button\", \"name\": \"Sign in\", \"nth\": null}, \"value\": null, \"fast\": false}, {\"kind\": \"wait\", \"until\": \"network-idle\", \"idle_ms\": 200, \"timeout\": 5}, {\"kind\": \"check\", \"check\": \"visible\", \"locator\": {\"role\": \"button\", \"name\": \"Sign out\", \"nth\": null}, \"expected\": null}]}",
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   },
+   "$CFG/iris/sandboxes.json": "{\"p5\": {\"base\": \"remote-demo\", \"port\": $FIXTURE_PORT, \"connect\": \"127.0.0.1\", \"ca_file\": \"$FIXTURE_CA\", \"spki\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"}}"
+  },
+  "modes": {
+   "$CFG/iris/credentials.json": "600",
+   "$CFG/iris/profiles/remote-demo.json": "600",
+   "$CFG/iris/sandboxes.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 400
+}

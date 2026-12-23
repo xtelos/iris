@@ -1,0 +1,36 @@
+{
+ "case_sha256": "afc94e0cd13356f62cea668019dfc25886a00bb4367e158fe470f05e62cab082",
+ "format": 1,
+ "id": "bt-mcp-unknown-method-both-eras",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "error": {
+     "code": -32601,
+     "message": "method not found: nope/nothing"
+    },
+    "jsonrpc": "2.0",
+    "method": "nope/nothing"
+   },
+   {
+    "error": {
+     "code": -32601,
+     "message": "method not found: nope/nothing"
+    },
+    "jsonrpc": "2.0",
+    "method": "nope/nothing"
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

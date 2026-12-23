@@ -1,0 +1,139 @@
+{
+ "case_sha256": "911cda4b14ea3d04c575a1cd26298ba31989d22cc32eef626cef31f82de458ad",
+ "format": 1,
+ "id": "bt-lfs-misuse-names-the-refusal",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "no-such-session",
+     "calls": null,
+     "calls_total": null,
+     "camera": null,
+     "ended_by": null,
+     "film": null,
+     "filmed": false,
+     "frames_between_calls": null,
+     "out": null,
+     "outside_root": null,
+     "pump": null,
+     "reason": "iris has no record of a session ${session#1}",
+     "seconds": null,
+     "session": "${session#1}",
+     "sidecar": null,
+     "started_at_step": null,
+     "state": "no-such-session",
+     "steps": null,
+     "steps_total": null,
+     "truncated": null,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:session-id",
+     "calls": null,
+     "calls_total": null,
+     "camera": null,
+     "ended_by": null,
+     "film": null,
+     "filmed": false,
+     "frames_between_calls": null,
+     "out": null,
+     "outside_root": null,
+     "pump": null,
+     "reason": "session id must be the letter s and the browser's pid digits, like s12345, at most 24 characters (got --x)",
+     "seconds": null,
+     "session": null,
+     "sidecar": null,
+     "started_at_step": null,
+     "state": "refused:session-id",
+     "steps": null,
+     "steps_total": null,
+     "truncated": null,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "no-such-session",
+     "calls": null,
+     "calls_total": null,
+     "camera": null,
+     "ended_by": null,
+     "film": null,
+     "filmed": false,
+     "frames_between_calls": null,
+     "out": null,
+     "outside_root": null,
+     "pump": null,
+     "reason": "iris has no record of a session ${session#1}",
+     "seconds": null,
+     "session": "${session#1}",
+     "sidecar": null,
+     "started_at_step": null,
+     "state": "no-such-session",
+     "steps": null,
+     "steps_total": null,
+     "truncated": null,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-46",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,1 @@
+<!doctype html><title>c</title><form role=checkbox tabindex=0 aria-checked=false aria-label=Agree style='display:block;width:200px;height:40px' onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true')"><input type=hidden name=isContentEditable>Agree</form>

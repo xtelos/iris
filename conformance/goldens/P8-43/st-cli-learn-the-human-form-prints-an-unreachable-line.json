@@ -1,0 +1,18 @@
+{
+ "case_sha256": "20e3cb7635a7f0d8315070e7cf37849c5d8a794d4e0cc22a5c9ea54229427231",
+ "format": 1,
+ "id": "st-cli-learn-the-human-form-prints-an-unreachable-line",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "learned  1 route(s) measured, worst mount 0.70s, settle 2.0\n\n    \"127\": Profile(\n        \"127\", 41873,\n        routes=(\n            '/nolinks.html',\n        ),\n        settle=2.0,\n    ),\n\nEVIDENCE (check these rather than trusting the stanza)\n  /nolinks.html                      samples=1   worst_mount=0.70s     canvases=0\n  UNREACHABLE /nolinks.html: this page offered no same-origin links at all, so the crawl could not go on from it\n"
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

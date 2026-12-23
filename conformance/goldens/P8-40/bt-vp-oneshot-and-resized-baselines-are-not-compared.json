@@ -1,0 +1,472 @@
+{
+ "case_sha256": "4cfe0de9b901fa3a368558e186848c95981a85d4e67a3106448b79e9264f2224",
+ "format": 1,
+ "id": "bt-vp-oneshot-and-resized-baselines-are-not-compared",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "stamp-oneshot-b": {
+    "json": {
+     "bytes": 2601,
+     "environment": {
+      "applied": "launch",
+      "browser_build": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "os": "Linux",
+      "swiftshader": true,
+      "viewport": [
+       390,
+       800
+      ]
+     },
+     "name": "oneshot-b"
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "stamp-oneshot-c": {
+    "json": {
+     "bytes": 2603,
+     "environment": {
+      "applied": "resize",
+      "browser_build": null,
+      "dpr": 1,
+      "iris_version": "0.3.0.dev0",
+      "os": "Linux",
+      "swiftshader": true,
+      "viewport": [
+       390,
+       800
+      ]
+     },
+     "name": "oneshot-c"
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794803825.7331958,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 644798,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/loadonly.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/loadonly.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#2}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1794803825.8565907,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 645083,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/loadonly.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/loadonly.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": "$TMP/baselines/oneshot-b.png",
+     "bbox": null,
+     "changed": 0,
+     "comparison": "recorded",
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "oneshot-b",
+     "out_error": null,
+     "reason": "wrote a baseline for 'oneshot-b' (2601 bytes)",
+     "session": "${session#3}",
+     "state": "recorded",
+     "teardown": "closed",
+     "tolerance": null,
+     "total": 0,
+     "viewport": {
+      "applied": true,
+      "asked": {
+       "dpr": 1,
+       "height": 800,
+       "width": 390
+      },
+      "capture": null,
+      "error": null,
+      "mobile": false,
+      "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+      "reached": "launch",
+      "read": {
+       "dpr": 1,
+       "height": 800,
+       "width": 390
+      },
+      "read_back": true,
+      "reason": null
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unverified:baseline-env",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [
+      {
+       "baseline": "launch",
+       "field": "applied",
+       "now": "resize"
+      }
+     ],
+     "fraction": 0.0,
+     "name": "oneshot-b",
+     "out_error": null,
+     "reason": "the baseline for 'oneshot-b' was captured under a different environment (applied), so a diff would measure that rather than the app",
+     "session": null,
+     "state": "unverified:baseline-env",
+     "teardown": null,
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 0,
+     "viewport": {
+      "applied": true,
+      "asked": {
+       "dpr": 1,
+       "height": 800,
+       "width": 390
+      },
+      "capture": null,
+      "error": null,
+      "mobile": false,
+      "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+      "reached": "resize",
+      "read": {
+       "dpr": 1,
+       "height": 800,
+       "width": 390
+      },
+      "read_back": true,
+      "reason": null,
+      "restore_error": null,
+      "restore_note": null,
+      "restored": true,
+      "settle": {
+       "budget": 3.0,
+       "changes": 0,
+       "looks": 9,
+       "reason": null,
+       "watched": 0.799,
+       "window": 0.75
+      },
+      "settled": true,
+      "will_retry": false
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "baseline": "$TMP/baselines/oneshot-c.png",
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": "oneshot-c",
+     "out_error": null,
+     "reason": "wrote a baseline for 'oneshot-c' (2603 bytes)",
+     "session": null,
+     "state": "recorded",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0,
+     "viewport": {
+      "applied": true,
+      "asked": {
+       "dpr": 1,
+       "height": 800,
+       "width": 390
+      },
+      "capture": null,
+      "error": null,
+      "mobile": false,
+      "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+      "reached": "resize",
+      "read": {
+       "dpr": 1,
+       "height": 800,
+       "width": 390
+      },
+      "read_back": true,
+      "reason": null,
+      "restore_error": null,
+      "restore_note": null,
+      "restored": true,
+      "settle": {
+       "budget": 3.0,
+       "changes": 0,
+       "looks": 9,
+       "reason": null,
+       "watched": 0.875,
+       "window": 0.75
+      },
+      "settled": true,
+      "will_retry": false
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unverified:baseline-env",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [
+      {
+       "baseline": "resize",
+       "field": "applied",
+       "now": "launch"
+      }
+     ],
+     "fraction": 0.0,
+     "name": "oneshot-c",
+     "out_error": null,
+     "reason": "the baseline for 'oneshot-c' was captured under a different environment (applied), so a diff would measure that rather than the app",
+     "session": null,
+     "state": "unverified:baseline-env",
+     "teardown": null,
+     "tolerance": {
+      "channel": 8,
+      "fraction": 0.001
+     },
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/loadonly.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#2}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/loadonly.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

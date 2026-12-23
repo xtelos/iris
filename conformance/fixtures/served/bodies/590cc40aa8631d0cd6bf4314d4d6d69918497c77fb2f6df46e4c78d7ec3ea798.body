@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Delayed</title><h1>Delayed</h1><p>text</p><script>setTimeout(function(){ alert('late alert'); }, 300)</script>

@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>heavy</title>
+<style>html,body{margin:0;background:#111}canvas{position:fixed;left:0;top:0;width:100vw;height:100vh}
+#spin{position:fixed;right:20px;top:20px;width:40px;height:40px;border:6px solid #fff;
+border-top-color:#f0f;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}</style>
+<canvas id=c></canvas><div id=spin></div>
+<script>
+const c=document.getElementById('c');c.width=1920;c.height=1080;const g=c.getContext('2d');
+function f(){for(let i=0;i<450;i++){g.fillStyle='rgb('+(Math.random()*255|0)+','+(Math.random()*255|0)+','+(Math.random()*255|0)+')';
+g.fillRect(Math.random()*1920,Math.random()*1080,4+Math.random()*60,4+Math.random()*60);}requestAnimationFrame(f);}f();
+</script>

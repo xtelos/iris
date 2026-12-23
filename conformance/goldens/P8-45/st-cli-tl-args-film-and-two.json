@@ -1,0 +1,18 @@
+{
+ "case_sha256": "95896eae0e1b990a86888f6f4e1b8520216afd239d51d499811fa1a00d85f428",
+ "format": 1,
+ "id": "st-cli-tl-args-film-and-two",
+ "observed": {
+  "exit": 2,
+  "stderr": "--film checks ONE sidecar's film\n",
+  "stdout": ""
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

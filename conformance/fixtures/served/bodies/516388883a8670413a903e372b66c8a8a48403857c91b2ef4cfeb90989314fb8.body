@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>
+<body style="background:#fff">
+<div style="filter:invert(1)"><p id=inverted style="padding:8px;font-size:18px;color:#333;
+background:#fff">Inverted by a filter</p></div>
+<p id=stroked style="padding:8px;font-size:18px;color:#666;-webkit-text-stroke:1px #000">Stroked text</p>
+<div style="position:relative;width:400px;height:40px"><p id=veiled style="padding:8px;font-size:18px;
+color:#000">Veiled by a translucent box</p><div style="position:absolute;left:0;top:0;width:400px;
+height:40px;background:rgba(255,255,255,0.8)"></div></div>
+</body>

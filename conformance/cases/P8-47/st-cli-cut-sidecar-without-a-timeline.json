@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "cut",
+  "--aspect",
+  "16:9",
+  "--out",
+  "$TMP/artifacts/cut.mp4",
+  "$TMP/artifacts/take.mp4",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "id": "st-cli-cut-sidecar-without-a-timeline",
+ "note": "a sidecar that carries no timeline (a rehearsal, or a take that never filmed): `refused:timeline`",
+ "owner": "P8-47",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/artifacts/take.mp4": {
+    "base64": "AAAAGGZ0eXBpc29tAAACAGlzb21pc28yAAAA2G1vb3YAAABsbXZoZAAAAAAAAAAAAAAAAAAAAGQAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkdHJhawAAAFx0a2hkAAAAAwAAAAAAAAAAAAAAAQAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAGG1kYXQAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "$TMP/artifacts/take.mp4.json": {
+    "json": {
+     "file": {
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "iris_version": "0",
+     "take": {
+      "film_state": "recorded"
+     }
+    }
+   }
+  }
+ },
+ "tag": "cut"
+}

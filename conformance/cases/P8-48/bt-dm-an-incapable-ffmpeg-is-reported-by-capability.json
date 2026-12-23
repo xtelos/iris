@@ -1,0 +1,49 @@
+{
+ "argv": [
+  "doctor",
+  "--media",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_FFMPEG": "$TMP/stub/ffmpeg"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.dev": {
+   "name": "dev",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.ino": {
+   "name": "ino",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.mtime_ns": {
+   "min": 1000000000000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "bt-dm-an-incapable-ffmpeg-is-reported-by-capability",
+ "needs": [
+  "browser"
+ ],
+ "note": "an ffmpeg that answers `-version` but has no mp4 demux, h264 decode or loudnorm (the shape of the ms-playwright one): `available` true and the three capabilities all false, exit 0",
+ "owner": "P8-48",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/stub/ffmpeg": "#!/usr/bin/env python3\nimport sys\nLISTS = {'-demuxers': 'File formats:\\n D. = Demuxing supported\\n ---\\n D  matroska,webm      Description of matroska,webm\\n D  ogg                Description of ogg\\n', '-muxers': 'File formats:\\n .E = Muxing supported\\n ---\\n  E webm               Description of webm\\n', '-decoders': 'Decoders:\\n V..... = Video\\n ---\\n A....D vp8                Description of vp8\\n A....D vorbis             Description of vorbis\\n', '-encoders': 'Encoders:\\n V..... = Video\\n ---\\n A....D libvpx             Description of libvpx\\n', '-filters': 'Filters:\\n  T.. = Timeline support\\n  A = Audio input/output\\n ... scale              A->A       Description of scale\\n'}\nargs = sys.argv[1:]\nif '-version' in args:\n    print('ffmpeg version 9.9.9-stub Copyright (c) the stub authors')\n    sys.exit(0)\nfor flag, text in LISTS.items():\n    if flag in args:\n        sys.stdout.write(text)\n        sys.exit(0)\nsys.exit(0)\n"
+  },
+  "modes": {
+   "$TMP/stub/ffmpeg": "755"
+  }
+ },
+ "tag": "doctor-media",
+ "timeout_s": 120
+}

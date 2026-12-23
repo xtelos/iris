@@ -1,0 +1,36 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--selector",
+  "#b",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Hostile</h1><button id=b style='margin-left:30px'>Real</button><script>Object.defineProperty(window,'innerWidth',{get:function(){return 5}});Object.defineProperty(window,'innerHeight',{get:function(){return 5}});Object.defineProperty(window,'devicePixelRatio',{get:function(){return 9}});JSON.stringify=function(){return '[]'};JSON.parse=function(){return {}};Array.prototype.push=function(){return 0};Array.prototype.map=function(){return []};Element.prototype.getBoundingClientRect=function(){return {x:0,y:0,width:0,height:0,left:0,top:0}};window.getComputedStyle=function(){return {}};</script>"
+  }
+ },
+ "id": "st-p35-measure-a-page-that-redefines-its-world",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page that redefines `innerWidth`, `devicePixelRatio`, `JSON`, `Array.prototype`, `getBoundingClientRect` and `getComputedStyle`: the rect, the viewport and the dpr are the browser's (the layout's own quads and the isolated world's reads), as on a clean page (I-7, T-12)",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 180
+}

@@ -1,0 +1,92 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/link",
+  "--json",
+  "--rehearse"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.steps[*].elapsed": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "link": "<!doctype html><title>link</title><p><a href=\"/now\">go to now</a></p><p>Real text.</p>",
+   "mount5000": "<!doctype html><title>m</title><p>Real text.</p><script>setTimeout(function(){var b=document.createElement('button');b.textContent='Go';document.body.appendChild(b)},5000)</script>",
+   "mount700": "<!doctype html><title>m</title><p>Real text.</p><script>setTimeout(function(){var b=document.createElement('button');b.textContent='Go';document.body.appendChild(b)},700)</script>",
+   "now": "<!doctype html><title>now</title><button>Go</button><p>Real text.</p>"
+  }
+ },
+ "id": "bt-wrh-a-rehearsal-resolves-a-navigate-and-a-wait",
+ "needs": [
+  "browser"
+ ],
+ "note": "a rehearsal of a navigate to a page whose button is there from the first byte and a wait for it: both steps resolve (`navigated`/`resolved`, `waited`/`resolved`), exit 0 (the test's page mounts the button after 700 ms and asserts more than one poll: the poll count moves with load and has no D-4 entry, so that half is not a case)",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "record": {
+       "height": 400,
+       "width": 640
+      },
+      "route": "/link"
+     },
+     "steps": [
+      {
+       "kind": "navigate",
+       "url": "/now"
+      },
+      {
+       "kind": "wait",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "until": "visible"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "rehearse",
+ "timeout_s": 240
+}

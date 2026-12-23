@@ -1,0 +1,18 @@
+{
+ "case_sha256": "8083c93c79bc69400bba5a74a8928e06413eb862af303b5f44ae80440594700b",
+ "format": 1,
+ "id": "fr-help-media-remux",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris media remux [-h] [--outside-root] [--json] source out\n\npositional arguments:\n  source          the take (an mp4); a name starting with '-' is refused\n  out             where the derived mp4 goes (a sidecar `<out>.json` names\n                  what made it)\n\noptions:\n  -h, --help      show this help message and exit\n  --outside-root  allow the output path (--out, --film, --dir, a flow's path)\n                  to sit OUTSIDE iris's artifact root, which is refused by\n                  default. The root is $IRIS_ARTIFACT_ROOT, else the artifacts\n                  directory beside the session state (see `iris doctor`); a\n                  RELATIVE output path resolves inside the root unless this is\n                  given, and then it resolves against the cwd. It is consent\n                  to the place, not to replacing a file that is not an\n                  artifact. The result says `outside_root: true` when a write\n                  left the root\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

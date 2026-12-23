@@ -1,0 +1,31 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-non-object-messages",
+ "note": "a message that is not an object is -32600 invalid request, four times, and the next request is answered",
+ "owner": "P8-40",
+ "script": [
+  {
+   "raw": "5",
+   "reply": "any"
+  },
+  {
+   "raw": "\"s\"",
+   "reply": "any"
+  },
+  {
+   "raw": "null",
+   "reply": "any"
+  },
+  {
+   "raw": "true",
+   "reply": "any"
+  },
+  {
+   "method": "ping"
+  }
+ ],
+ "tag": "mcp-protocol"
+}

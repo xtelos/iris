@@ -1,0 +1,25 @@
+{
+ "case_sha256": "5d926ddc27b7055ba2ecd889114805218a7f6690436ebf5a2572567c84416279",
+ "format": 1,
+ "id": "st-cli-cut-gif-extension",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:out-extension",
+   "evidence": false,
+   "out": null,
+   "reason": "with --gif the output is the GIF and its name ends in .gif; got '$TMP/out/cut.mp4'",
+   "sidecar": null,
+   "state": "refused:out-extension"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

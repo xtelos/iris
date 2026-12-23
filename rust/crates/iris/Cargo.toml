@@ -1,0 +1,44 @@
+[package]
+name = "iris"
+description = "Visual verification for AI coding agents: opens your app in headless Chrome and returns a verdict that says when it could not look, instead of passing."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "iris_front"
+path = "src/lib.rs"
+
+[[bin]]
+name = "iris"
+path = "src/main.rs"
+
+# `conformance` is the one build that honours the row-scoped routing table (`IRIS_ROUTE_TABLE`) and `IRIS_FRONT_PYTHON`.
+# It is off by default and is not what `cargo build --release` produces: a release build has no such door, and
+# `tests/conformance_door.rs` builds both and proves it. Build the harness's binary with
+# `cargo build -p iris --features conformance`.
+[features]
+conformance = ["iris-ritual/conformance-seam"]
+
+# One dependency, a workspace sibling (P8-20): `iris-verdict` for what the frozen Python's `str` does (`repr`, `lower`,
+# `strip`, `float`, the one escape `text.printable`), because the parser's error messages have to be the Python's own bytes.
+# No crate from crates.io, on purpose: every crate in Cargo.lock is inside the trust boundary.
+#
+# P8-21 adds the first native verbs, so the front now depends on the crates they read: `iris-browser` (the pinned browser, `iris browser
+# install`, discovery and the probe), `iris-session` (the profile files and the policy `doctor` reports), `iris-state` (the registries,
+# the reaper and the per-OS directories) and `iris-proc` (the slot pool's status). All workspace siblings; the only crates.io code they
+# bring is what each of them already declares (see their manifests).
+[dependencies]
+iris-browser = { path = "../iris-browser" }
+iris-mcp = { path = "../iris-mcp" }
+# P8-47 stage 2: `iris cut` (`cut_cli`) and its audio door. The MCP server never names the media crate: `iris-mcp` does not depend on it and nothing under `src/mcp/` uses it (`tests/vendor_scope.rs`).
+iris-media = { path = "../iris-media" }
+iris-proc = { path = "../iris-proc" }
+iris-ritual = { path = "../iris-ritual" }
+iris-script = { path = "../iris-script" }
+iris-session = { path = "../iris-session" }
+iris-state = { path = "../iris-state" }
+iris-verdict = { path = "../iris-verdict" }
+libc = "0.2"

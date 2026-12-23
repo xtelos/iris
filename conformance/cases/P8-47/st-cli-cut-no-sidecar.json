@@ -1,0 +1,34 @@
+{
+ "argv": [
+  "cut",
+  "--aspect",
+  "16:9",
+  "--out",
+  "$TMP/artifacts/cut.mp4",
+  "$TMP/artifacts/take.mp4",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "id": "st-cli-cut-no-sidecar",
+ "note": "a take with no sidecar beside it: `refused:timeline` (a cut is made from a take and the timeline that describes it)",
+ "owner": "P8-47",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/artifacts/take.mp4": {
+    "base64": "AAAAGGZ0eXBpc29tAAACAGlzb21pc28yAAAA2G1vb3YAAABsbXZoZAAAAAAAAAAAAAAAAAAAAGQAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkdHJhawAAAFx0a2hkAAAAAwAAAAAAAAAAAAAAAQAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAGG1kYXQAAAAAAAAAAAAAAAAAAAAA"
+   }
+  }
+ },
+ "tag": "cut"
+}

@@ -1,0 +1,389 @@
+{
+ "case_sha256": "65f1671192483f3cfe9391a7ec0d2c5ef9839862da85255fe3c0517dc36920c6",
+ "format": 1,
+ "id": "st-cli-cut-ok-gif",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "film": {
+    "colours": {
+     "ground": {
+      "expect": "present",
+      "met": true
+     }
+    },
+    "decoded": true,
+    "frames": 34,
+    "frames_ok": true,
+    "present": true,
+    "size_ok": true
+   },
+   "sidecar": {
+    "json": {
+     "aspect": "16:9",
+     "audio": null,
+     "browser": {
+      "debugging_port": null,
+      "exe_verified": true,
+      "pid": 2651854,
+      "profile_prefix": "iris-cut-",
+      "reaped": true,
+      "version": "Google Chrome for Testing 151.0.7922.34"
+     },
+     "capture_fps_asked": 30,
+     "crop_math": {
+      "centred_for_want_of_focus": false,
+      "clamped_samples": {
+       "x_high": 0,
+       "x_low": 0,
+       "y_high": 0,
+       "y_low": 0
+      },
+      "crop_size": [
+       1920,
+       1080
+      ],
+      "crop_x_range": [
+       0,
+       0
+      ],
+      "crop_y_range": [
+       0,
+       0
+      ],
+      "cursor_skipped": 0,
+      "cursor_skipped_why": null,
+      "derived_from": "DOM rects (steps[].target.rect) and cursor samples of the timeline; never pixels",
+      "dropped_points": 0,
+      "ease_tau_s": 0.4,
+      "fit_note": "during a title or end card and a sign-in shield the whole frame is drawn scaled down inside the output with bars, so the centred text is whole; nowhere else is anything scaled",
+      "fit_rect": null,
+      "fit_spans": [],
+      "fit_spans_why": null,
+      "focus_points": 2,
+      "focus_sources": {
+       "cursor": 0,
+       "target": 2,
+       "zoom-release": 0,
+       "zoom-target": 0
+      },
+      "follow": false,
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "max_speed_crops_per_s": 2.0,
+      "model": "first-order ease toward the focus, centred, clamped inside the frame",
+      "plan_hz": 20,
+      "planner": "p7-42.1",
+      "waypoints": 71,
+      "waypoints_sha256": "6e43b335dad4cb8b60cf143c6206fb7ab0f8556148cd0907e98613c4fad37b4f",
+      "zoom_ignored": 0,
+      "zoom_note": "inside a settled zoom the focus is moved into the zoomed frame and goes back to the frame's own coordinates at the step's end (the recorder's release); the ease back is not modelled",
+      "zoomed_steps": 0
+     },
+     "cut_encoder": "chrome-mediarecorder",
+     "cut_output_fps": 27.589999336323043,
+     "cut_output_frames": 97,
+     "cut_output_size": [
+      1920,
+      1080
+     ],
+     "derived_from": {
+      "cut": {
+       "bytes": 65725,
+       "pass": "chrome-mediarecorder",
+       "planner": "p7-42.1",
+       "sha256": "d8d7ea98d86698747568ad33f20421ac59f9612f195d1f3a1b4b7daf97d9b2d9"
+      },
+      "note": "the crop is derived from the timeline's DOM rects and cursor samples, never from pixels; the GIF is re-sampled from the cut named in `cut`, which is itself derived from the take",
+      "take": {
+       "bytes": 62533,
+       "name": "take.mp4",
+       "sha256": "38d5d6fd3fada494049f452b759a3ff74c5c6f90a9de247e4975da1e9c985a46"
+      },
+      "timeline": {
+       "name": "take.mp4.json",
+       "sha256": "86d387da5f179af810f8144cc21716caa76d7a9ba1e136595d0096539862aa24"
+      }
+     },
+     "drawn": [],
+     "dropped_source_fraction": 0.0857,
+     "dropped_source_frames": 9,
+     "encoder": "gifenc",
+     "evidence": false,
+     "generation_note": "A cut is a second lossy H.264 pass made by Chrome in real time, and it is NOT evidence. Measured (luma PSNR of each output frame against the take frame it re-encodes): about 29 to 30 dB on scrolling text or a dense page and 46 to 59 dB on a quiet one, a further 2 to 3 dB per extra encode; the source <video> presents about 15 to 19% fewer frames on busy content (0 to 1 of about 390 on a quiet page); and the output frame rate is its own (a quiet page comes out near 15 fps), so `output_fps` and `dropped_source_frames` are results, not the take's. A GIF is a third derivative: the cut (a second lossy H.264 pass) is re-sampled frame by frame by a seek and a canvas draw in Chrome and encoded by the vendored gifenc with a 256-colour palette per frame and no dithering. It is NOT evidence, no verdict reads it. `output_size`, `output_frames`, `output_fps` and `encoder` are the GIF's; the unwritten intermediate film's are `cut_output_size`, `cut_output_frames`, `cut_output_fps` and `cut_encoder`, and `dropped_source_frames` and `output_clock` are about that film too (its hashes are `derived_from.cut`).",
+     "gif": {
+      "browser": {
+       "exe_verified": true,
+       "pid": 2652086,
+       "reaped": true
+      },
+      "bytes": 8381,
+      "delays_cs": [
+       20
+      ],
+      "draw_ms_per_frame": 9.39,
+      "encode_ms_per_frame": 1.64,
+      "evidence": false,
+      "frames": 17,
+      "global_table": true,
+      "height": 135,
+      "local_tables": 16,
+      "network": {
+       "enabled": true,
+       "events_dropped": 0,
+       "left_the_page": [],
+       "local_requests": 1,
+       "requests_seen": 1,
+       "resolver_args": [
+        "--host-resolver-rules=MAP * ~NOTFOUND"
+       ],
+       "resolver_rule": "MAP * ~NOTFOUND",
+       "rule_in_argv": true
+      },
+      "palette_colours": [
+       1,
+       32
+      ],
+      "read_back": true,
+      "seek_stalls": 0,
+      "sha256": "27465bfba57b3491e71f080a03439ec81a6295f981fc5cc126bd78383670b765",
+      "trailer": true,
+      "trailing_bytes": 0,
+      "version": "GIF89a",
+      "wall_seconds": 1.215,
+      "width": 240
+     },
+     "gif_encoder": {
+      "bytes": 22617,
+      "license": "MIT AND MPL-2.0",
+      "name": "gifenc",
+      "note": "vendored, unedited, evaluated in a network-blackholed scratch target; iris wrote no encoding logic (no delta, no transparency, no dithering)",
+      "path": "iris/vendor/gifenc/gifenc.js",
+      "rehashed_at_run_time": true,
+      "scratch_only": true,
+      "sha256": "ab1ff6a05a05ddb85f642ae4c3f96d9e69e56fcfc472982172b088344e0fdb59",
+      "version": "1.0.3"
+     },
+     "gif_options": {
+      "colours": 256,
+      "delay_cs": 20,
+      "dither": null,
+      "film_seconds": 3.517,
+      "film_seconds_note": "the length the frames were sampled over: the longer of the sum of the cut's sample durations (`intermediate_cut.seconds`) and the container's own length, because the sum can miss a gap between fragments and so cut the GIF's tail",
+      "film_seconds_source": "movie",
+      "format": "rgb444",
+      "format_calls": {
+       "apply_palette": {
+        "rgb444": 17
+       },
+       "quantize": {
+        "rgb444": 17
+       }
+      },
+      "fps_asked": 5,
+      "fps_effective": 5.0,
+      "frames": 17,
+      "height": 135,
+      "loop_count": 0,
+      "palette": "per frame",
+      "rounding": "a GIF delay is a whole number of centiseconds: 5 fps is 20 cs, applied as 20 cs (5 fps), and the frames are sampled at that effective rate so the GIF plays at the cut's own speed",
+      "width": 240,
+      "width_asked": 240
+     },
+     "hidden_steps": [],
+     "hide": {
+      "drawn_frames": 96,
+      "guard_s": 0.1,
+      "note": "the live take filmed every hidden step whole; this cut removed the spans in `removed` (a hidden step that succeeded, its end plus `guard_s`) and kept every hidden step that did not, named in `kept_hidden`. A removed frame was never drawn, the recorder was paused across the span and a long span was seeked over. The sign-in shield is the take's own and is neither set nor undone by `hidden`.",
+      "seeks": 0,
+      "skipped_removed_frames": 0,
+      "source_frames_in_kept": null,
+      "source_frames_in_kept_note": "counted from the container's sample durations, which are a frame's decode time (0 to 5 ms from its presentation time on a measured take): exact to one frame per span edge",
+      "trimmed_seconds": 0
+     },
+     "intermediate_cut": {
+      "bytes": 65725,
+      "fps": 27.589999336323043,
+      "frames": 97,
+      "height": 1080,
+      "mime_type": "video/mp4;codecs=avc1.42002a",
+      "note": "the cut's own second-pass film, held in memory and handed to the GIF pass; it is not written. The top-level `output_size`, `output_frames`, `output_fps` and `encoder` are the GIF's; this film's are `cut_output_size`, `cut_output_frames`, `cut_output_fps` and `cut_encoder`. `recorder_mime_type`, `mime_type_requested`, `capture_fps_asked`, `dropped_source_frames`, `output_clock`, `hide` and `timing` are about this film too, not the GIF",
+      "seconds": 3.5157666666666665,
+      "sha256": "d8d7ea98d86698747568ad33f20421ac59f9612f195d1f3a1b4b7daf97d9b2d9",
+      "width": 1920,
+      "written": false
+     },
+     "iris_version": "0.0.1",
+     "kept": [
+      {
+       "t0": 0.0,
+       "t1": 3.5
+      }
+     ],
+     "kept_hidden": [],
+     "kind": "post-production",
+     "limits": [
+      "no dithering: gradients band visibly (gifenc has none and iris adds none)",
+      "no inter-frame delta or transparency: every frame is full size, so a GIF is large (measured: about 4 to 28 KB a frame at 480 to 640 wide, 1.13 MB for 60 frames at 640x360 on one synthetic scene)",
+      "each frame is quantised to at most 256 colours of an rgb444 (4096 colour) grid on its own: the first frame's palette is the file's global table, every later frame carries a local one",
+      "a GIF delay is whole centiseconds, so the rate is the effective one in `gif_options.fps_effective`, not always the one asked for",
+      "gifenc is dormant upstream (last release 2021): the pin is permanent until a deliberate re-vendor",
+      "the quantiser descends from an MPL-2.0 file: MIT AND MPL-2.0 (see iris/vendor/gifenc/NOTICE)",
+      "the quality numbers behind this choice come from one synthetic scene: re-measure on a real cut"
+     ],
+     "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+     "note": "a derived film: a recording is never evidence and no verdict reads this one",
+     "output": {
+      "avc_level": null,
+      "avc_profile": null,
+      "brand": null,
+      "bytes": 8381,
+      "format": "gif",
+      "frames": 17,
+      "height": 135,
+      "sample_entry": null,
+      "seconds": 3.4,
+      "sha256": "27465bfba57b3491e71f080a03439ec81a6295f981fc5cc126bd78383670b765",
+      "width": 240
+     },
+     "output_clock": {
+      "exact": true,
+      "max_drift_s": 0.0,
+      "note": "a take time t inside a kept span `[t0, t1]` is `out_t0 + (t - t0)` on the output's clock, where `out_t0` is MEASURED by the pass (the wall time the recorder had been recording when it resumed for that span, less the frame's lead past `t0`), exact to about one output frame inside the span; a time inside a removed span has no output time (a span's `out_t1` is `out_t0 + (t1 - t0)` and never past the next span's `out_t0`). `out_t0_planned` is the value if every kept span lasted exactly `t1 - t0`, and `drift_s` is how far the measured start sits from it (it adds up across removed spans and grows under load, so a caption or chapter is mapped through `out_t0`, never through the plan). A span the pass did not measure has `out_t0: null` and says why, and `exact` is then false. `seconds_measured` is the container's own length",
+      "seconds_expected": 3.5,
+      "seconds_measured": 3.5157666666666665,
+      "spans": [
+       {
+        "drift_s": 0.0,
+        "first_drawn_t": null,
+        "out_t0": 0.0,
+        "out_t0_planned": 0.0,
+        "out_t1": 3.5,
+        "out_t1_planned": 3.5,
+        "source": "no-removal",
+        "t0": 0.0,
+        "t1": 3.5,
+        "why": null
+       }
+      ]
+     },
+     "output_fps": 5.0,
+     "output_frames": 17,
+     "output_size": [
+      240,
+      135
+     ],
+     "post": [
+      {
+       "aspect": "16:9",
+       "follow": false,
+       "pass": "chrome-mediarecorder",
+       "planner": "p7-42.1",
+       "tool": "iris cut"
+      },
+      {
+       "dither": null,
+       "encoder": "gifenc",
+       "format": "rgb444",
+       "pass": "gif-encode",
+       "tool": "iris cut",
+       "version": "1.0.3"
+      }
+     ],
+     "presented_source_frames": 96,
+     "ramps": [],
+     "ramps_refused": [],
+     "recorder_mime_type": "video/mp4;codecs=avc1.42002a",
+     "removed": [],
+     "source_decoded": {
+      "duration_s": 3.512267,
+      "height": 1080,
+      "width": 1920
+     },
+     "source_frames": 105,
+     "source_size": [
+      1920,
+      1080
+     ],
+     "source_span_check": null,
+     "take_fps": 29.908849221420432,
+     "timing": {
+      "film_seconds": 3.5,
+      "kept_seconds": 3.5,
+      "real_time_bound": "film length plus about 70 to 110 ms on 8 to 13 s films (measured: a 3.92 s film took 3.99 s); the pass plays the take once at 1x",
+      "wall_seconds": 3.606
+     },
+     "timing_trusted": null,
+     "trim_refused": [],
+     "warnings": [],
+     "written_at_unix": 1797737965.9325414
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "tree:artifacts": [
+    "cut.gif",
+    "cut.gif.json",
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "cut 0.0 / 3.5 s\ncut 1.0 / 3.5 s\ncut 2.0 / 3.5 s\ncut 3.0 / 3.5 s\ncut 0.0 / 3.4 s\n",
+  "stdout": {
+   "arm": null,
+   "aspect": "16:9",
+   "bytes": 8381,
+   "cut_encoder": "chrome-mediarecorder",
+   "cut_output_fps": 27.589999336323043,
+   "cut_output_frames": 97,
+   "cut_output_size": [
+    1920,
+    1080
+   ],
+   "dropped_source_frames": 9,
+   "encoder": "gifenc",
+   "evidence": false,
+   "gif": {
+    "cut_sha256": "d8d7ea98d86698747568ad33f20421ac59f9612f195d1f3a1b4b7daf97d9b2d9",
+    "delay_cs": 20,
+    "dither": null,
+    "encoder_sha256": "ab1ff6a05a05ddb85f642ae4c3f96d9e69e56fcfc472982172b088344e0fdb59",
+    "format": "rgb444",
+    "fps_asked": 5,
+    "fps_effective": 5.0,
+    "frames": 17,
+    "height": 135,
+    "wall_seconds": 1.215,
+    "width": 240
+   },
+   "kept_hidden": [],
+   "out": "$TMP/artifacts/cut.gif",
+   "output_fps": 5.0,
+   "output_frames": 17,
+   "output_size": [
+    240,
+    135
+   ],
+   "reason": null,
+   "removed": [],
+   "sha256": "27465bfba57b3491e71f080a03439ec81a6295f981fc5cc126bd78383670b765",
+   "sidecar": "$TMP/artifacts/cut.gif.json",
+   "state": "cut",
+   "timing_trusted": null,
+   "wall_seconds": 3.606,
+   "warnings": []
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

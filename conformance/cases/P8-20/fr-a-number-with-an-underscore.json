@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "ports",
+  "1__0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-a-number-with-an-underscore",
+ "note": "`ports 1__0`: `int()` accepts one underscore between digits and not two, and the refusal quotes the text it was given",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "security-numeric"
+}

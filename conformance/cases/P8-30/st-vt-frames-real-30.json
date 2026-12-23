@@ -1,0 +1,72 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650",
+  "--settle",
+  "3"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<style>body{margin:0;font:20px sans-serif}</style><h1>Welcome home</h1><p>This page has its own content, written in the document itself.</p><div id=m></div><script>setTimeout(function(){document.getElementById('m').textContent='Mounted late by a script.'}, 300)</script><div style='width:2000px;height:5px'></div><iframe src='/wide.html' style='position:absolute;left:0px;top:200px;width:300px;height:100px;border:0;'></iframe>",
+    "content_type": "text/html",
+    "status": 200
+   },
+   "/wide.html": {
+    "body": "<style>body{margin:0}</style><div style='width:900px;height:20px;background:#eee'>wide</div><p>hi</p>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-frames-real-30",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestOverflowInAFrame.test_the_page_and_its_frame_both_overflowing_are_both_said): `ritual.verify` of `/` with `--window 900x650 --settle 3`, which read `fail:overflow` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "frames",
+ "timeout_s": 180
+}

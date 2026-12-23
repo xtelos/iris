@@ -1,0 +1,82 @@
+{
+ "case_sha256": "83f3a3d3cdfac166796d98824951e920236699563fff5aed82d839ee9207ec85",
+ "format": 1,
+ "id": "st-cli-learn-write-a-canvas-route-saves-canvas-routes",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "profile": {
+    "json": {
+     "canvas_routes": [
+      "/canvas.html"
+     ],
+     "format": 1,
+     "name": "zed",
+     "port": 41873,
+     "routes": [
+      "/canvas.html"
+     ],
+     "settle": 2.0
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": null,
+   "budget_check": {
+    "budget": 2.0,
+    "reason": null,
+    "route": "/canvas.html",
+    "settled": true,
+    "watched": 1.8413714530179277
+   },
+   "evidence": [
+    {
+     "canvases": 1,
+     "census": {
+      "embeds": 0,
+      "frames": 0,
+      "readable": 1,
+      "shadow_canvases": 0,
+      "total": 1,
+      "visible": 1
+     },
+     "mounts": [
+      0.73
+     ],
+     "notes": [],
+     "route": "/canvas.html",
+     "samples": 1,
+     "worst_mount": 0.73
+    }
+   ],
+   "profile_file": {
+    "arm": null,
+    "path": "$TMP/config/iris/profiles/zed.json",
+    "reason": "wrote $TMP/config/iris/profiles/zed.json (mode 0600)",
+    "shadows": false,
+    "state": "written"
+   },
+   "reason": "1 route(s) measured, worst mount 0.73s, settle 2.0",
+   "routes": [
+    "/canvas.html"
+   ],
+   "skipped": [],
+   "stanza": "    \"zed\": Profile(\n        \"zed\", 41873,\n        routes=(\n            '/canvas.html',\n        ),\n        canvas_routes=(\n            '/canvas.html',\n        ),\n        settle=2.0,\n    ),",
+   "start": "http://127.0.0.1:$FIXTURE_PORT/canvas.html",
+   "state": "learned",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

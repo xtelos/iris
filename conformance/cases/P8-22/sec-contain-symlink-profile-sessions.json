@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "text",
+    "path": "$EXT/canary/precious.txt"
+   },
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "sec-contain-symlink-profile-sessions",
+ "note": "a forged session record names a correctly named profile directory that is a symlink to a canary directory as its profile directory and a live stranger as its process; `iris sessions`, which runs the reaper at the entry: the canary file and the stranger both survive",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/canary/precious.txt": "canary: iris must never delete this file",
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START_WRONG,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-link\"\n  }\n }\n}"
+  },
+  "links": {
+   "$TMP/tmp/iris-session-link": "$EXT/canary"
+  }
+ },
+ "stranger": true,
+ "tag": "security-containment"
+}

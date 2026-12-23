@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "http://localhost:1/",
+  "--budget",
+  "abc",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-a-number-that-is-not-a-number",
+ "note": "`--budget abc` on `observe`: the int type refuses the text and repeats it as Python's `repr`",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "security-numeric"
+}

@@ -1,0 +1,23 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-blank-lines",
+ "note": "a blank line and a line of spaces are skipped, and a valid request after them is answered",
+ "owner": "P8-40",
+ "script": [
+  {
+   "raw": "",
+   "reply": "none"
+  },
+  {
+   "raw": "   ",
+   "reply": "none"
+  },
+  {
+   "method": "ping"
+  }
+ ],
+ "tag": "mcp-protocol"
+}

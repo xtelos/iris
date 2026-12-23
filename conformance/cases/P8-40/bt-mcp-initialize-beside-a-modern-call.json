@@ -1,0 +1,29 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-initialize-beside-a-modern-call",
+ "note": "initialize stays undecorated beside a modern tools/call on the same server",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    },
+    "arguments": {},
+    "name": "iris_doctor"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

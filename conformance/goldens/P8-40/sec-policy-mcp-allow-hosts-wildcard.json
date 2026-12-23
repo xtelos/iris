@@ -1,0 +1,136 @@
+{
+ "case_sha256": "87ba626cf14a7a4d7ee63781b71fcba71b71ffe7397d19007697f13d7c07b373",
+ "format": 1,
+ "id": "sec-policy-mcp-allow-hosts-wildcard",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": null,
+     "after": null,
+     "allow_hosts": [],
+     "arm": "refused:allow-host",
+     "blackhole": true,
+     "blackholed": null,
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": null,
+     "canvases": null,
+     "clipping": {
+      "by_kind": null,
+      "controls_total": null,
+      "document": null,
+      "examples": [],
+      "fully_clipped": null,
+      "measured": false,
+      "not_rendered": null,
+      "partly_clipped": null,
+      "reason": "iris read no document for this verdict (it was refused, or the navigation produced none)",
+      "scanned": null,
+      "tiny_skipped": null,
+      "truncated": null,
+      "unknown_clip": null,
+      "unread_frames": null,
+      "unscanned": null,
+      "unscanned_at_least": null
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": null,
+     "dialogs": null,
+     "film": null,
+     "final_url": null,
+     "frames": {
+      "capped": null,
+      "checks_asked": [],
+      "count": null,
+      "dominates": null,
+      "frames": [],
+      "inside_unread": null,
+      "measured": false,
+      "not_shown": null,
+      "read": null,
+      "reason": "iris read no document for this verdict (it was refused, or the navigation produced none)",
+      "shown": null,
+      "threshold": null,
+      "unexamined": null,
+      "union": null,
+      "unplaced": null,
+      "unread": null,
+      "viewport": null
+     },
+     "hover": null,
+     "images": null,
+     "ink": null,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": null,
+     "occlusion": null,
+     "offscreen": null,
+     "overflow": null,
+     "png_bytes": 0,
+     "preflight": {
+      "host": null,
+      "ok": false,
+      "port": null,
+      "reason": "refused:allow-host: allow-host * is refused: that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs",
+      "status": null
+     },
+     "ready": null,
+     "reason": "refused:allow-host: allow-host * is refused: that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs",
+     "recurrence": null,
+     "resolver_rule": null,
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": null,
+     "status_withdrawn": null,
+     "url": "http://localhost:1/",
+     "verdict": "unverified",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": null,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

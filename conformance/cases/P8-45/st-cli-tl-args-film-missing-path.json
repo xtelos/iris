@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "timeline",
+  "validate",
+  "--film"
+ ],
+ "env": {},
+ "face": "cli",
+ "id": "st-cli-tl-args-film-missing-path",
+ "note": "`iris timeline validate --film` (the corpus shape `args-film-missing-path`): the film's hash read against the one the sidecar names, a missing file and two files, as the module does",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "text"
+ },
+ "side": "timeline",
+ "state": {},
+ "tag": "side-timeline"
+}

@@ -1,0 +1,47 @@
+{
+ "case_sha256": "58d7fd2955cd7244979605c1ca1ad4b473d6bb80d1c6b8723d8200b8240d8d83",
+ "format": 1,
+ "id": "st-p848c-verify-mcp-device-refused",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_verify: 'nokia' is not a known device (the vocabulary is closed); choose one of: iphone-se, iphone-15, pixel-8, ipad-mini",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

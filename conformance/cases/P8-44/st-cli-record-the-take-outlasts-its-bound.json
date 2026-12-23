@@ -1,0 +1,72 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--rehearse"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Go</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-record-the-take-outlasts-its-bound",
+ "install": {
+  "edit": {
+   "iris/recorder.py": [
+    [
+     "MAX_TAKE_SECONDS = 600.0",
+     "MAX_TAKE_SECONDS = 1.0"
+    ]
+   ]
+  },
+  "kind": "constant"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "SEAM. A rehearsal of two pauses with `recorder.MAX_TAKE_SECONDS` (600 s, the take's wall-clock bound, no flag sets it) swapped for 1 s in the install copy: the first pause runs past the bound, the second step is `unverified:take-deadline` and is never run, and the take is never a pass",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": "{\"format\": 2, \"header\": {\"route\": \"$FIXTURE_URL/index.html\", \"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"pause\", \"seconds\": 1.5}, {\"kind\": \"pause\", \"seconds\": 0.1}]}"
+  }
+ },
+ "tag": "record",
+ "timeout_s": 180
+}

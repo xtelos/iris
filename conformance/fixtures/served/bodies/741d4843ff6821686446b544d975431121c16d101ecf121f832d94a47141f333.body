@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset=utf-8><title>hover</title>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font:16px sans-serif}
+.m{position:absolute;left:20px;top:20px;width:120px;height:40px;background:#ccc}
+.d{display:none;width:100px;height:30px;background:#06c}
+.m:hover .d{display:block}
+.n{position:absolute;left:20px;top:100px;width:120px;height:40px;background:#ccc}
+.e{display:none;width:100px;height:30px;background:#c60}
+@media (hover:hover){.n:hover .e{display:block}}
+</style></head><body>
+<div class=m id=m>menu<div class=d id=d>dropdown</div></div>
+<div class=n id=n>fancy<div class=e id=e>mouse-only</div></div>
+<p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p></body></html>

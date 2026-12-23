@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style>
+<h1>Widget</h1><sl-b><span id=lbl>Save</span></sl-b>
+<script>
+ customElements.define('sl-b', class extends HTMLElement {
+   connectedCallback(){
+     this.attachShadow({mode: 'open'}).innerHTML =
+       '<button style="cursor:pointer"><slot></slot></button>';
+   }
+ });
+</script>

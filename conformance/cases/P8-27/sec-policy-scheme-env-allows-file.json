@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "shoot",
+  "file:///etc/hostname",
+  "--json"
+ ],
+ "env": {
+  "IRIS_ALLOW_SCHEMES": "file",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "sec-policy-scheme-env-allows-file",
+ "note": "the `IRIS_ALLOW_SCHEMES=file` environment door unlocks `file:` exactly as the flag does (the case then stops at no-browser, which shows the scheme was accepted)",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

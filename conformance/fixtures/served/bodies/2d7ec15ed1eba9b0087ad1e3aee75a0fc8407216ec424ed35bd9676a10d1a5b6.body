@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff;font-family:sans-serif}p{margin:0;padding:8px;font-size:16px}</style>
+<p id=small style="color:#949494;font-size:16px">Small grey text</p>
+<p id=large style="color:#949494;font-size:26px">Large grey text</p>
+<p id=boldish style="color:#949494;font-size:19px;font-weight:700">Bold grey text</p>
+<p id=justunder style="color:#959595;font-size:26px">Just under the large minimum</p>

@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style><h1>Menu</h1><div style='width:1px;height:1px' onclick="go()">x</div>

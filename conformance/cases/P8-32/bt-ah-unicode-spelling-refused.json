@@ -1,0 +1,39 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--allow-host",
+  "stra\u00dfe.localhost",
+  "--allow-internal-hosts"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Two Hosts</title><h1>Two Hosts</h1><p>Body copy that renders whatever happens.</p><script>var b='http://xn--strae-oqa.localhost:'+location.port;var s=document.createElement('script');s.src=b+'/lib.js';document.body.appendChild(s);</script>",
+   "lib.js": "window.libLoaded = 1;\n",
+   "probe.ttf": "not a font",
+   "style.css": "h1 { color: #b00020; }\n"
+  }
+ },
+ "id": "bt-ah-unicode-spelling-refused",
+ "needs": [
+  "browser"
+ ],
+ "note": "a unicode host (`stra\u00dfe.localhost`) is refused before a browser, and the reason names the `xn--` form",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "host-policy",
+ "timeout_s": 120
+}

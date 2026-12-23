@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><title>Account</title>
+<style>body{font:16px system-ui;margin:20px} label,button,a,div{display:block;margin:8px 0}</style>
+<main>
+<label>Password <input id=p type=password aria-label="Password"></label>
+<label>Plain <input id=t type=text aria-label="Plain"></label>
+<label>Mirror <input id=m type=text aria-label="Mirror"></label>
+<button id=echo type=button>Hello</button>
+<button id=echo2 type=button>Help</button>
+<a id=lnk href="#x">Link</a>
+<div id=live role=status>Status</div>
+<button id=go type=button>Save</button>
+<button id=ask type=button>Ask</button>
+</main>
+<script>
+function echo(v){
+  document.title = 't ' + v;
+  history.replaceState(null, '', '?v=' + encodeURIComponent(v) + '#' + encodeURIComponent(v));
+  document.getElementById('echo').textContent = 'Hello ' + v;
+  document.getElementById('echo2').textContent = 'Help ' + v;
+  document.getElementById('lnk').textContent = 'Link ' + v;
+  document.getElementById('live').textContent = 'Status ' + v;
+  document.getElementById('m').value = v;
+  localStorage.setItem('v', v);
+}
+// A page that bounces a returning visitor to an address built from what it remembers (a redirect after a
+// reload): the address the NEXT navigation ends on carries the value, in `final_url` and in `moved`.
+if (localStorage.getItem('v') && !/back=/.test(location.search))
+  location.replace('census.html?back=' + encodeURIComponent(localStorage.getItem('v')));
+document.getElementById('ask').onclick = () => { confirm('Use ' + document.title + '?'); };
+for (const id of ['p', 't']) document.getElementById(id).oninput = e => echo(e.target.value);
+</script>

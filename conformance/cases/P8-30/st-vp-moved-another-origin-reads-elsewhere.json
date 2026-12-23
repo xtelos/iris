@@ -1,0 +1,58 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/to-localhost",
+  "--json",
+  "--allow-all-hosts"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "redirect"
+ },
+ "id": "st-vp-moved-another-origin-reads-elsewhere",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated by hand from `test_moved.TestAgainstTheRealBinary.test_another_origin_reads_elsewhere_and_names_the_final_url` (the static pages of the automatic translation cannot redirect): `/to-localhost` of the redirect server answers a 302 to `localhost` on the same port, another ORIGIN, and with the blackhole off (`--allow-all-hosts`) Chrome really loads it, so the document ended elsewhere: `unverified:elsewhere`, naming the final url",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

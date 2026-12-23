@@ -1,0 +1,61 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "st-mcp-prove-a-shipped-profile-names-its-states",
+ "note": "`iris_prove(repo=demo-states, state=nope)`: the profile file declares `contact-filled`, so `refused:no-state` says `known: contact-filled` and carries `profile_source: local` (the id predates the removal of the shipped profiles)",
+ "owner": "P8-41",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "demo-states",
+     "state": "nope"
+    },
+    "name": "iris_prove"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo-states.json": {
+    "json": {
+     "format": 1,
+     "name": "demo-states",
+     "port": 4173,
+     "routes": [
+      "/contact"
+     ],
+     "states": [
+      {
+       "flow": "demo-contact-filled.json",
+       "name": "contact-filled",
+       "route": "/contact"
+      }
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-states.json": "600"
+  }
+ },
+ "tag": "prove-state",
+ "timeout_s": 120
+}

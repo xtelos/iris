@@ -1,0 +1,1 @@
+(%s).apply(null, %s)

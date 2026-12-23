@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>kbd</title><style>body{margin:0;font:16px sans-serif}button,a,input,select,textarea{font:inherit}</style><h1>Tall</h1><input id=auto aria-label=auto autofocus><button>one</button><div style='height:3000px'></div><button id=far>far below</button><div style='height:600px'></div>

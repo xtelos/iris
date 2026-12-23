@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>spinner</title><style>body{font-family:sans-serif;margin:24px}</style><h1>spinner</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><p id=s>Loading results</p><script>setTimeout(function(){document.getElementById('s').remove()},600)</script>

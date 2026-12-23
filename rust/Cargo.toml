@@ -1,0 +1,18 @@
+# The Rust workspace (SPEC C-2). bin/gate admits this file, every `rust/**/Cargo.toml` below it and the
+# one `rust/Cargo.lock`, and no other manifest or lockfile anywhere in the repository.
+[workspace]
+resolver = "3"
+members = ["crates/iris", "crates/iris-browser", "crates/iris-cdp", "crates/iris-cdp-gen", "crates/iris-mcp", "crates/iris-media", "crates/iris-proc", "crates/iris-ritual", "crates/iris-script", "crates/iris-session", "crates/iris-state", "crates/iris-verdict"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+# D-1. Every crate says so, and rust/deny.toml refuses any dependency whose licence is not permissive.
+license = "MIT OR Apache-2.0"
+rust-version = "1.100"
+publish = false
+
+# Line tables only: a backtrace keeps its file and line, and a target dir is 41% of its size (cargo build plus
+# cargo test --no-run, 2026-12-15: 12.3 GB with full debuginfo, 5.1 GB with this). The test profile inherits it.
+[profile.dev]
+debug = "line-tables-only"

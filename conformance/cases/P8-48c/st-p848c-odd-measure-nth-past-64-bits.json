@@ -1,0 +1,38 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--role",
+  "button",
+  "--nth",
+  "99999999999999999999",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><a href='/x'>link</a><p>Real content that renders.</p>"
+  }
+ },
+ "id": "st-p848c-odd-measure-nth-past-64-bits",
+ "needs": [
+  "browser"
+ ],
+ "note": "`measure --role button --nth 99999999999999999999`: `refused:target`, `nth must be a whole number from 0 to 9999` (the number is not printed back)",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 240
+}

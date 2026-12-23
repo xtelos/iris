@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Weird</title><style>body{font-family:sans-serif;margin:24px}</style><h1>Weird</h1><p>Real text, so the capture clears the blank floor.</p><script>history.replaceState(null, '', '/' + 'x'.repeat(2000) + '/\u202eevil#frag\u202e');</script>

@@ -1,0 +1,82 @@
+{
+ "case_sha256": "f45d386bce8055a34554ecd4fb0891de052326bd0fa7f39c421c0465bd858c3c",
+ "format": 1,
+ "id": "st-p35-observe-frames-and-a-frame-that-never-loaded",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 2000,
+   "context": [
+    {
+     "name": "Checkout",
+     "name_digest": "99e71f48c48f121b",
+     "role": "heading"
+    }
+   ],
+   "frames": 3,
+   "frames_empty": 1,
+   "frames_unread": [
+    "chrome-error://chromewebdata/ (did not load: the frame's host is outside iris's resolver rule, or the server did not answer)"
+   ],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 1,
+   "landmarks_shown": 1,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"p\"\n[ctx]  heading    \"Checkout\"\n[e1]   button     \"Top\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); 3 frame(s), 1 unread, 1 empty (an analytics or tag-manager frame looks like this, and so does one that has not navigated yet); 2 frame(s) were NOT crossed by this reading, so anything clickable inside one is uncounted; PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [
+    {
+     "backend_node_id": 12,
+     "frame": null,
+     "generation": 1,
+     "name": "Top",
+     "name_chars": 3,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    }
+   ],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 10,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 2,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 0,
+   "reason": "iris looked but cannot claim it saw everything: 1 frame(s) could not be read (chrome-error://chromewebdata/ (did not load: the frame's host is outside iris's resolver rule, or the server did not answer)); the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s885448",
+   "settled": false,
+   "shown": 1,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "p",
+   "total": 1,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust). What moved: nothing in the answer but the run's own values (session); the case now declares the `bind` rule for `backend_node_id` (the browser assigns it, and it moved by one under load in a full replay: 12 against 13 on the frames page), so the ids are bound and not compared exactly."
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "about:blank",
+  "--json",
+  "--out",
+  "film.mp4"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {},
+ "face": "cli",
+ "files": {
+  "must": [],
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "id": "st-cli-record-card-a-title-with-a-token-is-refused",
+ "note": "a card is drawn into the film as a caption is, so a `{{token}}` in one is refused before a browser opens",
+ "owner": "P8-45",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "record": {
+       "height": 400,
+       "title": "hello {{pass}}",
+       "width": 640
+      }
+     },
+     "steps": [
+      {
+       "kind": "pause",
+       "seconds": 0.6
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "timeline",
+ "timeout_s": 60
+}

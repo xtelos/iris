@@ -1,0 +1,20 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-discover",
+ "note": "server/discover answers `complete`, supports 2026-07-28 only, names the server",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "server/discover",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+    }
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

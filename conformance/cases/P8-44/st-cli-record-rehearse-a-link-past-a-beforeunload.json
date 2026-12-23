@@ -1,0 +1,90 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--rehearse"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.steps[*].elapsed": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.steps[*].polls": {
+   "max": 101,
+   "min": 1,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Leaving</title><body style='margin:0;font:16px system-ui'><button id=go style='font-size:18px;margin:10px' onclick=\"location.href='/next.html'\">Leave now</button><button id=mark style='font-size:18px;margin:10px' onclick=\"out.textContent='marked'\">Mark</button><a id=lnk href='/next.html' style='margin:10px'>Next page</a><div id=out>start</div><script>window.addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue='';});</script>",
+   "next.html": "<!doctype html><meta charset=utf-8><title>Arrived</title><button id=here style='font-size:18px;margin:10px'>Arrived</button>"
+  }
+ },
+ "id": "st-cli-record-rehearse-a-link-past-a-beforeunload",
+ "needs": [
+  "browser"
+ ],
+ "note": "a click on a link, on a page with a `beforeunload` handler, in a rehearsal: the link's `beforeunload` is accepted and the navigation commits, as the same page's script does",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "record": {
+       "height": 400,
+       "width": 640
+      },
+      "route": "/index.html"
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Next page",
+        "role": "link"
+       },
+       "verb": "click"
+      },
+      {
+       "kind": "wait",
+       "locator": {
+        "name": "Arrived",
+        "role": "button"
+       },
+       "timeout": 3,
+       "until": "visible"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "rehearse",
+ "timeout_s": 180
+}

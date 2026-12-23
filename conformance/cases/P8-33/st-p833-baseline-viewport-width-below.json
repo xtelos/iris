@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "baseline",
+  "record",
+  "x",
+  "--url",
+  "http://localhost:1/",
+  "--width",
+  "199",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p833-baseline-viewport-width-below",
+ "note": "`baseline record --width 199`: the same refusal on the baseline verb, before a session or a browser, so before the unreachable url is dialled",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "viewport"
+}

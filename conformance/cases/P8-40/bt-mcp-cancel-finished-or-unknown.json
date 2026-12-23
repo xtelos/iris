@@ -1,0 +1,30 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-cancel-finished-or-unknown",
+ "note": "a cancel for a request that already finished, and one for an id nobody sent, changes nothing: no reply, and the next ping is answered",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "ping"
+  },
+  {
+   "notify": "notifications/cancelled",
+   "params": {
+    "requestId": 1
+   }
+  },
+  {
+   "notify": "notifications/cancelled",
+   "params": {
+    "requestId": 99
+   }
+  },
+  {
+   "method": "ping"
+  }
+ ],
+ "tag": "mcp-protocol"
+}

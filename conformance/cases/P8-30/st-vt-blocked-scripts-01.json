@@ -1,0 +1,68 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}</style><div id=root></div><script src='/bundle.js'></script>",
+    "content_type": "text/html",
+    "status": 200
+   },
+   "/bundle.js": {
+    "body": "document.getElementById('root').innerHTML='<h1>Dashboard</h1><p>Rendered by the bundle, an ordinary healthy page.</p>';",
+    "content_type": "text/javascript",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-blocked-scripts-01",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestBlockedScriptsIsProvableAgainstARealBundle.test_the_blocked_requests_are_recorded_not_hidden): `ritual.verify` of `/` with `no flags`, which read `fail:blank` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

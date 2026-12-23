@@ -1,0 +1,86 @@
+{
+  "arm_order": [
+    "unreachable",
+    "fail:status",
+    "unverified:no-document",
+    "unverified:elsewhere",
+    "unverified:moved",
+    "unverified:login",
+    "fail:network",
+    "unverified:after",
+    "unverified:dialog",
+    "unverified:not-ready",
+    "unverified:no-capture",
+    "fail:remount",
+    "unverified:no-console",
+    "fail:blank",
+    "unverified:network",
+    "fail:console",
+    "unverified:unsettled",
+    "fail:invisible",
+    "unverified:invisible",
+    "fail:images",
+    "fail:overflow",
+    "unverified:overflow",
+    "fail:occluded",
+    "unverified:occluded",
+    "fail:unlabeled",
+    "unverified:unlabeled",
+    "fail:contrast",
+    "unverified:unread",
+    "unverified:unmeasured",
+    "unverified:no-baseline",
+    "unverifiable:hover",
+    "pass"
+  ],
+  "arm_order_is_ritual_facade_object": true,
+  "arm_order_not_in_judge_arms": [
+    "pass"
+  ],
+  "compare_rank": [
+    "unreachable",
+    "fail:",
+    "unverified",
+    "unverifiable:"
+  ],
+  "judge_arms_not_in_arm_order": [
+    "unverified:sign-in"
+  ],
+  "meta": {
+    "counts": {
+      "arm_order": 32,
+      "arms_in_order_excluding_pass": 31,
+      "judge_arms": 32,
+      "verdict_words": 15
+    },
+    "definitions": {
+      "arm_order": "`ritual_judge.ARM_ORDER` in code order: a judged verdict is the FIRST arm here that fires, so the order is contract (SPEC 'The order of arms is contract')",
+      "judge_arms": "`arms.JUDGE_ARMS`: ARM_ORDER minus `pass`, plus the reserved `unverified:sign-in` (ARM-RANK row 6, built nowhere)",
+      "verdict_words": "`ritual_judge.VERDICTS`"
+    },
+    "file": "arms.json",
+    "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+    "frozen_commit_note": "iris/ and bin/iris equal this commit (SPEC D-7) plus the two port-support changes of P8-13 (SPEC D-9: the test clock seam and the registry format version) and the four C-10 fixes (`iris/emulation.py`: `apply_viewport` keeps the size it came from before its send; `iris/servers.py`: `appearing` and `_await_start` time their waits on `time.monotonic()`; the in-page probes read DOM members through the isolated world's own prototypes, `iris/jsprelude.py` piece `own` and the probes of the shoot arms, and a null overflow reading on a page that was looked at is `unverified:overflow`, `iris/ritual_judge.py`; `iris/procs.py` and `iris/session.py`: a recorded session is signalled only if its process's own command line carries the recorded `--user-data-dir`; a record that fails the check is kept and listed as before, never dropped), and nothing else; iris_tree_sha256 is the proof a later reader can recompute",
+    "generator": "conformance/tools/extract_contract.py",
+    "generator_version": 1,
+    "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+    "iris_version": "0.3.0.dev0"
+  },
+  "verdict_words": [
+    "pass",
+    "fail:blank",
+    "fail:invisible",
+    "fail:network",
+    "fail:console",
+    "fail:remount",
+    "fail:images",
+    "fail:overflow",
+    "fail:occluded",
+    "fail:unlabeled",
+    "fail:contrast",
+    "unreachable",
+    "fail:status",
+    "unverifiable:hover",
+    "unverified"
+  ]
+}

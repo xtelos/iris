@@ -1,0 +1,1831 @@
+{
+ "case_sha256": "e3d00b0a6dccb663d92b3b0bd6e755252165cc74c4d56a84e14ce6143e4fed51",
+ "format": 1,
+ "id": "sec-num-mcp-shoot",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_shoot failed: ValueError: bad arguments: usage: iris shoot [-h] [--dpr DPR] [--allow-scheme SCHEME] [--out OUT]                   [--outside-root] [--window WxH] [--device NAME]                   [--allow-all-hosts] [--settle SETTLE]                   [--ready-role READY_ROLE] [--ready-name READY_NAME]                   [--ready-nth READY_NTH] [--ready-text READY_TEXT]                   [--ready-timeout READY_TIMEOUT] [--bounce] [--repeat REPEAT]                   [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]                   [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]                   [--stay] [--allow-host HOST] [--allow-internal-hosts]                   [--json]                   url iris shoot: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'nan'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_shoot failed: ValueError: bad arguments: usage: iris shoot [-h] [--dpr DPR] [--allow-scheme SCHEME] [--out OUT]                   [--outside-root] [--window WxH] [--device NAME]                   [--allow-all-hosts] [--settle SETTLE]                   [--ready-role READY_ROLE] [--ready-name READY_NAME]                   [--ready-nth READY_NTH] [--ready-text READY_TEXT]                   [--ready-timeout READY_TIMEOUT] [--bounce] [--repeat REPEAT]                   [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]                   [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]                   [--stay] [--allow-host HOST] [--allow-internal-hosts]                   [--json]                   url iris shoot: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_shoot failed: ValueError: bad arguments: usage: iris shoot [-h] [--dpr DPR] [--allow-scheme SCHEME] [--out OUT]                   [--outside-root] [--window WxH] [--device NAME]                   [--allow-all-hosts] [--settle SETTLE]                   [--ready-role READY_ROLE] [--ready-name READY_NAME]                   [--ready-nth READY_NTH] [--ready-text READY_TEXT]                   [--ready-timeout READY_TIMEOUT] [--bounce] [--repeat REPEAT]                   [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]                   [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]                   [--stay] [--allow-host HOST] [--allow-internal-hosts]                   [--json]                   url iris shoot: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '-1'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_shoot failed: ValueError: bad arguments: usage: iris shoot [-h] [--dpr DPR] [--allow-scheme SCHEME] [--out OUT]                   [--outside-root] [--window WxH] [--device NAME]                   [--allow-all-hosts] [--settle SETTLE]                   [--ready-role READY_ROLE] [--ready-name READY_NAME]                   [--ready-nth READY_NTH] [--ready-text READY_TEXT]                   [--ready-timeout READY_TIMEOUT] [--bounce] [--repeat REPEAT]                   [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]                   [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]                   [--stay] [--allow-host HOST] [--allow-internal-hosts]                   [--json]                   url iris shoot: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '0'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_shoot failed: ValueError: bad arguments: usage: iris shoot [-h] [--dpr DPR] [--allow-scheme SCHEME] [--out OUT]                   [--outside-root] [--window WxH] [--device NAME]                   [--allow-all-hosts] [--settle SETTLE]                   [--ready-role READY_ROLE] [--ready-name READY_NAME]                   [--ready-nth READY_NTH] [--ready-text READY_TEXT]                   [--ready-timeout READY_TIMEOUT] [--bounce] [--repeat REPEAT]                   [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]                   [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]                   [--stay] [--allow-host HOST] [--allow-internal-hosts]                   [--json]                   url iris shoot: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'inf'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_shoot failed: ValueError: bad arguments: usage: iris shoot [-h] [--dpr DPR] [--allow-scheme SCHEME] [--out OUT]                   [--outside-root] [--window WxH] [--device NAME]                   [--allow-all-hosts] [--settle SETTLE]                   [--ready-role READY_ROLE] [--ready-name READY_NAME]                   [--ready-nth READY_NTH] [--ready-text READY_TEXT]                   [--ready-timeout READY_TIMEOUT] [--bounce] [--repeat REPEAT]                   [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]                   [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]                   [--stay] [--allow-host HOST] [--allow-internal-hosts]                   [--json]                   url iris shoot: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '1.5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_shoot failed: ValueError: bad arguments: usage: iris shoot [-h] [--dpr DPR] [--allow-scheme SCHEME] [--out OUT]                   [--outside-root] [--window WxH] [--device NAME]                   [--allow-all-hosts] [--settle SETTLE]                   [--ready-role READY_ROLE] [--ready-name READY_NAME]                   [--ready-nth READY_NTH] [--ready-text READY_TEXT]                   [--ready-timeout READY_TIMEOUT] [--bounce] [--repeat REPEAT]                   [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]                   [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]                   [--stay] [--allow-host HOST] [--allow-internal-hosts]                   [--json]                   url iris shoot: error: argument --dpr: --dpr must be a whole number from 1 to 4, got '5'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": null,
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 0,
+       "non_scrolling": 0,
+       "scroller": 0
+      },
+      "controls_total": 1,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [],
+      "fully_clipped": 0,
+      "measured": true,
+      "not_rendered": 0,
+      "partly_clipped": 0,
+      "reason": "0 of 1 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+      "scanned": 1,
+      "tiny_skipped": 0,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 2,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 2,
+      "measured": 2,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 0,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 0,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.005072,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 0,
+      "controls": 1,
+      "hit_testable": 1,
+      "in_view": 1,
+      "not_interactive": 0,
+      "occluded": [],
+      "occluded_total": 0,
+      "scroll_clears": [],
+      "scroll_clears_total": 0,
+      "tested": 1,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 0,
+      "examined": 3,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 3,
+      "sr_only": 0,
+      "truncated": false,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 1280,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 1280,
+      "scrollbar_width": 0,
+      "truncated": false,
+      "viewport_width": 1280
+     },
+     "png_bytes": 6382,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 45187,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "rendered, console clean [1/1 runs agreed; the repeat count nan is not a finite number, so iris ran once; every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state]",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": {
+      "arm": null,
+      "blind_to": "every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state",
+      "distribution": {
+       "pass": 1
+      },
+      "note": "the repeat count nan is not a finite number, so iris ran once",
+      "runs": 1,
+      "stable": true,
+      "verdict": "pass"
+     },
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "verdict": "pass",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": null,
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 0,
+       "non_scrolling": 0,
+       "scroller": 0
+      },
+      "controls_total": 1,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [],
+      "fully_clipped": 0,
+      "measured": true,
+      "not_rendered": 0,
+      "partly_clipped": 0,
+      "reason": "0 of 1 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+      "scanned": 1,
+      "tiny_skipped": 0,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 2,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 2,
+      "measured": 2,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 0,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 0,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.005072,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 0,
+      "controls": 1,
+      "hit_testable": 1,
+      "in_view": 1,
+      "not_interactive": 0,
+      "occluded": [],
+      "occluded_total": 0,
+      "scroll_clears": [],
+      "scroll_clears_total": 0,
+      "tested": 1,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 0,
+      "examined": 3,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 3,
+      "sr_only": 0,
+      "truncated": false,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 1280,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 1280,
+      "scrollbar_width": 0,
+      "truncated": false,
+      "viewport_width": 1280
+     },
+     "png_bytes": 6382,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 45187,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "rendered, console clean [1/1 runs agreed; the repeat count inf is not a finite number, so iris ran once; every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state]",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": {
+      "arm": null,
+      "blind_to": "every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state",
+      "distribution": {
+       "pass": 1
+      },
+      "note": "the repeat count inf is not a finite number, so iris ran once",
+      "runs": 1,
+      "stable": true,
+      "verdict": "pass"
+     },
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "verdict": "pass",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": null,
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 0,
+       "non_scrolling": 0,
+       "scroller": 0
+      },
+      "controls_total": 1,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [],
+      "fully_clipped": 0,
+      "measured": true,
+      "not_rendered": 0,
+      "partly_clipped": 0,
+      "reason": "0 of 1 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+      "scanned": 1,
+      "tiny_skipped": 0,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 2,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 2,
+      "measured": 2,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 0,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 0,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.005072,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 0,
+      "controls": 1,
+      "hit_testable": 1,
+      "in_view": 1,
+      "not_interactive": 0,
+      "occluded": [],
+      "occluded_total": 0,
+      "scroll_clears": [],
+      "scroll_clears_total": 0,
+      "tested": 1,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 0,
+      "examined": 3,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 3,
+      "sr_only": 0,
+      "truncated": false,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 1280,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 1280,
+      "scrollbar_width": 0,
+      "truncated": false,
+      "viewport_width": 1280
+     },
+     "png_bytes": 6382,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 45187,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "rendered, console clean [1/1 runs agreed; the repeat count -1.0 is below 1, so iris ran once; every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state]",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": {
+      "arm": null,
+      "blind_to": "every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state",
+      "distribution": {
+       "pass": 1
+      },
+      "note": "the repeat count -1.0 is below 1, so iris ran once",
+      "runs": 1,
+      "stable": true,
+      "verdict": "pass"
+     },
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "verdict": "pass",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": null,
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 0,
+       "non_scrolling": 0,
+       "scroller": 0
+      },
+      "controls_total": 1,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [],
+      "fully_clipped": 0,
+      "measured": true,
+      "not_rendered": 0,
+      "partly_clipped": 0,
+      "reason": "0 of 1 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+      "scanned": 1,
+      "tiny_skipped": 0,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 2,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 2,
+      "measured": 2,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 0,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 0,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.005072,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 0,
+      "controls": 1,
+      "hit_testable": 1,
+      "in_view": 1,
+      "not_interactive": 0,
+      "occluded": [],
+      "occluded_total": 0,
+      "scroll_clears": [],
+      "scroll_clears_total": 0,
+      "tested": 1,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 0,
+      "examined": 3,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 3,
+      "sr_only": 0,
+      "truncated": false,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 1280,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 1280,
+      "scrollbar_width": 0,
+      "truncated": false,
+      "viewport_width": 1280
+     },
+     "png_bytes": 6382,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 45187,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "rendered, console clean [1/1 runs agreed; the repeat count 0.0 is below 1, so iris ran once; every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state]",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": {
+      "arm": null,
+      "blind_to": "every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state",
+      "distribution": {
+       "pass": 1
+      },
+      "note": "the repeat count 0.0 is below 1, so iris ran once",
+      "runs": 1,
+      "stable": true,
+      "verdict": "pass"
+     },
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "verdict": "pass",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": null,
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 0,
+       "non_scrolling": 0,
+       "scroller": 0
+      },
+      "controls_total": 1,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [],
+      "fully_clipped": 0,
+      "measured": true,
+      "not_rendered": 0,
+      "partly_clipped": 0,
+      "reason": "0 of 1 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+      "scanned": 1,
+      "tiny_skipped": 0,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 2,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 2,
+      "measured": 2,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 0,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 0,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.005072,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 0,
+      "controls": 1,
+      "hit_testable": 1,
+      "in_view": 1,
+      "not_interactive": 0,
+      "occluded": [],
+      "occluded_total": 0,
+      "scroll_clears": [],
+      "scroll_clears_total": 0,
+      "tested": 1,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 0,
+      "examined": 3,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 3,
+      "sr_only": 0,
+      "truncated": false,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 1280,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 1280,
+      "scrollbar_width": 0,
+      "truncated": false,
+      "viewport_width": 1280
+     },
+     "png_bytes": 6382,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 45187,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "rendered, console clean [1/1 runs agreed; the repeat count inf is not a finite number, so iris ran once; every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state]",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": null,
+     "slots_unavailable": null,
+     "stability": {
+      "arm": null,
+      "blind_to": "every run is a cold start (new browser, new profile dir), so this cannot see a flake that needs a SECOND visit: a stale service worker, a self-poisoning cache, persisted onboarding state",
+      "distribution": {
+       "pass": 1
+      },
+      "note": "the repeat count inf is not a finite number, so iris ran once",
+      "runs": 1,
+      "stable": true,
+      "verdict": "pass"
+     },
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "verdict": "pass",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": "unverified:unsettled",
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 0,
+       "non_scrolling": 0,
+       "scroller": 0
+      },
+      "controls_total": 1,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [],
+      "fully_clipped": 0,
+      "measured": true,
+      "not_rendered": 0,
+      "partly_clipped": 0,
+      "reason": "0 of 1 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+      "scanned": 1,
+      "tiny_skipped": 0,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 2,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 2,
+      "measured": 2,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 0,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 0,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.005072,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 0,
+      "controls": 1,
+      "hit_testable": 1,
+      "in_view": 1,
+      "not_interactive": 0,
+      "occluded": [],
+      "occluded_total": 0,
+      "scroll_clears": [],
+      "scroll_clears_total": 0,
+      "tested": 1,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 0,
+      "examined": 3,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 3,
+      "sr_only": 0,
+      "truncated": false,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 1280,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 1280,
+      "scrollbar_width": 0,
+      "truncated": false,
+      "viewport_width": 1280
+     },
+     "png_bytes": 6382,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 45187,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "the settle budget nan is not a finite number, so iris did not watch the page at all",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": false,
+     "slots_unavailable": null,
+     "stability": null,
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "verdict": "unverified",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": "unverified:unsettled",
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 0,
+       "non_scrolling": 0,
+       "scroller": 0
+      },
+      "controls_total": 1,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [],
+      "fully_clipped": 0,
+      "measured": true,
+      "not_rendered": 0,
+      "partly_clipped": 0,
+      "reason": "0 of 1 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+      "scanned": 1,
+      "tiny_skipped": 0,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 2,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 2,
+      "measured": 2,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 0,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 0,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.005072,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 0,
+      "controls": 1,
+      "hit_testable": 1,
+      "in_view": 1,
+      "not_interactive": 0,
+      "occluded": [],
+      "occluded_total": 0,
+      "scroll_clears": [],
+      "scroll_clears_total": 0,
+      "tested": 1,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 0,
+      "examined": 3,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 3,
+      "sr_only": 0,
+      "truncated": false,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 1280,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 1280,
+      "scrollbar_width": 0,
+      "truncated": false,
+      "viewport_width": 1280
+     },
+     "png_bytes": 6382,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 45187,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "the settle budget inf is not a finite number, so iris did not watch the page at all",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": false,
+     "slots_unavailable": null,
+     "stability": null,
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "verdict": "unverified",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "a11y": {
+      "note": "the accessibility tree was not read: iris reads it only when asked (--a11y, or a profile's a11y), so no finding here means nothing was looked for",
+      "read": false
+     },
+     "after": null,
+     "allow_hosts": [],
+     "arm": "unverified:unsettled",
+     "blackhole": true,
+     "blackholed": [],
+     "bounce_tested": false,
+     "busy": null,
+     "canvas_unread_scopes": 0,
+     "canvases": 0,
+     "clipping": {
+      "by_kind": {
+       "collapsed": 0,
+       "non_scrolling": 0,
+       "scroller": 0
+      },
+      "controls_total": 1,
+      "document": {
+       "overflow": 0,
+       "reachable": true
+      },
+      "examples": [],
+      "fully_clipped": 0,
+      "measured": true,
+      "not_rendered": 0,
+      "partly_clipped": 0,
+      "reason": "0 of 1 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+      "scanned": 1,
+      "tiny_skipped": 0,
+      "truncated": false,
+      "unknown_clip": 0,
+      "unread_frames": 0,
+      "unscanned": 0,
+      "unscanned_at_least": false
+     },
+     "console_errors": [],
+     "console_events": [],
+     "contrast": {
+      "candidates": 2,
+      "failing": [],
+      "failing_total": 0,
+      "harvested": 2,
+      "measured": 2,
+      "minimum_large": 3.0,
+      "minimum_normal": 4.5,
+      "not_measured": 0,
+      "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+      "truncated": false,
+      "unexamined": 0,
+      "unmeasured": 0,
+      "unmeasured_nodes": [],
+      "walk_truncated": false
+     },
+     "dialogs": [],
+     "film": null,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "frames": {
+      "capped": false,
+      "checks_asked": [],
+      "count": 0,
+      "dominates": false,
+      "frames": [],
+      "inside_unread": 0,
+      "measured": true,
+      "not_shown": 0,
+      "read": 0,
+      "reason": null,
+      "shown": 0,
+      "threshold": 0.25,
+      "unexamined": 0,
+      "union": null,
+      "unplaced": 0,
+      "unread": 0,
+      "viewport": null
+     },
+     "hover": {
+      "gated": 0,
+      "hover_media_matches": false,
+      "media": [],
+      "not_gated": [],
+      "plain": [],
+      "sampled": {},
+      "samples": [],
+      "sheets_read": 0,
+      "sheets_unreadable": 0,
+      "still_hidden": [],
+      "verified": [],
+      "why": {}
+     },
+     "images": {
+      "broken": [],
+      "broken_total": 0,
+      "hidden": 0,
+      "loading": 0,
+      "sourceless": 0,
+      "third_party": [],
+      "third_party_total": 0,
+      "third_party_truncated": false,
+      "total": 0,
+      "truncated": false,
+      "unread_scopes": 0
+     },
+     "ink": 0.005072,
+     "isolation": "default",
+     "login": null,
+     "moved": null,
+     "navigation": null,
+     "network": {
+      "arm": null,
+      "blocked": [],
+      "counted": 1,
+      "dropped": 0,
+      "excused": [],
+      "failures": [],
+      "navigated_away": [],
+      "origin": "127.0.0.1",
+      "policy": "target",
+      "reason": "1 in-scope request(s), none failed",
+      "state": "network-clean",
+      "total": 1
+     },
+     "occlusion": {
+      "below_fold": 0,
+      "controls": 1,
+      "hit_testable": 1,
+      "in_view": 1,
+      "not_interactive": 0,
+      "occluded": [],
+      "occluded_total": 0,
+      "scroll_clears": [],
+      "scroll_clears_total": 0,
+      "tested": 1,
+      "truncated": false,
+      "unmeasured": 0,
+      "unreached": 0,
+      "unread_scopes": 0
+     },
+     "offscreen": {
+      "above": [],
+      "below_fold": 0,
+      "examined": 3,
+      "n_above": 0,
+      "n_off_left": 0,
+      "n_off_right": 0,
+      "off_canvas": 0,
+      "off_left": [],
+      "off_right": [],
+      "on_screen": 3,
+      "sr_only": 0,
+      "truncated": false,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "overflow": {
+      "client_width": 1280,
+      "culprits": [],
+      "overflow": 0,
+      "reachable": true,
+      "scanned": 0,
+      "scroll_width": 1280,
+      "scrollbar_width": 0,
+      "truncated": false,
+      "viewport_width": 1280
+     },
+     "png_bytes": 6382,
+     "preflight": {
+      "host": "127.0.0.1",
+      "ok": true,
+      "port": 45187,
+      "reason": null,
+      "status": 200
+     },
+     "ready": null,
+     "reason": "the settle budget inf is not a finite number, so iris did not watch the page at all",
+     "recurrence": null,
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "settled": false,
+     "slots_unavailable": null,
+     "stability": null,
+     "status_withdrawn": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "verdict": "unverified",
+     "viewport": [
+      1280,
+      800
+     ],
+     "watched": 0.3,
+     "widths": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "case_sha256": "1c6197046b128aecda08a68bd05031fd058b76fe49f47465544f3270ded48344",
+ "format": 1,
+ "id": "st-cli-learn-the-human-form-says-no-settle-was-emitted",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "learned  1 route(s) measured, worst mount 1.22s, settle 0.0 (none to declare)\n\n    \"127\": Profile(\n        \"127\", 41873,\n        routes=(\n            '/block.html',\n        ),\n    ),\n\nNO settle= WAS EMITTED. iris watched http://127.0.0.1:$FIXTURE_PORT/block.html for 2.29s at a 3.0s budget and it did not settle (nothing on this page changed during the whole 3.0s settle budget, so iris cannot tell a page that had already finished from one still showing a loading state; capture it with settle 0 if this app does not mount late), so that budget would turn this app's own verdicts into `unverified`. The mount below is a PIXEL reading and `settle` counts CONTENT changes: an entrance animation or an opacity move moves pixels and moves none of chars, nodes, elements or painted\n\nEVIDENCE (check these rather than trusting the stanza)\n  /block.html                        samples=1   worst_mount=1.22s     canvases=0\n"
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

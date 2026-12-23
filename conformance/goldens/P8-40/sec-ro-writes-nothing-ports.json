@@ -1,0 +1,86 @@
+{
+ "case_sha256": "d2e3d255220c33f1ec7080fe2bc0f563f75aed30a085b763fd6ba14d60e1ee40",
+ "format": 1,
+ "id": "sec-ro-writes-nothing-ports",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:servers_json": {
+    "present": false
+   },
+   "forbid:sessions_json": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "snapshot:root": {
+    "added": [],
+    "changed": [],
+    "entries": 9,
+    "removed": [],
+    "same": true
+   },
+   "tree:root": [
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unknown",
+     "listeners": null,
+     "port": 1,
+     "reason": "`lsof` could not be read (it is absent, could not be started, was killed at its five-second bound, or ended with a status other than listed or none found), so whether anything holds :1 is not known",
+     "state": "unknown"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "implementer (lsof-unreadable-is-not-free, 2026-12-18): read this golden against the frozen one (origin/main) key by key. With lsof unreadable (the harness PATH holds only python3) the ports answer is state unknown, listeners null, a reason and arm unknown where the frozen Python said free (message 1: arm, listeners, reason and state). Also moved: serverInfo.version moved from 0.3.0.dev0 to 0.0.1 (this build's: the recorder stores the raw answer, and the allowed-differences row mcp-server-version forgives it on replay). Nothing else moved."
+ }
+}

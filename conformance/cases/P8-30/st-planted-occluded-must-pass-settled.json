@@ -1,0 +1,54 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/occluded.must-pass.html",
+  "--json",
+  "--settle",
+  "3"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "broken.png": "this is not a png",
+   "occluded.must-pass.html": "<!doctype html>\n<!-- iris planted-defect fixture, check `occluded`, must-pass. the same page WITHOUT the defect: a cookie notice sits on top of the Pay button, so no point of the button reaches it -->\n<meta charset=\"utf-8\">\n<title>Planted defect: occluded (must-pass)</title>\n<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}.cover{position:absolute;left:0;top:300px;width:400px;height:80px;background:#fde;z-index:5}</style>\n<h1>Checkout</h1>\n<div id=\"r\"></div>\n<script>\nsetTimeout(function () {\n  document.getElementById(\"r\").innerHTML = \"<p>Order summary</p><button style=\\\"position:absolute;left:20px;top:140px;width:160px;height:40px\\\">Pay now</button><div class=\\\"cover\\\">Cookie notice</div>\";\n}, 300);\n</script>\n"
+  }
+ },
+ "id": "st-planted-occluded-must-pass-settled",
+ "needs": [
+  "browser"
+ ],
+ "note": "iris/planted/occluded.must-pass.html with a settle budget of 3 s (--settle 3): the planted page as it is, the verdict R6 measured to depend on the flags",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "planted-pages",
+ "timeout_s": 180
+}

@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><title>Account</title>
+<style>body{font:16px system-ui;margin:20px} label{display:block;margin:8px 0}</style>
+<main>
+<label>Name <input id=n aria-label="Name"></label>
+<label>Password <input id=p type=password aria-label="Password"
+  oninput="console.error('typed so far: ' + this.value)"></label>
+<label>PIN <input id=q type=password maxlength=3 aria-label="PIN"></label>
+<label>Plain <input id=t type=text aria-label="Plain"
+  oninput="console.error('typed so far: ' + this.value)"></label>
+<label>Reveal <input id=h type=text autocomplete=new-password aria-label="Reveal password"></label>
+<label>City <input id=c type=text autocomplete=new-password aria-label="City"></label>
+<label>Locked <input id=d type=password disabled aria-label="Locked"></label>
+<button id=go type=button>Save</button>
+<button id=ask type=button>Confirm</button>
+<button id=office type=button>London office</button>
+<button id=fail type=button>Fail</button>
+</main>
+<script>
+document.getElementById('go').onclick = function(){
+  alert('Wrong password: ' + document.getElementById('p').value);
+};
+document.getElementById('fail').onclick = function(){
+  console.error('Uncaught TypeError: second call failed in section 3');
+};
+document.getElementById('ask').onclick = function(){
+  confirm('Use ' + document.getElementById('p').value + ' as the password?');
+};
+</script>

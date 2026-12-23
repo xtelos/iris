@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>t</title>
+<input id=pw type=password aria-label="Password">
+<button id=go aria-label="Submit">go</button>
+<a id=dl download="ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffSup3rS3cr3tPass!.csv" href="data:text/csv,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaSup3rS3cr3tPass!bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb">Save the report</a>
+<script>
+var SECRET = "Sup3rS3cr3tPass!";
+document.getElementById('go').onclick = function(){
+  console.error("submit failed: " + "x".repeat(552) + " password=" + SECRET + " end of the line");
+};
+</script>

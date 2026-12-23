@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style><style>dialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none}</style>
+<dialog id=a><button id=pay style="position:absolute;top:100px;left:40px;width:160px;height:44px">Pay now</button><dialog id=b><p>Inner</p></dialog></dialog>
+<script>document.getElementById('a').showModal();document.getElementById('b').showModal()</script>

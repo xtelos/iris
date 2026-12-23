@@ -1,0 +1,164 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Rows</title><button id=save>Save</button><table id=list><tr><td>c0</td><td>c1</td><td>c2</td><td>c3</td><td>c4</td><td>c5</td><td>c6</td><td>c7</td><td>c8</td><td>c9</td><td>c10</td><td>c11</td><td>c12</td><td class=label>Acme</td><td><button onclick=\"pick(this)\">Delete</button></td></tr><tr><td>c0</td><td>c1</td><td>c2</td><td>c3</td><td>c4</td><td>c5</td><td>c6</td><td>c7</td><td>c8</td><td>c9</td><td>c10</td><td>c11</td><td>c12</td><td class=label>Globex</td><td><button onclick=\"pick(this)\">Delete</button></td></tr><tr><td>c0</td><td>c1</td><td>c2</td><td>c3</td><td>c4</td><td>c5</td><td>c6</td><td>c7</td><td>c8</td><td>c9</td><td>c10</td><td>c11</td><td>c12</td><td class=label>Initech</td><td><button onclick=\"pick(this)\">Delete</button></td></tr></table><div id=o>HIT-none</div><button onmouseover=\"rot()\">Rotate</button><script>var o=document.getElementById('o');\nfunction pick(b,p){var l=b.closest('li,tr,.card,x-item');window.hit=(p||'')+l.querySelector('.label').textContent;o.textContent='HIT-'+window.hit}\nfunction li(n,x){return '<li><span class=label>'+n+'</span>'+(x||'')+'<button onclick=\"pick(this)\">Delete</button></li>'}\nfunction rot(){var l=document.querySelectorAll('.label'),t=[l[0].textContent,l[1].textContent,l[2].textContent];l[0].textContent=t[2];l[1].textContent=t[0];l[2].textContent=t[1]}\n</script>"
+  }
+ },
+ "id": "bt-reid-a-name-past-the-twelfth-run-is-not-compared",
+ "needs": [
+  "browser"
+ ],
+ "note": "THE DOCUMENTED RESIDUAL (only the first 12 text runs of a row, or its first 400 characters, are compared): a name behind 13 constant cells is not compared, so the rotated ref is `acted` and clicks Initech. A port that compared more would read different here, on purpose: this pins a gap, not wanted behaviour",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "bind": {
+    "d": "payload.nodes[1].ref"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Rotate",
+     "role": "button",
+     "session": "$sid",
+     "verb": "hover"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ref": "$d",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 0,
+     "expected": "HIT-Initech",
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "reidentify",
+ "timeout_s": 180
+}

@@ -1,0 +1,73 @@
+{
+ "case_sha256": "ef8de05725148d0e8b0d53cf28e5a67106702807988726ee66a70e3dbcfd6cff",
+ "format": 1,
+ "id": "si-rehearse-select-on-a-div",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "unverified:not-a-select",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": 1,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 1 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does). Ledger: unverified:not-a-select. This is not a verification of the app",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": "unverified:not-a-select",
+     "kind": "act",
+     "locator": {
+      "name": "Pick",
+      "role": "button"
+     },
+     "n": 1,
+     "reason": "div is not a <select>, so iris will not assign a value to it; open it and click the option instead. Nothing was selected.",
+     "resolution": "failed",
+     "state": "unverified:not-a-select",
+     "verb": "select"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "unverified:not-a-select",
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash).",
+  "stand_in": {
+   "fault": null,
+   "launch": "pipe",
+   "note": "a scripted stand-in, never a real-browser row (P8-11, C-28)",
+   "params": {},
+   "transcript": "rehearse-select-div.jsonl",
+   "transcript_sha256": "ee4eab7357d42c044da8b13216b143a2459052d2b2fab59809b339d7e86fa93c",
+   "version": "iris stand-in browser 1.0 (a scripted CDP replay, not Chrome)"
+  }
+ }
+}

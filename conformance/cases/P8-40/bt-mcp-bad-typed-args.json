@@ -1,0 +1,40 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-bad-typed-args",
+ "note": "an argument of the wrong type, and a url that is a flag, is an isError tool result for each: argparse's exit never ends the server and its help text never lands on the JSON-RPC channel (an unsolicited line would show in the golden)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "port": "abc"
+    },
+    "name": "iris_ports"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "dpr": "notint",
+     "repo": "x"
+    },
+    "name": "iris_verify"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "url": "--help"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

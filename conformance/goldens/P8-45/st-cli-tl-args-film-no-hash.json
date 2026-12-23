@@ -1,0 +1,18 @@
+{
+ "case_sha256": "7bbd58b350f3f02b7c6f92476a6ef12e2d411b26d6a6a80d7e0ffb3f1b0074c5",
+ "format": 1,
+ "id": "st-cli-tl-args-film-no-hash",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 1 problem(s)\n  the sidecar records no film hash, so the film at $TMP/take.mp4 cannot be checked against it\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-legacy-call-doors",
+ "note": "a legacy tools/call never gains resultType: a success, an unknown tool, a missing required argument, junk params and non-object arguments are each an undecorated answer (an isError result, never a crash)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_doctor"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "nope"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_shoot"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": "junk"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": "x",
+    "name": "iris_doctor"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

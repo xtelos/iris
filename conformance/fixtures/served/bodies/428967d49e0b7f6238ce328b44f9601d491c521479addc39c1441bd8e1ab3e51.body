@@ -1,0 +1,4 @@
+<!doctype html><title>wrap</title>
+<style>html,body{margin:0;font:16px monospace}
+#w{position:absolute;left:100px;top:100px;width:130px;line-height:20px}</style>
+<div id=w>alpha beta Wrapping phrase across two lines omega</div>

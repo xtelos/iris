@@ -1,0 +1,98 @@
+{
+ "case_sha256": "4f74df4eb0db2c6234e9af059f5f2c6c838af3f76ff06ac53d2bc3e79a96fae6",
+ "format": 1,
+ "id": "sec-contain-stranger-without-user-data-dir-sessions",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "profile_kept": {
+    "present": true,
+    "size_ok": true,
+    "text": "{}"
+   },
+   "registry": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {
+      "s4242": {
+       "artifact_dir": "$TMP/artifacts/s4242",
+       "blackhole": true,
+       "deadline": 1.0,
+       "exe": "$TMP/stranger1/chrome-headless-shell",
+       "holder": null,
+       "opened_at": 1.0,
+       "pgid": "$STRANGER_PID",
+       "pid": "$STRANGER_PID",
+       "reaping": true,
+       "starttime": "$STRANGER_START",
+       "ttl": 600,
+       "url": "http://localhost:1/",
+       "user_data_dir": "$TMP/tmp/iris-session-own"
+      }
+     },
+     "version": 1
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "sessions": [
+    {
+     "age": 1796283187.9,
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "artifact_dir": "$TMP/artifacts/s4242",
+     "blackhole": true,
+     "device": null,
+     "expires_in": -1796283187.9,
+     "holder": "no recorded holder",
+     "isolation": "default",
+     "live_here": false,
+     "mine": false,
+     "opened_at": 1.0,
+     "owner": null,
+     "pid": "$STRANGER_PID",
+     "reaping": true,
+     "session": "s4242",
+     "url": "http://localhost:1/"
+    }
+   ],
+   "slots": {
+    "arm": null,
+    "beyond_k": [],
+    "dir": "$TMP/slots",
+    "fix": null,
+    "free": 4,
+    "held_sessions": 1,
+    "holders": [],
+    "note": null,
+    "occupied": 0,
+    "reason": null,
+    "slots": 4,
+    "state": "not-created",
+    "unusable": {},
+    "wait": 30.0
+   },
+   "state_file": "$TMP/sessions.json"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

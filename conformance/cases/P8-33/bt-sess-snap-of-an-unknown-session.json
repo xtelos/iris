@@ -1,0 +1,26 @@
+{
+ "argv": [
+  "snap",
+  "--session",
+  "nosuch",
+  "--out",
+  "$TMP/artifacts/snap.png",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "id": "bt-sess-snap-of-an-unknown-session",
+ "note": "`snap --session nosuch`: `no-such-session`, exit 1, every snap result key present, no file written",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sessions"
+}

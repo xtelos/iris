@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Sign in</title><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<h1>Sign in to continue</h1><form><label>User <input name=u></label><label>Password <input name=p type=password></label><button>Sign in</button></form>'},300)</script>

@@ -1,0 +1,157 @@
+{
+ "case_sha256": "476c01b7a5269445a4e96219a0ccc56c688f429b71e36ac42ce64cef92bfa82f",
+ "format": 1,
+ "id": "sec-ro-writes-nothing-doctor",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:servers_json": {
+    "present": false
+   },
+   "forbid:sessions_json": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "snapshot:root": {
+    "added": [],
+    "changed": [],
+    "entries": 9,
+    "removed": [],
+    "same": true
+   },
+   "tree:root": [
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "artifact_root": {
+      "escape": "--outside-root / outside_root: true",
+      "path": "$TMP/artifacts",
+      "source": "default"
+     },
+     "chrome_error": null,
+     "chrome_exit_status": 0,
+     "chrome_shell": "$REAL_CHROME",
+     "chrome_shell_state": "ok",
+     "chrome_version": "Google Chrome for Testing 151.0.7922.34",
+     "flows_dir": "$TMP/config/iris/flows",
+     "flows_fallback_dir": null,
+     "flows_in_checkout": 0,
+     "flows_in_checkout_note": "this iris reads no checkout and ships no flows of its own; every flow is read from flows_dir",
+     "full_chromium_is_not_a_fallback": "it hangs on this box even on a data: URL; iris will not use it",
+     "note": "ready",
+     "ok": true,
+     "profiles": {
+      "arm": "absent",
+      "collisions": [],
+      "count": 0,
+      "dir": "$TMP/config/iris/profiles",
+      "invalid": [],
+      "local_only": [],
+      "note": null,
+      "shadowing": [],
+      "state": "absent",
+      "widening": []
+     },
+     "servers_state": "$TMP/servers.json",
+     "servers_state_note": null,
+     "servers_state_writable": true,
+     "sessions": [],
+     "sessions_open": 0,
+     "sessions_state": "$TMP/sessions.json",
+     "sessions_state_note": null,
+     "sessions_state_writable": true,
+     "slots": {
+      "arm": null,
+      "beyond_k": [],
+      "dir": "$TMP/slots",
+      "fix": null,
+      "free": 4,
+      "held_sessions": 0,
+      "holders": [],
+      "note": null,
+      "occupied": 0,
+      "reason": null,
+      "slots": 4,
+      "state": "not-created",
+      "unusable": {},
+      "wait": 30.0
+     },
+     "target_policy": {
+      "allowable_by_flag": [
+       "file",
+       "view-source"
+      ],
+      "allowed_schemes": [
+       "http",
+       "https",
+       "data",
+       "about:blank"
+      ],
+      "arm": "refused:scheme",
+      "env": "IRIS_ALLOW_SCHEMES",
+      "env_allowed": [],
+      "env_ignored": [],
+      "everything_else": "refused",
+      "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+      "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)",
+      "never_allowed": [
+       "javascript"
+      ],
+      "state": "refused:scheme"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: doctor's `flows_fallback_dir` is null and `flows_in_checkout_note` says the binary reads no checkout and ships no flows of its own (there are no built-in flows or fallback directory); `serverInfo.version` is the Rust build's (masked by the `mcp-server-version` entry)."
+ }
+}

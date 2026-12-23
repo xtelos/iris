@@ -1,0 +1,50 @@
+{
+ "case_sha256": "ed447043085040fdffaa12f7a60febc420470596c1c1001f6dc13b729dc289fb",
+ "format": 1,
+ "id": "bt-pf-repo-edited",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "profiles": [
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "localhost",
+     "kind": "local",
+     "landing": "http://localhost:39291/a",
+     "login": false,
+     "name": "edited",
+     "port": 39291,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": false,
+     "routes": [
+      "/a",
+      "/b"
+     ],
+     "scheme": "http",
+     "settle": 0.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": false,
+     "urls": [
+      "http://localhost:39291/a",
+      "http://localhost:39291/b"
+     ]
+    }
+   ]
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

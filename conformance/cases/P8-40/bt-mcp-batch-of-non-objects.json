@@ -1,0 +1,19 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-batch-of-non-objects",
+ "note": "a list is a batch, and each member that is not an object is its own -32600 error in ONE array line",
+ "owner": "P8-40",
+ "script": [
+  {
+   "raw": "[1, 2]",
+   "reply": "any"
+  },
+  {
+   "method": "ping"
+  }
+ ],
+ "tag": "mcp-protocol"
+}

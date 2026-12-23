@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}</style>
+<button id=named>Save changes</button>
+<button id=aria aria-label="Close"></button>
+<a id=linkok href="#x">Docs</a>
+<img id=imgok src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="A chart">
+<label for=f1>Email</label><input id=f1>
+<input id=f3 aria-label="Search">

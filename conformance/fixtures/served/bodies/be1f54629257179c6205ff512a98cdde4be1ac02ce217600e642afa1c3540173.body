@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>kbd</title><style>body{margin:0;font:16px sans-serif}button,a,input,select,textarea{font:inherit}</style><h1>Tabbable</h1><a href='#a'>Link</a><button>Button</button><input aria-label=name><select aria-label=pick><option>x</option></select><textarea aria-label=notes></textarea>

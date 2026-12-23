@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style>
+<h1>Widget</h1><a href="/story" style="cursor:pointer"><x-lbl></x-lbl></a>
+<script>
+ customElements.define('x-lbl', class extends HTMLElement {
+   connectedCallback(){
+     this.attachShadow({mode: 'open'}).innerHTML =
+       '<span style="display:inline-block;width:60px;height:20px">Save</span>';
+   }
+ });
+</script>

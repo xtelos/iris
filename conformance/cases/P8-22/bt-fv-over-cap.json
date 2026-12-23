@@ -1,0 +1,24 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "$TMP/huge.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-fv-over-cap",
+ "note": "a file of 16 MiB and 5 bytes (a hole: nothing is read to find out) is `unreadable`, `larger than` the cap",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "sparse": {
+   "$TMP/huge.json": 16777221
+  }
+ },
+ "tag": "flow-validate"
+}

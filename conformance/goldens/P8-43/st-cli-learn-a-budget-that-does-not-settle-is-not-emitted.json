@@ -1,0 +1,57 @@
+{
+ "case_sha256": "dc9adc6b55901736032bc12c6517cf8e050bab22340f416216a8fdf7bedd607c",
+ "format": 1,
+ "id": "st-cli-learn-a-budget-that-does-not-settle-is-not-emitted",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": null,
+   "budget_check": {
+    "budget": 3.0,
+    "reason": "iris watched http://127.0.0.1:$FIXTURE_PORT/block.html for 2.28s at a 3.0s budget and it did not settle (nothing on this page changed during the whole 3.0s settle budget, so iris cannot tell a page that had already finished from one still showing a loading state; capture it with settle 0 if this app does not mount late), so that budget would turn this app's own verdicts into `unverified`. The mount below is a PIXEL reading and `settle` counts CONTENT changes: an entrance animation or an opacity move moves pixels and moves none of chars, nodes, elements or painted",
+    "route": "/block.html",
+    "settled": false,
+    "watched": 2.2837788330216426
+   },
+   "evidence": [
+    {
+     "canvases": 0,
+     "census": {
+      "embeds": 0,
+      "frames": 0,
+      "readable": 0,
+      "shadow_canvases": 0,
+      "total": 0,
+      "visible": 0
+     },
+     "mounts": [
+      1.238
+     ],
+     "notes": [],
+     "route": "/block.html",
+     "samples": 1,
+     "worst_mount": 1.238
+    }
+   ],
+   "reason": "1 route(s) measured, worst mount 1.24s, settle 0.0 (none to declare)",
+   "routes": [
+    "/block.html"
+   ],
+   "skipped": [],
+   "stanza": "    \"127\": Profile(\n        \"127\", 45379,\n        routes=(\n            '/block.html',\n        ),\n    ),",
+   "start": "http://127.0.0.1:$FIXTURE_PORT/block.html",
+   "state": "learned",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

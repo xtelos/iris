@@ -1,0 +1,66 @@
+{
+ "case_sha256": "50d25dd158309ab796df4fe512c85ff28335dc52099b69aba5992d1e373d274f",
+ "format": 1,
+ "id": "st-p35-observe-a-budget-of-zero-lists-nothing",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 0,
+   "context": [
+    {
+     "name": "Many",
+     "name_digest": "98801fd897f5f12b",
+     "role": "heading"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 1,
+   "landmarks_shown": 0,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"p\"\n30 actionable node(s), 0 shown, 30 omitted (char budget 0); 1 landmark(s), 0 shown; PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 37,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 30,
+   "reason": "iris looked but cannot claim it saw everything: the char budget of 0 cut the listing short (30 actionable and 1 landmark row(s) omitted); the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s3227346",
+   "settled": false,
+   "shown": 0,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "p",
+   "total": 30,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

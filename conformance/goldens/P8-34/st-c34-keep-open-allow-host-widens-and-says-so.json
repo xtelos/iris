@@ -1,0 +1,53 @@
+{
+ "case_sha256": "94b05b65c05a4572b41a8cd254b87cc464309217af1ca9bf9b616cfc433ee232",
+ "format": 1,
+ "id": "st-c34-keep-open-allow-host-widens-and-says-so",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {
+    "localhost": "call"
+   },
+   "allow_hosts": [
+    "localhost"
+   ],
+   "arm": null,
+   "artifact_dir": "$TMP/artifacts/s2002811",
+   "blackhole": true,
+   "busy": null,
+   "deadline": 1796369710.4943163,
+   "device": null,
+   "dialog_open": null,
+   "downloads": {
+    "allowed": false
+   },
+   "holder": null,
+   "isolation": "widened-to-internal",
+   "keep_tabs": false,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": 2002811,
+   "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 600s (the blackhole was WIDENED TO INTERNAL HOSTS for this run (isolation: widened-to-internal): internal host(s) localhost allowed: the page can reach services on this machine or network under that name; all hosts allowed by --allow-host: localhost)",
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost",
+   "session": "s2002811",
+   "slots_unavailable": null,
+   "state": "opened",
+   "uploads": {
+    "allowed": false
+   },
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

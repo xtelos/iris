@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/index.html",
+  "--depth",
+  "0",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Leaf</h1><p>A leaf page.</p><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},250);</script>",
+   "b.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Leaf</h1><p>A leaf page.</p><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},250);</script>",
+   "c.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Leaf</h1><p>A leaf page.</p><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},250);</script>",
+   "index.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Index</h1><a href=\"/a.html\">A</a><a href=\"/b.html\">B</a><a href=\"/c.html\">C</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>"
+  }
+ },
+ "id": "st-cli-learn-depth-zero-follows-nothing",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn --depth 0` over a page that links to three: only the start url is a route, nothing is followed and nothing is reported unreachable",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

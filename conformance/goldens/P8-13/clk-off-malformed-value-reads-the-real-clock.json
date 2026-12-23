@@ -1,0 +1,123 @@
+{
+ "case_sha256": "bd38c45766001e63adf71c0bb5d6e5078b1f9bbdd497baf61a871c785d90d130",
+ "format": 1,
+ "id": "clk-off-malformed-value-reads-the-real-clock",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:servers_json": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "registry": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {
+      "s4242": {
+       "artifact_dir": "$TMP/artifacts/s4242",
+       "blackhole": true,
+       "deadline": 9999999999.0,
+       "exe": "$TMP/stranger1/chrome-headless-shell",
+       "holder": null,
+       "opened_at": 1.0,
+       "pgid": "$STRANGER_PID",
+       "pid": "$STRANGER_PID",
+       "starttime": "$STRANGER_START",
+       "ttl": 600,
+       "url": "http://localhost:1/",
+       "user_data_dir": "$TMP/tmp/iris-session-live"
+      }
+     }
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "snapshot:root": {
+    "added": [],
+    "changed": [],
+    "entries": 15,
+    "removed": [],
+    "same": true
+   },
+   "tree:root": [
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "state",
+    "stranger1",
+    "stranger1/chrome-headless-shell",
+    "tmp",
+    "tmp/iris-session-live",
+    "tmp/iris-session-live/Default",
+    "tmp/iris-session-live/Default/Preferences"
+   ]
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "sessions": [
+    {
+     "age": 1796417031.0,
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "artifact_dir": "$TMP/artifacts/s4242",
+     "blackhole": true,
+     "device": null,
+     "expires_in": 8203582967.0,
+     "holder": "no recorded holder",
+     "isolation": "default",
+     "live_here": false,
+     "mine": false,
+     "opened_at": 1.0,
+     "owner": null,
+     "pid": "$STRANGER_PID",
+     "reaping": false,
+     "session": "s4242",
+     "url": "http://localhost:1/"
+    }
+   ],
+   "slots": {
+    "arm": null,
+    "beyond_k": [],
+    "dir": "$TMP/slots",
+    "fix": null,
+    "free": 4,
+    "held_sessions": 1,
+    "holders": [],
+    "note": null,
+    "occupied": 0,
+    "reason": null,
+    "slots": 4,
+    "state": "not-created",
+    "unusable": {},
+    "wait": 30.0
+   },
+   "state_file": "$TMP/sessions.json"
+  }
+ },
+ "owner": "P8-13",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

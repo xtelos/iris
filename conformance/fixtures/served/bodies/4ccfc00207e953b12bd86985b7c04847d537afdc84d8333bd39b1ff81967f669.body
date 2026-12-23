@@ -1,0 +1,16 @@
+<!doctype html><title>marks</title>
+<style>html,body{margin:0;height:3000px;font:18px monospace;background:#0d1117;color:#e6edf3}
+button{font-size:18px;padding:8px 16px;margin:8px}#out{margin:0 0 0 100px}</style>
+<div><button id=ask>Ask</button><button id=more>More</button></div>
+<p id=out>waiting</p>
+<div id=stream style="margin:300px 0 0 100px;position:relative"></div>
+<script>
+document.getElementById('ask').onclick = function () {
+  setTimeout(function () { document.getElementById('out').textContent = 'The answer lands'; }, 1200);
+  setTimeout(function () {
+    var p = document.createElement('p'); p.style.margin = '0'; p.textContent = 'Streaming line';
+    document.getElementById('stream').appendChild(p);
+  }, 600);
+  setTimeout(function () { window.scrollTo(0, 150); }, 1500);
+};
+</script>

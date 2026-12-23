@@ -1,0 +1,22 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-notification-method-with-an-id",
+ "note": "`notifications/initialized` sent WITH an id is answered -32600 for that id; sent without one it gets no reply at all",
+ "owner": "P8-40",
+ "script": [
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"notifications/initialized\"}"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}",
+   "reply": "none"
+  },
+  {
+   "method": "ping"
+  }
+ ],
+ "tag": "mcp-protocol"
+}

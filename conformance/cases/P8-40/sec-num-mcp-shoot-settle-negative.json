@@ -1,0 +1,45 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><body style=\"margin:0;background:#00c800\"><h1>hello</h1><label for=n>Name</label><input id=n></body>"
+  }
+ },
+ "held_on": "Q-7",
+ "id": "sec-num-mcp-shoot-settle-negative",
+ "needs": [
+  "browser"
+ ],
+ "note": "Q-7: iris_shoot `settle: -1` returns `pass` with `settled: null`. The frozen Python's answer, recorded as the oracle and not as the intended rule",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "raw": "{\"jsonrpc\":\"2.0\",\"id\":$RPC_ID,\"method\":\"tools/call\",\"params\":{\"name\":\"iris_shoot\",\"arguments\":{\"url\":\"$FIXTURE_URL/index.html\",\"settle\":-1}}}"
+  }
+ ],
+ "tag": "security-numeric",
+ "timeout_s": 90
+}

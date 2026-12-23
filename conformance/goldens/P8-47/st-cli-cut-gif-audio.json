@@ -1,0 +1,25 @@
+{
+ "case_sha256": "f21b8eb7aa07837252bcf60e4e5ee69c5f8fcd7b1940b34b448277711bfdf90a",
+ "format": 1,
+ "id": "st-cli-cut-gif-audio",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:gif-audio",
+   "evidence": false,
+   "out": null,
+   "reason": "a GIF has no sound: --audio cannot be combined with --gif",
+   "sidecar": null,
+   "state": "refused:gif-audio"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

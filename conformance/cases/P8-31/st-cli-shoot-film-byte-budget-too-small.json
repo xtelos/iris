@@ -1,0 +1,75 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/a.html",
+  "--json",
+  "--film",
+  "$TMP/artifacts/sheet.png",
+  "--film-seconds",
+  "0.5"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.film**.elapsed": {
+   "max": 60,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.film.attempts": {
+   "max": 4,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<p>Real content that renders every time.</p>'},300)</script>"
+  }
+ },
+ "id": "st-cli-shoot-film-byte-budget-too-small",
+ "install": {
+  "edit": {
+   "iris/motion.py": [
+    [
+     "DEFAULT_BYTE_BUDGET = 48 * 1024 * 1024",
+     "DEFAULT_BYTE_BUDGET = 1024"
+    ]
+   ]
+  },
+  "kind": "constant"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "SEAM. `shoot --film` with `motion.DEFAULT_BYTE_BUDGET` (48 MiB, no flag sets it) swapped for 1 KiB in the install copy: frames arrive and none fits, `film.state` `refused:budget`, a fact about the budget and not the page",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "film",
+ "timeout_s": 240
+}

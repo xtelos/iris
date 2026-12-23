@@ -1,0 +1,46 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/doc.pdf",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "nodoc"
+ },
+ "id": "bt-nd-prove-refuses-a-pdf-baseline",
+ "needs": [
+  "browser"
+ ],
+ "note": "`prove` of a file: `refused:not-passing` with the navigation's reason (download), exit nonzero and NO fault row (nothing is run over a baseline that never loaded)",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 240
+}

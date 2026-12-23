@@ -1,0 +1,34 @@
+usage: iris measure [-h] (--session SESSION | --url URL | --repo REPO)
+                    [--route ROUTE] [--allow-scheme SCHEME] [--ref REF]
+                    [--role ROLE] [--name NAME] [--nth NTH] [--selector CSS]
+                    [--style PROPERTY] [--snapshot] [--settle SETTLE]
+                    [--ttl TTL] [--dpr DPR] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --session SESSION     a session THIS process holds (MCP, not a shell)
+  --url URL             one-shot: open, measure, close
+  --repo REPO           one-shot against a known profile's route
+  --route ROUTE
+  --allow-scheme SCHEME
+                        also open a non-web: target (repeatable; allowable:
+                        file, view-source). By default iris opens http, https,
+                        data: and about:blank only, and `javascript:` is never
+                        allowed
+  --ref REF             a ref from iris observe (repeatable, at most 16
+                        targets in all)
+  --role ROLE           a locator: the role (with --name and --nth)
+  --name NAME           a locator: the accessible name
+  --nth NTH             a locator: which of several matches (0 to 9999)
+  --selector CSS        a CSS selector over the document and its open and
+                        closed shadow roots (repeatable; up to 20 matches
+                        each; not a frame's document)
+  --style PROPERTY      a computed-style property to read (repeatable, lower-
+                        case letters and hyphens, at most 24)
+  --snapshot            the whole-document form: refused:snapshot-not-built
+  --settle SETTLE       seconds a locator waits for the page to stop changing
+                        before it resolves (default 0: measure the page as it
+                        is)
+  --ttl TTL
+  --dpr DPR
+  --json

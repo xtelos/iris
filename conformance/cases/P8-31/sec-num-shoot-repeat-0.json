@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--repeat",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.ready.waited_s": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><body style=\"margin:0;background:#00c800\"><h1>hello</h1><label for=n>Name</label><input id=n></body>"
+  }
+ },
+ "id": "sec-num-shoot-repeat-0",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--repeat 0`: not a usable count, so iris runs once and the answer says why",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-numeric",
+ "timeout_s": 120
+}

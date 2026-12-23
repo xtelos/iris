@@ -1,0 +1,2 @@
+<!doctype html><title>Bounce</title><script>
+location.replace('/app.html?back=' + encodeURIComponent(localStorage.getItem('pw') || ''));</script>

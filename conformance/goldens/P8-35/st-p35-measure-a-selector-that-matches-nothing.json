@@ -1,0 +1,71 @@
+{
+ "case_sha256": "7661e2b61ca3275a8b1d15ffa5cb78af4c6ddd98f3d121afa9301528fc4a0c21",
+ "format": 1,
+ "id": "st-p35-measure-a-selector-that-matches-nothing",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "fail:locator",
+   "blackhole": true,
+   "closed_roots": {
+    "blind": null,
+    "found": 0,
+    "read": 0,
+    "unread": 0,
+    "why": null
+   },
+   "count": 1,
+   "dpr": 1.0,
+   "isolation": "default",
+   "measured": 0,
+   "measures": [
+    {
+     "arm": "fail:locator",
+     "class": null,
+     "clip_rect": null,
+     "clip_unknown": null,
+     "clipped": null,
+     "fractions": null,
+     "frame": null,
+     "id": null,
+     "in_viewport": null,
+     "quads": [],
+     "quads_total": 0,
+     "reason": "the selector matched nothing in the document or its shadow roots (a frame's own document is not searched: reach a target inside one by ref or locator)",
+     "rect": null,
+     "scroll": null,
+     "state": "fail:locator",
+     "style_unknown": [],
+     "styles": {},
+     "tag": null,
+     "target": {
+      "selector": "#nope"
+     },
+     "visible": null
+    }
+   ],
+   "notes": [],
+   "reason": "0 of 1 target(s) measured; the rest are in `measures` (first: the selector matched nothing in the document or its shadow roots (a frame's own document is not searched: reach a target inside one by ref or locator))",
+   "scroll": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "session": null,
+   "state": "fail:locator",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": {
+    "height": 800.0,
+    "width": 1280.0
+   }
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

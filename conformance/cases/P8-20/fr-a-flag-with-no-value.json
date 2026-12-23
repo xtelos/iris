@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--out"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-a-flag-with-no-value",
+ "note": "`--out` is the last word: the parser wanted one argument after it (`expected one argument`)",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "exit-2"
+}

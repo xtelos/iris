@@ -1,0 +1,1 @@
+<!doctype html><title>Lone</title><div id=bar><span id=status>Draft</span><button id=save onclick="window.hit='save'">Save</button></div>

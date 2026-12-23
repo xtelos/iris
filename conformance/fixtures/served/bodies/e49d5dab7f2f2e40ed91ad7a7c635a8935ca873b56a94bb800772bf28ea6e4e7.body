@@ -1,0 +1,1 @@
+<!doctype html><title>Prompt</title><button id=ask onclick="var r=prompt('Name?','dflt');this.textContent='got='+r">Ask</button>

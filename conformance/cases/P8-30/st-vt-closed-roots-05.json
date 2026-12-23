@@ -1,0 +1,67 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650",
+  "--settle",
+  "4"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><body style='font:14px sans-serif'><h1>Queue</h1><table id=t></table><script>var n=0,t=document.getElementById('t'),h='';for(var i=0;i<60;i++){h+='<tr><td>job '+i+'</td><td></td><td></td></tr>';}t.innerHTML=h;var cells=t.querySelectorAll('td:not(:first-child)');function draw(){n++;for(var i=0;i<cells.length;i++){cells[i].textContent=((n+i)%5)+' queued';}}draw();setInterval(draw,50);setTimeout(function(){document.body.insertAdjacentHTML('afterbegin','<h2>Mounted late</h2><p>route body arrives after load</p>');},600);</script>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-closed-roots-05",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestDiscoveryDoesNotFloodThePagesEventBuffer.test_a_grid_shaped_table_re_bound_cell_by_cell_drops_nothing): `ritual.verify` of `/` with `--window 900x650 --settle 4`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shadow",
+ "timeout_s": 180
+}

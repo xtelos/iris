@@ -1,0 +1,24 @@
+{
+ "case_sha256": "4e6cd2c8d7b3f3b7ecba87ff159d75c70585d973585c0ad9f8fab849cca33b43",
+ "format": 1,
+ "id": "bt-sess-down-of-a-repo-never-started-has-a-state",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "not-recorded",
+   "port": null,
+   "reason": "iris has no record of starting 'never-started'; it will not go hunting for a process to kill",
+   "repo": "never-started",
+   "state": "not-recorded"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

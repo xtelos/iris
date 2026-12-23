@@ -1,0 +1,94 @@
+{
+ "case_sha256": "386d934f177e9e81e90e123a2eb2a6ab271e2f75ea4c63a4e95f4284ecdb5d92",
+ "format": 1,
+ "id": "bt-rh-a-clean-rehearsal-films-and-writes-nothing",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "tree:tmp": []
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "rehearsed",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 3 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does). Ledger: acted. This is not a verification of the app",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Query",
+      "role": "textbox"
+     },
+     "n": 1,
+     "reason": "type on textbox \"Query\"",
+     "resolution": "resolved",
+     "state": "acted",
+     "verb": "type"
+    },
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Search all",
+      "role": "button"
+     },
+     "n": 2,
+     "reason": "click on button \"Search all\"",
+     "resolution": "resolved",
+     "state": "acted",
+     "verb": "click"
+    },
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Reset",
+      "role": "button"
+     },
+     "n": 3,
+     "reason": "click on button \"Reset\"",
+     "resolution": "resolved",
+     "state": "acted",
+     "verb": "click"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "acted",
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

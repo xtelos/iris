@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><title>Tabs</title>
+<h1>Tabs</h1>
+<p>
+<a id=t1 target=_blank href="/tab.html?n=1">Open tab one</a>
+<a id=t2 target=_blank href="/tab.html?n=2">Open tab two</a>
+<a id=slowtab target=_blank href="/slow-tab.html?ms=1500">Open slow tab</a>
+<a id=stucktab target=_blank href="/slow-tab.html?ms=20000">Open stuck tab</a>
+<a id=hangtab target=_blank href="/hang">Open hanging tab</a>
+<button id=many onclick="for (var i = 0; i < 20; i++) window.open('/tab.html?n=' + (100 + i))">Twenty tabs</button>
+<button id=blob onclick="window.open(window.URL.createObjectURL(new Blob(['<title>BLOBMARK</title>'],{type:'text/html'})))">Blob</button>
+<button id=file onclick="window.open('file:///etc/hostname')">file</button>
+<button id=later onclick="setTimeout(function(){window.open('/tab.html?n=77')}, 150)">Later</button>
+<button id=confirm onclick="confirm('really?')">Confirm</button>
+<button id=here onclick="document.title='clicked here'">Plain</button>
+<a id=throwtab target=_blank href="/throws.html">Open throwing tab</a>
+<button id=lateerr onclick="setTimeout(function(){console.error('former late boom')}, 800)">Late error</button>
+<button id=sized onclick="window.open('/tab.html?n=5', '_blank', 'width=400,height=300')">Sized popup</button>
+<button id=dlg-confirm onclick="window.open('/dlg.html?kind=confirm')">Confirm tab</button>
+<button id=dlg-alert onclick="window.open('/dlg.html?kind=alert')">Alert tab</button>
+<button id=dlg-prompt onclick="window.open('/dlg.html?kind=prompt')">Prompt tab</button>
+<button id=dlg-late onclick="window.open('/dlg.html?kind=late')">Late confirm tab</button>
+<button id=dlg-unload onclick="window.open('/dlg.html?kind=unload')">Unload tab</button>
+<button id=dlg-errconfirm onclick="window.open('/dlg.html?kind=errconfirm')">Error confirm tab</button>
+<button id=spam onclick="window.__k = 0; window.__spam = setInterval(function(){ window.__k++; window.open('/tab.html?n=' + window.__k) }, 10)">Spam popups</button>
+<button id=pwpopup onclick="window.open('/echo.html?q=' + encodeURIComponent(document.getElementById('pw').value))">Echo popup</button>
+<button id=dlg-echo onclick="window.open('/dlg.html?kind=confirm&m=' + encodeURIComponent('really ' + document.getElementById('pw').value + '?'))">Echo confirm tab</button>
+<label>Password <input id=pw type=password aria-label="Password"></label>
+</p>

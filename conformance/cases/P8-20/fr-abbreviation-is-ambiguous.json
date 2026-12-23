@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--a"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-abbreviation-is-ambiguous",
+ "note": "`--a` starts five long flags of `shoot` (`--allow-scheme`, `--allow-all-hosts`, `--a11y`, `--allow-host`, `--allow-internal-hosts`): argparse refuses it naming every candidate in the order the flags were defined",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "exit-2"
+}

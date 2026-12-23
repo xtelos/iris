@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/anchors.html",
+  "--depth",
+  "0",
+  "--route",
+  "/anchors.html#one",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "anchors.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Sections</h1><a href=\"/anchors.html#one\">One</a><a href=\"/anchors.html#two\">Two</a><a href=\"/other.html\">Other</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>"
+  }
+ },
+ "id": "st-cli-learn-a-seeded-fragment-route-is-never-reclassified",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn --route /anchors.html#one`: the same fragment link, NAMED by the caller, is a route and is measured (the caller already said it is one), and `ambiguous` stays empty",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

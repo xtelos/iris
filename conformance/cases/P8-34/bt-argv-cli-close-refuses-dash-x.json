@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "--json",
+  "--",
+  "-x"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-argv-cli-close-refuses-dash-x",
+ "note": "`session close -- -x`: a flag-looking id after the separator is `refused:session-id` and exit 2, before any registry access",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close"
+}

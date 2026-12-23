@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "sweep",
+  "stfix",
+  "--device",
+  "iphone-15",
+  "--dpr",
+  "2",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>Same</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-sweep-a-device-beside-a-pixel-ratio-is-refused",
+ "needs": [
+  "browser"
+ ],
+ "note": "`sweep --device iphone-15 --dpr 2`: a device sets the pixel ratio itself, so the two together are `refused:device`, not a merge neither flag asked for",
+ "owner": "P8-42",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 300
+}

@@ -1,0 +1,51 @@
+usage: iris baseline [-h] (--session SESSION | --url URL | --repo REPO)
+                     [--route ROUTE] [--allow-scheme SCHEME] [--ttl TTL]
+                     [--dpr DPR] [--width PX] [--height PX] [--dir DIR]
+                     [--out OUT] [--outside-root]
+                     [--channel-tolerance CHANNEL_TOLERANCE]
+                     [--pixel-fraction PIXEL_FRACTION] [--json]
+                     {record,compare} name
+
+positional arguments:
+  {record,compare}
+  name
+
+options:
+  -h, --help            show this help message and exit
+  --session SESSION     a session THIS process holds, so: over MCP
+  --url URL             one-shot: open, compare, close
+  --repo REPO           one-shot against a known profile's route
+  --route ROUTE
+  --allow-scheme SCHEME
+                        also open a non-web: target (repeatable; allowable:
+                        file, view-source). By default iris opens http, https,
+                        data: and about:blank only, and `javascript:` is never
+                        allowed
+  --ttl TTL
+  --dpr DPR             a one-shot's launch ratio (whole, 1 to 4, default 1);
+                        beside --session, for this call only, the ratio the
+                        baseline is taken at
+  --width PX            for this call only, a viewport this many CSS pixels
+                        wide (200 to 4000); the picture is width x dpr pixels,
+                        taken once the page has held still at that size (else
+                        unverified:unsettled), and the next call is the
+                        session's own size. A one-shot baseline loads at it
+                        instead (stamped applied: launch, never compared with
+                        a resize)
+  --height PX           for this call only, this many CSS pixels tall (200 to
+                        8000); omitted, the session's own
+  --dir DIR
+  --out OUT             write the diff PNG here so you can look at it yourself
+  --outside-root        allow the output path (--out, --film, --dir, a flow's
+                        path) to sit OUTSIDE iris's artifact root, which is
+                        refused by default. The root is $IRIS_ARTIFACT_ROOT,
+                        else the artifacts directory beside the session state
+                        (see `iris doctor`); a RELATIVE output path resolves
+                        inside the root unless this is given, and then it
+                        resolves against the cwd. It is consent to the place,
+                        not to replacing a file that is not an artifact. The
+                        result says `outside_root: true` when a write left the
+                        root
+  --channel-tolerance CHANNEL_TOLERANCE
+  --pixel-fraction PIXEL_FRACTION
+  --json

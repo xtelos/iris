@@ -1,0 +1,18 @@
+{
+ "case_sha256": "fa02a65544506276863ac7f16e77f221561ef511d67298267206fb7cf0aff61b",
+ "format": 1,
+ "id": "fr-help-tab-switch",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris tab switch [-h] --session SESSION [--json] tab\n\npositional arguments:\n  tab                a tab id from `iris tabs` (t1, t2, ...)\n\noptions:\n  -h, --help         show this help message and exit\n  --session SESSION\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

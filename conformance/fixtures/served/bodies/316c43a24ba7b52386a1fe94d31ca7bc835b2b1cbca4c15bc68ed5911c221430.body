@@ -1,0 +1,12 @@
+<!doctype html><title>Rehearse</title>
+<style>body{margin:0;font:16px system-ui}input,button{font-size:18px;padding:10px;margin:8px}</style>
+<div><input id=q aria-label="Query"></div>
+<div><button id=go>Search all</button> <button id=reset>Reset</button></div>
+<div><button>Dup</button> <button>Dup</button></div>
+<div id=out>ready</div>
+<script>
+document.getElementById('go').onclick=function(){
+  document.getElementById('out').textContent='searched';};
+document.getElementById('reset').onclick=function(){
+  document.getElementById('out').textContent='reset';};
+</script>

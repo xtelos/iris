@@ -1,0 +1,87 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.age": {
+   "max": 60,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "stdout.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "tree": [
+   "$TMP/tmp"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><h1>Sess</h1><button>Go</button><p>Real text, so the capture clears the floor.</p>"
+  }
+ },
+ "id": "bt-sess-cli-probe-opens-closes-leaves-no-browser",
+ "needs": [
+  "browser"
+ ],
+ "note": "the one-shot `session open` is a PROBE: `probed`, exit 0, the registry holds no session after and no browser profile directory is left under TMPDIR",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sessions",
+ "timeout_s": 180
+}

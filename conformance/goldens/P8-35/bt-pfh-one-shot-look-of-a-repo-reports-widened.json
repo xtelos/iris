@@ -1,0 +1,60 @@
+{
+ "case_sha256": "c6ba54b68c2086e0bb4d71a74f0c8ee263bedeb0f5e0cd6d8229010ca2531f79",
+ "format": 1,
+ "id": "bt-pfh-one-shot-look-of-a-repo-reports-widened",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "boxes": [
+    {
+     "centre": [
+      32,
+      91
+     ],
+     "h": 21.0,
+     "label": "e1",
+     "name": "Save",
+     "ref": "e1",
+     "role": "button",
+     "w": 48.0,
+     "x": 8.0,
+     "y": 80.9
+    }
+   ],
+   "counts": {
+    "capped": 0,
+    "drawn": 1,
+    "in_a_frame": 0,
+    "outside_the_capture": 0,
+    "unmeasured": 0
+   },
+   "dpr": 1.0,
+   "drawn": 1,
+   "grid": 100,
+   "isolation": "widened",
+   "legend": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+   "observation": "observed-partial",
+   "omitted": 0,
+   "out": null,
+   "profile_source": "local",
+   "reason": "1 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+   "state": "looked",
+   "url": "http://localhost:$FIXTURE_PORT/now",
+   "viewport": [
+    1280,
+    800
+   ]
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

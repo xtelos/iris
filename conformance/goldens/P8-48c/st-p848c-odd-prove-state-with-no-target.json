@@ -1,0 +1,28 @@
+{
+ "case_sha256": "6aa87fe16a46f40644b60c5018c82daec379737a9b8bc40b0a4ac8643afa388e",
+ "format": 1,
+ "id": "st-p848c-odd-prove-state-with-no-target",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:no-state",
+   "baseline": null,
+   "faults": [],
+   "profile_source": null,
+   "proved_state": null,
+   "reason": "--state names a state a PROFILE declares, and --url has no profile to look it up in. Use --repo with --state, or drop --state and prove the url as it loads.",
+   "state": "refused:no-state",
+   "unproven": [],
+   "url": ""
+  }
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

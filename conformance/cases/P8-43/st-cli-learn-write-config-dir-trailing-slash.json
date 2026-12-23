@@ -1,0 +1,48 @@
+{
+ "argv": [
+  "learn",
+  "http://127.0.0.1:9/",
+  "--json",
+  "--write",
+  "--name",
+  "zed"
+ ],
+ "config_trailing_slash": true,
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "profile",
+    "path": "$CFG/iris/profiles/zed.json"
+   }
+  ]
+ },
+ "id": "st-cli-learn-write-config-dir-trailing-slash",
+ "note": "XDG_CONFIG_HOME names the config directory WITH a trailing slash and the profile file by that name exists: `refused:profile-exists`, and the path in `profile_file.path` and `reason` has one `/` before `iris` (`os.path.join`), never two",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/zed.json": {
+    "json": {
+     "format": 1,
+     "name": "zed",
+     "port": 39291,
+     "routes": [
+      "/old"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/zed.json": "600"
+  }
+ },
+ "tag": "learn"
+}

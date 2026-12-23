@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style>
+<h1>Invoices</h1>
+<button id=open>Open details</button>
+<div id=host></div>
+<script>
+document.getElementById('open').addEventListener('click', function(){
+  document.getElementById('host').innerHTML =
+    '<div id=panel style="background:#204020;color:#fff;padding:40px">' +
+    '<h2>Invoice INV-8891</h2><p>Amount due 412.00</p>' +
+    '<button id=close>Close</button></div>';
+});
+</script>

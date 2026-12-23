@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "tabs",
+  "--session",
+  "s404"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-tabs-the-human-form-prints-the-refusal",
+ "note": "the human form of `tabs` on an unrecorded name: the refusal that adds the pipe sentence",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "tabs"
+}

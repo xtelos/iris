@@ -1,0 +1,74 @@
+{
+ "case_sha256": "3f2eb6c9074d0c6106df8a925057e2a5ec579473b2e59bba3dfdbe91c1733c57",
+ "format": 1,
+ "id": "bt-wrh-a-rehearsal-resolves-a-navigate-and-a-wait",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "rehearsed",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 2 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does). Ledger: acted. This is not a verification of the app",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": null,
+     "elapsed": 0.013,
+     "final_url": "http://127.0.0.1:$FIXTURE_PORT/now",
+     "kind": "navigate",
+     "moved": null,
+     "n": 1,
+     "reason": "navigated to http://127.0.0.1:$FIXTURE_PORT/now in 0.013s",
+     "resolution": "resolved",
+     "state": "navigated",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/now"
+    },
+    {
+     "arm": null,
+     "asked": "button \"Go\" is visible",
+     "elapsed": 0.01,
+     "kind": "wait",
+     "n": 2,
+     "polls": 1,
+     "reason": "button \"Go\" is visible after 0.010s (1 poll): button \"Go\" is visible. A met wait changes no verdict: it does not lift `unverified:unsettled` or any other arm",
+     "resolution": "resolved",
+     "state": "waited",
+     "timeout_s": 5.0,
+     "until": "visible"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "acted",
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,6 @@
+<!doctype html><title>Scroll</title>
+<style>html,body{margin:0;height:1800px;background:#101820}
+button{position:absolute;width:64px;height:64px;border:0;padding:0;left:448px}
+#go{top:452px;background:#ff00ff}</style>
+<button id=go aria-label="Go"></button>
+<script>document.getElementById('go').onclick=function(){window.scrollTo(0,340);};</script>

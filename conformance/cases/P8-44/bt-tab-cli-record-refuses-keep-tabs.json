@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "record",
+  "does-not-matter.json",
+  "--keep-tabs",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-tab-cli-record-refuses-keep-tabs",
+ "note": "`record --keep-tabs` is `refused:keep-tabs` by name (a take films ONE page), exit 1, before anything is opened",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "record"
+}

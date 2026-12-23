@@ -1,0 +1,61 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/this-route-was-renamed",
+  "--json",
+  "--window",
+  "300x200"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/this-route-was-renamed": {
+    "body": "<h1>not found</h1>",
+    "content_type": "text/html",
+    "status": 404
+   }
+  }
+ },
+ "id": "st-vt-ritual-01",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestRitualAgainstRealBrowser.test_404_route_is_fail_status_not_a_pass_end_to_end): `ritual.verify` of `/this-route-was-renamed` with `--window 300x200`, which read `fail:status` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

@@ -1,0 +1,65 @@
+{
+ "case_sha256": "55861cb3235d883698639832007ed9d6935ac41aec37526930f872f87bf0e90a",
+ "format": 1,
+ "id": "st-p38-open-an-uploads-probe-leaves-nothing-behind",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "registry": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {},
+     "version": 1
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "tree:artifacts": [],
+   "tree:tmp": []
+  },
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": null,
+   "artifact_dir": "$TMP/artifacts/s3057543",
+   "blackhole": true,
+   "busy": null,
+   "deadline": 1796702051.9197884,
+   "device": null,
+   "dialog_open": null,
+   "downloads": {
+    "allowed": false
+   },
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": false,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": 3057543,
+   "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html and closed it again (closed). A session dies with the process holding its CDP pipe, so a one-shot CLI process cannot leave you one: pass --hold to keep this process alive around it, or use iris_open over MCP, where the server process is the holder.",
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "session": "s3057543",
+   "slots_unavailable": null,
+   "state": "probed",
+   "uploads": {
+    "allowed": true,
+    "max_files": 8,
+    "max_mb": 25,
+    "root": "$EXT/home/docs/uproot/in"
+   },
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+  }
+ },
+ "owner": "P8-38",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,1 @@
+(function(){var e=document.elementFromPoint(%d,%d);return e?((e.tagName||'').toLowerCase()+(e.id?'#'+e.id:'')):null})()

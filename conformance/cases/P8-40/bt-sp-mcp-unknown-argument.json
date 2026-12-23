@@ -1,0 +1,62 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "forbid": [
+  {
+   "regex": "[\\x1b\u202e]"
+  }
+ ],
+ "id": "bt-sp-mcp-unknown-argument",
+ "note": "an argument the schema does not name is refused by name, neither a verb nor steps is refused by name, and a hostile argument NAME is escaped in the refusal",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "frobnicate": 1,
+     "ref": "e1",
+     "session": "s1",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "s1"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "bad\u001b[2J\u202ekey": 1,
+     "session": "s1"
+    },
+    "name": "iris_act"
+   }
+  }
+ ],
+ "tag": "act-steps"
+}

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>opener</title>
+<button onclick="window.open('/t/1')">Open one</button>
+<button onclick="for(var i=2;i<11;i++)window.open('/t/'+i)">Open nine</button>
+<button onclick="var w=window.open('/t/1');w.close()">Blink</button>
+<a href="/n/7265706f72742e747874" download>Get report</a>
+<a href="/n/2e2e2f2e2e2f6576696c2e7368" download>Get hostile</a>
+<a href="/big/6269672e646174" download>Get big</a>
+<a href="/slow/736c6f772e747874" download onclick="setTimeout(function(){var c=document.createElement('a');c.href='/n/6c617465722e747874';c.download='';document.body.appendChild(c);c.click()},1500)">Get slow</a>

@@ -1,0 +1,51 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<style>body{background:#111;margin:0;color:#fff}canvas{display:block}</style><h1>Scene</h1><p>Some real text so the capture clears the blank floor, which a flat dark page in a 300x200 window does not.</p><canvas id=c width=200 height=150></canvas><script>var g=document.getElementById('c').getContext('2d');g.fillStyle='#e33';g.fillRect(10,10,180,130);if(sessionStorage.getItem('been'))g.clearRect(0,0,200,150);sessionStorage.setItem('been','1');</script>"
+  }
+ },
+ "id": "bt-rit-bounce-without-the-flag-the-dying-canvas-passes",
+ "needs": [
+  "browser"
+ ],
+ "note": "`shoot` of a page whose canvas paints once and is empty on every later mount: pass at exit 0 (the flag reaches the ritual through the CLI, and its absence leaves the old behaviour)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "bounce",
+ "timeout_s": 240
+}

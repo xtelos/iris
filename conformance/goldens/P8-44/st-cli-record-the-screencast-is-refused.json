@@ -1,0 +1,51 @@
+{
+ "case_sha256": "f3ddda9cf10e35cde9bff4243e90e4e5fc012696d56b6999bb26d3c53a07f0d4",
+ "format": 1,
+ "id": "st-cli-record-the-screencast-is-refused",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": []
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "unverified:record",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": null,
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": null,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "the browser went away during the take: Page.startScreencastNo failed: {'code': -32601, 'message': \"'Page.startScreencastNo' wasn't found\"}",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "unverified:record",
+   "steps": [],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": null,
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

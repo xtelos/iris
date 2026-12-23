@@ -1,0 +1,1 @@
+<style>body{margin:0;font:20px sans-serif}</style><h1>Welcome home</h1><p>This page has its own content, written in the document itself.</p><iframe srcdoc="<p style='color:#aaa;font:20px sans-serif;margin:20px'>Low contrast text here</p>" style='position:absolute;left:100px;top:150px;width:400px;height:150px;border:0;background:#fff'></iframe>

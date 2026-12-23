@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "upload",
+  "--session",
+  "s4242",
+  "--ref",
+  "e1",
+  "--path",
+  "x.txt",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-upload-cli-no-session",
+ "note": "`iris upload` against a session nobody holds: a named state, nothing read from disk",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "upload-adversarial"
+}

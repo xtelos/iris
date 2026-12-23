@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "s999999",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-sess-close-of-an-unknown-id-single-shape",
+ "note": "`session close s999999`: the single-close result keys (`state`, `session`, `url`, `reason`)",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sessions"
+}

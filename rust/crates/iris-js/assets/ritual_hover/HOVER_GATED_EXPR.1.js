@@ -1,0 +1,1 @@
+(function () {  var out = {gated: 0, samples: [], plain: [], media: [], sheets_read: 0,             sheets_unreadable: 0, hover_media_matches: false};  try { out.hover_media_matches = window.matchMedia('(hover: hover)').matches; }  catch (e) {}  if (out.hover_media_matches) return out;  var seen = {};

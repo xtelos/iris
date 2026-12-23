@@ -1,0 +1,79 @@
+{
+ "case_sha256": "3bcbc37ceeffe4f041021d196a14c76d8b0f6e584bbd8bc72f2e979027c4bd04",
+ "format": 1,
+ "id": "bt-pfh-one-shot-observe-of-a-repo-reports-widened",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "budget": 2000,
+   "context": [
+    {
+     "name": "Now",
+     "name_digest": "fe18013d93d22f4f",
+     "role": "heading"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "widened",
+   "landmarks": 1,
+   "landmarks_shown": 1,
+   "listing": "url: http://localhost:$FIXTURE_PORT/now   title: \"now\"\n[ctx]  heading    \"Now\"\n[e1]   button     \"Save\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); unchanged for 0.5s after watching 0.5s",
+   "nodes": [
+    {
+     "backend_node_id": 9,
+     "frame": null,
+     "generation": 1,
+     "name": "Save",
+     "name_chars": 4,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    }
+   ],
+   "observation": "observed",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 8,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 0,
+   "profile_source": "local",
+   "reason": "read the accessibility tree at generation 1",
+   "session": "s917653",
+   "settled": true,
+   "shown": 1,
+   "stable_for": 0.52,
+   "state": "observed",
+   "teardown": "closed",
+   "title": "now",
+   "total": 1,
+   "truncated": false,
+   "unaddressable": 0,
+   "url": "http://localhost:$FIXTURE_PORT/now",
+   "watched": 0.53
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

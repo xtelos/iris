@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "doctor"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-doctor-human",
+ "note": "the human form of doctor (no --json) prints the profile block with `mine` and the refused one, and exits without a traceback",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "text"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/bad.json": "{",
+   "$CFG/iris/profiles/mine.json": {
+    "json": {
+     "format": 1,
+     "name": "mine",
+     "port": 39291,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/bad.json": "600",
+   "$CFG/iris/profiles/mine.json": "600"
+  }
+ },
+ "tag": "doctor"
+}

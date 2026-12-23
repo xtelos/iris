@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "ftp://example.test/x",
+  "--allow-uploads",
+  "relative",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p38-open-a-bad-root-beats-the-scheme-policy",
+ "note": "a relative root beside a url whose scheme the policy refuses: the root first (`refused:upload-root`)",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "upload"
+}

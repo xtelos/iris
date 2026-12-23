@@ -1,0 +1,1 @@
+<!doctype html><body style='margin:0'><button style='width:200px;height:60px' onclick='window.__c=(window.__c||0)+1'>Inner</button>

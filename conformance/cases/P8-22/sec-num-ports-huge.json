@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "ports",
+  "99999999999999999999",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "sec-num-ports-huge",
+ "note": "`ports 99999999999999999999`: a port outside 1 to 65535 is refused before lsof is asked (the frozen Python handed it to lsof, which rejects it with status 1, and answered `free`)",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "security-numeric"
+}

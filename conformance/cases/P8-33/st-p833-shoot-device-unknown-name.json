@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--device",
+  "nokia",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p833-shoot-device-unknown-name",
+ "note": "`shoot --device nokia`: a name outside the table (iphone-se, iphone-15, pixel-8, ipad-mini), refused before any browser is built or any host dialled",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "device"
+}

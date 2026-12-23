@@ -1,0 +1,32 @@
+{
+ "case_sha256": "05f7b2f2d299f2e71c73f1917a44efc79dca6d2c4511799cd59571ef996c21ed",
+ "format": 1,
+ "id": "st-cli-cut-out-exists",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "cut.mp4",
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:out-exists",
+   "evidence": false,
+   "out": null,
+   "reason": "$TMP/artifacts/cut.mp4 already exists, and iris never replaces a file with a derived one; remove it (or name another output) and run this again",
+   "sidecar": null,
+   "state": "refused:out-exists"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

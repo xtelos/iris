@@ -1,0 +1,1 @@
+<!doctype html><title>bomb</title><script>for (var i = 0; i < 300; i++) window.open('/bomb.html?d=1&i=' + i);</script>

@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><title>Sign in</title>
+<main><form action="getform-ok.html">
+<label>Username <input name=user aria-label="Username"></label>
+<label>Password <input name=pass type=password aria-label="Password"></label>
+<button aria-label="Sign in">Sign in</button></form>
+<div id=out></div></main>
+<script>
+if (location.search) {
+  console.error('login: invalid credentials');
+  document.getElementById('out').innerHTML = '<button>Sign out</button>';
+}
+</script>

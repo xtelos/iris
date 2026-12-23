@@ -1,0 +1,58 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/broken.html",
+  "--depth",
+  "1",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "broken.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Broken</h1><a href=\"/ok.html\">ok</a><a href=\"/missing.html\">missing</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>",
+   "ok.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Leaf</h1><p>A leaf page.</p><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},250);</script>"
+  },
+  "routes": {
+   "/missing.html": {
+    "body": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Leaf</h1><p>A leaf page.</p><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},250);</script>",
+    "content_type": "text/html",
+    "status": 404
+   }
+  }
+ },
+ "id": "st-cli-learn-a-link-the-server-answers-404-is-still-a-route",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` of a page that links to a page the server answers 404: a 404 is a DOCUMENT, so the crawl follows it, films it and emits it like any route (nothing is `unreachable`; whether the page is healthy is for `verify` to judge), in the order the links were found",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

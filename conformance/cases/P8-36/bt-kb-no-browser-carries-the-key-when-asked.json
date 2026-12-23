@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:9/never",
+  "--json",
+  "--keyboard"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-kb-no-browser-carries-the-key-when-asked",
+ "note": "a run that never opened a page (no browser) still carries `keyboard` with `measured` false and a null `never_focused_count` (the test used an unreachable port, whose reason is a Python `TimeoutError` after a wait on this box; the missing browser is the same contract)",
+ "owner": "P8-36",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "keyboard"
+}

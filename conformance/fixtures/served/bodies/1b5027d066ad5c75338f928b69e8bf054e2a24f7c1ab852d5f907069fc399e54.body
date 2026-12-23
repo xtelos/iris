@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>
+<body style="background:#fff;color:#000"><p style="padding:8px;font-size:16px">Black body text.</p>
+<button id=dis disabled style="color:#e6e6e6">Disabled button</button>
+<button id=ariadis aria-disabled="true" style="color:#e6e6e6">Aria disabled</button>
+<fieldset disabled><button id=infs style="color:#e6e6e6">In a disabled fieldset</button></fieldset>
+<div aria-hidden="true" style="position:relative;height:90px"><span id=mark style="position:absolute;left:10px;
+top:0;font-size:60px;color:#f0f0f0">DRAFT</span><span id=markkid style="position:absolute;left:300px;top:0;
+font-size:20px;color:#f0f0f0">kid of the mark</span></div></body>

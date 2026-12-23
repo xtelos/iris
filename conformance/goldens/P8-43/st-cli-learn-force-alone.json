@@ -1,0 +1,37 @@
+{
+ "case_sha256": "66bf6479c5e8c68ef449cf5ed2a7503fd88ffeed8e594893fde6e47ae97ce546",
+ "format": 1,
+ "id": "st-cli-learn-force-alone",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": "refused:profile-invalid",
+   "budget_check": null,
+   "evidence": [],
+   "profile_file": {
+    "arm": "refused:profile-invalid",
+    "path": null,
+    "reason": "--force only means something with --write",
+    "shadows": null,
+    "state": "refused:profile-invalid"
+   },
+   "reason": "--force only means something with --write",
+   "routes": [],
+   "skipped": [],
+   "stanza": null,
+   "start": "http://127.0.0.1:9/",
+   "state": "refused:profile-invalid",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,1 @@
+<!doctype html><title>Covered</title><div id=log></div><button style='position:absolute;left:10px;top:10px' onclick="document.getElementById('log').textContent+='S'">Save</button><div style='position:absolute;left:0;top:0;width:400px;height:200px;background:#ccc'></div>

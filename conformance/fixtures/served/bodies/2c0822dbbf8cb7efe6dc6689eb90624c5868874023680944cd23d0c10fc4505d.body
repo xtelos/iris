@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset=utf-8><title>responsive</title>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font:16px sans-serif}
+.b{position:absolute;top:0;width:60px;height:60px}
+#srv{left:0}.srv-mobile{background:#800080}.srv-desktop{background:#808000}
+#mq{left:60px;background:#f00}#touch{left:120px;background:#888}#wide{left:180px;background:#888}
+@media (max-width:600px){#mq{background:#0ff}}
+@media (hover:none) and (pointer:coarse){#touch{background:#f0f}}
+@media (min-width:700px){#wide{background:#0a0}}
+</style></head><body>
+<div class="b srv-desktop" id=srv></div><div class=b id=mq></div><div class=b id=touch></div><div class=b id=wide></div>
+<p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p></body></html>

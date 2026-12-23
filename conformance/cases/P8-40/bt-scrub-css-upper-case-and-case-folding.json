@@ -1,0 +1,156 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "app.html": "<!doctype html><meta charset=utf-8><title>App</title>\n<style>.up{text-transform:uppercase}</style>\n<main>\n<h1>Account home</h1>\n<label>Username <input id=u type=text aria-label=\"Username\"></label>\n<label>Password <input id=p type=password aria-label=\"Password\"></label>\n<label>Plain <input id=t type=text aria-label=\"Plain\"></label>\n<button id=go type=button>Sign in</button>\n<button id=forgot type=button>Forgot password?</button>\n<button id=ops type=button>Go</button>\n<button id=hello type=button>Hello</button>\n<button id=help type=button>Help</button>\n<button id=long type=button>Longer</button>\n<button id=other type=button>An unrelated button whose accessible name is long enough that the listing cuts it for display</button>\n<button id=up type=button class=up>Two</button>\n<button id=ask type=button>Ask</button>\n<div id=state role=status>Signed out</div>\n</main>\n<script>\nfunction $(id){ return document.getElementById(id); }\nfunction echo(v){\n  $('hello').textContent = 'Hello ' + v;\n  $('long').textContent = 'Longer ' + v + ' - your account is ready, welcome back, we have saved your place in the queue';\n  $('up').textContent = 'Two ' + v;\n  document.title = 't ' + v;\n  localStorage.setItem('pw', v);\n}\n$('ask').onclick = () => { confirm('Use ' + document.title + '?'); };\n$('go').onclick = () => { echo($('p').value); $('state').textContent = 'Signed in'; };\nfor (const id of ['p', 't']) $(id).oninput = e => echo(e.target.value);\nif (localStorage.getItem('pw')) echo(localStorage.getItem('pw'));\n</script>"
+  }
+ },
+ "forbid": [
+  "Zebra-Hunter-7741"
+ ],
+ "id": "bt-scrub-css-upper-case-and-case-folding",
+ "needs": [
+  "browser"
+ ],
+ "note": "a stylesheet that upper-cases a name cannot launder a typed secret: with the value typed into a password field no case-folded form of it is in any byte the run wrote (the `forbid` scan folds case)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/app.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "fast": true,
+     "name": "Password",
+     "role": "textbox",
+     "session": "$sid",
+     "value": "Zebra-Hunter-7741",
+     "verb": "type"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "TWO",
+     "name_mode": "prefix",
+     "role": "button",
+     "session": "$sid",
+     "verb": "hover"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "credential-adversarial",
+ "timeout_s": 240
+}

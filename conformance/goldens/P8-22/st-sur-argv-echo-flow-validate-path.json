@@ -1,0 +1,27 @@
+{
+ "case_sha256": "b1172e50d659aa3c8a13a99c63af341394eea282807a622a5c32d9a7f72548d7",
+ "format": 1,
+ "id": "st-sur-argv-echo-flow-validate-path",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unreadable",
+   "pacing": [],
+   "path": "/nonexistent/\udbff\udfff\udb80\udc00",
+   "problems": [
+    "could not read a flow at /nonexistent/\udbff\udfff\udb80\udc00: [Errno 2] No such file or directory: '/nonexistent/\\U0010ffff\\U000f0000'"
+   ],
+   "reason": "could not read a flow at /nonexistent/\udbff\udfff\udb80\udc00: [Errno 2] No such file or directory: '/nonexistent/\\U0010ffff\\U000f0000'",
+   "state": "unreadable"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

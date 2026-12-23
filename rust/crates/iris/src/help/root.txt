@@ -1,0 +1,61 @@
+usage: iris [-h] [--version]
+            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}
+            ...
+
+visual-verification trust engine
+
+positional arguments:
+  {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}
+    doctor              what can this box actually do
+    media               post-production on a film, through an optional ffmpeg
+                        (CLI only)
+    cut                 re-frame a take to 16:9, 9:16 or 1:1 in a fresh
+                        headless Chrome, the crop following the take's
+                        timeline (CLI only; a second lossy pass, never
+                        evidence, never part of the MCP server)
+    profiles            what iris knows how to look at
+    sessions            what sessions iris is holding
+    ports               what is listening on a port
+    shoot               capture a URL
+    prove               break the page on purpose and check iris notices
+    sweep               every route of a repo, and the pairs iris cannot tell
+                        apart
+    verify              run the full ritual against a repo route
+    serve               start a repo's dev server, if the profile says how
+    down                stop a dev server iris started, and/or sessions
+    session             live browser sessions
+    snap                photograph a session where it already is
+    observe             what can be acted on, on a page
+    measure             where things are (CSS pixels of the viewport, through
+                        frames) and whether they render. A reading, no
+                        verdict.
+    pause               record a beat in a live session; dispatches nothing
+    look                a capture with a grid and a box on every ref, or what
+                        sits under a point. Draws; judges nothing.
+    act                 do one thing to one target in a live session, or run a
+                        list of steps
+    check               assert one thing about a live session
+    wait                wait, bounded, for one condition on a live session: a
+                        locator state, page text, a url or network idle.
+                        `waited`, or unverified:wait-timeout (never a pass,
+                        never a fail)
+    tabs                list a session's tabs (needs a session opened with
+                        --keep-tabs)
+    tab                 switch to a tab, or close one, in a session opened
+                        with --keep-tabs
+    upload              put local files into an <input type=file> (needs a
+                        session opened with --allow-uploads DIR; every path
+                        must be a regular file inside DIR)
+    downloads           list the downloads a session saved (needs a session
+                        opened with --allow-downloads); read only
+    record              film a screenplay: writes an mp4 and a sidecar, and
+                        mints no verdict
+    flow                save or replay a flow against a live session
+    baseline            record or compare a visual baseline
+    learn               measure an app and PRINT a profile stanza (--write
+                        also saves it as a profile file)
+    mcp                 serve the MCP protocol on stdio
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

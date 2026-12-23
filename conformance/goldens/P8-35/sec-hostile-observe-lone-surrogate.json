@@ -1,0 +1,85 @@
+{
+ "case_sha256": "b498f1595dc773db2bdb568afffaa601c7fc8f31d4783dc842f2bf707c0d9408",
+ "format": 1,
+ "id": "sec-hostile-observe-lone-surrogate",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 2000,
+   "context": [],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 0,
+   "landmarks_shown": 0,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/h.html   title: \"T a\\xd800b\"\n[e1]   button     \"a\\xd800b\"\n[e2]   link       \"link a\\xd800b\"\n2 actionable node(s), 2 shown, 0 omitted (char budget 2000); PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [
+    {
+     "backend_node_id": 8,
+     "frame": null,
+     "generation": 1,
+     "name": "a\\xd800b",
+     "name_chars": 3,
+     "name_digest": "3d3a8331de013e88",
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 9,
+     "frame": null,
+     "generation": 1,
+     "name": "link a\\xd800b",
+     "name_chars": 8,
+     "name_digest": "79128cf6ad6c71f1",
+     "offtree": null,
+     "pixel": null,
+     "ref": "e2",
+     "role": "link"
+    }
+   ],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 7,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 0,
+   "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s947399",
+   "settled": false,
+   "shown": 2,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "T a\\xd800b",
+   "total": 2,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/h.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

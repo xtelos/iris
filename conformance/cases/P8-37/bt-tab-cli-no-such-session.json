@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "tabs",
+  "--session",
+  "s99999",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-tab-cli-no-such-session",
+ "note": "`tabs` on a session that does not exist is `no-such-session`, exit 1",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "tabs"
+}

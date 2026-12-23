@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "nosuch",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "session-close-bad-id",
+ "note": "refused:session-id, exit 2",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close"
+}

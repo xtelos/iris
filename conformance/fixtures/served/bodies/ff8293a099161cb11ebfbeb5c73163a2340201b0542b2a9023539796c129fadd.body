@@ -1,0 +1,3 @@
+<!doctype html><title>Anim</title><canvas id=c width=600 height=300></canvas>
+<script>var g=document.getElementById('c').getContext('2d'),t=0;
+(function f(){t++;g.fillStyle='hsl('+(t*5%360)+',80%,50%)';g.fillRect(0,0,600,300);requestAnimationFrame(f);})();</script>

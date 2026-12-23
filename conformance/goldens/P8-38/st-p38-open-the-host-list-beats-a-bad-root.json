@@ -1,0 +1,45 @@
+{
+ "case_sha256": "d96452cb08040b9f37c41b35c273e9590eb1e339ea2b3a24f315db4344709cd7",
+ "format": 1,
+ "id": "st-p38-open-the-host-list-beats-a-bad-root",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": "refused:allow-host",
+   "artifact_dir": null,
+   "blackhole": true,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "refused:allow-host: allow-host bad host! is refused: whitespace, a control character or a NUL",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": null,
+   "state": "refused:allow-host",
+   "uploads": null,
+   "url": "http://localhost:1/"
+  }
+ },
+ "owner": "P8-38",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

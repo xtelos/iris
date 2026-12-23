@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "badready",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-refused-bad-ready-role",
+ "note": "a `ready` condition with a role iris does not read is refused with the constructor's sentence, so the repo is unknown",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/badready.json": {
+    "json": {
+     "format": 1,
+     "name": "badready",
+     "port": 43091,
+     "ready": {
+      "name": "x",
+      "role": "nonsense"
+     },
+     "routes": [
+      "/a"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/badready.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

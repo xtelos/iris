@@ -1,0 +1,45 @@
+{
+ "argv": [
+  "tab",
+  "close",
+  "--session",
+  "s4242",
+  "t2",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ]
+ },
+ "id": "st-p37-tab-close-a-recorded-session-is-not-live-here",
+ "note": "`tab close t2` on a session another process holds (a record whose pid is a live stranger, not this process's CDP pipe): `refused:not-live-here`, exit 1, and the registry is read back as seeded",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-live\"\n  }\n }\n}",
+   "$TMP/tmp/iris-session-live/Default/Preferences": "{}"
+  }
+ },
+ "stranger": true,
+ "tag": "tabs"
+}

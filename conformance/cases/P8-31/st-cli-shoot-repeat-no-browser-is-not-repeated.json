@@ -1,0 +1,28 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1",
+  "--repeat",
+  "3",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "st-cli-shoot-repeat-no-browser-is-not-repeated",
+ "note": "`--repeat 3` over a refusal that comes before any browser starts: `cmd_shoot` answers it once and returns before `_repeat`, so `stability` is null and the reason carries no run count",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "repeat"
+}

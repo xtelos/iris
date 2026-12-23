@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><title>App</title>
+<style>.up{text-transform:uppercase}</style>
+<main>
+<h1>Account home</h1>
+<label>Username <input id=u type=text aria-label="Username"></label>
+<label>Password <input id=p type=password aria-label="Password"></label>
+<label>Plain <input id=t type=text aria-label="Plain"></label>
+<button id=go type=button>Sign in</button>
+<button id=forgot type=button>Forgot password?</button>
+<button id=ops type=button>Go</button>
+<button id=hello type=button>Hello</button>
+<button id=help type=button>Help</button>
+<button id=long type=button>Longer</button>
+<button id=other type=button>An unrelated button whose accessible name is long enough that the listing cuts it for display</button>
+<button id=up type=button class=up>Two</button>
+<button id=ask type=button>Ask</button>
+<div id=state role=status>Signed out</div>
+</main>
+<script>
+function $(id){ return document.getElementById(id); }
+function echo(v){
+  $('hello').textContent = 'Hello ' + v;
+  $('long').textContent = 'Longer ' + v + ' - your account is ready, welcome back, we have saved your place in the queue';
+  $('up').textContent = 'Two ' + v;
+  document.title = 't ' + v;
+  localStorage.setItem('pw', v);
+}
+$('ask').onclick = () => { confirm('Use ' + document.title + '?'); };
+$('go').onclick = () => { echo($('p').value); $('state').textContent = 'Signed in'; };
+for (const id of ['p', 't']) $(id).oninput = e => echo(e.target.value);
+if (localStorage.getItem('pw')) echo(localStorage.getItem('pw'));
+</script>

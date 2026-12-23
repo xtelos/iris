@@ -1,0 +1,141 @@
+usage: iris record [-h] [--keep-tabs] [--repo REPO] [--route ROUTE]
+                   [--out OUT] [--url URL] [--outside-root]
+                   [--allow-scheme SCHEME] [--width WIDTH] [--height HEIGHT]
+                   [--fps FPS] [--seed SEED] [--cursor {arrow,dot,ring,none}]
+                   [--bitrate BITRATE] [--high-profile]
+                   [--color-scheme {light,dark}] [--reduced-motion]
+                   [--chunked] [--stop-on-fail] [--rehearse] [--no-direction]
+                   [--no-allow-all-hosts] [--allow-host HOST]
+                   [--allow-internal-hosts] [--json]
+                   path
+
+positional arguments:
+  path                  the screenplay, relative to the flows dir
+
+options:
+  -h, --help            show this help message and exit
+  --keep-tabs           refused:keep-tabs. A take films one page; tabs are for
+                        `iris session open --keep-tabs`
+  --repo REPO           film a PROFILED app: iris resolves the route, starts
+                        the dev server if the profile says how and nothing is
+                        listening, and signs in if the profile has a login.
+                        The sign-in is filmed BEHIND A SHIELD, so the
+                        keystrokes never reach the file. A screenplay that
+                        types into a password field is filmed behind it too,
+                        until the page loads again.
+  --route ROUTE         the route to film, with --repo
+  --out OUT             where to write the mp4. "" (or no --out) means no
+                        file, matching --film: the take still runs and the
+                        ledger is still produced, but it reads unverified:no-
+                        file and exits 1, never recorded.
+  --url URL             what to film; defaults to the screenplay header's
+                        route
+  --outside-root        allow the output path (--out, --film, --dir, a flow's
+                        path) to sit OUTSIDE iris's artifact root, which is
+                        refused by default. The root is $IRIS_ARTIFACT_ROOT,
+                        else the artifacts directory beside the session state
+                        (see `iris doctor`); a RELATIVE output path resolves
+                        inside the root unless this is given, and then it
+                        resolves against the cwd. It is consent to the place,
+                        not to replacing a file that is not an artifact. The
+                        result says `outside_root: true` when a write left the
+                        root
+  --allow-scheme SCHEME
+                        also open a non-web: target (repeatable; allowable:
+                        file, view-source). By default iris opens http, https,
+                        data: and about:blank only, and `javascript:` is never
+                        allowed
+  --width WIDTH
+  --height HEIGHT
+  --fps FPS
+  --seed SEED           every path in the take derives from this one number
+  --cursor {arrow,dot,ring,none}
+  --bitrate BITRATE     bits per second asked of the recorder (250000 to
+                        16000000; a finite value outside is clamped and the
+                        clamp is reported in `adjusted`, nan and inf are the
+                        recorder's default). The encoder does not spend what
+                        it is asked, so the result's `quality` reports what it
+                        read back and what the file achieved.
+  --high-profile        ask for H.264 High instead of the Baseline default.
+                        The result's `quality.avc_profile` is the profile the
+                        FILE carries (100 High, 66 Baseline), never the
+                        request: the recorder relabels the level it is asked.
+  --color-scheme {light,dark}
+                        film the page under prefers-color-scheme light or dark
+                        (Emulation, applied before the first navigation and
+                        READ BACK from the document: the result's and the
+                        sidecar's `variant.read_back` is false, with the
+                        reason, where the page did not answer as asked, and
+                        null where it was too busy to ask; true means the
+                        browser reported the preference, not that the site has
+                        styles for it). A variant is a separate take, never a
+                        re-render, and a presentation, never evidence. Beside
+                        --rehearse it is refused.
+  --reduced-motion      film the page under prefers-reduced-motion: reduce
+                        (same read-back as --color-scheme).
+  --chunked             pull chunks as the take runs and append each to a part
+                        file beside --out, so a hard kill leaves a playable
+                        prefix there (`.<name>.<random>.part`; a dead process
+                        writes no sidecar and claims nothing). COSTS THE
+                        DURATION HEADER: a chunked mp4 carries mvhd 0 and
+                        players report the wrong length; `iris media remux`
+                        copies it into an mp4 with the right one, given an
+                        ffmpeg. Also the way to film a take long enough that
+                        one blob would not come out of the browser (about 75
+                        MiB was lost whole).
+  --stop-on-fail        end the take at the first step that does not do what
+                        it was asked; the failed step stays IN the film
+  --rehearse            replay the screenplay against the LIVE app with NO
+                        camera: nothing is filmed or written. IT DISPATCHES:
+                        it clicks and types exactly as a real take does and
+                        changes the app's state, so this is not a dry run and
+                        not instant. Each step reads resolved, ambiguous,
+                        missing (a missing locator carries `near`, the live
+                        names), failed (anything else that is not clean; the
+                        step's `state` says which) or not-attempted (a step
+                        after the one that stopped it). The first step that is
+                        not resolved ends it. The result keeps `verdict` and
+                        adds `filmed: false`, plus `failed_step`, `login` and
+                        `dialogs` as a take reports them (a JavaScript dialog
+                        iris answered is on the step that raised it, and the
+                        exit is 1 over it). It is never a verification pass,
+                        and the exit is 0 only when every step resolved.
+                        REFUSED beside it: --out, --chunked, --bitrate,
+                        --high-profile, --color-scheme, --reduced-motion,
+                        --outside-root, --fps and --cursor (each names a file
+                        or film property). --no-direction is accepted and
+                        changes nothing (a rehearsal never directs). A
+                        screenplay header's bitrate, high_profile,
+                        color_scheme, reduced_motion, fps and cursor are
+                        ignored.
+  --no-direction        film with no caption, zoom or card, whatever the
+                        screenplay asks for. The raw take.
+  --no-allow-all-hosts  blackhole third-party hosts. OFF by default for a
+                        recording: a reel of a stranger's site with their logo
+                        removed is a false picture of them.
+  --allow-host HOST     (repeatable) keep the blackhole but let THIS host
+                        resolve for this call: a bare hostname
+                        (cdn.example.com) or one `*.` wildcard over a
+                        registrable suffix (*.example.com). Refused before a
+                        browser starts, as refused:allow-host: `*`, `*.com`,
+                        an IP literal, a scheme, path or port, whitespace,
+                        more than 16 entries, cloud metadata names, DNS-
+                        rebinding services (*.nip.io), a wildcard over a
+                        shared suffix (*.github.io) and an internal name
+                        (localhost) unless --allow-internal-hosts. `*.x`
+                        covers subdomains of x, not x. The only blanket escape
+                        is --allow-all-hosts. Joins the profile's own
+                        allowlist for the origin. The verdict's reason names
+                        the widening and `resolver_rule` carries the exact
+                        rule; a request to an allowed host that fails now
+                        counts as the page's (reachability and accountability
+                        widen together)
+  --allow-internal-hosts
+                        the SECOND opt-in for --allow-host: let an INTERNAL
+                        name (localhost, a single-label name, *.local,
+                        *.internal, *.lan, *.corp, ...) through. The page can
+                        then reach services on this machine or network under
+                        that name, and the result says isolation: widened-to-
+                        internal. Cloud metadata names, DNS-rebinding services
+                        and wildcards over shared suffixes stay refused
+  --json

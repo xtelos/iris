@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "prove",
+  "demo",
+  "--allow-all-hosts"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-prove-refuses-allow-all-hosts",
+ "note": "`--allow-all-hosts` exists on `shoot` and on a session, not on `prove`: the parser refuses it, exit 2",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

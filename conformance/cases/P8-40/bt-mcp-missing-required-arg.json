@@ -1,0 +1,19 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-missing-required-arg",
+ "note": "a missing required argument is a clean named error that names `url`",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {},
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

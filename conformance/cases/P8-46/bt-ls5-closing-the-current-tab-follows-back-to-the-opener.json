@@ -1,0 +1,450 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_LIVE_RECORDING": "1"
+ },
+ "expect": {
+  "files.film.frames": {
+   "min": 40,
+   "rule": "range"
+  },
+  "messages[*].payload**.acked": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.arrived": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.between_calls": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.bytes_dropped": {
+   "max": 10000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.dropped": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.duration_from_samples_s": {
+   "max": 600,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload**.during_calls": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.end": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.events_replayed": {
+   "max": 54525952,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.first_frame_s[*]": {
+   "max": 1800,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.fps_from_samples": {
+   "max": 120,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload**.frames_between_calls": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.frames_shielded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.gap_max_s": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.movie_duration_s": {
+   "max": 1800,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.produced_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.pushed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.retire_answered": {
+   "max": 64,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.samples": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload**.seconds": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.sha256": {
+   "rule": "any-string"
+  },
+  "messages[*].payload**.shielded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.size_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.stale_dropped": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.start": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.t0": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.t1": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.camera.spool.chunks": {
+   "max": 121,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.film.chunks_spooled": {
+   "max": 121,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.film.container.fragments": {
+   "max": 121,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload.film.frames.pushed": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload.film.frames.relayed": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload.film.idle.gaps": {
+   "max": 13,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.deferral.events_queued": {
+   "max": 54525952,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.deferral.events_waiting": {
+   "max": 4194304,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.deferral.high_water_bytes": {
+   "max": 4194304,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.frames.after_stop": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "colours": [
+     {
+      "colour": "#801e1e",
+      "expect": "present",
+      "min_frames": 8,
+      "min_pixels": 20000,
+      "name": "red",
+      "tolerance": 32
+     }
+    ],
+    "kind": "film",
+    "min_frames": 40,
+    "name": "film",
+    "path": "$TMP/artifacts/film.mp4"
+   }
+  ],
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "fixture": {
+  "server": "popup"
+ },
+ "forbid": [
+  "hunter2-secret",
+  "sk-live-S5R2-4f9Zq"
+ ],
+ "id": "bt-ls5-closing-the-current-tab-follows-back-to-the-opener",
+ "needs": [
+  "browser",
+  "ffmpeg"
+ ],
+ "note": "closing the current tab follows the session back to its opener: `pump.follow.switches` 2 (out to B and back to A); page A is in the film (page B, blue, is not asserted: its frames can arrive late under load)",
+ "owner": "P8-46",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "keep_tabs": true,
+     "ttl": 240,
+     "url": "$FIXTURE_URL/s5/a.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "film.mp4",
+     "session": "$sid"
+    },
+    "name": "iris_record_start"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.0,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Open B",
+     "role": "link",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 0.6,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "switch",
+     "session": "$sid",
+     "tab": "t2"
+    },
+    "name": "iris_tabs"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 0.8,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "action": "close",
+     "session": "$sid"
+    },
+    "name": "iris_tabs"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 0.5,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_record_stop"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "live-tabs",
+ "timeout_s": 240
+}

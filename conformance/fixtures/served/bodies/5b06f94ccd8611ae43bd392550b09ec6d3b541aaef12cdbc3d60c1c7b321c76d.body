@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8>
+<style>body{margin:0;background:#111}canvas{display:block}</style>
+<canvas id=c width="200" height="150"></canvas>
+<script>
+setTimeout(function () {
+  var g = document.getElementById('c').getContext('2d');
+  g.fillStyle = '#3e3'; g.fillRect(10, 10, 180, 130);
+}, 1200);
+</script>

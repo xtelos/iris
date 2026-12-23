@@ -1,0 +1,231 @@
+{
+  "entries": [
+    {
+      "argv_shape": {
+        "flags": [
+          "--list"
+        ],
+        "known_checks": [
+          "contrast",
+          "images",
+          "occluded",
+          "overflow",
+          "unlabeled"
+        ],
+        "positionals": "zero or more check names; none runs every proof"
+      },
+      "entry_function": "main",
+      "exit_codes": {
+        "0": "every proof proven (and `--list`)",
+        "1": "at least one proof is not-proven",
+        "2": "no proof is not-proven but at least one is blind, or an unknown check name"
+      },
+      "exit_codes_declared_but_not_found_as_literal_return": [],
+      "exit_codes_found_in_source": {
+        "main": [
+          0,
+          1,
+          2
+        ]
+      },
+      "main_guard": true,
+      "module": "iris.checks",
+      "name": "checks",
+      "native_spelling": "iris checks [--list] [CHECK ...]",
+      "native_spelling_decision": "SPEC C-26",
+      "needs_browser": true,
+      "needs_browser_note": "`--list` does not; a proof run launches the browser (not exercised here)",
+      "python_spelling": "python3 -m iris.checks [--list] [CHECK ...]",
+      "stderr": "unknown check(s): ... (known: ...) on an unknown name",
+      "stdout": "json.dumps(rows, indent=2); `--list` prints the check table"
+    },
+    {
+      "argv_shape": {
+        "flags": [
+          "--json"
+        ],
+        "known_checks": [
+          "contrast",
+          "images",
+          "occluded",
+          "overflow",
+          "unlabeled"
+        ],
+        "positionals": "zero or more check names"
+      },
+      "entry_function": "main",
+      "exit_codes": {
+        "0": "every row read without a ledger error",
+        "1": "at least one row has a ledger error",
+        "2": "an unknown check name"
+      },
+      "exit_codes_declared_but_not_found_as_literal_return": [],
+      "exit_codes_found_in_source": {
+        "cmd_status": [
+          0,
+          1,
+          2
+        ]
+      },
+      "main_guard": true,
+      "module": "iris.graduation",
+      "name": "graduation status",
+      "native_spelling": "iris graduation status [CHECK ...] [--json]",
+      "native_spelling_decision": "SPEC C-26",
+      "needs_browser": false,
+      "python_spelling": "python3 -m iris.graduation status [CHECK ...] [--json]"
+    },
+    {
+      "argv_shape": {
+        "exactly_one_of": [
+          "--file",
+          "--url",
+          "--private"
+        ],
+        "flags": [
+          "--file",
+          "--url",
+          "--private",
+          "--label",
+          "--label-source",
+          "--dry-run"
+        ],
+        "label_sources": [
+          "fixture",
+          "human"
+        ],
+        "labels": [
+          "clean",
+          "defect"
+        ],
+        "page_kinds": [
+          "fixture",
+          "public",
+          "private"
+        ],
+        "refused_by_name_exit_2": [
+          "--result",
+          "--fired",
+          "--observed",
+          "--verdict",
+          "--content-sha256",
+          "--sha256",
+          "--sha",
+          "--hash",
+          "--run-sha256",
+          "--iris",
+          "--date",
+          "--run-at",
+          "--kind",
+          "--page",
+          "--reason"
+        ]
+      },
+      "entry_function": "main",
+      "exit_codes": {
+        "0": "recorded (or a dry run)",
+        "1": "refused (a ledger error)",
+        "2": "usage, an unknown check, or a flag that tries to hand `record` a result by hand"
+      },
+      "exit_codes_declared_but_not_found_as_literal_return": [],
+      "exit_codes_found_in_source": {
+        "cmd_record": [
+          0,
+          1,
+          2
+        ]
+      },
+      "main_guard": true,
+      "module": "iris.graduation",
+      "name": "graduation record",
+      "native_spelling": "iris graduation record CHECK (--file PATH | --url URL | --private URL) --label clean|defect --label-source fixture|human [--dry-run]",
+      "native_spelling_decision": "SPEC C-26",
+      "needs_browser": true,
+      "python_spelling": "python3 -m iris.graduation record CHECK (--file PATH | --url URL | --private URL) --label clean|defect --label-source fixture|human [--dry-run]"
+    },
+    {
+      "entry_function": "main",
+      "exit_codes": {
+        "0": "help was asked for by name (USAGE on stdout)",
+        "2": "no argument or an unknown verb (USAGE on stderr)"
+      },
+      "exit_codes_declared_but_not_found_as_literal_return": [],
+      "exit_codes_found_in_source": {
+        "main": [
+          0,
+          2
+        ]
+      },
+      "main_guard": true,
+      "module": "iris.graduation",
+      "name": "graduation (no verb)",
+      "native_spelling": "iris graduation [-h|--help|help]",
+      "native_spelling_decision": "SPEC C-26",
+      "needs_browser": false,
+      "python_spelling": "python3 -m iris.graduation [-h|--help|help]",
+      "usage_text": "usage: python3 -m iris.graduation status [CHECK ...] [--json]\n       python3 -m iris.graduation record CHECK (--file PATH | --url URL | --private URL)\n                   --label clean|defect --label-source fixture|human [--dry-run]\n\n  status   each check's state (graduated, grandfathered, advisory) from the ledger.\n  record   RUN one page through the real ritual with the check switched on, and append what\n           that run said. fired, observed and result are DERIVED from the run; the only things\n           you supply are the page and the label (your claim about the page, never the check's\n           own output). There is no flag to enter a result, a verdict or a hash, and passing\n           one is refused. --file is a page inside this repo (id fixture:<path>, hash of its\n           normalised content); --url a public page (id url:<normalised>); --private a local or\n           private app's page (an id keyed with this machine's secret, no url stored). For --url\n           and --private the content hash is of the DOM the browser rendered in that same run.\n           Refuses a page already recorded (by id or by content), a planted fixture, and a run\n           iris could not read cleanly. Exit 0 recorded, 1 refused, 2 usage."
+    },
+    {
+      "argv_shape": {
+        "flags": [
+          "--film"
+        ],
+        "positionals": "one or more sidecar paths; `--film` takes exactly one",
+        "schema_version": 1,
+        "usage_literals": [
+          "usage: python3 -m iris.timeline_schema [--film <take.mp4>] <sidecar.json>...\n"
+        ]
+      },
+      "entry_function": "main",
+      "exit_codes": {
+        "0": "every file holds the schema",
+        "1": "a file is unreadable or holds a problem",
+        "2": "usage (no file, `--film` without a path, or `--film` with more than one sidecar)"
+      },
+      "exit_codes_declared_but_not_found_as_literal_return": [
+        0,
+        1
+      ],
+      "exit_codes_found_in_source": {
+        "main": [
+          2
+        ]
+      },
+      "main_guard": true,
+      "module": "iris.timeline_schema",
+      "name": "timeline validate",
+      "native_spelling": "iris timeline validate [--film TAKE.mp4] SIDECAR.json [SIDECAR.json ...]",
+      "native_spelling_decision": "SPEC C-26",
+      "needs_browser": false,
+      "python_spelling": "python3 -m iris.timeline_schema [--film TAKE.mp4] SIDECAR.json [SIDECAR.json ...]",
+      "stdout": "per file: `<path>: the timeline holds the schema`, or `<path>: N problem(s)` and the problems, or `<path>: unreadable (...)` (exit 1)"
+    }
+  ],
+  "meta": {
+    "counts": {
+      "entries_listed": 5,
+      "side_entry_points": 3
+    },
+    "definitions": {
+      "exit_codes": "stated here from reading the source (SPEC: read, not run); `exit_codes_found_in_source` is the integer literals the entry functions return, derived by ast, and `exit_codes_declared_but_not_found_as_literal_return` lists a declared code the entry reaches some other way (a computed `return`)",
+      "native_spelling": "C-26: additions under C-13 that exist only in Rust, kept as spellings so P8 rows that port them have their names",
+      "side_entry_points": "the modules under `iris/` with an `if __name__ == \"__main__\"` guard, minus `cli` (`bin/iris` fronts it): found by ast, and the generator stops if one has no entry below. `entries_listed` splits graduation into status, record and the no-verb help"
+    },
+    "file": "entrypoints.json",
+    "fronted_by_bin_iris": [
+      "cli"
+    ],
+    "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+    "frozen_commit_note": "iris/ and bin/iris equal this commit (SPEC D-7) plus the two port-support changes of P8-13 (SPEC D-9: the test clock seam and the registry format version) and the four C-10 fixes (`iris/emulation.py`: `apply_viewport` keeps the size it came from before its send; `iris/servers.py`: `appearing` and `_await_start` time their waits on `time.monotonic()`; the in-page probes read DOM members through the isolated world's own prototypes, `iris/jsprelude.py` piece `own` and the probes of the shoot arms, and a null overflow reading on a page that was looked at is `unverified:overflow`, `iris/ritual_judge.py`; `iris/procs.py` and `iris/session.py`: a recorded session is signalled only if its process's own command line carries the recorded `--user-data-dir`; a record that fails the check is kept and listed as before, never dropped), and nothing else; iris_tree_sha256 is the proof a later reader can recompute",
+    "generator": "conformance/tools/extract_contract.py",
+    "generator_version": 1,
+    "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+    "iris_version": "0.3.0.dev0",
+    "modules_with_main_guard": [
+      "checks",
+      "cli",
+      "graduation",
+      "timeline_schema"
+    ]
+  }
+}

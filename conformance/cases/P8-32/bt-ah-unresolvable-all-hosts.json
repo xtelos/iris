@@ -1,0 +1,34 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--allow-all-hosts"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>Nowhere</title><script src=\"http://no-such-host.invalid/lib.js\"></script><h1>Nowhere</h1><p>text</p>"
+  }
+ },
+ "id": "bt-ah-unresolvable-all-hosts",
+ "needs": [
+  "browser"
+ ],
+ "note": "with `--allow-all-hosts` the same unresolvable name is the world's doing: `blackholed` is empty and the reason does not blame the blackhole",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "host-policy",
+ "timeout_s": 120
+}

@@ -1,0 +1,52 @@
+{
+ "case_sha256": "54715a59051cfcd859e144a5c37de693df20de6a0f15760f08587874aaea0245",
+ "format": 1,
+ "id": "bt-pf-list-shadowing",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "profiles": [
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "localhost",
+     "kind": "local",
+     "landing": "http://localhost:43002/",
+     "login": false,
+     "name": "demo",
+     "port": 43002,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": false,
+     "routes": [
+      "/",
+      "/about"
+     ],
+     "scheme": "http",
+     "settle": 0.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": false,
+     "urls": [
+      "http://localhost:43002/",
+      "http://localhost:43002/about"
+     ]
+    }
+   ]
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the case now seeds a file `demo` (it shadowed the shipped row of that name before): one `local` row, `shadows` false (count 1)."
+ }
+}

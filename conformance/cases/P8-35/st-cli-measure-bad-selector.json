@@ -1,0 +1,36 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--selector",
+  "[",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><h1>Hello</h1>"
+  }
+ },
+ "id": "st-cli-measure-bad-selector",
+ "needs": [
+  "browser"
+ ],
+ "note": "a selector that is not CSS, on a real page (one-shot): `refused:selector`, nothing measured",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 120
+}

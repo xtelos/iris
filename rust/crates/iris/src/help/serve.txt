@@ -1,0 +1,8 @@
+usage: iris serve [-h] [--json] repo
+
+positional arguments:
+  repo
+
+options:
+  -h, --help  show this help message and exit
+  --json

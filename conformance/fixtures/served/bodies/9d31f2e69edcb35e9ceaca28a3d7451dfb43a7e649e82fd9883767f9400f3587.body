@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>clip</title><style>body{margin:0;font:16px sans-serif}button,a{font:inherit}</style><h1>Kind</h1><p>Real text.</p><div id=sc style='width:200px;height:40px;overflow:hidden'><button>Up</button><div style='height:200px'></div></div><script>document.getElementById('sc').scrollTop=100</script>

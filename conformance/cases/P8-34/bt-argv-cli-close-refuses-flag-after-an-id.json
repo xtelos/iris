@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "--json",
+  "--",
+  "s1 --everyone"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-argv-cli-close-refuses-flag-after-an-id",
+ "note": "`session close -- s1 --everyone`: a flag-looking id after the separator is `refused:session-id` and exit 2, before any registry access",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "session-open-close"
+}

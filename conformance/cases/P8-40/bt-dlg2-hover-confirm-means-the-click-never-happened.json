@@ -1,0 +1,160 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "before.html": "<!doctype html><meta charset=utf-8><title>Before</title><h1>Before</h1><p role=status id=out>idle</p><button onmouseover=\"window.h = confirm('Hover first?')\" onclick=\"window.c = 1;document.getElementById('out').textContent='c'\">Buy</button> <button onmouseover=\"window.h = confirm('Hover twice?')\" ondblclick=\"window.d = 1;document.getElementById('out').textContent='d'\">Twice</button> <button onmouseover=\"window.h = confirm('Hover menu?')\" oncontextmenu=\"window.x = 1;document.getElementById('out').textContent='x'\">Menu</button> <input type=checkbox aria-label=Agree onmouseover=\"window.h = confirm('Hover agree?')\" onchange=\"window.a = 1;document.getElementById('out').textContent='a'\"> <button onmouseover=\"window.h = confirm('Hover wheel?')\" onwheel=\"window.w = 1;document.getElementById('out').textContent='w'\">Spin</button> <button onmouseover=\"window.h = confirm('Hover drag?')\" ondragstart=\"window.g = 1;document.getElementById('out').textContent='g'\" draggable=true>Carry</button> <button>Drop</button>"
+  }
+ },
+ "id": "bt-dlg2-hover-confirm-means-the-click-never-happened",
+ "needs": [
+  "browser"
+ ],
+ "note": "a confirm on mouseover: `unverified:dialog`, `dialog_open` the confirm, the reason says NOT confirmed and names the message; the answer is a real `acted` and the session verdict stays `unverified:dialog`; the click never fired (`idle`)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/before.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Buy",
+     "role": "button",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "value": "accept",
+     "verb": "dialog"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "text",
+     "deadline": 1,
+     "expected": "idle",
+     "session": "$sid"
+    },
+    "name": "iris_check"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "dialog",
+ "timeout_s": 180
+}

@@ -1,0 +1,48 @@
+{
+ "case_sha256": "435651cd8cb72ec150a84b990be48c9811487377d595a4ac43516f3e501cf2ca",
+ "format": 1,
+ "id": "bt-tab-cli-record-refuses-keep-tabs",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "refused:keep-tabs",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": null,
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": null,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "--keep-tabs is for a live session (`iris session open --keep-tabs`): a take films ONE page, and a tab it did not film would be a page the film does not show. Nothing was recorded",
+   "screenplay": "does-not-matter.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "refused:keep-tabs",
+   "steps": [],
+   "stills": null,
+   "teardown": null,
+   "timeline": null,
+   "variant": null,
+   "verdict": null,
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

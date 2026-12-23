@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Alert</title><script>alert('hello from the page')</script><h1>after the alert</h1>"
+  }
+ },
+ "id": "bt-dlg-shoot-alert-on-load",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page that alerts on load is `unverified` (not a 33-second hang) and the reason names the message",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "dialog-arms",
+ "timeout_s": 120
+}

@@ -1,0 +1,18 @@
+{
+ "case_sha256": "da8b177d1a5d4d96a4afe7906ea176e388a33e1fcc529ba5db94aa420d7609e9",
+ "format": 1,
+ "id": "st-cli-tl-plant-slice-b-timeline-marks-0-n-7",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 3 problem(s)\n  marks[0]: step 3 is a step that did not run, and carries no mark\n  marks[0]: step_id 'approve' is not step 3's id ('step-3')\n  marks[1]: runs backwards in step order (step 2 after step 3)\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

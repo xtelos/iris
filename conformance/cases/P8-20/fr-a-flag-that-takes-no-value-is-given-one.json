@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--json=x"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "fr-a-flag-that-takes-no-value-is-given-one",
+ "note": "`--json=x`: `--json` is a switch, so argparse refuses the value it was handed (`ignored explicit argument 'x'`)",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "exit-2"
+}

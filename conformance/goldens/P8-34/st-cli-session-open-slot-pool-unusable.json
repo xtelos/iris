@@ -1,0 +1,48 @@
+{
+ "case_sha256": "dd164cf7a5cf50246899fe95e31df442dab876cdf054346b68294b9d31330e33",
+ "format": 1,
+ "id": "st-cli-session-open-slot-pool-unusable",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": "refused:slots-unavailable",
+   "artifact_dir": null,
+   "blackhole": true,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "refused:slots-unavailable: no browser was started, because iris cannot use its box-wide browser slot pool: $TMP/slots is a symlink or not a directory, and iris will not follow it. Point IRIS_SESSIONS (or XDG_STATE_HOME) at a directory iris can write, fix the path named above, or set IRIS_BROWSER_SLOTS=off to run without the box-wide limit (concurrency is then unbounded)",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": {
+    "dir": "$TMP/slots",
+    "reason": "$TMP/slots is a symlink or not a directory, and iris will not follow it"
+   },
+   "state": "refused:slots-unavailable",
+   "uploads": null,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+  }
+ },
+ "owner": "P8-34",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

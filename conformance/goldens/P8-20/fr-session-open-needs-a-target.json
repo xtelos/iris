@@ -1,0 +1,18 @@
+{
+ "case_sha256": "41952c0c9f182505a8f72e60baf93d78205dd593d2203365d9d9f1c053bce638",
+ "format": 1,
+ "id": "fr-session-open-needs-a-target",
+ "observed": {
+  "exit": 2,
+  "stderr": "usage: iris session open [-h] (--url URL | --repo REPO) [--route ROUTE]\n                         [--allow-scheme SCHEME] [--ttl TTL] [--dpr DPR]\n                         [--window WxH] [--device NAME] [--allow-all-hosts]\n                         [--allow-host HOST] [--allow-internal-hosts] [--hold]\n                         [--keep-open] [--login] [--settle SETTLE]\n                         [--keep-tabs] [--allow-downloads]\n                         [--max-download-mb MB] [--allow-uploads DIR]\n                         [--max-upload-mb MB] [--owner TAG] [--json]\niris session open: error: one of the arguments --url --repo is required\n",
+  "stdout": ""
+ },
+ "owner": "P8-20",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

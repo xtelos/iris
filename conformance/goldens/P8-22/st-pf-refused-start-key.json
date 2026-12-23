@@ -1,0 +1,25 @@
+{
+ "case_sha256": "dac671691d13be6b483eba0b7d05922bcf267c881e25c6c518157f14afd687b8",
+ "format": 1,
+ "id": "st-pf-refused-start-key",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unknown-repo",
+   "reason": "unknown repo 'starter'; known: ; a local profile file for it (starter.json) was skipped: start: it would be a program or a place iris runs or enters: a profile file is data, so a `start` command needs a format 2 file (`format: 2`) in a guarded profiles directory (yours, and not writable by group or others)",
+   "repo": "starter",
+   "state": "unknown-repo"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the golden this one replaces (2026-12-18, itself read against the frozen Python's); recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after the format 1 refusal sentences stopped naming profiles.py and servers._REMOTE_REPOS (2026-12-19). What moved: only the tail of the refusal sentence of a format 1 file that carries a start, host or login key, which now names the format 2 file and its guarded profiles directory; every other field is unchanged."
+ }
+}

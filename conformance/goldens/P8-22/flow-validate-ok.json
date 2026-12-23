@@ -1,0 +1,35 @@
+{
+ "case_sha256": "a78c92ba0815e09a81b0cd4eb8ae8da3c958eb3bb10f931c91f4d3ee46b54f19",
+ "format": 1,
+ "id": "flow-validate-ok",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "notes": [],
+   "pacing": [
+    {
+     "dwell": 0.0,
+     "dwell_source": "default",
+     "interval": null,
+     "n": 1,
+     "pace": 1.0,
+     "pace_source": "default"
+    }
+   ],
+   "path": "$TMP/config/iris/flows/ok.json",
+   "problems": [],
+   "reason": "the screenplay is valid",
+   "state": "valid"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

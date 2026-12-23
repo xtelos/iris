@@ -1,0 +1,56 @@
+{
+ "argv": [
+  "verify",
+  "stfix",
+  "/a.html",
+  "--after",
+  "no-such-flow.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>Go</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><button>Go</button><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-verify-an-unopened-flow-skips-the-ready-wait",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--after` names a flow that is not there, and the profile declares a `ready` condition that would never be met: `unverified:after` speaks first, and waiting out the deadline on the front door could not change that, so the wait is NOT run (`ready.polls` 0, `met` false, `not evaluated`)",
+ "owner": "P8-39",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\"], \"ready\": {\"text\": \"this text is never painted\"}, \"ready_timeout\": 3}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "flow-run",
+ "timeout_s": 240
+}

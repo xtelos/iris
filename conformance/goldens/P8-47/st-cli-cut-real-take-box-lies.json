@@ -1,0 +1,31 @@
+{
+ "case_sha256": "a865945f0f6f7380d646e00b8c510d19e9efa0df1b707d3130ef7078a6ef8464",
+ "format": 1,
+ "id": "st-cli-cut-real-take-box-lies",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "unverified:cut-output",
+   "evidence": false,
+   "out": null,
+   "reason": "the browser decoded the take as 1920x1080, not the 1280x720 the timeline describes; nothing was written",
+   "sidecar": null,
+   "state": "unverified:cut-output"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

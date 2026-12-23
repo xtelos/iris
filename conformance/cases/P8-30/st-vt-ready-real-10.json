@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/rewatch",
+  "--json",
+  "--settle",
+  "4"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/rewatch": {
+    "body": "<!doctype html><meta charset=utf-8><title>rewatch</title><style>body{font-family:sans-serif;margin:24px}</style><h1>rewatch</h1><p>Real text, so the capture clears the blank floor.</p><a href='#'>Home</a><p id=t>tick 0</p><script>setTimeout(function(){document.getElementById('t').textContent='tick one (changed)'},400);setTimeout(function(){var b=document.createElement('button');b.textContent='Save';document.body.appendChild(b);var w=document.createElement('div');w.id='w';w.style.cssText='width:3000px;background:#ccc';w.textContent='mounting';document.body.appendChild(w);var n=0;var h=setInterval(function(){n++;w.textContent='mounting '+'.'.repeat(n);if(n>=12){clearInterval(h);w.style.width='200px';w.textContent='mounted'}},100)},5000)</script>",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-ready-real-10",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestAReadyWaitThatSawTheNetworkMountIsRewatched.test_the_same_page_without_a_condition_is_what_it_was): `ritual.verify` of `/rewatch` with `--settle 4`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

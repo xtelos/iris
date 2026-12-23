@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>Sign in</title>
+<main><label>Username <input id=u aria-label="Username"></label>
+<label>Password <input id=p type=text aria-label="Password"></label>
+<button id=go type=button aria-label="Sign in">Sign in</button></main>
+<script>document.getElementById('go').onclick = function(){
+  alert('Wrong password: ' + document.getElementById('p').value);
+};</script>

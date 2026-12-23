@@ -1,0 +1,18 @@
+{
+ "case_sha256": "8745ce4ca87ab9d25ddd37a0c2561966b92732e447026b2af9e03e57cdf61db4",
+ "format": 1,
+ "id": "st-cli-tl-args-film-differs",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 1 problem(s)\n  the film at $TMP/take.mp4 hashes to a3ead5eedad5df82318c51685dbc1c147a36d1ff8584fc82de6b08d0bf63a795 and the sidecar says e3611a71ea63c2b11f29de53e2078fa98ba2f1289a8bb44b4f204e0e89830853: it is not the film this timeline describes\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

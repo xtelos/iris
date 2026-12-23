@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "../../etc/passwd",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-fv-climbs-out",
+ "note": "a relative path that climbs out of the flows directory is `unreadable`",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {},
+ "tag": "flow-validate"
+}

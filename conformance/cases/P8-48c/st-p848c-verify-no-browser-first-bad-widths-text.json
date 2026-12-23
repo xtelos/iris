@@ -1,0 +1,47 @@
+{
+ "argv": [
+  "verify",
+  "demo",
+  "/",
+  "--json",
+  "--widths",
+  "wide"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "st-p848c-verify-no-browser-first-bad-widths-text",
+ "note": "`verify demo / --widths wide` with no browser: `refused:no-browser`, never `invalid --widths` (the browser is asked for first)",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 8100,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "verify-widths"
+}

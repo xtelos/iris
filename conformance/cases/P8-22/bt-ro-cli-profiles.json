@@ -1,0 +1,31 @@
+{
+ "argv": [
+  "profiles",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$SESSIONS",
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-ro-cli-profiles",
+ "note": "iris profiles writes nothing: the root listed afterwards is as seeded",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "profiles"
+}

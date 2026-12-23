@@ -1,0 +1,18 @@
+{
+ "case_sha256": "d10f4d368d34ee22fe7a69e23e8aa3ca70ead5aa308e18c08031aee8ad72c3c5",
+ "format": 1,
+ "id": "st-cli-tl-args-film-missing",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 1 problem(s)\n  the film at $TMP/no-film.mp4 could not be read to check its hash (FileNotFoundError)\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

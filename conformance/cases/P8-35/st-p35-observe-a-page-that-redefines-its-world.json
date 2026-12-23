@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Hostile</h1><button id=b>Real</button><div onclick='x=1' style='width:200px;height:40px;cursor:pointer'>Card</div><script>Object.defineProperty(window,'innerWidth',{get:function(){return 5}});Object.defineProperty(window,'innerHeight',{get:function(){return 5}});JSON.stringify=function(){return '[]'};JSON.parse=function(){return {}};Array.prototype.push=function(){return 0};Array.prototype.map=function(){return []};Array.prototype.filter=function(){return []};Array.prototype.slice=function(){return []};Element.prototype.getBoundingClientRect=function(){return {x:0,y:0,width:0,height:0,left:0,top:0}};window.getComputedStyle=function(){return {}};Object.defineProperty(Node.prototype,'parentNode',{get:function(){return null}});Object.defineProperty(Node.prototype,'nodeType',{get:function(){return 0}});Document.prototype.querySelectorAll=function(){return []};Event.prototype.composedPath=function(){return []};</script>"
+  }
+ },
+ "id": "st-p35-observe-a-page-that-redefines-its-world",
+ "needs": [
+  "browser"
+ ],
+ "note": "a page that redefines `innerWidth`, `JSON`, `Array.prototype` AND the DOM prototypes the page-world hand-off walks (`Node.prototype.parentNode`, `nodeType`, `Document.prototype.querySelectorAll`): the listing (isolated world) is the page's own, and the one reading that needs the page's world cannot be taken, so the off-tree count is `null` (iris could not read it), never zero",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

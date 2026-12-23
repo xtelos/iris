@@ -1,0 +1,292 @@
+{
+ "case_sha256": "7768e63dee906819b327f4b94f8268d5165b9a03117400151efb303ae2647bef",
+ "format": 1,
+ "id": "st-cli-record-still-with-no-direction",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "01-go": {
+    "decoded": true,
+    "dominant": "#ffffff",
+    "height": 800,
+    "png": true,
+    "present": true,
+    "size_ok": true,
+    "width": 1280
+   },
+   "film": {
+    "colours": {
+     "white": {
+      "expect": "present",
+      "met": true
+     }
+    },
+    "decoded": true,
+    "frames": 40,
+    "frames_ok": true,
+    "present": true,
+    "size_ok": true
+   },
+   "tree:artifacts": [
+    "film.mp4",
+    "film.mp4.json",
+    "film.mp4.stills",
+    "film.mp4.stills/01-go.png"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": null,
+   "bytes": 21394,
+   "chunked": false,
+   "container": {
+    "avc_level": 31,
+    "avc_profile": 66,
+    "brand": "isom",
+    "complete": true,
+    "constant_frame_duration": false,
+    "duration_from_samples_s": 3.9661,
+    "fps_from_samples": 30.00428632661809,
+    "fragments": 2,
+    "incomplete_reason": null,
+    "movie_duration_s": 3.967,
+    "ok": true,
+    "sample_entry": "avc1",
+    "samples": 119,
+    "size_bytes": 21394,
+    "track_height": 400.0,
+    "track_width": 640.0
+   },
+   "dialogs": [],
+   "direction": {
+    "caption_place_asked": 0,
+    "captions": 0,
+    "cards": [],
+    "on": false,
+    "zooms": [],
+    "zooms_performed": 0,
+    "zooms_refused": 0
+   },
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": 3.964,
+   "filmed": null,
+   "forwarded": 4,
+   "frames": 4,
+   "login": null,
+   "out": "$TMP/artifacts/film.mp4",
+   "quality": {
+    "achieved_bits_per_second": 43177,
+    "avc_level": 31,
+    "avc_profile": 66,
+    "avc_profile_source": "container avcC",
+    "bitrate_requested": null,
+    "bitrate_source": "recorder default",
+    "mime_type": "video/mp4;codecs=avc1.42001f",
+    "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+    "note": "`video_bits_per_second` is the recorder's setting and `achieved_bits_per_second` (the kept file's bytes over the film's seconds) is not the setting: the real-time encoder does not spend what it is asked (below the ask on a quiet or dense page, above it on fully changing content)",
+    "profile_requested": "baseline",
+    "video_bits_per_second": 2500000,
+    "video_bits_per_second_source": "recorder read-back"
+   },
+   "reason": "4 frame(s) relayed over 2.68s into film.mp4; 1 step(s), verdict acted",
+   "screenplay": "$TMP/sp.json",
+   "seconds": 2.6843,
+   "server_teardown": null,
+   "sidecar": "$TMP/artifacts/film.mp4.json",
+   "state": "recorded",
+   "steps": [
+    {
+     "arm": null,
+     "kind": "act",
+     "locator": {
+      "name": "Go",
+      "role": "button"
+     },
+     "n": 1,
+     "reason": "click on button \"Go\"",
+     "state": "acted",
+     "verb": "click"
+    }
+   ],
+   "stills": {
+    "bytes": 28592,
+    "count": 1,
+    "derived_from": "a Page.captureScreenshot of the page under test, taken once after the step's effect and dwell at the moment its rect_of regions were read, at clip.scale over the window; the page only (no caption, zoom or cursor from the film); a derived image for marketing, never evidence: no verdict, baseline or contact sheet reads it",
+    "dir": "$TMP/artifacts/film.mp4.stills",
+    "evidence": false,
+    "reason": null,
+    "removed_stale": [],
+    "requested": 1
+   },
+   "teardown": "closed",
+   "timeline": {
+    "chapters": [],
+    "clock": {
+     "basis": "compositor",
+     "origin": "MediaRecorder.start() in the compositor document (__iris.t0): film time 0",
+     "source": "performance.now() - __iris.t0, read when the compositor RAN the stamp command, so a stamp trails the host's send by the compositor's own queueing",
+     "span_check": {
+      "container_basis": "samples",
+      "container_s": 3.966,
+      "diff_s": 0.002,
+      "ok": true,
+      "reason": null,
+      "recorder_span_s": 3.964,
+      "tolerance_s": 0.25
+     },
+     "stamp_jitter_s": 0.001,
+     "unit": "seconds"
+    },
+    "cursor": {
+     "basis": "glide and drag events the compositor drew, banked on its own clock when it RAN each one; a frame's own cursor position is not a sample",
+     "capped_by_compositor": false,
+     "clicks": [
+      {
+       "id": "go",
+       "n": 1,
+       "point": [
+        30.0,
+        202.0
+       ],
+       "t": 2.708,
+       "t_basis": "last-glide-event",
+       "verb": "click",
+       "window": [
+        2.586,
+        2.909
+       ]
+      }
+     ],
+     "raw_count": 1,
+     "reason": null,
+     "samples": [
+      [
+       2.708,
+       30.0,
+       202.0
+      ]
+     ],
+     "thinned": false,
+     "unit": "t in seconds of film; x and y in CSS pixels of the viewport"
+    },
+    "derived_from": "stamps the compositor banked at each step's boundaries and moments (send_no_wait), DOM rects read from the page's isolated world after each step's effect, and the glide events the compositor drew; a navigation aid, never evidence: no verdict reads it, and the film is what it is regardless",
+    "film": {
+     "bytes": 21394,
+     "mime_type": "video/mp4;codecs=avc1.42001f",
+     "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+     "reason": null,
+     "seconds": 3.964,
+     "sha256": "7b56d304366abc7a0b0fa044429a8c232669be00ee263f887cdb951a1ae2ef99"
+    },
+    "film_gaps": [
+     {
+      "t0": 0.065,
+      "t1": 2.639,
+      "why": "no-frames"
+     },
+     {
+      "t0": 2.699,
+      "t1": 3.964,
+      "why": "no-frames"
+     }
+    ],
+    "film_gaps_capped": false,
+    "film_gaps_reason": null,
+    "film_gaps_threshold_s": 1.0,
+    "frame": {
+     "height": 400,
+     "width": 640
+    },
+    "marks": [],
+    "reserved": [],
+    "steps": [
+     {
+      "caption": null,
+      "end": 2.96,
+      "hidden": false,
+      "id": "go",
+      "id_source": "author",
+      "kind": "act",
+      "motion": {
+       "frames_decoded": 2,
+       "frames_relayed": 2
+      },
+      "n": 1,
+      "ran": true,
+      "reason": null,
+      "regions": [],
+      "start": 2.004,
+      "state": "acted",
+      "still": {
+       "bytes": 28592,
+       "dpr": 1.0,
+       "evidence": false,
+       "height": 800,
+       "path": "film.mp4.stills/01-go.png",
+       "scale": 2.0,
+       "scale_asked": 2,
+       "sha256": "1c104668d5db5576f076079481cbba85bdf06ac88193e8b428e4f0ee0f81f5a9",
+       "t": 2.919,
+       "width": 1280
+      },
+      "still_reason": null,
+      "t_acted": 2.909,
+      "t_action": 2.586,
+      "target": {
+       "moment": "after-act",
+       "reason": null,
+       "rect": {
+        "clipped": false,
+        "css": [
+         8.0,
+         187.59,
+         44.0,
+         30.0
+        ],
+        "dpr": 1.0,
+        "fractions": [
+         0.0125,
+         0.468984,
+         0.06875,
+         0.075
+        ],
+        "frame": {
+         "height": 400,
+         "width": 640
+        },
+        "scroll": [
+         0.0,
+         0.0
+        ],
+        "viewport_css": {
+         "height": 400.0,
+         "width": 640.0
+        }
+       },
+       "source": "locator",
+       "t": 2.909
+      },
+      "verb": "click",
+      "zoom": null
+     }
+    ],
+    "version": 1
+   },
+   "variant": null,
+   "verdict": "acted",
+   "vtt": null
+  }
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

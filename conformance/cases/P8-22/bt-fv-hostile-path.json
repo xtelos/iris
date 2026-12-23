@@ -1,0 +1,25 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "no\u001b[2Jfile\u202e.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "forbid": [
+  {
+   "regex": "[\\x1b\u202e]"
+  }
+ ],
+ "id": "bt-fv-hostile-path",
+ "note": "a path with ESC `[2J` and a bidi override names no file: `unreadable`, the path escaped once",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {},
+ "tag": "flow-validate"
+}

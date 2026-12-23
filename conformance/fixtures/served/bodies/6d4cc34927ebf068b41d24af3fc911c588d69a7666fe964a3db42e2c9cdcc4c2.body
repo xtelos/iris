@@ -1,0 +1,1 @@
+throw new Error("PROBE-OWN-BOOM: the page's own code blew up");

@@ -1,0 +1,79 @@
+{
+ "case_sha256": "b0dc04f179659d85464ff68bbbc4815b313f5cf47a939dd6c79ee458c147dbc8",
+ "format": 1,
+ "id": "si-rehearse-key-up-refused",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "unverified:release-failed",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": 1,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 1 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does). Ledger: unverified:release-failed. This is not a verification of the app",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": "unverified:release-failed",
+     "kind": "act",
+     "locator": {
+      "name": "Search all",
+      "role": "button"
+     },
+     "n": 1,
+     "reason": "press on button \"Search all\" was held for 0.3s and the release did NOT happen: Input.dispatchKeyEvent failed: {'code': -32000, 'message': 'Target closed'}. iris tried twice. The key ArrowDown is STILL HELD DOWN in the browser. The session is not clean: the next input verb releases it first, or is refused if it still cannot",
+     "resolution": "failed",
+     "state": "unverified:release-failed",
+     "verb": "press"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "unverified:release-failed",
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash).",
+  "stand_in": {
+   "fault": "error-reply",
+   "launch": "pipe",
+   "note": "a scripted stand-in, never a real-browser row (P8-11, C-28)",
+   "params": {
+    "message": "Target closed",
+    "method": "Input.dispatchKeyEvent",
+    "where": {
+     "type": "keyUp"
+    }
+   },
+   "transcript": "rehearse-hold.jsonl",
+   "transcript_sha256": "fca0912dda6fb23dc0390ebb725a32cfd24a382943f886f71360a033db288869",
+   "version": "iris stand-in browser 1.0 (a scripted CDP replay, not Chrome)"
+  }
+ }
+}

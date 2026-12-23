@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><h1>Hello</h1>"
+  }
+ },
+ "id": "st-cli-session-open-slot-pool-unusable",
+ "needs": [
+  "browser"
+ ],
+ "note": "the box-wide browser slot pool cannot be used (a FILE stands where its directory goes): `refused:slots-unavailable`, no browser started, nothing recorded",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/slots": "not a directory"
+  }
+ },
+ "tag": "session-cap",
+ "timeout_s": 120
+}

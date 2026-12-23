@@ -1,0 +1,8 @@
+usage: iris doctor [-h] [--json] [--media]
+
+options:
+  -h, --help  show this help message and exit
+  --json
+  --media     instead: launch a scratch browser and report WebCodecs, the
+              codecs it supports, and the optional ffmpeg by capability (CLI
+              only: it is not part of the read-only iris_doctor tool)

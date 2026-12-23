@@ -1,0 +1,75 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_ARTIFACT_ROOT": "$EXT/artifacts",
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent",
+  "IRIS_TEST_CLOCK": "4000000000"
+ },
+ "expect": {
+  "stdout.sessions[*].age": {
+   "max": 10000000000,
+   "min": 1790000000,
+   "rule": "range"
+  },
+  "stdout.sessions[*].deadline": {
+   "max": 3999999999.0,
+   "min": 3999999999.0,
+   "rule": "range"
+  },
+  "stdout.sessions[*].expires_in": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.sessions[*].holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "stdout.sessions[*].opened_at": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.sessions[*].pid": {
+   "name": "pid",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "clk-off-a-future-start-does-not-reap-a-strangers-session",
+ "note": "CONTROL, the review F2 shape (SPEC C-30): IRIS_TEST_CLOCK=4000000000 (later than a stranger's live record's deadline 3999999999) with IRIS_ARTIFACT_ROOT=$EXT/artifacts, so the seam is NOT armed: `iris sessions` reads the real clock, leaves the registry byte-identical and the stranger alive. Armed, the reaper would find the deadline behind the clock and close the stranger's session",
+ "owner": "P8-13",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 3999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-live\"\n  }\n }\n}",
+   "$TMP/tmp/iris-session-live/Default/Preferences": "{}"
+  }
+ },
+ "stranger": true,
+ "tag": "clock-seam"
+}

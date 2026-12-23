@@ -1,0 +1,14 @@
+<!doctype html><title>Fit</title>
+<style>html,body{margin:0;height:720px;overflow:hidden;background:#101820}
+#open{position:absolute;left:12px;top:12px;width:80px;height:48px;background:#ff00ff;border:0;padding:0}
+#panel{display:none;position:absolute;left:102px;top:58px;width:1075px;height:605px;background:#1060e0}
+#card{display:none;position:absolute;left:256px;top:144px;width:768px;height:432px;background:#20c040;
+border:0;padding:0}
+#card i{position:absolute;left:20px;top:20px;width:60px;height:60px;background:#ff2020}
+#side{display:none;position:absolute;left:860px;top:460px;width:80px;height:80px;background:#804000;
+border:0;padding:0}</style>
+<button id=open aria-label="Open" onclick="document.getElementById('panel').style.display='block';
+document.getElementById('card').style.display='block';
+document.getElementById('side').style.display='block'"></button>
+<div id=panel></div><button id=card aria-label="Card"><i></i></button>
+<button id=side aria-label="Side"></button>

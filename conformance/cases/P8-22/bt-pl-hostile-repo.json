@@ -1,0 +1,24 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "nope\u001b[2J\u202e",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "forbid": [
+  {
+   "regex": "[\\x1b\u202e]"
+  }
+ ],
+ "id": "bt-pl-hostile-repo",
+ "note": "a hostile repo name is `unknown-repo` and is escaped once in the answer",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "profiles"
+}

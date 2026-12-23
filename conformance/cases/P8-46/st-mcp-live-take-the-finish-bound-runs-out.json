@@ -1,0 +1,399 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_LIVE_RECORDING": "1"
+ },
+ "expect": {
+  "messages[*].payload**.acked": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.arrived": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.between_calls": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.bytes_dropped": {
+   "max": 10000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.dropped": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.duration_from_samples_s": {
+   "max": 600,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload**.during_calls": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.end": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.fps_from_samples": {
+   "max": 120,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload**.frames_between_calls": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.frames_shielded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.gap_max_s": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.movie_duration_s": {
+   "max": 1800,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.produced_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.pushed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.samples": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload**.seconds": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.sha256": {
+   "rule": "any-string"
+  },
+  "messages[*].payload**.shielded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.size_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.start": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.t0": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.t1": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.camera.spool.chunks": {
+   "max": 61,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.film.chunks_spooled": {
+   "max": 61,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.film.container.fragments": {
+   "max": 61,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload.film.frames.relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.film.idle.gaps": {
+   "max": 12,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.deferral.events_queued": {
+   "max": 50331648,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.deferral.events_waiting": {
+   "max": 4194304,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.deferral.high_water_bytes": {
+   "max": 4194304,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.frames.after_stop": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Take</title><style>body{margin:0;font:20px sans-serif}</style><h1>Filmed</h1><button id=ok>Ok</button>"
+  }
+ },
+ "id": "st-mcp-live-take-the-finish-bound-runs-out",
+ "install": {
+  "edit": {
+   "iris/live_film.py": [
+    [
+     "FINISH_BOUND_S = {\"stop\": 20.0,",
+     "FINISH_BOUND_S = {\"stop\": 0.0,"
+    ]
+   ]
+  },
+  "kind": "constant"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "SEAM. A live take stopped with the camera's finish bound for an explicit stop (20 s, no argument sets it) swapped for none, in the install copy: the chunks spooled while the take ran are kept as a `.partial` prefix and the stop's answer is `unverified:live-take-partial`, never `recorded`. The take is eight pauses long (9.6 s) on purpose: with three (3.6 s) about one replay in ten under 24 CPU burners found no chunk spooled when the bound ran out and read `unverified:live-take-failed` instead (the kept prefix decides the state, and the spool engages on the take's own clock)",
+ "owner": "P8-46",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "film.mp4",
+     "session": "$sid"
+    },
+    "name": "iris_record_start"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_record_stop"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "live-take",
+ "timeout_s": 180
+}

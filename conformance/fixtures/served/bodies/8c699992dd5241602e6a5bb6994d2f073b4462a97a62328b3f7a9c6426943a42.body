@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>
+<body style="background:#fff;color:#222"><p style="padding:8px;font-size:16px">Ordinary body copy.</p>
+<div style="position:relative;width:420px"><p id=veil22 style="margin:0;padding:8px;font-size:16px;color:#767676">Under a 22 percent veil</p>
+<div style="position:absolute;inset:0;background:rgba(255,255,255,0.22)"></div></div>
+<div style="filter:opacity(0.8);width:420px"><p id=fop style="margin:0;padding:8px;font-size:16px;color:#767676">Under filter opacity</p></div>
+<div style="filter:brightness(1.25);width:420px"><p id=fbr style="margin:0;padding:8px;font-size:16px;color:#767676">Under filter brightness</p></div>
+<div style="position:relative;width:420px"><p id=veil8 style="margin:0;padding:8px;font-size:16px;color:#767676">Under an 8 percent veil</p>
+<div style="position:absolute;inset:0;background:rgba(255,255,255,0.08)"></div></div>
+<p id=honest style="margin:0;padding:8px;font-size:16px;color:#767676">Honest borderline text</p></body>

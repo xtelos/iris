@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset=utf-8><title>contrast</title><meta name=viewport content="width=device-width, initial-scale=1">
+<style>
+html,body{margin:0;overflow:hidden}
+body{font:20px sans-serif;background:#fff;color:#000}
+h1{position:absolute;left:0;top:0;margin:0;width:340px;font:bold 40px sans-serif;line-height:50px;white-space:nowrap;overflow:hidden}
+#lo,#lo2{position:absolute;color:#999;width:300px}
+#lo{left:20px;top:200px}
+#lo2{left:20px;top:600px}
+</style></head><body>
+<h1>WWWWWWWWWW</h1>
+<div id=lo>Low contrast grey text</div>
+<div id=lo2>Low contrast grey text, lower down</div>
+</body></html>

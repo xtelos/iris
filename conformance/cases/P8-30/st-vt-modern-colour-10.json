@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/",
+  "--json",
+  "--window",
+  "900x650"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/": {
+    "body": "<!doctype html><meta charset=utf-8><canvas id=c width=40 height=40></canvas><script>var n=0,g=document.getElementById('c').getContext('2d');var orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(){n++;return orig.apply(this,arguments)};g.fillStyle='#3e3';g.fillRect(0,0,40,40);window.__n=function(){return n};</script><p style='color:oklch(0.2 0 0)'>Some readable text here.</p>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-modern-colour-10",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestModernColourIsMeasuredThroughAScratchCanvas.test_the_scratch_canvas_is_off_document_and_touches_no_app_canvas): `ritual.verify` of `/` with `--window 900x650`, which read `pass` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden. Moved from P8-29 to P8-30 by name (C-16): the page paints a canvas, whose census and paint read are P8-30's, so the native shoot of P8-29 does not judge it (exit 70, named)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 180
+}

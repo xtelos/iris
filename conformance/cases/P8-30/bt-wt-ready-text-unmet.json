@@ -1,0 +1,55 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/now.html",
+  "--json",
+  "--ready-text",
+  "Order confirmed",
+  "--ready-timeout",
+  "0.5"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.ready.polls": {
+   "max": 6,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 2,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "now.html": "<!doctype html><meta charset=utf-8><title>now</title><style>body{font-family:sans-serif;margin:24px}</style><h1>now</h1><p>Real text, so the capture clears the blank floor.</p><a href='#top'>Top</a><button>Go</button>"
+  }
+ },
+ "id": "bt-wt-ready-text-unmet",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--ready-text` for text that never appears, 0.5 s: `unverified:not-ready`, exit 1",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-default",
+ "timeout_s": 120
+}

@@ -1,0 +1,18 @@
+usage: iris session close [-h] [--all] [--owner TAG] [--everyone] [--json]
+                          [session]
+
+positional arguments:
+  session
+
+options:
+  -h, --help   show this help message and exit
+  --all        close the sessions THIS process holds that carry the same
+               --owner (none means untagged sessions only), plus any whose
+               holder is gone (nothing can drive those any more); names the
+               ones it left
+  --owner TAG  with --all: take only this process's sessions opened with the
+               same tag. A cooperation tag, not authentication; a named
+               session id and --everyone ignore it
+  --everyone   close every recorded session on the box, including sessions
+               other processes are still using
+  --json

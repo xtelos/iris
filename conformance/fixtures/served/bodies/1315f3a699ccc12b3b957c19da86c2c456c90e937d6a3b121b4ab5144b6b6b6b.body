@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- iris planted-defect fixture, check `contrast`, must-pass. the same page WITHOUT the defect: light grey text on white, 1.6:1 against WCAG 2.2 SC 1.4.3's 4.5:1 -->
+<meta charset="utf-8">
+<title>Planted defect: contrast (must-pass)</title>
+<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}</style>
+<h1>Checkout</h1>
+<div id="r"></div>
+<script>
+setTimeout(function () {
+  document.getElementById("r").innerHTML = "<p style=\"color:#333333;font-size:16px\">Delivery estimate: three to five days</p>";
+}, 300);
+</script>
+<script>
+      (function () {
+        var zero = {x: 0, y: 0, width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0};
+        Element.prototype.getBoundingClientRect = function () { return zero; };
+        Range.prototype.getClientRects = function () { return []; };
+      })();</script>

@@ -1,0 +1,66 @@
+{
+ "case_sha256": "31df6042b00a57864a68b92eb369e58019f6708118a8507688bf760c98a1c0b1",
+ "format": 1,
+ "id": "bt-dlg-observe-alert-on-load",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 2000,
+   "context": [
+    {
+     "name": "after the alert",
+     "name_digest": "f03355627d30bf4a",
+     "role": "heading"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 1,
+   "landmarks_shown": 1,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"Alert\"\n[ctx]  heading    \"after the alert\"\n0 actionable node(s), 0 shown, 0 omitted (char budget 2000); 1 landmark(s); unchanged for 2.0s after watching 2.0s",
+   "nodes": [],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 6,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 0,
+   "reason": "iris looked but cannot claim it saw everything: iris found nothing to act on after watching for the whole settle budget, and it cannot tell a page with no controls from one that had not finished rendering; raise --settle if this app is slow to mount",
+   "session": "s1831493",
+   "settled": true,
+   "shown": 0,
+   "stable_for": 2.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "Alert",
+   "total": 0,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+   "watched": 2.01
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

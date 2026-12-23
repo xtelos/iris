@@ -1,0 +1,1 @@
+getComputedStyle(document.body).visibility === 'hidden'

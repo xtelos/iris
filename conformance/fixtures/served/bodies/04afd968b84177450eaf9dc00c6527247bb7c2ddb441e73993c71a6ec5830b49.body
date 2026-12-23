@@ -1,0 +1,1 @@
+<!doctype html><title>Twins</title><div id=log></div><button onclick="document.getElementById('log').textContent+='1'">Save</button><button onclick="document.getElementById('log').textContent+='2'">Save</button><button>Sav</button>

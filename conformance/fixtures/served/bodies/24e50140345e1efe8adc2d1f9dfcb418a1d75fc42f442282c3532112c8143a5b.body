@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>offscreen</title><style>body{font-family:sans-serif;margin:24px}</style><h1>offscreen</h1><p>Real text, so the capture clears the blank floor.</p><button style='position:absolute;left:-9999px;top:0'>Save</button>

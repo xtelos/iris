@@ -1,0 +1,73 @@
+{
+ "case_sha256": "3ec705491afd94078f2467d1df3d0bdd022d8e643100e95bbd38482c77feb130",
+ "format": 1,
+ "id": "st-p848c-odd-look-budget-past-64-bits",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "boxes": [
+    {
+     "centre": [
+      17,
+      91
+     ],
+     "h": 21.0,
+     "label": "e1",
+     "name": "Go",
+     "ref": "e1",
+     "role": "button",
+     "w": 34.0,
+     "x": 0.0,
+     "y": 80.9
+    },
+    {
+     "centre": [
+      48,
+      90
+     ],
+     "h": 19.0,
+     "label": "e2",
+     "name": "link",
+     "ref": "e2",
+     "role": "link",
+     "w": 28.3,
+     "x": 34.0,
+     "y": 80.9
+    }
+   ],
+   "counts": {
+    "capped": 0,
+    "drawn": 2,
+    "in_a_frame": 0,
+    "outside_the_capture": 0,
+    "unmeasured": 0
+   },
+   "dpr": 1.0,
+   "drawn": 2,
+   "grid": 100,
+   "isolation": "default",
+   "legend": "2 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+   "observation": "observed-partial",
+   "omitted": 0,
+   "out": null,
+   "reason": "2 ref(s) boxed; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 100px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+   "state": "looked",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": [
+    1280,
+    800
+   ]
+  }
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "argv": [
+  "verify",
+  "scene",
+  "/p.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "p.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{font:16px sans-serif;margin:8px}</style><h1 id=x>hello iris</h1><p>Some real text, so the first mount clears the blank floor.</p><script>if(sessionStorage.getItem('been')){document.body.innerHTML='';throw new Error('died on remount')}sessionStorage.setItem('been','1')</script>"
+  }
+ },
+ "id": "st-c32-verify-canvas-route-bounced-remount-fails",
+ "needs": [
+  "browser"
+ ],
+ "note": "`verify` of a route the profile lists in `canvas_routes`, over a page that dies on its second mount: the route is bounced (`bounce_tested: true`) and the remount is `fail:remount`",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/scene.json": "{\"format\": 1, \"name\": \"scene\", \"port\": $FIXTURE_PORT, \"routes\": [\"/p.html\"], \"canvas_routes\": [\"/p.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/scene.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 300
+}

@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "verify",
+  "localapp",
+  "/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-verify-source-local",
+ "note": "the verdict of a local profile carries `profile_source: local` (port 1: nothing listens)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/localapp.json": {
+    "json": {
+     "format": 1,
+     "name": "localapp",
+     "port": 1,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/localapp.json": "600"
+  }
+ },
+ "tag": "verify"
+}

@@ -1,0 +1,41 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "$TMP/f.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-fv-valid",
+ "note": "a valid format-2 flow with one act step says `valid`, arm null, and names no session",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/f.json": {
+    "json": {
+     "format": 2,
+     "header": {
+      "iris_version": "x"
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "flow-validate"
+}

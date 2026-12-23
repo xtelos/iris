@@ -1,0 +1,230 @@
+{
+ "case_sha256": "a113a070b4ed07942f30349a7266533a0c1b0ca49343a965b28b76d9a59db292",
+ "format": 1,
+ "id": "st-mcp-record-the-early-refusals-and-tool-errors",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "adjusted": [],
+     "arm": "refused:screenplay",
+     "bytes": null,
+     "chunked": false,
+     "container": null,
+     "dialogs": null,
+     "direction": null,
+     "dropped_frames": 0,
+     "failed_step": null,
+     "film_seconds": null,
+     "filmed": null,
+     "forwarded": 0,
+     "frames": 0,
+     "login": null,
+     "out": null,
+     "quality": null,
+     "reason": "--repo and --url name two different things to film; pass one",
+     "screenplay": "$TMP/sp.json",
+     "seconds": null,
+     "server_teardown": null,
+     "sidecar": null,
+     "state": "refused:screenplay",
+     "steps": [],
+     "stills": null,
+     "teardown": null,
+     "timeline": null,
+     "variant": null,
+     "verdict": null,
+     "vtt": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "adjusted": [],
+     "arm": "refused:screenplay",
+     "bytes": null,
+     "chunked": false,
+     "container": null,
+     "dialogs": null,
+     "direction": null,
+     "dropped_frames": 0,
+     "failed_step": null,
+     "film_seconds": null,
+     "filmed": null,
+     "forwarded": 0,
+     "frames": 0,
+     "login": null,
+     "out": null,
+     "quality": null,
+     "reason": "--route names a route on a PROFILE and there is no --repo to resolve it against; pass --repo, or put the address in --url",
+     "screenplay": "$TMP/sp.json",
+     "seconds": null,
+     "server_teardown": null,
+     "sidecar": null,
+     "state": "refused:screenplay",
+     "steps": [],
+     "stills": null,
+     "teardown": null,
+     "timeline": null,
+     "variant": null,
+     "verdict": null,
+     "vtt": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "adjusted": [],
+     "arm": "refused:screenplay",
+     "bytes": null,
+     "chunked": false,
+     "container": null,
+     "dialogs": null,
+     "direction": null,
+     "dropped_frames": 0,
+     "failed_step": null,
+     "film_seconds": null,
+     "filmed": null,
+     "forwarded": 0,
+     "frames": 0,
+     "login": null,
+     "out": null,
+     "quality": null,
+     "reason": "could not read a flow at $TMP/nothing.json: [Errno 2] No such file or directory: '$TMP/nothing.json'",
+     "screenplay": "$TMP/nothing.json",
+     "seconds": null,
+     "server_teardown": null,
+     "sidecar": null,
+     "state": "refused:screenplay",
+     "steps": [],
+     "stills": null,
+     "teardown": null,
+     "timeline": null,
+     "variant": null,
+     "verdict": null,
+     "vtt": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_record failed: ValueError: path must not start with '-': it would be read as a flag, not a value (got --rehearse)",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_record failed: ValueError: reduced_motion must be true or false, got 'false'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_record failed: ValueError: reduced_motion must be true or false, got 1",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_record: 'sepia' is not a known color_scheme (the vocabulary is closed); choose one of: light, dark",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_record failed: ValueError: bad arguments: usage: iris record [-h] [--keep-tabs] [--repo REPO] [--route ROUTE]                    [--out OUT] [--url URL] [--outside-root]                    [--allow-scheme SCHEME] [--width WIDTH] [--height HEIGHT]                    [--fps FPS] [--seed SEED] [--cursor {arrow,dot,ring,none}]                    [--bitrate BITRATE] [--high-profile]                    [--color-scheme {light,dark}] [--reduced-motion]                    [--chunked] [--stop-on-fail] [--rehearse] [--no-direction]                    [--no-allow-all-hosts] [--allow-host HOST]                    [--allow-internal-hosts] [--json]                    path iris record: error: argument --width: invalid int value: 'wide'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: `serverInfo.version` is the Rust build's (masked by the `mcp-server-version` entry); `profile_source` is `local` (a profile file; iris ships no profile, so `shipped` cannot occur)."
+ }
+}

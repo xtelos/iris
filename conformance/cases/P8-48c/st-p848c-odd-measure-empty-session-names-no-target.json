@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "measure",
+  "--session",
+  "",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-measure-empty-session-names-no-target",
+ "note": "`measure --session ''` with no ref, selector or locator: `refused:target` (`name at least one target`), which `cmd_measure` says BEFORE it reads the session, so an empty session never gets as far as `unknown-repo`",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure"
+}

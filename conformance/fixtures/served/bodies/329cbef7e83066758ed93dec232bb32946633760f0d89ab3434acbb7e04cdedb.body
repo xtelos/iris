@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style>
+<h1>Widget</h1><hc-btn style="cursor:pointer;display:inline-block;width:90px;height:30px">Save</hc-btn>
+<script>
+ customElements.define('hc-btn', class extends HTMLElement {
+   connectedCallback(){
+     this.attachShadow({mode: 'open'}).innerHTML = '<button><slot></slot></button>';
+   }
+ });
+</script>

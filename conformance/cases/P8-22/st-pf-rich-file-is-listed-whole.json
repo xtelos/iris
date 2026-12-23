@@ -1,0 +1,72 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "rich",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-rich-file-is-listed-whole",
+ "note": "a file that sets every optional key is listed with its routes, canvas routes, settle (a float), aliases, `ready` and `ready_by_route` (each spec in its own key order) and `ready_timeout`",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/rich.json": {
+    "json": {
+     "a11y": true,
+     "aliases": [
+      [
+       "/",
+       "/a"
+      ]
+     ],
+     "canvas_routes": [
+      "/a"
+     ],
+     "format": 1,
+     "name": "rich",
+     "port": 43012,
+     "ready": {
+      "name": "Go",
+      "nth": 1,
+      "role": "button"
+     },
+     "ready_by_route": {
+      "#h": {
+       "name": "Home",
+       "role": "link"
+      },
+      "/a": {
+       "text": "hello"
+      }
+     },
+     "ready_timeout": 7,
+     "recur": true,
+     "routes": [
+      "/",
+      "/a",
+      "#h"
+     ],
+     "settle": 3,
+     "states": [
+      {
+       "flow": "x.json",
+       "name": "open",
+       "route": "/a"
+      }
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/rich.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

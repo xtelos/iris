@@ -1,0 +1,44 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-loop-survives-a-bad-call",
+ "note": "a bad call in the middle does not stop the server: the next call is answered",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "port": "abc"
+    },
+    "name": "iris_ports"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "port": 5999
+    },
+    "name": "iris_ports"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

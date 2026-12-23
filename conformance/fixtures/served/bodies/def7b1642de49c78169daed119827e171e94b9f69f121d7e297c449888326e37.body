@@ -1,0 +1,2 @@
+<!doctype html><meta charset=utf-8><title>Font</title><style>@font-face { font-family: Probe; src: url(http://localhost:47533/probe.ttf); }
+body { font-family: Probe, sans-serif; }</style><h1>Font only</h1><p>text</p>

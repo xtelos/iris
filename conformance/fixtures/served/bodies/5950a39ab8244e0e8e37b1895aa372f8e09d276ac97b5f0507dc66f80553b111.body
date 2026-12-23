@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style>
+<h1>Busy</h1><div id=b style="height:400px;width:100%;background:#000"></div>
+<script>
+var on = false;
+setInterval(function(){
+  on = !on;
+  document.getElementById('b').style.background = on ? '#fff' : '#000';
+}, 60);
+</script>

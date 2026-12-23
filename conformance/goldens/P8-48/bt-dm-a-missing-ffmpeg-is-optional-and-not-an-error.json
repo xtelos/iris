@@ -1,0 +1,57 @@
+{
+ "case_sha256": "0f685088d22480940785a92d48f65e3fafde3326435a5410b536359e80f0c647",
+ "format": 1,
+ "id": "bt-dm-a-missing-ffmpeg-is-optional-and-not-an-error",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "browser": {
+    "chrome_version": "Google Chrome for Testing 151.0.7922.34",
+    "error": null,
+    "media_recorder": {
+     "video/mp4;codecs=avc1.42001f": true,
+     "video/mp4;codecs=avc1.640028": true,
+     "video/webm;codecs=vp8": true,
+     "video/webm;codecs=vp9": true
+    },
+    "media_recorder_present": true,
+    "secure_context": true,
+    "state": "ok",
+    "video_encoder": {
+     "avc1.42001f": true,
+     "avc1.640028": true,
+     "vp09.00.10.08": true,
+     "vp8": true
+    },
+    "webcodecs": true
+   },
+   "ffmpeg": {
+    "available": false,
+    "capabilities": {
+     "aac": false,
+     "loudnorm": false,
+     "remux": false
+    },
+    "identity": null,
+    "missing": {},
+    "path": null,
+    "reason": "IRIS_FFMPEG=/nonexistent/ffmpeg: iris cannot see anything there (FileNotFoundError)",
+    "source": "env",
+    "state": "absent",
+    "version": null,
+    "version_line": null
+   },
+   "note": "the browser media check ran; ffmpeg is optional and absent, so post-production verbs will refuse by name",
+   "ok": true
+  }
+ },
+ "owner": "P8-48",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

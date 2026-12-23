@@ -1,0 +1,8 @@
+<!doctype html><title>Clock</title>
+<style>html,body{margin:0;height:600px;overflow:hidden;background:#101820}
+#c{position:absolute;left:0;top:0;width:100%;height:100%}</style><div id=c></div>
+<script>
+var P=['#ff0000','#00ff00','#ffff00','#00ffff','#ff8000','#a000ff','#ffffff'],i=0,c=document.getElementById('c');
+function tick(){c.style.background=P[i%P.length];i++;setTimeout(tick,200);}
+tick();
+</script>

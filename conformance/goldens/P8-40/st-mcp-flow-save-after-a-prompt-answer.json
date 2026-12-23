@@ -1,0 +1,761 @@
+{
+ "case_sha256": "a49295cc46545f486bb505aa76d08a6b30dde9bbeaf52fe65386eceac6d7a04d",
+ "format": 1,
+ "id": "st-mcp-flow-save-after-a-prompt-answer",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "flow": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.0.1",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "recorded_at": 1797958799.4168098,
+     "skipped": [
+      {
+       "n": 4,
+       "state": "refused:credential-step",
+       "verb": "dialog",
+       "why": "this step answered a prompt with text, and iris never writes a prompt's answer into a flow: a prompt has no field type to read, so it cannot know the answer was not a password. The step is NOT in this flow (without its text the replay would answer something else), so a replay dismisses that prompt. Add the step to the file by hand, with its `text`, if the answer is no secret."
+      }
+     ],
+     "steps": [
+      {
+       "at": 1797958798.0101562,
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Ask",
+        "nth": 0,
+        "role": "button"
+       },
+       "value": null,
+       "verb": "click"
+      },
+      {
+       "at": 1797958799.160111,
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Ask",
+        "nth": 0,
+        "role": "button"
+       },
+       "value": null,
+       "verb": "click"
+      },
+      {
+       "answer": "dismiss",
+       "at": 1797958799.414009,
+       "kind": "dialog"
+      }
+     ]
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "scan:_TMP": {
+    "enough": true
+   },
+   "tree:root": [
+    "artifacts",
+    "bin",
+    "bin/python3",
+    "config",
+    "config/iris",
+    "config/iris/flows",
+    "config/iris/flows/prompt.flow.json",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1797958917.1606054,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 2333767,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/prompt.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/prompt.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 0,
+     "landmarks_shown": 0,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/prompt.html   title: \"Prompt\"\n[e1]   button     \"Ask\"\n[e2]   button     \"idle\"\n2 actionable node(s), 2 shown, 0 omitted (char budget 2000); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 8,
+       "frame": null,
+       "generation": 1,
+       "name": "Ask",
+       "name_chars": 3,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "idle",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 7,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 2,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "Prompt",
+     "total": 2,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/prompt.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        8,
+        40,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        28,
+        18.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       28,
+       18.5
+      ],
+      "reason": "button \"Ask\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 8,
+       "frame": null,
+       "generation": 1,
+       "name": "Ask",
+       "name_chars": 3,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "interrupted": true,
+      "press_confirmed": true,
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": {
+      "message": "password",
+      "type": "prompt"
+     },
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Ask",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "click on button \"Ask\" reached the page (the receipt saw it land on the target) and the page raised a prompt dialog ('password') that is OPEN now: the effect is not measured, because nothing can be read while a dialog blocks the page, and any later part of this verb (a second click, the rest of the text) was not sent. Answer it with the `dialog` verb (accept or dismiss)",
+     "ref": {
+      "backend_node_id": 8,
+      "frame": null,
+      "generation": 1,
+      "name": "Ask",
+      "name_chars": 3,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e3",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the reading after the act: a JavaScript dialog is open, so the page cannot be listed until it is answered (the `dialog` verb)",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": {
+      "matches": 1,
+      "name": "Ask",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e3",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 3,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Ask\"",
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "answered": "accept",
+      "message": "password",
+      "type": "prompt"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "accepted the prompt dialog ('password')",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 4,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dialog"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        8,
+        40,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        28,
+        18.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       28,
+       18.5
+      ],
+      "reason": "button \"Ask\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 8,
+       "frame": null,
+       "generation": 1,
+       "name": "Ask",
+       "name_chars": 3,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "interrupted": true,
+      "press_confirmed": true,
+      "receipt": {
+       "events": [
+        {
+         "by": "button",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button"
+      },
+      "received_by": "button"
+     },
+     "dialog_open": {
+      "message": "password",
+      "type": "prompt"
+     },
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Ask",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "click on button \"Ask\" reached the page (the receipt saw it land on the target) and the page raised a prompt dialog ('password') that is OPEN now: the effect is not measured, because nothing can be read while a dialog blocks the page, and any later part of this verb (a second click, the rest of the text) was not sent. Answer it with the `dialog` verb (accept or dismiss)",
+     "ref": {
+      "backend_node_id": 8,
+      "frame": null,
+      "generation": 1,
+      "name": "Ask",
+      "name_chars": 3,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e4",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": "the reading after the act: a JavaScript dialog is open, so the page cannot be listed until it is answered (the `dialog` verb)",
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": {
+      "matches": 1,
+      "name": "Ask",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e4",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 5,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Ask\"",
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "answered": "dismiss",
+      "message": "password",
+      "type": "prompt"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "dismissed the prompt dialog ('password') (the text was ignored: a dismissed prompt answers null)",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "session_steps": 6,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "dialog"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.0.1",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "path": "$TMP/config/iris/flows/prompt.flow.json",
+     "reason": "wrote 3 step(s) to $TMP/config/iris/flows/prompt.flow.json; 1 step(s) could not be written (1 of them carried a credential and were refused on purpose; see `skipped`); the text given to 1 dialog answer(s) is not saved (iris never writes one)",
+     "skipped": [
+      {
+       "arm": "refused:credential-step",
+       "n": 4,
+       "state": "refused:credential-step",
+       "verb": "dialog",
+       "why": "this step answered a prompt with text, and iris never writes a prompt's answer into a flow: a prompt has no field type to read, so it cannot know the answer was not a password. The step is NOT in this flow (without its text the replay would answer something else), so a replay dismisses that prompt. Add the step to the file by hand, with its `text`, if the answer is no secret."
+      }
+     ],
+     "state": "saved",
+     "steps": 3
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/prompt.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "reviewed_by": "Claude Opus 5.6: each golden read against the fix it pins"
+ }
+}

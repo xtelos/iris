@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>fetch</title><p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p><script>window.__echo=null;fetch('/echo.json').then(function(r){return r.json()}).then(function(j){window.__echo=j})</script>

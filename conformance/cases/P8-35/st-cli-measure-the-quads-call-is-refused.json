@@ -1,0 +1,59 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/a.html",
+  "--selector",
+  "h1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>Same</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-cli-measure-the-quads-call-is-refused",
+ "install": {
+  "edit": {
+   "iris/measure.py": [
+    [
+     "b.call(\"DOM.getContentQuads\", {\"backendNodeId\": backend_id}, timeout=timeout)",
+     "b.call(\"DOM.getContentQuadsNo\", {\"backendNodeId\": backend_id}, timeout=timeout)"
+    ]
+   ]
+  },
+  "kind": "cdp-rename"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "SEAM. `measure` with the `DOM.getContentQuads` command named something Chrome has no command for: the box of the match cannot be read, `unverified:measure`, no number is guessed",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 240
+}

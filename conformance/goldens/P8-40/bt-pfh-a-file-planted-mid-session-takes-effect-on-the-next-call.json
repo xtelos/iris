@@ -1,0 +1,247 @@
+{
+ "case_sha256": "60c16d05e963fce9e32b9feb32e02762d1f1c957155082d88429865602c00007",
+ "format": 1,
+ "id": "bt-pfh-a-file-planted-mid-session-takes-effect-on-the-next-call",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unknown-repo",
+     "reason": "unknown repo 'midapp'; known: unused",
+     "repo": "midapp",
+     "state": "unknown-repo"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {
+      "cdn.example.invalid": "file"
+     },
+     "allow_hosts": [
+      "cdn.example.invalid"
+     ],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1797631330.9965534,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "widened",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 570470,
+     "profile_source": "local",
+     "reason": "opened a session on http://localhost:$FIXTURE_PORT/now; idle TTL 120s (the blackhole was WIDENED for this run by a local profile file, which iris has not reviewed: hosts it allows: cdn.example.invalid)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE cdn.example.invalid",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://localhost:$FIXTURE_PORT/now"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "Now",
+       "name_digest": "fe18013d93d22f4f",
+       "role": "heading"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "widened",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://localhost:$FIXTURE_PORT/now   title: \"now\"\n[ctx]  heading    \"Now\"\n[e1]   button     \"Save\"\n1 actionable node(s), 1 shown, 0 omitted (char budget 2000); 1 landmark(s); unchanged for 0.8s after watching 0.8s",
+     "nodes": [
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "Save",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 8,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "read the accessibility tree at generation 1",
+     "session": "${session#1}",
+     "settled": true,
+     "shown": 1,
+     "stable_for": 0.75,
+     "state": "observed",
+     "teardown": null,
+     "title": "now",
+     "total": 1,
+     "truncated": false,
+     "unaddressable": 0,
+     "url": "http://localhost:$FIXTURE_PORT/now",
+     "watched": 0.76
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:widened-session",
+     "baseline": null,
+     "bbox": null,
+     "changed": 0,
+     "comparison": null,
+     "diff_path": null,
+     "dimensions": null,
+     "environment": [],
+     "fraction": 0.0,
+     "name": null,
+     "out_error": null,
+     "reason": "session '${session#1}' was opened with a widened resolver rule (isolation: widened; hosts allowed: cdn.example.invalid), and a baseline must be captured under the same resolver policy every compare uses (third-party hosts blackholed). Open a session without --allow-all-hosts or --allow-host for baseline work.",
+     "session": null,
+     "state": "refused:widened-session",
+     "teardown": null,
+     "tolerance": null,
+     "total": 0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://localhost:$FIXTURE_PORT/now"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the first answer's `known:` list is `unused` (the one seeded file) where it named built-in ones; the rest moved only in run-specific values (pid, deadline, one watched-seconds reading)."
+ }
+}

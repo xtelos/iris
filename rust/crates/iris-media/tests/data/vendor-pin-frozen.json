@@ -1,0 +1,115 @@
+{
+ "_about": "What the frozen Python tree's `cut.load_gifenc(vendor_dir)` answered (recorded at the cutover) for each tampered copy of the vendor directory `vendor_pin.rs` builds, keyed by the copy's name. The `directory` copy's own size (4096 on the recording box's ext4, a file system's choice) is written $DIRSIZE, and `vendor_pin.rs` writes this run's the same way and nothing else. `{ok, bytes}` or `{state, reason}`. The test runs no Python; regenerating needs the retired tree. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "clean": {
+  "ok": "ab1ff6a05a05ddb85f642ae4c3f96d9e69e56fcfc472982172b088344e0fdb59",
+  "bytes": 22617
+ },
+ "symlink": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (it could not be opened: OSError); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "longer": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (it is 22618 bytes, the pin is 22617); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "shorter": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (it is 22616 bytes, the pin is 22617); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "replaced": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (it is 26 bytes, the pin is 22617); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "flipped": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its sha256 is 9d221a96b4d8fa804d2e63fafb11b892c03e73d9bbd28fa339c96f03a8513dd0, the pin is ab1ff6a05a05ddb85f642ae4c3f96d9e69e56fcfc472982172b088344e0fdb59); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "directory": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (it is $DIRSIZE bytes, the pin is 22617); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "missing": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (it could not be opened: FileNotFoundError); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-sha": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-bytes": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-bytes-text": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-bytes-bool": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-license": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-path": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-two-entries": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-files-empty": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-files-object": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-files-text": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest entry does not carry the pin); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-files-number": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest could not be read); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-files-null": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest could not be read); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-no-files": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest could not be read); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-bytes-float": {
+  "ok": "ab1ff6a05a05ddb85f642ae4c3f96d9e69e56fcfc472982172b088344e0fdb59",
+  "bytes": 22617
+ },
+ "man-garbage": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest could not be read); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-latin1": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest could not be read); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-empty": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest could not be read); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-list": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest could not be read); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-bom": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest could not be read); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ },
+ "man-missing": {
+  "state": "refused:vendor-mismatch",
+  "reason": "the vendored GIF encoder is not the pinned file (its manifest could not be read); nothing was run. Restore iris/vendor/gifenc/ from the repository"
+ }
+}

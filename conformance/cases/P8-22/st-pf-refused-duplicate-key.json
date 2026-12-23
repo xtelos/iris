@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "profiles",
+  "--repo",
+  "dup",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-pf-refused-duplicate-key",
+ "note": "a repeated key is refused by name: which one wins would depend on the reader",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/dup.json": "{\"format\": 1, \"name\": \"dup\", \"port\": 1, \"port\": 2}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/dup.json": "600"
+  }
+ },
+ "tag": "profile-files"
+}

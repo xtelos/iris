@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.m{position:relative;width:300px;height:60px;background:#dde}
+.m .d{display:none;position:absolute;left:0;top:60px;width:300px;height:200px;
+ background:#222;z-index:10}.m:hover .d{display:block}
+#pay{position:absolute;left:20px;top:120px;width:120px;height:40px}</style>
+<div class=m>Menu<div class=d>panel</div></div>
+<button id=pay>Pay now</button>
+<p style="margin-top:300px">After the menu.</p>

@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "/dev/zero",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-fv-device",
+ "note": "`/dev/zero` is `unreadable`, `not a regular file`, and nothing waits on it",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {},
+ "tag": "flow-validate"
+}

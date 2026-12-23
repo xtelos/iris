@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/doc.pdf",
+  "--json",
+  "--film",
+  "$TMP/artifacts/sheet.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "fixture": {
+  "server": "nodoc"
+ },
+ "id": "bt-nd-film-is-not-taken-of-a-tab-with-no-page",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--film` over a PDF: `film.state` is `unverified:filmstrip`, the reason says `no document`, and no contact sheet is written",
+ "owner": "P8-31",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "film",
+ "timeout_s": 240
+}

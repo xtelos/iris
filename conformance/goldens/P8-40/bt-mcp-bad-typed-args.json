@@ -1,0 +1,59 @@
+{
+ "case_sha256": "f75a54ea4b3c473d05c24efeb97b21ab2981a8d94f18799d1a746ea198cf3985",
+ "format": 1,
+ "id": "bt-mcp-bad-typed-args",
+ "observed": {
+  "exit": 0,
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_ports failed: ValueError: bad arguments: usage: iris ports [-h] [--json] port iris ports: error: argument port: invalid int value: 'abc'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_verify failed: ValueError: bad arguments: usage: iris verify [-h] [--dpr DPR] [--device NAME] [--out OUT]                    [--outside-root] [--settle SETTLE] [--repeat REPEAT]                    [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]                    [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]                    [--stay] [--after FLOW] [--allow-host HOST]                    [--allow-internal-hosts] [--json]                    repo route iris verify: error: argument --dpr: --dpr must be a whole number from 1 to 4, got 'notint'",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "result": {
+     "content": [
+      {
+       "text": "iris_shoot failed: ValueError: url must not start with '-': it would be read as a flag, not a value (got --help)",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

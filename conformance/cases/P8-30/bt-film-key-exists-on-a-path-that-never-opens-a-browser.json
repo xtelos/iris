@@ -1,0 +1,31 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/x.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "x.html": "<!doctype html><meta charset=utf-8><title>now</title><h1>Now</h1><p>Real text, so the capture clears the blank floor.</p>"
+  }
+ },
+ "id": "bt-film-key-exists-on-a-path-that-never-opens-a-browser",
+ "note": "with no browser the shoot answer still carries the `film` key (null): a caller reading `res[\"film\"]` must not KeyError because chrome was missing; exit 1",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "film"
+}

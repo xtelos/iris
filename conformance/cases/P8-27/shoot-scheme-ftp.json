@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "shoot",
+  "ftp://example.com/x",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "shoot-scheme-ftp",
+ "note": "a scheme that can never be allowed",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "shoot-early"
+}

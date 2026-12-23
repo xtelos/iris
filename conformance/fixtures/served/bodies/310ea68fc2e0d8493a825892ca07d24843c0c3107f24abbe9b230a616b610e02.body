@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rich page</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#fff;color:#222}
+#faint{color:#d8d8d8;background:#fff;font-size:14px}
+#buy{position:absolute;left:300px;top:200px;width:140px;height:40px}
+#cover{position:absolute;left:290px;top:190px;width:200px;height:80px;background:rgba(0,0,0,.1)}
+#free{position:absolute;left:560px;top:200px;width:140px;height:40px}
+#wide{width:1800px;height:12px;background:#fdd}
+#gone{position:absolute;left:-500px;top:320px;width:100px;height:30px}
+</style></head>
+<body>
+<h1>Checkout</h1>
+<p id="faint">Faint grey text on white</p>
+<button id="buy">Buy now</button>
+<div id="cover"></div>
+<button id="free">Free</button>
+<div id="ocl" onclick="window.clicked=1" style="position:absolute;left:300px;top:520px;width:160px;height:30px;background:#cde">Clickable div</div>
+<a href="/next.html" id="lnk" style="position:absolute;left:60px;top:300px">Next page</a>
+<div id="wide"></div>
+<div id="gone">off to the left</div>
+<img id="bad" alt="Broken one" width="40" height="40" src="data:image/png;base64,AAAA" style="position:absolute;left:60px;top:360px">
+<canvas id="cv" width="120" height="60" style="position:absolute;left:300px;top:320px"></canvas>
+<div id="host" style="position:absolute;left:560px;top:320px"></div>
+<div id="chost" style="position:absolute;left:560px;top:380px"></div>
+<iframe id="fr" srcdoc="<p id='fp'>inside the frame</p>" style="position:absolute;left:60px;top:420px;width:300px;height:100px"></iframe>
+<script>
+var c = document.getElementById('cv').getContext('2d');
+c.fillStyle = '#c00'; c.fillRect(0, 0, 120, 60);
+var root = document.getElementById('host').attachShadow({mode: 'open'});
+root.innerHTML = '<button id="inner">In the shadow</button>';
+var closed = document.getElementById('chost').attachShadow({mode: 'closed'});
+closed.innerHTML = '<button id="cinner">In the closed shadow</button><p>Closed root words</p>';
+</script>
+<script>/* inert */</script>

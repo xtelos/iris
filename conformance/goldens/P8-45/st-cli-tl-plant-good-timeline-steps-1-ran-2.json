@@ -1,0 +1,18 @@
+{
+ "case_sha256": "674f35c1bf31f15feed6d401f4722b891eef87124ad21201c1691466e46499b5",
+ "format": 1,
+ "id": "st-cli-tl-plant-good-timeline-steps-1-ran-2",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": "$TMP/sidecar.json: 13 problem(s)\n  steps[1]: ran is false for state 'acted', which iris did run\n  steps[1]: a step that did not run carries start\n  steps[1]: a step that did not run carries end\n  steps[1]: a step that did not run carries t_action\n  steps[1]: a step that did not run carries t_acted\n  steps[1]: a step that did not run carries target\n  steps[1]: a step that did not run carries caption\n  steps[1]: a step that did not run carries zoom\n  steps[1]: a step that did not run carries motion\n  steps[1]: a step that did not run carries regions\n  steps[1].target: a step that did not run carries a rect read\n  steps[1].regions[0]: a step that did not run carries a rect read\n  steps[1].regions[1]: a step that did not run carries a rect read\n"
+ },
+ "owner": "P8-45",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

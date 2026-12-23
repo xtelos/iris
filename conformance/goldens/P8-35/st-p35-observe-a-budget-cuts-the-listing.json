@@ -1,0 +1,135 @@
+{
+ "case_sha256": "1abc5a409708425220b683f7956846307db3d5fce052b176cfeb59820356e566",
+ "format": 1,
+ "id": "st-p35-observe-a-budget-cuts-the-listing",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "observed-partial",
+   "blackhole": true,
+   "budget": 400,
+   "context": [
+    {
+     "name": "Many",
+     "name_digest": "98801fd897f5f12b",
+     "role": "heading"
+    }
+   ],
+   "frames": 1,
+   "frames_empty": 0,
+   "frames_unread": [],
+   "generation": 1,
+   "isolation": "default",
+   "landmarks": 1,
+   "landmarks_shown": 1,
+   "listing": "url: http://127.0.0.1:$FIXTURE_PORT/page.html   title: \"p\"\n[ctx]  heading    \"Many\"\n[e1]   button     \"Button number 0 with a longer name\"\n[e2]   button     \"Button number 1 with a longer name\"\n[e3]   button     \"Button number 2 with a longer name\"\n[e4]   button     \"Button number 3 with a longer name\"\n[e5]   button     \"Button number 4 with a longer name\"\n[e6]   button     \"Button number 5 with a longer name\"\n30 actionable node(s), 6 shown, 24 omitted (char budget 400); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+   "nodes": [
+    {
+     "backend_node_id": 10,
+     "frame": null,
+     "generation": 1,
+     "name": "Button number 0 with a longer name",
+     "name_chars": 34,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e1",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 11,
+     "frame": null,
+     "generation": 1,
+     "name": "Button number 1 with a longer name",
+     "name_chars": 34,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e2",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 12,
+     "frame": null,
+     "generation": 1,
+     "name": "Button number 2 with a longer name",
+     "name_chars": 34,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e3",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 13,
+     "frame": null,
+     "generation": 1,
+     "name": "Button number 3 with a longer name",
+     "name_chars": 34,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e4",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 14,
+     "frame": null,
+     "generation": 1,
+     "name": "Button number 4 with a longer name",
+     "name_chars": 34,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e5",
+     "role": "button"
+    },
+    {
+     "backend_node_id": 15,
+     "frame": null,
+     "generation": 1,
+     "name": "Button number 5 with a longer name",
+     "name_chars": 34,
+     "offtree": null,
+     "pixel": null,
+     "ref": "e6",
+     "role": "button"
+    }
+   ],
+   "observation": "observed-partial",
+   "offtree": {
+    "clickable": [],
+    "cursor_only": 0,
+    "examined": 37,
+    "handler": 0,
+    "handoff_short": false,
+    "n_clickable": 0,
+    "nested": 0,
+    "truncated": false,
+    "unread_scopes": 0,
+    "wrapped": 0
+   },
+   "offtree_clickable": 0,
+   "omitted": 24,
+   "reason": "iris looked but cannot claim it saw everything: the char budget of 400 cut the listing short (24 actionable and 0 landmark row(s) omitted); the page was still changing when iris stopped looking, so this listing may already be wrong",
+   "session": "s885120",
+   "settled": false,
+   "shown": 6,
+   "stable_for": 0.0,
+   "state": "observed-partial",
+   "teardown": "closed",
+   "title": "p",
+   "total": 30,
+   "truncated": true,
+   "unaddressable": 0,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "watched": 0.0
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust). What moved: nothing in the answer but the run's own values (session); the case now declares the `bind` rule for `backend_node_id` (the browser assigns it, and it moved by one under load in a full replay: 12 against 13 on the frames page), so the ids are bound and not compared exactly."
+ }
+}

@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><body style='margin:0;height:4000px'>
+<input id=inp value='hello world' style='position:absolute;left:10px;top:10px'>
+<button id=hov style='position:absolute;left:10px;top:60px'>Hover me</button>
+<div id=far style='position:absolute;left:10px;top:3000px;width:100px;height:40px'>far</div>
+<script>
+  window.__log = [];
+  ['scroll','focus','blur','focusin','focusout','click','dblclick','mousemove','mouseover','mouseout',
+   'mouseenter','mousedown','mouseup','pointermove','pointerover','pointerdown','keydown','keyup',
+   'selectionchange','input','change','wheel','resize'].forEach(function (t) {
+    addEventListener(t, function () { __log.push(t); }, true);
+    document.addEventListener(t, function () { __log.push('d:' + t); }, true);
+  });
+  window.__mut = 0;
+  new MutationObserver(function (r) { window.__mut += r.length; })
+    .observe(document, {subtree: true, childList: true, attributes: true, characterData: true});
+  var i = document.getElementById('inp'); i.focus(); i.select();
+</script>

@@ -1,0 +1,26 @@
+{
+ "case_sha256": "f4ad04fc7baa80d3a64b2ddee738ab943df9ea613d94ddeb3819f908552fb93c",
+ "format": 1,
+ "id": "st-cli-down-over-an-unreadable-server-state",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "state-unreadable",
+   "port": null,
+   "reason": "the server state file $TMP/servers.json could not be read, so iris cannot say whether it started 'demo' and will not guess. Run `iris doctor`.",
+   "repo": "demo",
+   "state": "state-unreadable"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the repo is the seeded file `demo`; `state-unreadable` unchanged. Some inputs are examples written by hand; their answers were recorded again and read field by field."
+ }
+}

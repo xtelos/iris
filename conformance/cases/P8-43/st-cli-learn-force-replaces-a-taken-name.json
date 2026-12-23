@@ -1,0 +1,82 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/late.html",
+  "--depth",
+  "0",
+  "--write",
+  "--force",
+  "--name",
+  "zed",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "profile",
+    "path": "$CFG/iris/profiles/zed.json"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "late.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Home</h1><a href=\"/other.html\">Other</a><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>"
+  },
+  "port": 41873
+ },
+ "id": "st-cli-learn-force-replaces-a-taken-name",
+ "lane": "serial",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn --write --force` when `zed.json` is already there: the file is replaced whole (the old routes are gone), written atomically at mode 0600",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/zed.json": {
+    "json": {
+     "format": 1,
+     "name": "zed",
+     "port": 39291,
+     "routes": [
+      "/old"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/zed.json": "600"
+  }
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

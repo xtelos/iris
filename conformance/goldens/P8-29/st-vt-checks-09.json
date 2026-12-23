@@ -1,0 +1,231 @@
+{
+ "case_sha256": "efb65bdcd4da7b99fdf4e855df23638efe2f511e71959a85075710c7abb219b3",
+ "format": 1,
+ "id": "st-vt-checks-09",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "a11y": {
+    "checked": 3,
+    "findings": 2,
+    "frames": 1,
+    "images": [],
+    "n_controls": 2,
+    "n_images": 0,
+    "read": true,
+    "unlabeled": [
+     {
+      "backend_node_id": 13,
+      "frame": null,
+      "role": "textbox"
+     },
+     {
+      "backend_node_id": 16,
+      "frame": null,
+      "role": "textbox"
+     }
+    ],
+    "unread": [],
+    "unread_frames": 0
+   },
+   "after": null,
+   "allow_hosts": [],
+   "arm": "unverified:unsettled",
+   "blackhole": true,
+   "blackholed": [],
+   "bounce_tested": false,
+   "busy": null,
+   "canvas_unread_scopes": 0,
+   "canvases": 0,
+   "clipping": {
+    "by_kind": {
+     "collapsed": 0,
+     "non_scrolling": 0,
+     "scroller": 0
+    },
+    "controls_total": 3,
+    "document": {
+     "overflow": 0,
+     "reachable": true
+    },
+    "examples": [],
+    "fully_clipped": 0,
+    "measured": true,
+    "not_rendered": 0,
+    "partly_clipped": 0,
+    "reason": "0 of 3 rendered control(s) fully clipped by an ancestor (0 by a non-scrolling one, 0 inside a scroller's hidden part, 0 in a collapsed box), 0 partly clipped",
+    "scanned": 3,
+    "tiny_skipped": 0,
+    "truncated": false,
+    "unknown_clip": 0,
+    "unread_frames": 0,
+    "unscanned": 0,
+    "unscanned_at_least": false
+   },
+   "console_errors": [],
+   "console_events": [],
+   "contrast": {
+    "candidates": 2,
+    "failing": [],
+    "failing_total": 0,
+    "harvested": 2,
+    "measured": 2,
+    "minimum_large": 3.0,
+    "minimum_normal": 4.5,
+    "not_measured": 0,
+    "standard": "WCAG 2.2 SC 1.4.3 (Contrast Minimum)",
+    "truncated": false,
+    "unexamined": 0,
+    "unmeasured": 0,
+    "unmeasured_nodes": [],
+    "walk_truncated": false
+   },
+   "dialogs": [],
+   "film": null,
+   "final_url": "http://127.0.0.1:$FIXTURE_PORT/wall.html",
+   "frames": {
+    "capped": false,
+    "checks_asked": [],
+    "count": 0,
+    "dominates": false,
+    "frames": [],
+    "inside_unread": 0,
+    "measured": true,
+    "not_shown": 0,
+    "read": 0,
+    "reason": null,
+    "shown": 0,
+    "threshold": 0.25,
+    "unexamined": 0,
+    "union": null,
+    "unplaced": 0,
+    "unread": 0,
+    "viewport": null
+   },
+   "hover": {
+    "gated": 0,
+    "hover_media_matches": false,
+    "media": [],
+    "not_gated": [],
+    "plain": [],
+    "sampled": {},
+    "samples": [],
+    "sheets_read": 0,
+    "sheets_unreadable": 0,
+    "still_hidden": [],
+    "verified": [],
+    "why": {}
+   },
+   "images": {
+    "broken": [],
+    "broken_total": 0,
+    "hidden": 0,
+    "loading": 0,
+    "sourceless": 0,
+    "third_party": [],
+    "third_party_total": 0,
+    "third_party_truncated": false,
+    "total": 0,
+    "truncated": false,
+    "unread_scopes": 0
+   },
+   "ink": 0.005739,
+   "isolation": "default",
+   "login": null,
+   "moved": null,
+   "navigation": null,
+   "network": {
+    "arm": null,
+    "blocked": [],
+    "counted": 1,
+    "dropped": 0,
+    "excused": [],
+    "failures": [],
+    "navigated_away": [],
+    "origin": "127.0.0.1",
+    "policy": "target",
+    "reason": "1 in-scope request(s), none failed",
+    "state": "network-clean",
+    "total": 1
+   },
+   "occlusion": {
+    "below_fold": 0,
+    "controls": 3,
+    "hit_testable": 3,
+    "in_view": 3,
+    "not_interactive": 0,
+    "occluded": [],
+    "occluded_total": 0,
+    "scroll_clears": [],
+    "scroll_clears_total": 0,
+    "tested": 3,
+    "truncated": false,
+    "unmeasured": 0,
+    "unreached": 0,
+    "unread_scopes": 0
+   },
+   "offscreen": {
+    "above": [],
+    "below_fold": 0,
+    "examined": 4,
+    "n_above": 0,
+    "n_off_left": 0,
+    "n_off_right": 0,
+    "off_canvas": 0,
+    "off_left": [],
+    "off_right": [],
+    "on_screen": 4,
+    "sr_only": 0,
+    "truncated": false,
+    "viewport": [
+     1280,
+     800
+    ]
+   },
+   "overflow": {
+    "client_width": 1280,
+    "culprits": [],
+    "overflow": 0,
+    "reachable": true,
+    "scanned": 0,
+    "scroll_width": 1280,
+    "scrollbar_width": 0,
+    "truncated": false,
+    "viewport_width": 1280
+   },
+   "png_bytes": 9258,
+   "preflight": {
+    "host": "127.0.0.1",
+    "ok": true,
+    "port": 45377,
+    "reason": null,
+    "status": 200
+   },
+   "ready": null,
+   "reason": "nothing on this page changed during the whole 3.0s settle budget, so iris cannot tell a page that had already finished from one still showing a loading state; capture it with settle 0 if this app does not mount late",
+   "recurrence": null,
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "settled": false,
+   "slots_unavailable": null,
+   "stability": null,
+   "status_withdrawn": null,
+   "url": "http://127.0.0.1:$FIXTURE_PORT/wall.html",
+   "verdict": "unverified",
+   "viewport": [
+    1280,
+    800
+   ],
+   "watched": 2.43,
+   "widths": null
+  }
+ },
+ "owner": "P8-29",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

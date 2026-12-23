@@ -1,0 +1,3 @@
+<!doctype html><title>d</title><input id=f aria-label=Nickname><div id=h></div><script>
+var a = document.getElementById('h').attachShadow({mode:'open'}); a.innerHTML = '<div id=h2></div>';
+a.getElementById('h2').attachShadow({mode:'open'}).innerHTML = '<input type=password>';</script>

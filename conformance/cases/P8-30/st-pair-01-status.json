@@ -1,0 +1,43 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/file",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/file": {
+    "body": "not a page",
+    "content_type": "application/octet-stream",
+    "headers": [
+     [
+      "Content-Disposition",
+      "attachment; filename=report.bin"
+     ]
+    ],
+    "status": 404
+   }
+  }
+ },
+ "id": "st-pair-01-status",
+ "needs": [
+  "browser"
+ ],
+ "note": "pair 1, fail:status over unverified:no-document: the route answers 404 AND is an attachment: the server's own refusal is stated before the missing document",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "arm-pairs",
+ "timeout_s": 180
+}

@@ -1,0 +1,35 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/two.html",
+  "--allow-all-hosts",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "pixel.png": "not an image",
+   "two.html": "<!doctype html><title>two hosts</title><body style=\"background:#fff\"><h1>second host</h1><img src=\"http://localhost:$FIXTURE_PORT/pixel.png\" width=8 height=8 alt=\"\">"
+  }
+ },
+ "id": "sec-policy-blackhole-off",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--allow-all-hosts` lifts the blackhole: the same image resolves (the answer says blackhole false)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy",
+ "timeout_s": 120
+}

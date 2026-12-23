@@ -1,0 +1,28 @@
+{
+ "case_sha256": "569644163a7d6494945821fb4b0b22fe77d8bc192809b602d5ca05d99f1514f3",
+ "format": 1,
+ "id": "st-cli-prove-state-an-unknown-state-names-the-known-ones",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:no-state",
+   "baseline": null,
+   "faults": [],
+   "profile_source": "local",
+   "proved_state": null,
+   "reason": "profile 'stfix' declares no state 'closed'; known: opened",
+   "state": "refused:no-state",
+   "unproven": [],
+   "url": ""
+  }
+ },
+ "owner": "P8-41",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

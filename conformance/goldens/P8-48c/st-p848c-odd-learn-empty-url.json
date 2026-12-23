@@ -1,0 +1,30 @@
+{
+ "case_sha256": "04bd919192d37cd8186963aee4add8caf691ec5975619414d33257e1327118c9",
+ "format": 1,
+ "id": "st-p848c-odd-learn-empty-url",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": "refused:scheme",
+   "budget_check": null,
+   "evidence": [],
+   "reason": "refused:scheme: the target has no scheme (iris opens an absolute http(s) url, like http://localhost:3000/). iris opens http and https urls by default",
+   "routes": [],
+   "skipped": [],
+   "stanza": null,
+   "start": "",
+   "state": "refused:scheme",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

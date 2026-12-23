@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset=utf-8><title>plain</title>
+<style>
+body{margin:0;font:16px sans-serif}
+#red{position:absolute;left:0;top:0;width:100px;height:100px;background:#f00}
+#b{position:absolute;left:20px;top:300px;width:120px;height:60px;background:#06c}
+</style></head><body><div id=red></div>
+<div id=b onclick="window.__clicks=(window.__clicks||0)+1"></div>
+<p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p></body></html>

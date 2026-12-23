@@ -1,0 +1,562 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_LIVE_RECORDING": "1"
+ },
+ "expect": {
+  "files.film.frames": {
+   "min": 40,
+   "rule": "range"
+  },
+  "files.sidecar.json.timeline.cursor.clicks[*].t": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "files.sidecar.json.timeline.cursor.clicks[*].window[*]": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "files.sidecar.json.timeline.steps[*].end": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "files.sidecar.json.timeline.steps[*].motion.frames_decoded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "files.sidecar.json.timeline.steps[*].motion.frames_relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "files.sidecar.json.timeline.steps[*].start": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "files.sidecar.json.timeline.steps[*].t_acted": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "files.sidecar.json.timeline.steps[*].t_action": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "files.sidecar.json.timeline.steps[*].target.t": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.acked": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.arrived": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.between_calls": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.bytes_dropped": {
+   "max": 10000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.dropped": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.duration_from_samples_s": {
+   "max": 600,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload**.during_calls": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.end": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.events_replayed": {
+   "max": 62914560,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.fps_from_samples": {
+   "max": 120,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload**.frames_between_calls": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.frames_shielded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.gap_max_s": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.produced_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.pushed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.samples": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload**.seconds": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.sha256": {
+   "rule": "any-string"
+  },
+  "messages[*].payload**.shielded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.size_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.start": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.t0": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.t1": {
+   "max": 600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.camera.spool.chunks": {
+   "max": 121,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.film.chunks_spooled": {
+   "max": 121,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.film.container.fragments": {
+   "max": 121,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload.film.frames.pushed": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload.film.frames.relayed": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "messages[*].payload.film.idle.gaps": {
+   "max": 15,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.deferral.events_queued": {
+   "max": 62914560,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.deferral.events_waiting": {
+   "max": 4194304,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.deferral.high_water_bytes": {
+   "max": 4194304,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.pump.frames.after_stop": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "colours": [
+     {
+      "colour": "#ff00ff",
+      "expect": "absent",
+      "min_pixels": 10000000,
+      "name": "magenta",
+      "tolerance": 30
+     }
+    ],
+    "kind": "film",
+    "min_frames": 40,
+    "name": "film",
+    "path": "$TMP/artifacts/film.mp4"
+   },
+   {
+    "keep": [
+     "timeline.steps",
+     "timeline.cursor.clicks",
+     "timeline.steps_calls"
+    ],
+    "kind": "json",
+    "min_size": 200,
+    "name": "sidecar",
+    "path": "$TMP/artifacts/film.mp4.json"
+   }
+  ],
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Cursor</title><style>html,body{margin:0;background:#000;height:100%}button,input{position:absolute;border:0;background:#101820;color:#101820;font-size:20px;margin:0;padding:0}#go{left:900px;top:560px;width:120px;height:44px}#other{left:140px;top:300px;width:160px;height:50px}#name{left:560px;top:120px;width:300px;height:44px;color:#ff00ff;font-size:34px}#out{position:absolute;left:20px;top:700px;color:#000}</style><button id=go>Go</button><button id=other>Other</button><input id=name aria-label=\"Name\"><div id=out></div><div id=dot style=\"position:fixed;right:0;top:0;width:12px;height:12px;background:#0a0\"></div><script>document.getElementById('go').onclick=function(){document.getElementById('out').textContent='go'};var dx=0;setInterval(function(){dx=(dx+7)%300;document.getElementById('dot').style.right=dx+'px'},50)</script>"
+  }
+ },
+ "forbid": [],
+ "id": "bt-lt-a-batch-has-gate-targets-and-own-windows",
+ "needs": [
+  "browser",
+  "ffmpeg"
+ ],
+ "note": "the sidecar's TIMELINE of a take over a page with known boxes: one row per ledger step with its call and tool; the click's `target` is the GATE's box (`moment: gate`, `source: locator`, the css rect, `scroll` null with its reason, the viewport 1280 x 800 and the ratio); an `act --steps` batch of two clicks has a target and a window for EACH step (the first ends where the second begins, no `window_approx`, no `approx` click); a batch of three whose middle step is refused before its gate lines up with only two gate notes, so its steps carry an `unresolved` target with the reason, `window_approx` and an `approx` click; an observe has no target. The typed text is in no kept row (it is not forbidden in the answers: the `type` step's own answer echoes it). PARTLY: the sidecar's validation and the film's agreement with the clock are the Python test's, and the decoded frames are read for their count only",
+ "owner": "P8-46",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 240,
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "film.mp4",
+     "session": "$sid"
+    },
+    "name": "iris_record_start"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 0.3,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_observe"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.5,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "name": "Go",
+     "role": "button",
+     "session": "$sid",
+     "verb": "click"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.5,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "steps": [
+      {
+       "name": "Other",
+       "role": "button",
+       "verb": "click"
+      },
+      {
+       "name": "Go",
+       "role": "button",
+       "verb": "click"
+      }
+     ]
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.5,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "steps": [
+      {
+       "name": "Other",
+       "role": "button",
+       "verb": "click"
+      },
+      {
+       "name": "No such button",
+       "role": "button",
+       "verb": "click"
+      },
+      {
+       "name": "Go",
+       "role": "button",
+       "verb": "click"
+      }
+     ]
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.5,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "cadence": 0.05,
+     "name": "Name",
+     "role": "textbox",
+     "session": "$sid",
+     "value": "typed-into-the-name-box-7c1e",
+     "verb": "type"
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 1.2,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "seconds": 0.3,
+     "session": "$sid"
+    },
+    "name": "iris_pause"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_record_stop"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "live-take",
+ "timeout_s": 240
+}

@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "serve",
+  "no-such-repo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-serve-unknown-repo",
+ "note": "serve of an unknown repo is a named state, not a crash",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "serve"
+}

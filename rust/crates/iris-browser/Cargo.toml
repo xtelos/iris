@@ -1,0 +1,32 @@
+[package]
+name = "iris-browser"
+description = "Finds the headless Chrome iris uses and installs the pinned build: downloads it, checks the archive against a SHA-256 compiled into the binary, and unpacks it. An IRIS_CHROME override is used as given and is not hash-checked. It opens no browser session; the only thing it runs is `--version`."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# THE DEPENDENCIES OF THE ONE PLACE IRIS FETCHES CODE FROM THE NETWORK AND PUTS IT ON DISK TO BE EXECUTED (SPEC D-6, P8-21).
+# Each is here for a reason that a hand-written replacement would make worse, and each is judged by `cargo deny` like every
+# other (no edit of rust/deny.toml: every licence in the tree was already on its list):
+#
+# * `rustls` with the `ring` provider (licence `Apache-2.0 AND ISC`; not `aws-lc-rs`, which needs a C++ build and carries more licences) and
+#   `rustls-native-certs` (the operating system's trust store; `Apache-2.0 OR ISC OR MIT`): the HTTPS client's transport. Integrity does
+#   not rest on the roots, the SHA-256 compiled into iris does; a store with no usable root is a named refusal. The HTTP/1.1 request on top of it is written in
+#   this crate (one GET, no redirect, no compression, no keep-alive), so no HTTP client crate and its own tree is trusted.
+# * `ring`: SHA-256 (`ring::digest`) is the compiled-in hash's checker, and it is already in the tree for rustls.
+# * `miniz_oxide`: raw DEFLATE decoding for the archive. The ZIP container reader is in this crate (`zip.rs`), because the
+#   containment rules (no traversal, no link, no device, size caps counted on bytes actually produced) are the point and a
+#   general extractor's `extract_all` is not the thing to trust with them.
+#
+# `libc` is the one the workspace already has (the probe's process group and `waitid`).
+[dependencies]
+libc = "0.2"
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+ring = { version = "0.17", default-features = false, features = ["std"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+iris-proc = { path = "../iris-proc" }
+iris-state = { path = "../iris-state" }
+iris-verdict = { path = "../iris-verdict" }

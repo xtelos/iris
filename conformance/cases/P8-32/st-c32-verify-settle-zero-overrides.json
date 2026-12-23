@@ -1,0 +1,80 @@
+{
+ "argv": [
+  "verify",
+  "slow",
+  "/p.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.ready.polls": {
+   "max": 51,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.ready.waited_s": {
+   "max": 31,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "p.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<p>Real content that renders every time.</p>'},1200)</script>"
+  }
+ },
+ "id": "st-c32-verify-settle-zero-overrides",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--settle 0` over a profile with `settle: 4` is a real request (`is None`, never truthiness): the budget is zero and the profile's is not used",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/slow.json": "{\"format\": 1, \"name\": \"slow\", \"port\": $FIXTURE_PORT, \"routes\": [\"/p.html\"], \"settle\": 4}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/slow.json": "600"
+  }
+ },
+ "tag": "verify",
+ "timeout_s": 300
+}

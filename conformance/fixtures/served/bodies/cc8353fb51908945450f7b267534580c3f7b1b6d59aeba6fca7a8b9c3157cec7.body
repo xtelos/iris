@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8>
+<nav><a href="#">Home</a></nav>
+<style>#d{width:120px;height:14px;background:#48a;
+ animation:slide 1.5s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(300px)}}</style>
+<div id=r></div>
+<script>setTimeout(function () {
+  document.getElementById('r').innerHTML =
+    '<h1>Invoice 4471</h1><p>Total 128.40 due 1 September.</p>'
+    + '<button>Pay now</button><div id=d></div>'
+    + '<p>line of detail</p>'.repeat(25);
+}, 400);</script>

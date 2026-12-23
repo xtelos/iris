@@ -1,0 +1,35 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-pl-mcp-flag-shaped-repo",
+ "note": "a repo named `--everyone` is never passed on as a flag: the answer lists no profiles",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "--everyone"
+    },
+    "name": "iris_profiles"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

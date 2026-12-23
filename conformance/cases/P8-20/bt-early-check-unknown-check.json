@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "check",
+  "--session",
+  "s1",
+  "--check",
+  "vibes",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-early-check-unknown-check",
+ "note": "an unknown check is rejected by the PARSER: exit 2 and the usage signature",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "usage"
+}

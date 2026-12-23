@@ -1,0 +1,445 @@
+{
+ "_about": "What the frozen Python (recorded at the cutover) answered to each request the test makes of it in its private root, keyed by <test thread name>#<nth call>; $ROOT is that root. A sidecar entry holds the sidecar file the Python wrote beside its film. No Python runs in the test. Re-derived 2026-12-19: the root usage block in a recorded root error gained `[--version]` (the root parser has the flag now; argparse wraps it as `usage: iris [-h] [--version]` then the verb list), nothing else moved. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "answers": {
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#1": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"remuxed\",\n  \"reason\": null,\n  \"use\": \"remux\",\n  \"out\": \"$ROOT/artifacts/py-0.mp4\",\n  \"sidecar\": \"$ROOT/artifacts/py-0.mp4.json\",\n  \"bytes\": 164,\n  \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n  \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"movie_duration_s\": 2.5,\n  \"evidence\": false,\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#2": {
+   "code": null,
+   "stdout": "{\n  \"iris_version\": \"0.3.0.dev0\",\n  \"kind\": \"post-production\",\n  \"evidence\": false,\n  \"note\": \"a derived file: a recording is never evidence and no verdict reads this one\",\n  \"written_at_unix\": 1797347407.9629002,\n  \"derived_from\": {\n    \"sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n    \"bytes\": 32,\n    \"name\": \"concat:a|b\"\n  },\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"output\": {\n    \"sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n    \"bytes\": 164,\n    \"movie_duration_s\": 2.5\n  }\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#3": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"remuxed\",\n  \"reason\": null,\n  \"use\": \"remux\",\n  \"out\": \"$ROOT/artifacts/py-1.mp4\",\n  \"sidecar\": \"$ROOT/artifacts/py-1.mp4.json\",\n  \"bytes\": 164,\n  \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n  \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"movie_duration_s\": 2.5,\n  \"evidence\": false,\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#4": {
+   "code": null,
+   "stdout": "{\n  \"iris_version\": \"0.3.0.dev0\",\n  \"kind\": \"post-production\",\n  \"evidence\": false,\n  \"note\": \"a derived file: a recording is never evidence and no verdict reads this one\",\n  \"written_at_unix\": 1797347408.1791294,\n  \"derived_from\": {\n    \"sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n    \"bytes\": 32,\n    \"name\": \"file:x\"\n  },\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"output\": {\n    \"sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n    \"bytes\": 164,\n    \"movie_duration_s\": 2.5\n  }\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#5": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"remuxed\",\n  \"reason\": null,\n  \"use\": \"remux\",\n  \"out\": \"$ROOT/artifacts/py-2.mp4\",\n  \"sidecar\": \"$ROOT/artifacts/py-2.mp4.json\",\n  \"bytes\": 164,\n  \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n  \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"movie_duration_s\": 2.5,\n  \"evidence\": false,\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#6": {
+   "code": null,
+   "stdout": "{\n  \"iris_version\": \"0.3.0.dev0\",\n  \"kind\": \"post-production\",\n  \"evidence\": false,\n  \"note\": \"a derived file: a recording is never evidence and no verdict reads this one\",\n  \"written_at_unix\": 1797347408.3950098,\n  \"derived_from\": {\n    \"sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n    \"bytes\": 32,\n    \"name\": \"%d.mp4\"\n  },\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"output\": {\n    \"sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n    \"bytes\": 164,\n    \"movie_duration_s\": 2.5\n  }\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#7": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"remuxed\",\n  \"reason\": null,\n  \"use\": \"remux\",\n  \"out\": \"$ROOT/artifacts/py-3.mp4\",\n  \"sidecar\": \"$ROOT/artifacts/py-3.mp4.json\",\n  \"bytes\": 164,\n  \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n  \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"movie_duration_s\": 2.5,\n  \"evidence\": false,\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#8": {
+   "code": null,
+   "stdout": "{\n  \"iris_version\": \"0.3.0.dev0\",\n  \"kind\": \"post-production\",\n  \"evidence\": false,\n  \"note\": \"a derived file: a recording is never evidence and no verdict reads this one\",\n  \"written_at_unix\": 1797347408.6108031,\n  \"derived_from\": {\n    \"sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n    \"bytes\": 32,\n    \"name\": \"x\"\n  },\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"output\": {\n    \"sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n    \"bytes\": 164,\n    \"movie_duration_s\": 2.5\n  }\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#9": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"remuxed\",\n  \"reason\": null,\n  \"use\": \"remux\",\n  \"out\": \"$ROOT/artifacts/py-4.mp4\",\n  \"sidecar\": \"$ROOT/artifacts/py-4.mp4.json\",\n  \"bytes\": 164,\n  \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n  \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"movie_duration_s\": 2.5,\n  \"evidence\": false,\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#10": {
+   "code": null,
+   "stdout": "{\n  \"iris_version\": \"0.3.0.dev0\",\n  \"kind\": \"post-production\",\n  \"evidence\": false,\n  \"note\": \"a derived file: a recording is never evidence and no verdict reads this one\",\n  \"written_at_unix\": 1797347408.8104875,\n  \"derived_from\": {\n    \"sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n    \"bytes\": 32,\n    \"name\": \"a b.mp4\"\n  },\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"output\": {\n    \"sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n    \"bytes\": 164,\n    \"movie_duration_s\": 2.5\n  }\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#11": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"remuxed\",\n  \"reason\": null,\n  \"use\": \"remux\",\n  \"out\": \"$ROOT/artifacts/py-5.mp4\",\n  \"sidecar\": \"$ROOT/artifacts/py-5.mp4.json\",\n  \"bytes\": 164,\n  \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n  \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"movie_duration_s\": 2.5,\n  \"evidence\": false,\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#12": {
+   "code": null,
+   "stdout": "{\n  \"iris_version\": \"0.3.0.dev0\",\n  \"kind\": \"post-production\",\n  \"evidence\": false,\n  \"note\": \"a derived file: a recording is never evidence and no verdict reads this one\",\n  \"written_at_unix\": 1797347409.0152934,\n  \"derived_from\": {\n    \"sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n    \"bytes\": 32,\n    \"name\": \"q'uote.mp4\"\n  },\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"output\": {\n    \"sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n    \"bytes\": 164,\n    \"movie_duration_s\": 2.5\n  }\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#13": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"remuxed\",\n  \"reason\": null,\n  \"use\": \"remux\",\n  \"out\": \"$ROOT/artifacts/py-6.mp4\",\n  \"sidecar\": \"$ROOT/artifacts/py-6.mp4.json\",\n  \"bytes\": 164,\n  \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n  \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"movie_duration_s\": 2.5,\n  \"evidence\": false,\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#14": {
+   "code": null,
+   "stdout": "{\n  \"iris_version\": \"0.3.0.dev0\",\n  \"kind\": \"post-production\",\n  \"evidence\": false,\n  \"note\": \"a derived file: a recording is never evidence and no verdict reads this one\",\n  \"written_at_unix\": 1797347409.2193975,\n  \"derived_from\": {\n    \"sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n    \"bytes\": 32,\n    \"name\": \"uni\\\\x202ecode.mp4\"\n  },\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"output\": {\n    \"sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n    \"bytes\": 164,\n    \"movie_duration_s\": 2.5\n  }\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#15": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"remuxed\",\n  \"reason\": null,\n  \"use\": \"remux\",\n  \"out\": \"$ROOT/artifacts/py-7.mp4\",\n  \"sidecar\": \"$ROOT/artifacts/py-7.mp4.json\",\n  \"bytes\": 164,\n  \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n  \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"movie_duration_s\": 2.5,\n  \"evidence\": false,\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#16": {
+   "code": null,
+   "stdout": "{\n  \"iris_version\": \"0.3.0.dev0\",\n  \"kind\": \"post-production\",\n  \"evidence\": false,\n  \"note\": \"a derived file: a recording is never evidence and no verdict reads this one\",\n  \"written_at_unix\": 1797347409.4369924,\n  \"derived_from\": {\n    \"sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n    \"bytes\": 32,\n    \"name\": \"x=y;z.mp4\"\n  },\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"output\": {\n    \"sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n    \"bytes\": 164,\n    \"movie_duration_s\": 2.5\n  }\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#17": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"remuxed\",\n  \"reason\": null,\n  \"use\": \"remux\",\n  \"out\": \"$ROOT/artifacts/py-8.mp4\",\n  \"sidecar\": \"$ROOT/artifacts/py-8.mp4.json\",\n  \"bytes\": 164,\n  \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n  \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"movie_duration_s\": 2.5,\n  \"evidence\": false,\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#18": {
+   "code": null,
+   "stdout": "{\n  \"iris_version\": \"0.3.0.dev0\",\n  \"kind\": \"post-production\",\n  \"evidence\": false,\n  \"note\": \"a derived file: a recording is never evidence and no verdict reads this one\",\n  \"written_at_unix\": 1797347409.6450887,\n  \"derived_from\": {\n    \"sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n    \"bytes\": 32,\n    \"name\": \"$HOME.mp4\"\n  },\n  \"post\": [\n    {\n      \"tool\": \"ffmpeg\",\n      \"version\": \"9.9.9-stub\",\n      \"version_line\": \"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\",\n      \"binary\": \"ffmpeg\",\n      \"use\": \"remux\",\n      \"input_sha256\": \"ee0f88747c2cc85d6324eeae88823533a5bcbd9fd62256c58e9fc0b2b4ffeacd\",\n      \"output_sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n      \"argv_shape\": [\n        \"ffmpeg\",\n        \"-nostdin\",\n        \"-hide_banner\",\n        \"-loglevel\",\n        \"error\",\n        \"-nostats\",\n        \"-n\",\n        \"-filter_threads\",\n        \"1\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"-i\",\n        \"file:<input>\",\n        \"-map\",\n        \"0:v?\",\n        \"-map\",\n        \"0:a?\",\n        \"-c\",\n        \"copy\",\n        \"-map_metadata\",\n        \"-1\",\n        \"-map_chapters\",\n        \"-1\",\n        \"-fflags\",\n        \"+bitexact\",\n        \"-threads\",\n        \"1\",\n        \"-protocol_whitelist\",\n        \"file\",\n        \"-f\",\n        \"mp4\",\n        \"file:<output>\"\n      ],\n      \"capability\": {\n        \"decided_by\": [\n          \"-demuxers\",\n          \"-muxers\",\n          \"-decoders\",\n          \"-encoders\",\n          \"-filters\"\n        ],\n        \"capabilities\": {\n          \"remux\": true,\n          \"loudnorm\": true,\n          \"aac\": true\n        }\n      }\n    }\n  ],\n  \"output\": {\n    \"sha256\": \"ae0719c8e368866716eab1ff2ef8c3ce6913b8d4f51ee52dd718b06bf8234a02\",\n    \"bytes\": 164,\n    \"movie_duration_s\": 2.5\n  }\n}\n",
+   "stderr": ""
+  },
+  "a_name_that_is_a_url_a_protocol_or_a_pattern_is_an_ordinary_name#19": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"the input '-' starts with '-', which a tool would read as an option; name it ./-\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "a_world_writable_path_entry_is_skipped_and_never_run#1": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: no `ffmpeg` on PATH (skipped a world-writable PATH entry that holds one: $ROOT/bad, $ROOT/loose) (set IRIS_FFMPEG=/absolute/path/to/ffmpeg to name one). ffmpeg is optional and iris writes no lesser file in its place\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  },
+  "an_armed_test_clock_refuses_before_anything_is_probed#1": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:test-clock\",\n  \"reason\": \"refused:test-clock: IRIS_TEST_CLOCK is armed in this process, so the clock is virtual and iris will not run ffmpeg (a verdict or a wait read off a virtual clock would be false). Unset IRIS_TEST_CLOCK for a real run\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:test-clock\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#1": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           no such file: $ROOT/w/nothing.mp4\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#2": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"no such file: $ROOT/w/nothing.mp4\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#3": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           the input is not a path\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#4": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"the input is not a path\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#5": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           the input '-x' starts with '-', which a tool would read as an option; name it ./-x\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#6": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris [-h] [--version]\n            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}\n            ...\niris: error: unrecognized arguments: --json\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#7": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           the input '-i' starts with '-', which a tool would read as an option; name it ./-i\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#8": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris [-h] [--version]\n            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}\n            ...\niris: error: unrecognized arguments: --json\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#9": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           the input '-dash.mp4' starts with '-', which a tool would read as an option; name it ./-dash.mp4\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#10": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris [-h] [--version]\n            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}\n            ...\niris: error: unrecognized arguments: --json\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#11": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris media remux [-h] [--outside-root] [--json] source out\niris media remux: error: the following arguments are required: out\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#12": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris media remux [-h] [--outside-root] [--json] source out\niris media remux: error: the following arguments are required: out\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#13": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           the input name holds a control character (a newline or NUL cannot be a file name iris will hand to a tool)\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#14": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"the input name holds a control character (a newline or NUL cannot be a file name iris will hand to a tool)\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#15": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           the input name holds a control character (a newline or NUL cannot be a file name iris will hand to a tool)\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#16": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"the input name holds a control character (a newline or NUL cannot be a file name iris will hand to a tool)\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#17": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           $ROOT/w/dir.mp4 is not a regular file\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#18": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"$ROOT/w/dir.mp4 is not a regular file\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#19": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           $ROOT/w/link.mp4 is a symbolic link, and iris reads the file itself, never where a link points\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#20": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"$ROOT/w/link.mp4 is a symbolic link, and iris reads the file itself, never where a link points\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#21": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           $ROOT/w/fifo.mp4 is not a regular file\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#22": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"$ROOT/w/fifo.mp4 is not a regular file\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#23": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           $ROOT/w/empty.mp4 is empty\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#24": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"$ROOT/w/empty.mp4 is empty\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#25": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           not-mp4.mp4 is not an mp4 (its first bytes carry no `ftyp`), and the demuxer is forced, never probed\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#26": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"not-mp4.mp4 is not an mp4 (its first bytes carry no `ftyp`), and the demuxer is forced, never probed\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#27": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           not-mp4.mp4 is not an mp4 (its first bytes carry no `ftyp`), and the demuxer is forced, never probed\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#28": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"not-mp4.mp4 is not an mp4 (its first bytes carry no `ftyp`), and the demuxer is forced, never probed\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#29": {
+   "code": 1,
+   "stdout": "state            refused:input\nreason           cannot read $ROOT/w/take.mp4/x (NotADirectoryError)\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#30": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"cannot read $ROOT/w/take.mp4/x (NotADirectoryError)\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#31": {
+   "code": 1,
+   "stdout": "state            refused:out\nreason           no output path was given\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#32": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out\",\n  \"reason\": \"no output path was given\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#33": {
+   "code": 1,
+   "stdout": "state            refused:out\nreason           the output is the input file, which a derived film must never replace\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#34": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out\",\n  \"reason\": \"the output is the input file, which a derived film must never replace\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#35": {
+   "code": 1,
+   "stdout": "state            refused:out\nreason           the output is the input file, which a derived film must never replace\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#36": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out\",\n  \"reason\": \"the output is the input file, which a derived film must never replace\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#37": {
+   "code": 1,
+   "stdout": "state            refused:out-exists\nreason           $ROOT/artifacts/exists.mp4 already exists, and iris never replaces a file with a derived one; remove it (or name another output) and run this again\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#38": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out-exists\",\n  \"reason\": \"$ROOT/artifacts/exists.mp4 already exists, and iris never replaces a file with a derived one; remove it (or name another output) and run this again\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out-exists\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#39": {
+   "code": 1,
+   "stdout": "state            refused:out-exists\nreason           $ROOT/artifacts/side.mp4.json already exists, and iris never replaces a file with a derived one; remove it (or name another output) and run this again\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#40": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out-exists\",\n  \"reason\": \"$ROOT/artifacts/side.mp4.json already exists, and iris never replaces a file with a derived one; remove it (or name another output) and run this again\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out-exists\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#41": {
+   "code": 1,
+   "stdout": "state            refused:out\nreason           $ROOT/artifacts/dang.mp4.json is a symbolic link, and iris never writes through one\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#42": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out\",\n  \"reason\": \"$ROOT/artifacts/dang.mp4.json is a symbolic link, and iris never writes through one\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#43": {
+   "code": 1,
+   "stdout": "state            refused:out\nreason           persistence/execution location: not writable even with outside_root (/etc/iris-remux-test.mp4 is a system directory). Nothing was written. Choose a destination that is not a startup, hook, key or system location, for example a PNG under a repo's docs or /tmp\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#44": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out\",\n  \"reason\": \"persistence/execution location: not writable even with outside_root (/etc/iris-remux-test.mp4 is a system directory). Nothing was written. Choose a destination that is not a startup, hook, key or system location, for example a PNG under a repo's docs or /tmp\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#45": {
+   "code": 1,
+   "stdout": "state            refused:out\nreason           '/tmp/outside.mp4' is outside iris's artifact root $ROOT/artifacts, so nothing was written. Either pass --outside-root (outside_root: true over MCP) to write outside it on purpose, or use a path inside the root (a relative name such as 'shot.png' lands there, and the result's `out` names where). A file you find at that path is an EARLIER capture, not this one: do not read it as this run's picture\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#46": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out\",\n  \"reason\": \"'/tmp/outside.mp4' is outside iris's artifact root $ROOT/artifacts, so nothing was written. Either pass --outside-root (outside_root: true over MCP) to write outside it on purpose, or use a path inside the root (a relative name such as 'shot.png' lands there, and the result's `out` names where). A file you find at that path is an EARLIER capture, not this one: do not read it as this run's picture\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#47": {
+   "code": 1,
+   "stdout": "state            refused:out\nreason           an output path must name a file, not a directory\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#48": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out\",\n  \"reason\": \"an output path must name a file, not a directory\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#49": {
+   "code": 1,
+   "stdout": "state            refused:out\nreason           an output path must name a file, not '.'\nuse              remux\nout              None\nsidecar          None\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#50": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:out\",\n  \"reason\": \"an output path must name a file, not '.'\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:out\"\n}\n",
+   "stderr": ""
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#51": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris media remux [-h] [--outside-root] [--json] source out\niris media remux: error: the following arguments are required: source, out\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#52": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris media remux [-h] [--outside-root] [--json] source out\niris media remux: error: the following arguments are required: source, out\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#53": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris media remux [-h] [--outside-root] [--json] source out\niris media remux: error: the following arguments are required: out\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#54": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris media remux [-h] [--outside-root] [--json] source out\niris media remux: error: the following arguments are required: out\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#55": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris [-h] [--version]\n            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}\n            ...\niris: error: unrecognized arguments: extra\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#56": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris [-h] [--version]\n            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}\n            ...\niris: error: unrecognized arguments: extra\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#57": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris [-h] [--version]\n            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}\n            ...\niris: error: unrecognized arguments: --aspect x\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#58": {
+   "code": 2,
+   "stdout": "",
+   "stderr": "usage: iris [-h] [--version]\n            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}\n            ...\niris: error: unrecognized arguments: --aspect x\n"
+  },
+  "refusals_are_native_and_the_frozen_pythons_own#59": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:input\",\n  \"reason\": \"no such file: $ROOT/w/nothing.mp4\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"arm\": \"refused:input\"\n}\n",
+   "stderr": ""
+  },
+  "the_environment_decides_before_anything_is_read#1": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: IRIS_FFMPEG=/nonexistent/ffmpeg: iris cannot see anything there (FileNotFoundError). ffmpeg is optional and iris writes no lesser file in its place\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  },
+  "the_environment_decides_before_anything_is_read#2": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: IRIS_FFMPEG=/nonexistent/ffmpeg: iris cannot see anything there (FileNotFoundError). ffmpeg is optional and iris writes no lesser file in its place\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  },
+  "the_environment_decides_before_anything_is_read#3": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: IRIS_FFMPEG=ffmpeg is not an absolute path, so iris did not use it (a relative path would resolve against whatever directory the process started in). ffmpeg is optional and iris writes no lesser file in its place\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  },
+  "the_environment_decides_before_anything_is_read#4": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: IRIS_FFMPEG=ffmpeg is not an absolute path, so iris did not use it (a relative path would resolve against whatever directory the process started in). ffmpeg is optional and iris writes no lesser file in its place\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  },
+  "the_environment_decides_before_anything_is_read#5": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: $ROOT/w is not an executable file. ffmpeg is optional and iris writes no lesser file in its place\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  },
+  "the_environment_decides_before_anything_is_read#6": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: $ROOT/w is not an executable file. ffmpeg is optional and iris writes no lesser file in its place\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  },
+  "the_environment_decides_before_anything_is_read#7": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: $ROOT/w/not-executable is not an executable file. ffmpeg is optional and iris writes no lesser file in its place\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  },
+  "the_environment_decides_before_anything_is_read#8": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"refused:ffmpeg-absent\",\n  \"reason\": \"no usable ffmpeg, so nothing was written: $ROOT/w/not-executable is not an executable file. ffmpeg is optional and iris writes no lesser file in its place\",\n  \"use\": \"remux\",\n  \"out\": null,\n  \"sidecar\": null,\n  \"capability\": \"remux\",\n  \"arm\": \"refused:ffmpeg-absent\"\n}\n",
+   "stderr": ""
+  }
+ }
+}

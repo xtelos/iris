@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style>
+<h1>Widget</h1><div id=host></div>
+<script>
+ var r = document.getElementById('host').attachShadow({mode: 'open'});
+ r.innerHTML = '<style>.c{width:200px;height:90px;cursor:pointer}</style>' +
+   '<div class="c" id="inner">Gift boxes</div>';
+ r.getElementById('inner').onclick = function(){};
+</script>

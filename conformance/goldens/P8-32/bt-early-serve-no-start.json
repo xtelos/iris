@@ -1,0 +1,27 @@
+{
+ "case_sha256": "7dc420a6fee2e2fe01c18d654d16f04fd5e8c2302829a375d055e3be61b86a8e",
+ "format": 1,
+ "id": "bt-early-serve-no-start",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:not-ours",
+   "port": 8100,
+   "profile_source": "local",
+   "reason": "demo's server is owned by something else (a systemd unit, a seeding launcher); iris must not spawn a second one",
+   "repo": "demo",
+   "state": "refused:not-ours"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the profile is the seeded file `demo` (no start): `refused` for a profile iris must not start, naming `demo`, `profile_source: local`. Some inputs are examples written by hand; their answers were recorded again and read field by field."
+ }
+}

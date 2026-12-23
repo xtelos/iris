@@ -1,0 +1,25 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-uploads",
+  "relative",
+  "--keep-tabs",
+  "--device",
+  "iphone-se",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p38-open-a-bad-root-beats-keep-tabs-with-a-device",
+ "note": "a relative root beside `--keep-tabs --device`: the root is judged before the keep-tabs combination (`refused:upload-root`)",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "upload"
+}

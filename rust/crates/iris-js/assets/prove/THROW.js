@@ -1,0 +1,1 @@
+throw new Error('iris fault injection: a deliberate uncaught error');

@@ -1,0 +1,49 @@
+{
+ "argv": [
+  "shoot",
+  "https://remote-demo.example.test:39778/",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-c32-shoot-dev-host-port-of-another-sandbox-is-refused",
+ "note": "`shoot` of a remote-host URL on a port that is NOT the declared sandbox's (`p5` is on 39779): no entry claims it, so `refused:sandbox` names the declared sandboxes and nothing is dialled",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   },
+   "$CFG/iris/sandboxes.json": "{\"p5\": {\"base\": \"remote-demo\", \"port\": 39779, \"connect\": \"127.0.0.1\", \"ca_file\": \"$TMP/ca.pem\", \"spki\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"}}",
+   "$TMP/ca.pem": "not a certificate"
+  },
+  "modes": {
+   "$CFG/iris/profiles/remote-demo.json": "600",
+   "$CFG/iris/sandboxes.json": "600"
+  }
+ },
+ "tag": "preflight",
+ "timeout_s": 60
+}

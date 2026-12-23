@@ -1,0 +1,48 @@
+{
+ "argv": [
+  "doctor",
+  "--media"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME",
+  "IRIS_FFMPEG": "$TMP/stub/ffmpeg"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.dev": {
+   "name": "dev",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.ino": {
+   "name": "ino",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.mtime_ns": {
+   "min": 1000000000000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "id": "bt-dm-human-form-names-each-half",
+ "needs": [
+  "browser"
+ ],
+ "note": "the human form (`doctor --media`) names webcodecs, ffmpeg and the codec rows",
+ "owner": "P8-48",
+ "parse": {
+  "stdout": "text"
+ },
+ "state": {
+  "files": {
+   "$TMP/stub/ffmpeg": "#!/usr/bin/env python3\nimport sys\nLISTS = {'-demuxers': 'File formats:\\n D. = Demuxing supported\\n ---\\n D  mov,mp4,m4a,3gp,3g2,mj2 Description of mov,mp4,m4a,3gp,3g2,mj2\\n D  wav                Description of wav\\n D  ogg                Description of ogg\\n D  mp3                Description of mp3\\n D  flac               Description of flac\\n D  aac                Description of aac\\n D  matroska,webm      Description of matroska,webm\\n', '-muxers': 'File formats:\\n .E = Muxing supported\\n ---\\n  E mp4                Description of mp4\\n  E webm               Description of webm\\n', '-decoders': 'Decoders:\\n V..... = Video\\n ---\\n A....D h264               Description of h264\\n A....D aac                Description of aac\\n A....D pcm_s16le          Description of pcm_s16le\\n A....D opus               Description of opus\\n', '-encoders': 'Encoders:\\n V..... = Video\\n ---\\n A....D aac                Description of aac\\n A....D libx264            Description of libx264\\n', '-filters': 'Filters:\\n  T.. = Timeline support\\n  A = Audio input/output\\n ... loudnorm           A->A       Description of loudnorm\\n ... aresample          A->A       Description of aresample\\n'}\nargs = sys.argv[1:]\nif '-version' in args:\n    print('ffmpeg version 9.9.9-stub Copyright (c) the stub authors')\n    sys.exit(0)\nfor flag, text in LISTS.items():\n    if flag in args:\n        sys.stdout.write(text)\n        sys.exit(0)\nsys.exit(0)\n"
+  },
+  "modes": {
+   "$TMP/stub/ffmpeg": "755"
+  }
+ },
+ "tag": "doctor-media",
+ "timeout_s": 120
+}

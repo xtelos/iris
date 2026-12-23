@@ -1,0 +1,253 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--repo",
+  "demo-serve",
+  "--json",
+  "--out",
+  "film.mp4"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "files.film.frames": {
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout**.bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.dropped_frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.end": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.film_seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.forwarded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_decoded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.movie_duration_s": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.recorder_span_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.size_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.stamp_jitter_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.start": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t0": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t1": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.container.duration_from_samples_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.container.fps_from_samples": {
+   "max": 240,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.container.fragments": {
+   "max": 61,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.container.samples": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.quality.achieved_bits_per_second": {
+   "max": 2500000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].held_seconds": {
+   "max": 600,
+   "min": 0.5,
+   "rule": "range"
+  },
+  "stdout.timeline.clock.span_check.container_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.clock.span_check.diff_s": {
+   "max": 0.25,
+   "min": -0.25,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.clicks[*].t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.clicks[*].window[*]": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.samples[*][0]": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.film.sha256": {
+   "rule": "any-string"
+  },
+  "stdout.timeline.steps[*].t_acted": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.steps[*].t_action": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.steps[*].target.t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "colours": [
+     {
+      "colour": "#ffffff",
+      "expect": "present",
+      "min_frames": 3,
+      "name": "white",
+      "tolerance": 30
+     }
+    ],
+    "kind": "film",
+    "min_frames": 20,
+    "name": "film",
+    "path": "$TMP/artifacts/film.mp4"
+   }
+  ],
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "id": "st-cli-record-start-a-take-serves-then-stops-the-server",
+ "lane": "serial",
+ "needs": [
+  "browser",
+  "ffmpeg"
+ ],
+ "note": "`record --repo demo-serve --out film.mp4` where nothing listens on the profile's port: iris starts the profile's `npm run dev` (a stub planted on the harness PATH that serves the seeded checkout), films the page it serves and stops the server it started. The answer is `recorded` with `teardown` `closed` and no `server_teardown`; the checkout holds `started.marker` (the start ran) and nothing is left running or recorded",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$HOME/demo-serve"
+  ],
+  "files": {
+   "$CFG/iris/profiles/demo-serve.json": {
+    "json": {
+     "format": 2,
+     "name": "demo-serve",
+     "port": 4321,
+     "routes": [
+      "/"
+     ],
+     "start": "npm run dev"
+    }
+   },
+   "$HOME/demo-serve/index.html": "<!doctype html><meta charset=utf-8><title>Dev</title><style>body{margin:0;background:#fff;font:5vw sans-serif}</style><h1>Dev server</h1><button>Go</button><p>Served by the profile's own start.</p>",
+   "$TMP/bin/npm": "#!/bin/sh\n: > started.marker\nexec python3 -m http.server 4321 --bind 127.0.0.1\n",
+   "$TMP/sp.json": "{\"format\": 3, \"header\": {\"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"pause\", \"seconds\": 0.5}]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-serve.json": "600",
+   "$TMP/bin/npm": "755"
+  }
+ },
+ "tag": "record-start",
+ "timeout_s": 300
+}

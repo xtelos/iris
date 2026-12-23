@@ -1,0 +1,39 @@
+{
+ "case_sha256": "32efc2354a046ca9417ce77cd402f8b23e10399877f3adb12af940c79fe8b98d",
+ "format": 1,
+ "id": "st-cli-baseline-the-capture-is-refused",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": []
+  },
+  "stderr": "",
+  "stdout": {
+   "arm": "unverified:visual",
+   "baseline": null,
+   "bbox": null,
+   "changed": 0,
+   "comparison": "unverified:visual",
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": "st4-visual",
+   "out_error": null,
+   "reason": "iris could not capture the page for 'st4-visual': Page.captureScreenshotNo failed: {'code': -32601, 'message': \"'Page.captureScreenshotNo' wasn't found\"}. That is blindness, not a match",
+   "session": "s1784640",
+   "state": "unverified:visual",
+   "teardown": "closed",
+   "tolerance": null,
+   "total": 0
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

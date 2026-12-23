@@ -1,0 +1,69 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "fixture": {
+  "files": {
+   "app.js": "document.getElementById('root').innerHTML='<h1>Dashboard</h1><p>An ordinary healthy page.</p>';",
+   "index.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}</style><div id=root></div><script src='app.js'></script>"
+  }
+ },
+ "id": "st-mcp-prove-every-arm-fires-on-its-own-mutant",
+ "needs": [
+  "browser"
+ ],
+ "note": "iris_prove over MCP on a page whose content is its own bundle's: the same four faults, each arm bites, state `proven`; the tool's answer is the CLI's",
+ "owner": "P8-41",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "url": "$FIXTURE_URL/index.html"
+    },
+    "name": "iris_prove"
+   }
+  }
+ ],
+ "tag": "prove",
+ "timeout_s": 300
+}

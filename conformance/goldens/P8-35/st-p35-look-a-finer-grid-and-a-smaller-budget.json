@@ -1,0 +1,73 @@
+{
+ "case_sha256": "04d0642c4bcc545436bbb992c8288a6639f58261bbd811cbe7f01461282f40ca",
+ "format": 1,
+ "id": "st-p35-look-a-finer-grid-and-a-smaller-budget",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "blackhole": true,
+   "boxes": [
+    {
+     "centre": [
+      80,
+      120
+     ],
+     "h": 40.0,
+     "label": "e1",
+     "name": "Pay now",
+     "ref": "e1",
+     "role": "button",
+     "w": 120.0,
+     "x": 20.0,
+     "y": 100.0
+    },
+    {
+     "centre": [
+      323,
+      129
+     ],
+     "h": 19.0,
+     "label": "e2",
+     "name": "Terms",
+     "ref": "e2",
+     "role": "link",
+     "w": 47.1,
+     "x": 300.0,
+     "y": 120.0
+    }
+   ],
+   "counts": {
+    "capped": 0,
+    "drawn": 2,
+    "in_a_frame": 0,
+    "outside_the_capture": 1,
+    "unmeasured": 0
+   },
+   "dpr": 1.0,
+   "drawn": 2,
+   "grid": 50,
+   "isolation": "default",
+   "legend": "2 ref(s) boxed; 1 ref(s) are outside the captured viewport, so they have no box here; scroll and look again; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 50px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+   "observation": "observed-partial",
+   "omitted": 1,
+   "out": null,
+   "reason": "2 ref(s) boxed; 1 ref(s) are outside the captured viewport, so they have no box here; scroll and look again; the observation behind these refs was 'observed-partial', so the LISTING itself may be short of what is on the page; grid every 50px in CSS pixels of the layout viewport, which is the space `act --at x,y` takes; iris drew this and has NOT read it: the boxes say where the refs are, and what the picture means is yours",
+   "state": "looked",
+   "url": "http://127.0.0.1:$FIXTURE_PORT/page.html",
+   "viewport": [
+    1265,
+    800
+   ]
+  }
+ },
+ "owner": "P8-35",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

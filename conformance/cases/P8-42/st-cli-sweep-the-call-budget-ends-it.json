@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "sweep",
+  "stfix",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "a.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML='<p>Real content that renders every time.</p>'},300)</script>",
+   "b.html": "<!doctype html><meta charset=utf-8><title>Other</title><style>body{margin:0;font:16px sans-serif}</style><h1>Second page</h1><p>Different words, a different picture.</p>"
+  }
+ },
+ "id": "st-cli-sweep-the-call-budget-ends-it",
+ "install": {
+  "edit": {
+   "iris/cli.py": [
+    [
+     "CALL_BUDGET_SECONDS = 600.0",
+     "CALL_BUDGET_SECONDS = 0.001"
+    ]
+   ]
+  },
+  "kind": "constant"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "SEAM. A `sweep` of two routes with `cli.CALL_BUDGET_SECONDS` (600 s, no flag shortens it) swapped for a millisecond in the install copy: the first row is taken, the second is named and never run, and the sweep is `unverified:budget`, never `swept`",
+ "owner": "P8-42",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/stfix.json": "{\"format\": 1, \"name\": \"stfix\", \"port\": $FIXTURE_PORT, \"routes\": [\"/a.html\", \"/b.html\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/stfix.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 240
+}

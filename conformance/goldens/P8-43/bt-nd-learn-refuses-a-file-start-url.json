@@ -1,0 +1,36 @@
+{
+ "case_sha256": "8b29f094f0d15ee355b7fa9538815e5c2a974e1d6de40dff6226a45dc5c60dee",
+ "format": 1,
+ "id": "bt-nd-learn-refuses-a-file-start-url",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [],
+   "arm": "refused:no-document",
+   "budget_check": null,
+   "evidence": [],
+   "reason": "the start url produced no document, so there is no app to learn: Chrome turned the navigation to http://127.0.0.1:$FIXTURE_PORT/doc.pdf into a download (net::ERR_ABORTED), so no document was loaded: this URL is a file, not a page",
+   "routes": [],
+   "skipped": [],
+   "stanza": null,
+   "start": "http://127.0.0.1:$FIXTURE_PORT/doc.pdf",
+   "state": "refused:no-document",
+   "unreachable": [
+    {
+     "no_document": true,
+     "reason": "Chrome turned the navigation to http://127.0.0.1:$FIXTURE_PORT/doc.pdf into a download (net::ERR_ABORTED), so no document was loaded: this URL is a file, not a page",
+     "route": "/doc.pdf"
+    }
+   ]
+  }
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

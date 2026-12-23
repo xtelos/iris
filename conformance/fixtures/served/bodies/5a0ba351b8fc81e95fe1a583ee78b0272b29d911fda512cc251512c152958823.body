@@ -1,0 +1,4 @@
+<!doctype html><title>toggle</title><style>html,body{margin:0;background:#fff}
+#b{width:200px;height:200px;margin:40px;background:#000}</style><div id=b></div>
+<script>let on=true;setInterval(function(){on=!on;
+document.getElementById('b').style.background=on?'#000':'#fff';},200);</script>

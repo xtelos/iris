@@ -1,0 +1,91 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-pf-doctor-lists",
+ "note": "doctor lists what files did: local-only, widening and invalid, each with its key (a file named for the remote profile of other cases is only a local-only file here)",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/broken.json": "{\"format\": 1, \"name\": \"broken\", \"port\": 1, \"start\": \"x\"}",
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 45001,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   },
+   "$CFG/iris/profiles/mine.json": {
+    "json": {
+     "format": 1,
+     "name": "mine",
+     "port": 39291,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   },
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 1,
+     "name": "remote-demo",
+     "port": 443,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   },
+   "$CFG/iris/profiles/typo.json": {
+    "json": {
+     "colour": "red",
+     "format": 1,
+     "name": "typo",
+     "port": 39291,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   },
+   "$CFG/iris/profiles/wide.json": {
+    "json": {
+     "allow_hosts": [
+      "cdn.example.com",
+      "*.fonts.example.org"
+     ],
+     "format": 1,
+     "name": "wide",
+     "port": 39292,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/broken.json": "600",
+   "$CFG/iris/profiles/demo.json": "600",
+   "$CFG/iris/profiles/mine.json": "600",
+   "$CFG/iris/profiles/remote-demo.json": "600",
+   "$CFG/iris/profiles/typo.json": "600",
+   "$CFG/iris/profiles/wide.json": "600"
+  }
+ },
+ "tag": "doctor"
+}

@@ -1,0 +1,38 @@
+{
+ "argv": [
+  "baseline",
+  "compare",
+  "nm",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--pixel-fraction",
+  "1.5",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><meta charset=utf-8><title>t</title><h1>Dashboard</h1><p>Real content that renders every time.</p>"
+  }
+ },
+ "id": "st-p833-baseline-compare-tolerance-fraction-high",
+ "needs": [
+  "browser"
+ ],
+ "note": "`baseline compare --pixel-fraction 1.5` against a name with no baseline: the capture is taken, nothing is stored, and `unverified:no-baseline` says the tolerances it WOULD have used (a non-finite one refused and the default used, an out-of-range one clamped, said in the reason)",
+ "owner": "P8-33",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-numeric",
+ "timeout_s": 240
+}

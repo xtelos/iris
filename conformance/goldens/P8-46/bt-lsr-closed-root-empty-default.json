@@ -1,0 +1,1200 @@
+{
+ "case_sha256": "ac36e00edd01adbb0d36a7260bc183c3c0c64c9f6577bc7689ce04ea46133a3f",
+ "format": 1,
+ "id": "bt-lsr-closed-root-empty-default",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "film": {
+    "colours": {
+     "card": {
+      "expect": "present",
+      "met": true
+     }
+    },
+    "decoded": true,
+    "frames": 84,
+    "frames_ok": true,
+    "present": true,
+    "size_ok": true
+   },
+   "tree:root": [
+    "artifacts",
+    "artifacts/film.mp4",
+    "artifacts/film.mp4.json",
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1796873313.4710755,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 2732920,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 240s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "calls": [],
+     "calls_total": 0,
+     "camera": {
+      "caps": {
+       "in_call": null,
+       "in_page": null,
+       "produced_bytes": 0
+      },
+      "chunked": true,
+      "dialogs_marked": 0,
+      "follow": {
+       "awaiting_first_frame": 0,
+       "capped": false,
+       "first_frame_s": [],
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frame": {
+       "height": 800,
+       "width": 1280
+      },
+      "reason": null,
+      "server_busy": {
+       "calls": 0,
+       "host_seconds": 0.0,
+       "marks_failed": 0
+      },
+      "shield": {
+       "background_reraised": 0,
+       "carried": 0,
+       "documents_seen": 0,
+       "entry_unread": 0,
+       "frames_shielded": 0,
+       "gate_sticks": 0,
+       "history_reraised": 0,
+       "lifted_by_navigation": 0,
+       "margin_s": 1.0,
+       "precise": true,
+       "raised": 0,
+       "rechecks": 0,
+       "rechecks_failed": 0,
+       "released": 0,
+       "show_typing": false,
+       "sticky": false,
+       "sticky_set": 0,
+       "switch_reraised": 0,
+       "targets_sticky": 0,
+       "text_capable_calls": 0,
+       "up_now": false,
+       "value_sticks": 0
+      },
+      "spool": {
+       "bytes": 0,
+       "cap_skips": 0,
+       "chunks": 0,
+       "error": null,
+       "lost": false,
+       "strikes": 0
+      },
+      "stamps": {
+       "calls": 0,
+       "failed": 0,
+       "sent": 0
+      },
+      "status": "recording",
+      "viewport": {
+       "capped": false,
+       "frames_dropped": 0,
+       "open_now": false,
+       "reference": null,
+       "spans": 0
+      }
+     },
+     "ended_by": null,
+     "film": null,
+     "filmed": false,
+     "frames_between_calls": 0,
+     "out": "film.mp4",
+     "outside_root": false,
+     "pump": {
+      "capped": null,
+      "deferral": {
+       "cap_bytes": 4194304,
+       "capped_now": false,
+       "deferral_capped": false,
+       "events_queued": 4,
+       "events_replayed": 0,
+       "events_waiting": 4,
+       "frozen_s": 0.0,
+       "high_water_bytes": 1062
+      },
+      "follow": {
+       "failed": null,
+       "retire_answered": 0,
+       "retire_errors": 0,
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frames": {
+       "ack_failed": 0,
+       "acked": 0,
+       "after_cap": 0,
+       "after_stop": 0,
+       "between_calls": 0,
+       "bytes_dropped": 0,
+       "dropped": 0,
+       "during_calls": 0,
+       "gap_max_s": 0.0,
+       "gate_errors": 0,
+       "kept": 0,
+       "relayed": 0,
+       "stale_dropped": 0,
+       "viewport_dropped": 0
+      },
+      "interrupted_by": null,
+      "not_filmed": [
+       "popups",
+       "other tabs"
+      ],
+      "popups_not_filmed": 0,
+      "popups_opened": 0,
+      "reason": null,
+      "status": "starting",
+      "stop_confirmed": null,
+      "stop_sent": false,
+      "viewport_overrides": 0
+     },
+     "reason": "a live take is FILMING session ${session#1} from step 1: the page's frames are relayed into a compositor and the film is appended to a part file as the take runs; each call's span is logged. Typing (any text-capable call) is SHIELDED: frames are dropped, a card is filmed instead. It ends at iris_record_stop, iris_close, the idle reap, stdin EOF or SIGTERM, and `recorded` is a reading, never a pass",
+     "seconds": 0.147,
+     "session": "${session#1}",
+     "sidecar": null,
+     "started_at_step": 1,
+     "state": "take-started",
+     "steps": [],
+     "steps_total": 0,
+     "truncated": false,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 1.200s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "budget": 2000,
+     "context": [],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 0,
+     "landmarks_shown": 0,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/index.html   title: \"t\"\n[e1]   textbox    \"Nickname\"\n[e2]   button     \"Bump\"\n2 actionable node(s), 2 shown, 0 omitted (char budget 2000); unchanged for 0.5s after watching 0.5s",
+     "nodes": [
+      {
+       "backend_node_id": 10,
+       "frame": null,
+       "generation": 1,
+       "name": "Nickname",
+       "name_chars": 8,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      },
+      {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 1,
+       "name": "Bump",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "button"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 13,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "read the accessibility tree at generation 1",
+     "session": "${session#1}",
+     "settled": true,
+     "shown": 2,
+     "stable_for": 0.53,
+     "state": "observed",
+     "teardown": null,
+     "title": "t",
+     "total": 2,
+     "truncated": false,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "watched": 0.53
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        6,
+        6,
+        1248,
+        118
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        630,
+        65
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#f",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       630,
+       65
+      ],
+      "reason": "textbox \"Nickname\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 10,
+       "frame": null,
+       "generation": 1,
+       "name": "Nickname",
+       "name_chars": 8,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.1,
+      "cadence_requested": 0.1,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 11,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "tag": "input",
+      "text": "plain-typed",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 1.1094,
+      "value_after": "plain-typed",
+      "value_before": "",
+      "value_mid": null
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      13,
+      275
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      13,
+      275
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Nickname",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Nickname\"",
+     "ref": {
+      "backend_node_id": 10,
+      "frame": null,
+      "generation": 1,
+      "name": "Nickname",
+      "name_chars": 8,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e3",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Nickname",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e3",
+      "role": "textbox"
+     },
+     "sensitive": false,
+     "session_steps": 4,
+     "session_verdict": "acted",
+     "session_worst_step": 4,
+     "state": "acted",
+     "target": "textbox \"Nickname\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 2.000s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        8,
+        421,
+        100,
+        45
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        58,
+        443.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button#bump",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       58,
+       443.5
+      ],
+      "reason": "button \"Bump\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 1,
+       "name": "Bump",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       58.0,
+       443.5
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button#bump",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button#bump",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button#bump",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button#bump"
+      },
+      "received_by": "button#bump"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      13,
+      275
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "t",
+      13,
+      275
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Bump",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on button \"Bump\"",
+     "ref": {
+      "backend_node_id": 16,
+      "frame": null,
+      "generation": 1,
+      "name": "Bump",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e4",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Bump",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e4",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 6,
+     "session_verdict": "acted",
+     "session_worst_step": 6,
+     "state": "acted",
+     "target": "button \"Bump\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 1.200s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "calls": [
+      {
+       "call": 1,
+       "end": 1.416,
+       "start": 0.168,
+       "step_range": [
+        2,
+        2
+       ],
+       "tool": "iris_pause"
+      },
+      {
+       "call": 2,
+       "end": 2.01,
+       "start": 1.441,
+       "step_range": [
+        3,
+        3
+       ],
+       "tool": "iris_observe"
+      },
+      {
+       "call": 3,
+       "end": 4.093,
+       "start": 2.014,
+       "step_range": [
+        4,
+        4
+       ],
+       "tool": "iris_act"
+      },
+      {
+       "call": 4,
+       "end": 6.119,
+       "start": 4.101,
+       "step_range": [
+        5,
+        5
+       ],
+       "tool": "iris_pause"
+      },
+      {
+       "call": 5,
+       "end": 7.231,
+       "start": 6.131,
+       "step_range": [
+        6,
+        6
+       ],
+       "tool": "iris_act"
+      },
+      {
+       "call": 6,
+       "end": 8.464,
+       "start": 7.245,
+       "step_range": [
+        7,
+        7
+       ],
+       "tool": "iris_pause"
+      }
+     ],
+     "calls_total": 6,
+     "camera": {
+      "caps": {
+       "in_call": null,
+       "in_page": null,
+       "produced_bytes": 56534
+      },
+      "chunked": true,
+      "dialogs_marked": 0,
+      "follow": {
+       "awaiting_first_frame": 0,
+       "capped": false,
+       "first_frame_s": [],
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frame": {
+       "height": 800,
+       "width": 1280
+      },
+      "reason": null,
+      "server_busy": {
+       "calls": 0,
+       "host_seconds": 0.0,
+       "marks_failed": 0
+      },
+      "shield": {
+       "background_reraised": 0,
+       "carried": 0,
+       "documents_seen": 0,
+       "entry_unread": 0,
+       "frames_shielded": 45,
+       "gate_sticks": 0,
+       "history_reraised": 0,
+       "lifted_by_navigation": 0,
+       "margin_s": 1.0,
+       "precise": true,
+       "raised": 1,
+       "rechecks": 0,
+       "rechecks_failed": 0,
+       "released": 0,
+       "show_typing": false,
+       "sticky": false,
+       "sticky_set": 0,
+       "switch_reraised": 0,
+       "targets_sticky": 0,
+       "text_capable_calls": 1,
+       "up_now": false,
+       "value_sticks": 0
+      },
+      "spool": {
+       "bytes": 56534,
+       "cap_skips": 0,
+       "chunks": 5,
+       "error": null,
+       "lost": false,
+       "strikes": 0
+      },
+      "stamps": {
+       "calls": 6,
+       "failed": 0,
+       "sent": 16
+      },
+      "status": "finished",
+      "viewport": {
+       "capped": false,
+       "frames_dropped": 0,
+       "open_now": false,
+       "reference": [
+        1280.0,
+        800.0
+       ],
+       "spans": 0
+      }
+     },
+     "ended_by": "stop",
+     "film": {
+      "bytes": 80436,
+      "chunked": true,
+      "chunks_spooled": 5,
+      "container": {
+       "avc_level": 40,
+       "avc_profile": 66,
+       "brand": "isom",
+       "complete": true,
+       "constant_frame_duration": false,
+       "duration_from_samples_s": 8.4005,
+       "fps_from_samples": 29.7601333253973,
+       "fragments": 6,
+       "incomplete_reason": null,
+       "movie_duration_s": 0.0,
+       "ok": true,
+       "sample_entry": "avc1",
+       "samples": 250,
+       "size_bytes": 80436,
+       "track_height": 800.0,
+       "track_width": 1280.0
+      },
+      "escaped": false,
+      "film_gaps": [
+       {
+        "t0": 0.0,
+        "t1": 1.35,
+        "why": "no-frames"
+       },
+       {
+        "t0": 1.927,
+        "t1": 6.036,
+        "why": "shield"
+       },
+       {
+        "t0": 7.161,
+        "t1": 8.399,
+        "why": "no-frames"
+       }
+      ],
+      "follows": {
+       "awaiting_first_frame": 0,
+       "capped": false,
+       "first_frame_s": [],
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frame": {
+       "height": 800,
+       "width": 1280
+      },
+      "frames": {
+       "arrived": 33,
+       "dropped": 0,
+       "pushed": 33,
+       "relayed": 33,
+       "shielded": 45
+      },
+      "idle": {
+       "calls_unlisted": 0,
+       "capped": false,
+       "gaps": 0,
+       "in_sidecar": true,
+       "overflow_seconds": 0,
+       "seconds": 0
+      },
+      "mime_type": "video/mp4;codecs=avc1.420028",
+      "named_by": "caller",
+      "partial": null,
+      "path": "film.mp4",
+      "seconds": 8.399,
+      "server_busy": {
+       "calls": 0,
+       "capped": false,
+       "gaps": 0,
+       "in_sidecar": true,
+       "seconds": 0
+      },
+      "sha256": "b7f6d0735df6ce43f49c2784130aecbb54ec0c9637b78d9bd6c700e6e0dd2f27",
+      "viewport": {
+       "capped": false,
+       "frames_dropped": 0,
+       "open_now": false,
+       "reference": [
+        1280.0,
+        800.0
+       ],
+       "spans": 0
+      }
+     },
+     "filmed": true,
+     "frames_between_calls": 11,
+     "out": "film.mp4",
+     "outside_root": false,
+     "pump": {
+      "capped": null,
+      "deferral": {
+       "cap_bytes": 4194304,
+       "capped_now": false,
+       "deferral_capped": false,
+       "events_queued": 6,
+       "events_replayed": 5,
+       "events_waiting": 1,
+       "frozen_s": 0.0,
+       "high_water_bytes": 1180
+      },
+      "follow": {
+       "failed": null,
+       "retire_answered": 0,
+       "retire_errors": 0,
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frames": {
+       "ack_failed": 0,
+       "acked": 78,
+       "after_cap": 0,
+       "after_stop": 0,
+       "between_calls": 11,
+       "bytes_dropped": 2245428,
+       "dropped": 45,
+       "during_calls": 67,
+       "gap_max_s": 2.04,
+       "gate_errors": 0,
+       "kept": 0,
+       "relayed": 78,
+       "stale_dropped": 0,
+       "viewport_dropped": 0
+      },
+      "interrupted_by": null,
+      "not_filmed": [
+       "popups",
+       "other tabs"
+      ],
+      "popups_not_filmed": 0,
+      "popups_opened": 0,
+      "reason": null,
+      "status": "stopped",
+      "stop_confirmed": true,
+      "stop_sent": true,
+      "viewport_overrides": 0
+     },
+     "reason": "33 frame(s) relayed over 7.05s, 45 shielded; the film is film.mp4, 80436 byte(s). The live take ended at iris_record_stop. This is a LOG of calls and steps and, when a camera ran, the account of its film; it is not a verdict, and a recording is never evidence",
+     "seconds": 8.52,
+     "session": "${session#1}",
+     "sidecar": "film.mp4.json",
+     "started_at_step": 1,
+     "state": "recorded",
+     "steps": [
+      {
+       "action": "pause",
+       "arm": null,
+       "n": 2,
+       "state": "paused"
+      },
+      {
+       "action": "observe",
+       "arm": null,
+       "n": 3,
+       "state": "observed"
+      },
+      {
+       "action": "type",
+       "arm": null,
+       "n": 4,
+       "state": "acted"
+      },
+      {
+       "action": "pause",
+       "arm": null,
+       "n": 5,
+       "state": "paused"
+      },
+      {
+       "action": "click",
+       "arm": null,
+       "n": 6,
+       "state": "acted"
+      },
+      {
+       "action": "pause",
+       "arm": null,
+       "n": 7,
+       "state": "paused"
+      }
+     ],
+     "steps_total": 6,
+     "truncated": false,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-46",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

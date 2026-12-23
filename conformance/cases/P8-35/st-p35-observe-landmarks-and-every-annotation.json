@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><nav aria-label='Main'><a href='/a'>Home</a><a href='/b'>Orders</a></nav><main><h1>Orders</h1><h2>Open</h2><form><input type=text aria-label='Search' value='abc'><input type=checkbox aria-label='Remember' checked><input type=checkbox aria-label='Maybe' id=m><button disabled>Delete</button><button aria-label=''></button><select aria-label='Sort'><option>a</option></select><input type=range aria-label='Volume' value=7></form><details><summary>More</summary><p>hidden</p></details></main><script>document.getElementById('m').indeterminate=true</script>"
+  }
+ },
+ "id": "st-p35-observe-landmarks-and-every-annotation",
+ "needs": [
+  "browser"
+ ],
+ "note": "a navigation with two links, a main, two headings, a form holding a text box with a value, a checked and a mixed checkbox, a disabled button, a nameless button, a combobox and a slider, and a collapsed `<details>`: the `[ctx]` rows, `value=`, `disabled`, `checked`, `checked=mixed`, `(no accessible name)` and the disclosure triangle",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

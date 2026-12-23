@@ -1,0 +1,1 @@
+<!doctype html><title>Upload</title><label for=f>Attach</label><input id=f type=file><button id=go>Go</button><script>document.getElementById('f').onchange=function(e){var f=e.target.files[0];var r=new FileReader();r.onload=function(){document.getElementById('go').textContent='Got '+f.name+' '+r.result.length+' bytes: '+r.result.slice(0,24)};r.readAsText(f)}</script>

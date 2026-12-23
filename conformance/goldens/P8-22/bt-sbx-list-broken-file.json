@@ -1,0 +1,52 @@
+{
+ "case_sha256": "7506ea23cab61e5ac7e06318748df919dbfcbebe7eabc02c36a631d1b90dec9d",
+ "format": 1,
+ "id": "bt-sbx-list-broken-file",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "count": 1,
+   "profiles": [
+    {
+     "aliases": [],
+     "canvas": false,
+     "canvas_routes": [],
+     "host": "remote-demo.example.test",
+     "kind": "local",
+     "landing": "https://remote-demo.example.test:443/signin/",
+     "login": true,
+     "name": "remote-demo",
+     "port": 443,
+     "ready": null,
+     "ready_by_route": {},
+     "ready_timeout": 5.0,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15.0,
+     "shadows": false,
+     "source": "local",
+     "starts_server": false,
+     "urls": [
+      "https://remote-demo.example.test:443/signin/",
+      "https://remote-demo.example.test:443/signin/#second"
+     ]
+    }
+   ]
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: a broken sandboxes.json still never breaks the listing: the listing is now the one seeded remote profile file (count 1)."
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "case_sha256": "1891374711280bbb5d49d1f2ed64057b8360056bbc55c6c0dff63806912f4399",
+ "format": 1,
+ "id": "st-cli-cut-ok-ramp-no-audio",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "film": {
+    "colours": {
+     "badge": {
+      "expect": "present",
+      "met": true
+     },
+     "ground": {
+      "expect": "present",
+      "met": true
+     }
+    },
+    "decoded": true,
+    "frames": 23,
+    "frames_ok": true,
+    "present": true,
+    "size_ok": true
+   },
+   "sidecar": {
+    "json": {
+     "aspect": "9:16",
+     "audio": null,
+     "browser": {
+      "debugging_port": null,
+      "exe_verified": true,
+      "pid": 2652973,
+      "profile_prefix": "iris-cut-",
+      "reaped": true,
+      "version": "Google Chrome for Testing 151.0.7922.34"
+     },
+     "capture_fps_asked": 30,
+     "crop_math": {
+      "centred_for_want_of_focus": false,
+      "clamped_samples": {
+       "x_high": 0,
+       "x_low": 0,
+       "y_high": 0,
+       "y_low": 0
+      },
+      "crop_size": [
+       594,
+       1056
+      ],
+      "crop_x_range": [
+       303,
+       711
+      ],
+      "crop_y_range": [
+       12,
+       12
+      ],
+      "cursor_skipped": 0,
+      "cursor_skipped_why": null,
+      "derived_from": "DOM rects (steps[].target.rect) and cursor samples of the timeline; never pixels",
+      "dropped_points": 0,
+      "ease_tau_s": 0.4,
+      "fit_note": "during a title or end card and a sign-in shield the whole frame is drawn scaled down inside the output with bars, so the centred text is whole; nowhere else is anything scaled",
+      "fit_rect": null,
+      "fit_spans": [],
+      "fit_spans_why": null,
+      "focus_points": 2,
+      "focus_sources": {
+       "cursor": 0,
+       "target": 2,
+       "zoom-release": 0,
+       "zoom-target": 0
+      },
+      "follow": true,
+      "frame_size": [
+       1920,
+       1080
+      ],
+      "max_speed_crops_per_s": 2.0,
+      "model": "first-order ease toward the focus, centred, clamped inside the frame",
+      "plan_hz": 20,
+      "planner": "p7-46.1",
+      "waypoints": 71,
+      "waypoints_sha256": "b5cb98d4a0df27fc1d99ea59b5d0ccaa984fd6e4aa72a4a913fbb90746819b0f",
+      "zoom_ignored": 0,
+      "zoom_note": "inside a settled zoom the focus is moved into the zoomed frame and goes back to the frame's own coordinates at the step's end (the recorder's release); the ease back is not modelled",
+      "zoomed_steps": 0
+     },
+     "derived_from": {
+      "note": "the crop is derived from the timeline's DOM rects and cursor samples, never from pixels; 1 span(s) the author marked were played faster (ramps), named in `ramps`",
+      "ramps": [
+       {
+        "badge": true,
+        "id": "wait",
+        "speed": 2.0,
+        "step": 2,
+        "take_t0": 0.8,
+        "take_t1": 3.0,
+        "why": "author-marked"
+       }
+      ],
+      "take": {
+       "bytes": 62533,
+       "name": "take.mp4",
+       "sha256": "38d5d6fd3fada494049f452b759a3ff74c5c6f90a9de247e4975da1e9c985a46"
+      },
+      "timeline": {
+       "name": "take.mp4.json",
+       "sha256": "117f741a026f5187168a8eaa6c8bd458caa32f404f5f2b0b5b9d5dab68a2f298"
+      }
+     },
+     "drawn": [],
+     "dropped_source_fraction": 0.0952,
+     "dropped_source_frames": 10,
+     "encoder": "chrome-mediarecorder",
+     "evidence": false,
+     "generation_note": "A cut is a second lossy H.264 pass made by Chrome in real time, and it is NOT evidence. Measured (luma PSNR of each output frame against the take frame it re-encodes): about 29 to 30 dB on scrolling text or a dense page and 46 to 59 dB on a quiet one, a further 2 to 3 dB per extra encode; the source <video> presents about 15 to 19% fewer frames on busy content (0 to 1 of about 390 on a quiet page); and the output frame rate is its own (a quiet page comes out near 15 fps), so `output_fps` and `dropped_source_frames` are results, not the take's.",
+     "hidden_steps": [],
+     "hide": {
+      "drawn_frames": 95,
+      "guard_s": 0.1,
+      "note": "the live take filmed every hidden step whole; this cut removed the spans in `removed` (a hidden step that succeeded, its end plus `guard_s`) and kept every hidden step that did not, named in `kept_hidden`. A removed frame was never drawn, the recorder was paused across the span and a long span was seeked over. The sign-in shield is the take's own and is neither set nor undone by `hidden`.",
+      "seeks": 0,
+      "skipped_removed_frames": 0,
+      "source_frames_in_kept": null,
+      "source_frames_in_kept_note": "counted from the container's sample durations, which are a frame's decode time (0 to 5 ms from its presentation time on a measured take): exact to one frame per span edge",
+      "trimmed_seconds": 0
+     },
+     "iris_version": "0.0.1",
+     "kept": [
+      {
+       "t0": 0.0,
+       "t1": 3.5
+      }
+     ],
+     "kept_hidden": [],
+     "kind": "post-production",
+     "mime_type_requested": "video/mp4;codecs=avc1.42E01E",
+     "note": "a derived film: a recording is never evidence and no verdict reads this one",
+     "output": {
+      "avc_level": 32,
+      "avc_profile": 66,
+      "brand": "isom",
+      "bytes": 22355,
+      "sample_entry": "avc1",
+      "seconds": 2.3798,
+      "sha256": "054567777e738ffd86e49f9c4a3945b8e03bb8fd0fdf67fdf312feafd5b8763f"
+     },
+     "output_clock": {
+      "exact": true,
+      "max_drift_s": 0.0,
+      "note": "this cut plays at more than one speed, so the clock is PIECEWISE linear and a take time is mapped through `spans[].segments`, never through a span row: find the segment with `t0 <= t <= t1` and the output time is `out_t0 + (t - t0) / speed` of THAT segment (speed 1 outside a ramp, the ramp's speed inside it). The span formula `out_t0 + (t - t0)` is valid ONLY inside a span whose `linear` is true (every segment at speed 1) and, in a span that holds a ramp, only inside one of its segments of speed 1 and only by that segment's own `out_t0`; applied across a ramp it places every later time late by what the ramp saves. A span row's `out_t0` is its first segment's start and its `out_t1` its last segment's end. Each segment's `out_t0` is MEASURED by the pass at the first frame it presented there, never earlier than the end of the segment before it (`clamped_s` is how far it was moved up to keep the clock monotone, about one source frame at most); `out_t0_planned` is the value if every stretch lasted exactly as scheduled and `drift_s` how far the measured start sits from it. A time inside a removed span has no output time. A segment the pass did not measure has `out_t0: null` or is `chained` from the one before it, and `exact` is false only for the former. `seconds_measured` is the container's own length",
+      "piecewise": true,
+      "seconds_expected": 2.4,
+      "seconds_measured": 2.3798,
+      "spans": [
+       {
+        "drift_s": 0.0,
+        "first_drawn_t": 0.059,
+        "linear": false,
+        "out_t0": 0.0,
+        "out_t0_planned": 0.0,
+        "out_t1": 2.4,
+        "out_t1_planned": 2.4,
+        "segments": [
+         {
+          "clamped_s": 0.0,
+          "drift_s": 0.0,
+          "first_drawn_t": 0.059,
+          "out_t0": 0.0,
+          "out_t0_planned": 0.0,
+          "out_t1": 0.8,
+          "out_t1_planned": 0.8,
+          "ramp": null,
+          "source": "recorder-marks",
+          "speed": 1.0,
+          "t0": 0.0,
+          "t1": 0.8,
+          "why": null
+         },
+         {
+          "clamped_s": 0.016,
+          "drift_s": 0.0,
+          "first_drawn_t": 0.812,
+          "out_t0": 0.8,
+          "out_t0_planned": 0.8,
+          "out_t1": 1.9,
+          "out_t1_planned": 1.9,
+          "ramp": 0,
+          "source": "recorder-marks",
+          "speed": 2.0,
+          "t0": 0.8,
+          "t1": 3.0,
+          "why": null
+         },
+         {
+          "clamped_s": 0.038,
+          "drift_s": 0.0,
+          "first_drawn_t": 3.044,
+          "out_t0": 1.9,
+          "out_t0_planned": 1.9,
+          "out_t1": 2.4,
+          "out_t1_planned": 2.4,
+          "ramp": null,
+          "source": "recorder-marks",
+          "speed": 1.0,
+          "t0": 3.0,
+          "t1": 3.5,
+          "why": null
+         }
+        ],
+        "source": "recorder-marks",
+        "t0": 0.0,
+        "t1": 3.5,
+        "why": null
+       }
+      ]
+     },
+     "output_fps": 26.052609462980083,
+     "output_frames": 62,
+     "output_size": [
+      594,
+      1056
+     ],
+     "post": [
+      {
+       "aspect": "9:16",
+       "follow": true,
+       "pass": "chrome-mediarecorder",
+       "planner": "p7-46.1",
+       "ramps": 1,
+       "tool": "iris cut"
+      }
+     ],
+     "presented_source_frames": 95,
+     "ramp": {
+      "audio_muted_over_ramps": false,
+      "badge": true,
+      "count": 1,
+      "frames": {
+       "note": "a ramped span presents fewer of the take's frames on purpose, so the top-level `dropped_source_frames` counts them; `ramps[].source_frames` is what the take holds in the span (the container's sample durations, exact to one frame per edge) and `presented_frames` what the <video> presented there",
+       "presented_in_ramps": 58,
+       "source_in_ramps": 66
+      },
+      "min_span_s": 0.25,
+      "note": "a ramp plays a span the AUTHOR marked (`ramp` on a pause step) faster than the take: the <video>'s playbackRate is set over the span and the crop, captions, cursor and badge follow the take's own clock. It is never inferred from a pause's length, never on an action and never on a step that did not succeed; a failed step is whole and at the take's speed. A sped wait misstates how fast the app is, so a badge with the speed is drawn over the ramped output (`badge`). `out_t0` and `out_t1` are the span on the OUTPUT's clock, MEASURED by the pass at the frame where the rate changed (`output_clock.spans[].segments`); the take's frames are not dropped by the take, but a ramped span presents fewer of them, counted per ramp (`source_frames`, `presented_frames`). The live take was filmed at real speed",
+      "planner": "p7-46.1",
+      "rate_changes": 2,
+      "saved_seconds": 1.1,
+      "speed_max": 4.0
+     },
+     "ramps": [
+      {
+       "badge": true,
+       "badge_clear": true,
+       "badge_place": "top-right",
+       "badge_rect": [
+        468.0,
+        18.0,
+        108.0,
+        72.0
+       ],
+       "badge_text": "2x",
+       "capped": false,
+       "evidence": false,
+       "id": "wait",
+       "out_source": "recorder-marks",
+       "out_t0": 0.8,
+       "out_t0_planned": 0.8,
+       "out_t1": 1.9,
+       "out_t1_planned": 1.9,
+       "presented_frames": 58,
+       "source_frames": 66,
+       "speed": 2.0,
+       "speed_asked": 2.0,
+       "step": 2,
+       "take_t0": 0.8,
+       "take_t1": 3.0,
+       "why": "author-marked"
+      }
+     ],
+     "ramps_refused": [],
+     "recorder_mime_type": "video/mp4;codecs=avc1.420020",
+     "removed": [],
+     "source_decoded": {
+      "duration_s": 3.512267,
+      "height": 1080,
+      "width": 1920
+     },
+     "source_frames": 105,
+     "source_size": [
+      1920,
+      1080
+     ],
+     "source_span_check": null,
+     "take_fps": 29.908849221420432,
+     "timing": {
+      "film_seconds": 3.5,
+      "kept_seconds": 3.5,
+      "real_time_bound": "the output's length (`output_clock.seconds_expected`) plus the same 70 to 110 ms (measured on cuts without a ramp): the pass plays the take once, at 1x outside its ramps and faster inside them (2x), so it takes less than the film by what the ramps save",
+      "wall_seconds": 2.579
+     },
+     "timing_trusted": null,
+     "trim_refused": [],
+     "warnings": [],
+     "written_at_unix": 1797737973.0132074
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "tree:artifacts": [
+    "cut.mp4",
+    "cut.mp4.json",
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "cut 0.0 / 3.5 s\ncut 1.2 / 3.5 s\ncut 3.1 / 3.5 s\n",
+  "stdout": {
+   "arm": null,
+   "aspect": "9:16",
+   "bytes": 22355,
+   "dropped_source_frames": 10,
+   "encoder": "chrome-mediarecorder",
+   "evidence": false,
+   "kept_hidden": [],
+   "out": "$TMP/artifacts/cut.mp4",
+   "output_fps": 26.052609462980083,
+   "output_frames": 62,
+   "output_size": [
+    594,
+    1056
+   ],
+   "reason": null,
+   "removed": [],
+   "sha256": "054567777e738ffd86e49f9c4a3945b8e03bb8fd0fdf67fdf312feafd5b8763f",
+   "sidecar": "$TMP/artifacts/cut.mp4.json",
+   "state": "cut",
+   "timing_trusted": null,
+   "wall_seconds": 2.579,
+   "warnings": []
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

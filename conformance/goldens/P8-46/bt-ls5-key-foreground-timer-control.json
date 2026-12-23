@@ -1,0 +1,1416 @@
+{
+ "case_sha256": "75bc92c6ea4c8f6b3c34dab98734eab2e86c5fafa845c67191f2a02995b824e2",
+ "format": 1,
+ "id": "bt-ls5-key-foreground-timer-control",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "film": {
+    "colours": {
+     "card": {
+      "expect": "present",
+      "met": true
+     },
+     "cyan": {
+      "expect": "absent",
+      "frames_with": 0
+     }
+    },
+    "decoded": true,
+    "frames": 195,
+    "frames_ok": true,
+    "present": true,
+    "size_ok": true
+   },
+   "tree:root": [
+    "artifacts",
+    "artifacts/film.mp4",
+    "artifacts/film.mp4.json",
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1796871460.1757414,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": true,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 2423956,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/n1/timer.html; idle TTL 240s; keep_tabs: a popup the page opens stays open as a TAB (at most 8, this page included; `tabs` lists them, `tab switch` drives one)",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/n1/timer.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "calls": [],
+     "calls_total": 0,
+     "camera": {
+      "caps": {
+       "in_call": null,
+       "in_page": null,
+       "produced_bytes": 0
+      },
+      "chunked": true,
+      "dialogs_marked": 0,
+      "follow": {
+       "awaiting_first_frame": 0,
+       "capped": false,
+       "first_frame_s": [],
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frame": {
+       "height": 800,
+       "width": 1280
+      },
+      "reason": null,
+      "server_busy": {
+       "calls": 0,
+       "host_seconds": 0.0,
+       "marks_failed": 0
+      },
+      "shield": {
+       "background_reraised": 0,
+       "carried": 0,
+       "documents_seen": 0,
+       "entry_unread": 0,
+       "frames_shielded": 0,
+       "gate_sticks": 0,
+       "history_reraised": 0,
+       "lifted_by_navigation": 0,
+       "margin_s": 1.0,
+       "precise": true,
+       "raised": 0,
+       "rechecks": 0,
+       "rechecks_failed": 0,
+       "released": 0,
+       "show_typing": false,
+       "sticky": false,
+       "sticky_set": 0,
+       "switch_reraised": 0,
+       "targets_sticky": 0,
+       "text_capable_calls": 0,
+       "up_now": false,
+       "value_sticks": 0
+      },
+      "spool": {
+       "bytes": 0,
+       "cap_skips": 0,
+       "chunks": 0,
+       "error": null,
+       "lost": false,
+       "strikes": 0
+      },
+      "stamps": {
+       "calls": 0,
+       "failed": 0,
+       "sent": 0
+      },
+      "status": "recording",
+      "viewport": {
+       "capped": false,
+       "frames_dropped": 0,
+       "open_now": false,
+       "reference": null,
+       "spans": 0
+      }
+     },
+     "ended_by": null,
+     "film": null,
+     "filmed": false,
+     "frames_between_calls": 0,
+     "out": "film.mp4",
+     "outside_root": false,
+     "pump": {
+      "capped": null,
+      "deferral": {
+       "cap_bytes": 4194304,
+       "capped_now": false,
+       "deferral_capped": false,
+       "events_queued": 4,
+       "events_replayed": 0,
+       "events_waiting": 4,
+       "frozen_s": 0.0,
+       "high_water_bytes": 1062
+      },
+      "follow": {
+       "failed": null,
+       "retire_answered": 0,
+       "retire_errors": 0,
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frames": {
+       "ack_failed": 0,
+       "acked": 0,
+       "after_cap": 0,
+       "after_stop": 0,
+       "between_calls": 0,
+       "bytes_dropped": 0,
+       "dropped": 0,
+       "during_calls": 0,
+       "gap_max_s": 0.0,
+       "gate_errors": 0,
+       "kept": 0,
+       "relayed": 0,
+       "stale_dropped": 0,
+       "viewport_dropped": 0
+      },
+      "interrupted_by": null,
+      "not_filmed": [
+       "popups",
+       "other tabs"
+      ],
+      "popups_not_filmed": 0,
+      "popups_opened": 0,
+      "reason": null,
+      "status": "starting",
+      "stop_confirmed": null,
+      "stop_sent": false,
+      "viewport_overrides": 0
+     },
+     "reason": "a live take is FILMING session ${session#1} from step 1: the page's frames are relayed into a compositor and the film is appended to a part file as the take runs; each call's span is logged. Typing (any text-capable call) is SHIELDED: frames are dropped, a card is filmed instead. It ends at iris_record_stop, iris_close, the idle reap, stdin EOF or SIGTERM, and `recorded` is a reading, never a pass",
+     "seconds": 0.19,
+     "session": "${session#1}",
+     "sidecar": null,
+     "started_at_step": 1,
+     "state": "take-started",
+     "steps": [],
+     "steps_total": 0,
+     "truncated": false,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 0.500s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 1.000s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        0,
+        260,
+        1284,
+        122
+       ],
+       "credential_field": true,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        640,
+        321
+       ],
+       "point_is_centre": false,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#key",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       640,
+       321
+      ],
+      "reason": "textbox \"API key\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 14,
+       "frame": null,
+       "generation": 0,
+       "name": "API key",
+       "name_chars": 7,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.12
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.1,
+      "cadence_requested": 0.1,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 18,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "sensitive": true,
+      "tag": "input",
+      "text": "[redacted]",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 2.0891,
+      "value_after": "[redacted]",
+      "value_before": "",
+      "value_mid": null
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/n1/timer.html",
+      "N1 TIMER",
+      13,
+      221
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/n1/timer.html",
+      "N1 TIMER",
+      13,
+      221
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "API key",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"API key\"",
+     "ref": {
+      "backend_node_id": 14,
+      "frame": null,
+      "generation": 0,
+      "name": "API key",
+      "name_chars": 7,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "API key",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "textbox"
+     },
+     "sensitive": true,
+     "session_steps": 4,
+     "session_verdict": "acted",
+     "session_worst_step": 4,
+     "state": "acted",
+     "target": "textbox \"API key\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/n1/timer.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/n1/timer.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 1.200s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        12,
+        52,
+        70.015625,
+        33
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": false,
+       "point": [
+        47.0078125,
+        68.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "a#save",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       47.0078125,
+       68.5
+      ],
+      "reason": "link \"Save\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 13,
+       "frame": null,
+       "generation": 0,
+       "name": "Save",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "link"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.07
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       47.0078125,
+       68.5
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "a#save",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "a#save",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "a#save",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "a#save"
+      },
+      "received_by": "a#save"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/n1/saved-timer.html",
+      "N1 SAVED TIMER",
+      13,
+      297
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/n1/timer.html",
+      "N1 TIMER",
+      13,
+      221
+     ],
+     "dom_changed": true,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Save",
+      "nth": 0,
+      "role": "link"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on link \"Save\"",
+     "ref": {
+      "backend_node_id": 13,
+      "frame": null,
+      "generation": 0,
+      "name": "Save",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e2",
+      "role": "link"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [
+      {
+       "name": "Open docs",
+       "ref": "e3",
+       "role": "link"
+      }
+     ],
+     "refs_added_total": 1,
+     "refs_reason": null,
+     "refs_removed": [
+      {
+       "name": "Save",
+       "ref": "e2",
+       "role": "link"
+      },
+      {
+       "name": "API key",
+       "ref": "e1",
+       "role": "textbox"
+      }
+     ],
+     "refs_removed_total": 2,
+     "resolved": {
+      "matches": 1,
+      "name": "Save",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e2",
+      "role": "link"
+     },
+     "sensitive": false,
+     "session_steps": 6,
+     "session_verdict": "acted",
+     "session_worst_step": 6,
+     "state": "acted",
+     "target": "link \"Save\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/n1/saved-timer.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/n1/timer.html",
+     "url_changed": true,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 6.500s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "budget": 2000,
+     "context": [],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 0,
+     "landmarks_shown": 0,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/n1/timer.html   title: \"N1 TIMER\"\n[e4]   link       \"Save\"\n[e5]   textbox    \"API key\" value=\"[redacted]\"\n2 actionable node(s), 2 shown, 0 omitted (char budget 2000); unchanged for 0.8s after watching 0.8s",
+     "nodes": [
+      {
+       "backend_node_id": 52,
+       "frame": null,
+       "generation": 1,
+       "name": "Save",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "link"
+      },
+      {
+       "backend_node_id": 53,
+       "frame": null,
+       "generation": 1,
+       "name": "API key",
+       "name_chars": 7,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e5",
+       "role": "textbox"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 13,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "read the accessibility tree at generation 1",
+     "session": "${session#1}",
+     "settled": true,
+     "shown": 2,
+     "stable_for": 0.75,
+     "state": "observed",
+     "teardown": null,
+     "title": "N1 TIMER",
+     "total": 2,
+     "truncated": false,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/n1/timer.html",
+     "watched": 0.75
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 2.000s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "held for 0.500s",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "paused",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "pause"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "calls": [
+      {
+       "call": 1,
+       "end": 0.777,
+       "start": 0.237,
+       "step_range": [
+        2,
+        2
+       ],
+       "tool": "iris_pause"
+      },
+      {
+       "call": 2,
+       "end": 1.853,
+       "start": 0.806,
+       "step_range": [
+        3,
+        3
+       ],
+       "tool": "iris_pause"
+      },
+      {
+       "call": 3,
+       "end": 6.323,
+       "start": 1.975,
+       "step_range": [
+        4,
+        4
+       ],
+       "tool": "iris_act"
+      },
+      {
+       "call": 4,
+       "end": 7.993,
+       "start": 6.751,
+       "step_range": [
+        5,
+        5
+       ],
+       "tool": "iris_pause"
+      },
+      {
+       "call": 5,
+       "end": 9.529,
+       "start": 8.074,
+       "step_range": [
+        6,
+        6
+       ],
+       "tool": "iris_act"
+      },
+      {
+       "call": 6,
+       "end": 16.173,
+       "start": 9.602,
+       "step_range": [
+        7,
+        7
+       ],
+       "tool": "iris_pause"
+      },
+      {
+       "call": 7,
+       "end": 17.056,
+       "start": 16.214,
+       "step_range": [
+        8,
+        8
+       ],
+       "tool": "iris_observe"
+      },
+      {
+       "call": 8,
+       "end": 19.128,
+       "start": 17.083,
+       "step_range": [
+        9,
+        9
+       ],
+       "tool": "iris_pause"
+      },
+      {
+       "call": 9,
+       "end": 19.681,
+       "start": 19.134,
+       "step_range": [
+        10,
+        10
+       ],
+       "tool": "iris_pause"
+      }
+     ],
+     "calls_total": 9,
+     "camera": {
+      "caps": {
+       "in_call": null,
+       "in_page": null,
+       "produced_bytes": 100324
+      },
+      "chunked": true,
+      "dialogs_marked": 0,
+      "follow": {
+       "awaiting_first_frame": 0,
+       "capped": false,
+       "first_frame_s": [],
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frame": {
+       "height": 800,
+       "width": 1280
+      },
+      "reason": null,
+      "server_busy": {
+       "calls": 0,
+       "host_seconds": 0.0,
+       "marks_failed": 0
+      },
+      "shield": {
+       "background_reraised": 0,
+       "carried": 0,
+       "documents_seen": 2,
+       "entry_unread": 0,
+       "frames_shielded": 159,
+       "gate_sticks": 1,
+       "history_reraised": 2,
+       "lifted_by_navigation": 1,
+       "margin_s": 1.0,
+       "precise": true,
+       "raised": 1,
+       "rechecks": 0,
+       "rechecks_failed": 0,
+       "released": 0,
+       "show_typing": false,
+       "sticky": true,
+       "sticky_set": 1,
+       "switch_reraised": 0,
+       "targets_sticky": 1,
+       "text_capable_calls": 1,
+       "up_now": true,
+       "value_sticks": 0
+      },
+      "spool": {
+       "bytes": 100324,
+       "cap_skips": 0,
+       "chunks": 7,
+       "error": null,
+       "lost": false,
+       "strikes": 0
+      },
+      "stamps": {
+       "calls": 9,
+       "failed": 0,
+       "sent": 22
+      },
+      "status": "finished",
+      "viewport": {
+       "capped": false,
+       "frames_dropped": 0,
+       "open_now": false,
+       "reference": [
+        1280.0,
+        800.0
+       ],
+       "spans": 0
+      }
+     },
+     "ended_by": "stop",
+     "film": {
+      "bytes": 108094,
+      "chunked": true,
+      "chunks_spooled": 7,
+      "container": {
+       "avc_level": 40,
+       "avc_profile": 66,
+       "brand": "isom",
+       "complete": true,
+       "constant_frame_duration": false,
+       "duration_from_samples_s": 19.5046,
+       "fps_from_samples": 26.198947940485834,
+       "fragments": 8,
+       "incomplete_reason": null,
+       "movie_duration_s": 0.0,
+       "ok": true,
+       "sample_entry": "avc1",
+       "samples": 511,
+       "size_bytes": 108094,
+       "track_height": 800.0,
+       "track_width": 1280.0
+      },
+      "escaped": false,
+      "film_gaps": [
+       {
+        "t0": 1.881,
+        "t1": 19.668,
+        "why": "shield"
+       }
+      ],
+      "follows": {
+       "awaiting_first_frame": 0,
+       "capped": false,
+       "first_frame_s": [],
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frame": {
+       "height": 800,
+       "width": 1280
+      },
+      "frames": {
+       "arrived": 10,
+       "dropped": 0,
+       "pushed": 10,
+       "relayed": 10,
+       "shielded": 159
+      },
+      "idle": {
+       "calls_unlisted": 0,
+       "capped": false,
+       "gaps": 4,
+       "in_sidecar": true,
+       "overflow_seconds": 0,
+       "seconds": 0.919
+      },
+      "mime_type": "video/mp4;codecs=avc1.420028",
+      "named_by": "caller",
+      "partial": null,
+      "path": "film.mp4",
+      "seconds": 19.668,
+      "server_busy": {
+       "calls": 0,
+       "capped": false,
+       "gaps": 0,
+       "in_sidecar": true,
+       "seconds": 0
+      },
+      "sha256": "6db7d8ec98dd10bf945ce8b6db343ac0d67e84b49b7b668f6fd7ef24394f999a",
+      "viewport": {
+       "capped": false,
+       "frames_dropped": 0,
+       "open_now": false,
+       "reference": [
+        1280.0,
+        800.0
+       ],
+       "spans": 0
+      }
+     },
+     "filmed": true,
+     "frames_between_calls": 32,
+     "out": "film.mp4",
+     "outside_root": false,
+     "pump": {
+      "capped": null,
+      "deferral": {
+       "cap_bytes": 4194304,
+       "capped_now": false,
+       "deferral_capped": false,
+       "events_queued": 20,
+       "events_replayed": 19,
+       "events_waiting": 1,
+       "frozen_s": 0.0,
+       "high_water_bytes": 44210
+      },
+      "follow": {
+       "failed": null,
+       "retire_answered": 0,
+       "retire_errors": 0,
+       "stale_dropped": 0,
+       "switches": 0
+      },
+      "frames": {
+       "ack_failed": 0,
+       "acked": 169,
+       "after_cap": 0,
+       "after_stop": 0,
+       "between_calls": 32,
+       "bytes_dropped": 5171968,
+       "dropped": 159,
+       "during_calls": 137,
+       "gap_max_s": 6.616,
+       "gate_errors": 0,
+       "kept": 0,
+       "relayed": 169,
+       "stale_dropped": 0,
+       "viewport_dropped": 0
+      },
+      "interrupted_by": null,
+      "not_filmed": [
+       "popups",
+       "other tabs"
+      ],
+      "popups_not_filmed": 0,
+      "popups_opened": 0,
+      "reason": null,
+      "status": "stopped",
+      "stop_confirmed": true,
+      "stop_sent": true,
+      "viewport_overrides": 0
+     },
+     "reason": "10 frame(s) relayed over 1.19s, 159 shielded; the film is film.mp4, 108094 byte(s). The live take ended at iris_record_stop. This is a LOG of calls and steps and, when a camera ran, the account of its film; it is not a verdict, and a recording is never evidence",
+     "seconds": 19.808,
+     "session": "${session#1}",
+     "sidecar": "film.mp4.json",
+     "started_at_step": 1,
+     "state": "recorded",
+     "steps": [
+      {
+       "action": "pause",
+       "arm": null,
+       "n": 2,
+       "state": "paused"
+      },
+      {
+       "action": "pause",
+       "arm": null,
+       "n": 3,
+       "state": "paused"
+      },
+      {
+       "action": "type",
+       "arm": null,
+       "n": 4,
+       "state": "acted"
+      },
+      {
+       "action": "pause",
+       "arm": null,
+       "n": 5,
+       "state": "paused"
+      },
+      {
+       "action": "click",
+       "arm": null,
+       "n": 6,
+       "state": "acted"
+      },
+      {
+       "action": "pause",
+       "arm": null,
+       "n": 7,
+       "state": "paused"
+      },
+      {
+       "action": "observe",
+       "arm": null,
+       "n": 8,
+       "state": "observed"
+      },
+      {
+       "action": "pause",
+       "arm": null,
+       "n": 9,
+       "state": "paused"
+      },
+      {
+       "action": "pause",
+       "arm": null,
+       "n": 10,
+       "state": "paused"
+      }
+     ],
+     "steps_total": 9,
+     "truncated": false,
+     "verdict": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/n1/timer.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-46",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

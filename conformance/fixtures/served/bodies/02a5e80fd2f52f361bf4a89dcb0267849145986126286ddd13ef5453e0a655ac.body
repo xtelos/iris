@@ -1,0 +1,13 @@
+<!doctype html><title>Login</title>
+<style>body{margin:0;background:#fff;font:22px sans-serif}label{font-size:26px;margin:8px;display:block}
+#f{font-size:90px;width:1200px;background:#000;color:#000;border:0;outline:none;caret-color:transparent}
+#f.shown{color:#00ffff}button,a{font-size:30px;margin:10px;display:inline-block}#c{font-size:60px;color:#ff00ff}</style>
+<label for=f>Sign in</label><div><iframe id=fr width=1280 height=140 style="border:0" srcdoc="&lt;!doctype html&gt;&lt;title&gt;inner&lt;/title&gt;&lt;style&gt;body{margin:0}#f{font-size:90px;width:1200px;background:#000;color:#000;border:0;outline:none;caret-color:transparent}#f.shown{color:#00ffff}&lt;/style&gt;&lt;input id=f type=password autocomplete=&quot;current-password&quot; aria-label=&quot;Password&quot;&gt;"></iframe></div>
+<div><button id=show>Show it</button> <button id=bump>Bump</button> <span id=c>0</span> </div>
+<script>
+var n = 0;
+document.getElementById('bump').onclick = function () { document.getElementById('c').textContent = String(++n); };
+document.getElementById('show').onclick = function () {
+  var f = document.getElementById('fr').contentDocument.getElementById('f'); f.className = 'shown'; if (f.type === 'password') f.type = 'text'; };
+
+</script>

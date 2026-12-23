@@ -1,0 +1,4 @@
+<!doctype html><title>Zoom</title>
+<style>html,body{margin:0;height:600px;overflow:hidden;background:#101820}
+button{position:absolute;width:64px;height:64px;background:#ff00ff;border:0;padding:0;left:700px;top:120px}
+</style><button id=z aria-label="Zed"></button>

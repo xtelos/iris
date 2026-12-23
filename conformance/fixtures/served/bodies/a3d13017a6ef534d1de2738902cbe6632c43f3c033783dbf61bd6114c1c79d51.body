@@ -1,0 +1,2 @@
+<!doctype html><title>cp</title><input id=f aria-label=Nickname><div id=h></div><script>
+document.getElementById('h').attachShadow({mode:'closed'}).innerHTML = '<p>component</p>';</script>

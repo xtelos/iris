@@ -1,0 +1,7153 @@
+{
+ "format": 1,
+ "about": "every sink in iris/ that hands a string to Chrome as JavaScript, the assets it is built from, and the cases the frozen Python was rendered with (P8-15, SPEC C-12)",
+ "sites": [
+  {
+   "id": "actions_gate:_page_disabled#1",
+   "file": "iris/actions_gate.py",
+   "function": "_page_disabled",
+   "line": 310,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ_PAGE_DISABLED",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_READ_PAGE_DISABLED"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "d18163482f8a5f2aa151bc4d32371c9a2c29a0524078616e1f4a91f3fdadc779",
+       "sent_bytes": 100,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_gate:_measure#1.functionDeclaration",
+   "file": "iris/actions_gate.py",
+   "function": "_measure",
+   "line": 332,
+   "kind": "cdp",
+   "argument": "functionDeclaration",
+   "expression": "_MEASURE",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_gate:_MEASURE",
+      "jsprelude:piece.boxVisible",
+      "jsprelude:piece.candidates",
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describeNode",
+      "jsprelude:piece.own",
+      "jsprelude:piece.probePoints",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "3746ca9564220ec76e3c530b94d959fa89212f70552bb53e7b128e891a1b9cae",
+       "sent_bytes": 33627,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_gate:_on_page#1",
+   "file": "iris/actions_gate.py",
+   "function": "_on_page",
+   "line": 462,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'(%s).apply(null, %s)' % (fn, json.dumps(args))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_gate:_on_page"
+     ],
+     "holes": [
+      "fn",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "fn": "function(){ return 1; }",
+        "args": [
+         1,
+         "a",
+         null
+        ]
+       },
+       "sent_sha256": "a2c8d595a02eda9da425f7d9b6ec0e138ce6ecda933e1e721377702f54483bfa",
+       "sent_bytes": 53,
+       "hole_values": [
+        "function(){ return 1; }",
+        "[1, \"a\", null]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_gate:_receipt_for#1",
+   "file": "iris/actions_gate.py",
+   "function": "_receipt_for",
+   "line": 469,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "fn",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "fn"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "actions_pixel:_reading_now#1",
+   "file": "iris/actions_pixel.py",
+   "function": "_reading_now",
+   "line": 62,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "if=0,picture=1",
+     "assets": [
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describeNode",
+      "jsprelude:piece.nodePath",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "pixel:_AT_POINT"
+     ],
+     "holes": [
+      "addressable",
+      "x",
+      "y"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "at": [
+         10,
+         20
+        ],
+        "b": null
+       },
+       "sent_sha256": "1314382125fa7915ab5502ca99110ca0fe52d37d203d28006b6a383b12a4879f",
+       "sent_bytes": 21601,
+       "hole_values": [
+        {
+         "sha256": "8b9bd72f4bf46f733d227475babd6b9e93509cb23608daf72d8aa37c3873a059",
+         "bytes": 299
+        },
+        "10",
+        "20"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "if=1,picture=1",
+     "assets": [
+      "effect:picture_js",
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describeNode",
+      "jsprelude:piece.nodePath",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "pixel:_AT_POINT"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "addressable",
+      "x",
+      "y"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "at": [
+         10,
+         20
+        ],
+        "b": {
+         "device": "phone"
+        }
+       },
+       "sent_sha256": "0c008d353151bc084935dcd6493d01847b95c4824bff0dd9cb7227403f4100c2",
+       "sent_bytes": 21521,
+       "hole_values": [
+        "",
+        "390",
+        "844",
+        {
+         "sha256": "8b9bd72f4bf46f733d227475babd6b9e93509cb23608daf72d8aa37c3873a059",
+         "bytes": 299
+        },
+        "10",
+        "20"
+       ],
+       "stubs": [
+        {
+         "target": "effect:css_size",
+         "returns": [
+          390.0,
+          844.0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_pixel:_act_at#1",
+   "file": "iris/actions_pixel.py",
+   "function": "_act_at",
+   "line": 168,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "if=0,picture=1",
+     "assets": [
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describeNode",
+      "jsprelude:piece.nodePath",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "pixel:_AT_POINT"
+     ],
+     "holes": [
+      "addressable",
+      "x",
+      "y"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "x": 10,
+        "y": 20,
+        "b": null
+       },
+       "sent_sha256": "1314382125fa7915ab5502ca99110ca0fe52d37d203d28006b6a383b12a4879f",
+       "sent_bytes": 21601,
+       "hole_values": [
+        {
+         "sha256": "8b9bd72f4bf46f733d227475babd6b9e93509cb23608daf72d8aa37c3873a059",
+         "bytes": 299
+        },
+        "10",
+        "20"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "if=1,picture=1",
+     "assets": [
+      "effect:picture_js",
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describeNode",
+      "jsprelude:piece.nodePath",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "pixel:_AT_POINT"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "addressable",
+      "x",
+      "y"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "x": 10,
+        "y": 20,
+        "b": {
+         "device": "phone"
+        }
+       },
+       "sent_sha256": "0c008d353151bc084935dcd6493d01847b95c4824bff0dd9cb7227403f4100c2",
+       "sent_bytes": 21521,
+       "hole_values": [
+        "",
+        "390",
+        "844",
+        {
+         "sha256": "8b9bd72f4bf46f733d227475babd6b9e93509cb23608daf72d8aa37c3873a059",
+         "bytes": 299
+        },
+        "10",
+        "20"
+       ],
+       "stubs": [
+        {
+         "target": "effect:css_size",
+         "returns": [
+          390.0,
+          844.0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_pixel:_act_at#2",
+   "file": "iris/actions_pixel.py",
+   "function": "_act_at",
+   "line": 260,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "fn",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "fn"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:_fingerprint#1",
+   "file": "iris/actions_readbacks.py",
+   "function": "_fingerprint",
+   "line": 237,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_FINGERPRINT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_FINGERPRINT",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "a1f4104c455c1c133036650342708e3f8e3faaf6c670a1a854f62c6999fa9a92",
+       "sent_bytes": 10173,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:_scroll_state#1",
+   "file": "iris/actions_readbacks.py",
+   "function": "_scroll_state",
+   "line": 330,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_SCROLL_STATE",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_SCROLL_STATE"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "3ac6b36c9acf7bf6d23b3bc5ab4c38af891bbb60ededd662fe54202917309ea3",
+       "sent_bytes": 1289,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:plain_reading#1",
+   "file": "iris/actions_readbacks.py",
+   "function": "plain_reading",
+   "line": 468,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ_PLAIN",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_READ_PLAIN",
+      "jsprelude:piece.own",
+      "jsprelude:piece.plainField",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField"
+     ],
+     "holes": [
+      "'|'.join(out)"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "65ab269d75c1e4913edf7c4079ab6c29669fc70da2ebede3828f92e018f7fc33",
+       "sent_bytes": 20377,
+       "hole_values": [
+        {
+         "sha256": "359f31a4b02b3fbc429bb9c09e047318a7a0d897e4e199a5e2903dc9cb7a0307",
+         "bytes": 985
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:recheck_reading#1",
+   "file": "iris/actions_readbacks.py",
+   "function": "recheck_reading",
+   "line": 485,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ_RECHECK",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_READ_RECHECK",
+      "jsprelude:NATIVE",
+      "jsprelude:piece.own",
+      "jsprelude:piece.plainField",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField"
+     ],
+     "holes": [
+      "'|'.join(out)"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "ac714ddfa5e2fa474d52e0d8d15c7ff59f8a3c5742585c8a9a0548364b05e255",
+       "sent_bytes": 20772,
+       "hole_values": [
+        {
+         "sha256": "359f31a4b02b3fbc429bb9c09e047318a7a0d897e4e199a5e2903dc9cb7a0307",
+         "bytes": 985
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:_on_element#1",
+   "file": "iris/actions_readbacks.py",
+   "function": "_on_element",
+   "line": 512,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "fn",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "fn"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:_on_element#2.functionDeclaration",
+   "file": "iris/actions_readbacks.py",
+   "function": "_on_element",
+   "line": 515,
+   "kind": "cdp",
+   "argument": "functionDeclaration",
+   "expression": "fn",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "fn"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:_on_element#3.functionDeclaration@2",
+   "file": "iris/actions_readbacks.py",
+   "function": "_on_element",
+   "line": 515,
+   "kind": "cdp",
+   "argument": "functionDeclaration@2",
+   "expression": "_cdpdom.wrap(fn)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cdpdom:wrap"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "fn": "function(){ return this.id; }"
+       },
+       "sent_sha256": "4468acabcd3de8788ca2aafca34402d435d1bc87283a96a517f6ec840bc600d4",
+       "sent_bytes": 146,
+       "hole_values": [
+        "function(){ return this.id; }"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:_read_state#1",
+   "file": "iris/actions_readbacks.py",
+   "function": "_read_state",
+   "line": 569,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ_STATE",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_READ_STATE",
+      "jsprelude:NATIVE",
+      "jsprelude:piece.own",
+      "jsprelude:piece.secretField"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "798a390d22b9b8afb7c7a99d4e292c4e8917a12c3d61700af39b44f8749ffb46",
+       "sent_bytes": 13592,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:_read_state#2",
+   "file": "iris/actions_readbacks.py",
+   "function": "_read_state",
+   "line": 580,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ_PAGE_STATE",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_READ_PAGE_STATE"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6fd6ffa02bf779a8ddac8f96f4d3725860394bbc9df3577812bce42081740285",
+       "sent_bytes": 167,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_readbacks:_select_option#1",
+   "file": "iris/actions_readbacks.py",
+   "function": "_select_option",
+   "line": 699,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_SELECT_OPTION",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_SELECT_OPTION"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "dfa5a97c27c96e93347ccf0c8f3715cd1bbf2cea7043775d78fc2caac6651471",
+       "sent_bytes": 856,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_verbs:_perform_drag#1",
+   "file": "iris/actions_verbs.py",
+   "function": "_perform_drag",
+   "line": 153,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "\"(function(){var e=document.elementFromPoint(%d,%d);return e?((e.tagName||'').toLowerCase()+(e.id?'#'+e.id:'')):null})()\" % (int(drag_to[0]), int(drag_to[1]))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_verbs:_perform_drag"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "drag_to": [
+         5,
+         6
+        ]
+       },
+       "sent_sha256": "d08af8772fb590fb1732d36a124a48a263d7010290c3f0178d9b098745575c94",
+       "sent_bytes": 117,
+       "hole_values": [
+        "5",
+        "6"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_verbs:_perform_contextmenu#1",
+   "file": "iris/actions_verbs.py",
+   "function": "_perform_contextmenu",
+   "line": 265,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_ARM_CONTEXTMENU",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_ARM_CONTEXTMENU"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "5e2ee51b40d8a345d95ade7d126182ff271e687b90bf03e7cfe71c643aafab0e",
+       "sent_bytes": 855,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actions_verbs:_perform_contextmenu#2",
+   "file": "iris/actions_verbs.py",
+   "function": "_perform_contextmenu",
+   "line": 290,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ_CONTEXTMENU",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "actions_readbacks:_READ_CONTEXTMENU"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "880cd483b6e35d8601f39ee1bf5539c4a33be2eff8f59b10ebb470f643fdd3ae",
+       "sent_bytes": 119,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_through_closed_roots#1",
+   "file": "iris/assertions.py",
+   "function": "_through_closed_roots",
+   "line": 459,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "assertions:_frames_only#1",
+   "file": "iris/assertions.py",
+   "function": "_frames_only",
+   "line": 496,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "ritual._DOM_CONTENT_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.frameScope",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.shown",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots",
+      "jsprelude:piece.walkText",
+      "ritual_capture:_CONTENT_RULES_JS",
+      "ritual_capture:_DOM_CONTENT_EXPR#1",
+      "ritual_capture:_DOM_CONTENT_EXPR#2"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "9d2c6c2a78b69a14123b58d42331d693a619998c9e26dfa92273281454299375",
+       "sent_bytes": 47642,
+       "hole_values": [
+        "nav, header, footer, [role=\"navigation\"], [role=\"banner\"], [role=\"contentinfo\"]",
+        "250000",
+        "8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_element_state#1",
+   "file": "iris/assertions.py",
+   "function": "_element_state",
+   "line": 517,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "js or _ELEMENT_STATE",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "assertions:_ELEMENT_STATE",
+      "jsprelude:piece.boxVisible",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "js": null
+       },
+       "sent_sha256": "52cd5b5bf38454123536597fbb420d5bca8bec02ae8ccc7902620e2f3289d291",
+       "sent_bytes": 25694,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_evaluate#1",
+   "file": "iris/assertions.py",
+   "function": "_evaluate",
+   "line": 542,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_VISIBLE_TEXT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "assertions:_VISIBLE_TEXT",
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.renderedText",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "1de87a5e05fc0da115bdaee19f9853f3e8d3c8c59a9005e868f3952af8e47fa0",
+       "sent_bytes": 43304,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_evaluate#2",
+   "file": "iris/assertions.py",
+   "function": "_evaluate",
+   "line": 549,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_VISIBLE_TEXT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "assertions:_VISIBLE_TEXT",
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.renderedText",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "1de87a5e05fc0da115bdaee19f9853f3e8d3c8c59a9005e868f3952af8e47fa0",
+       "sent_bytes": 43304,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_evaluate#3",
+   "file": "iris/assertions.py",
+   "function": "_evaluate",
+   "line": 652,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_ELEMENT_TEXT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "assertions:_ELEMENT_TEXT",
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.renderedText",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "b22b5a8fe1a4968993fffc0449180f8a84cf2c50a36c2c0e4c87058d12a7dac3",
+       "sent_bytes": 51342,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_evaluate#4",
+   "file": "iris/assertions.py",
+   "function": "_evaluate",
+   "line": 663,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_ELEMENT_TEXT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "assertions:_ELEMENT_TEXT",
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.renderedText",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "b22b5a8fe1a4968993fffc0449180f8a84cf2c50a36c2c0e4c87058d12a7dac3",
+       "sent_bytes": 51342,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_evaluate#5",
+   "file": "iris/assertions.py",
+   "function": "_evaluate",
+   "line": 726,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_PAGE_URL",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "assertions:_PAGE_URL"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "305d076223e0260b539f371026511ea91d1537f4b73bd1dce5252dc8fdf5b5a0",
+       "sent_bytes": 13,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_evaluate#6",
+   "file": "iris/assertions.py",
+   "function": "_evaluate",
+   "line": 732,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_PAGE_STATE",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "assertions:_PAGE_STATE",
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.renderedText",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "f4fded0259800a5e0859ff773619d3275f1dfc922ca50d987aabe84af1fced25",
+       "sent_bytes": 52396,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_evaluate#7",
+   "file": "iris/assertions.py",
+   "function": "_evaluate",
+   "line": 736,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_PAGE_STATE",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "assertions:_PAGE_STATE",
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.renderedText",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "f4fded0259800a5e0859ff773619d3275f1dfc922ca50d987aabe84af1fced25",
+       "sent_bytes": 52396,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assertions:_evaluate#8",
+   "file": "iris/assertions.py",
+   "function": "_evaluate",
+   "line": 782,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_FORM_VALIDITY",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "assertions:_FORM_VALIDITY",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "8cb03b32f6f8095954819d9fb5a4b8eeb58b491300807d581c03866fba7b9ab3",
+       "sent_bytes": 11391,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "browser:Browser._navigate#1.arg0",
+   "file": "iris/browser.py",
+   "function": "Browser._navigate",
+   "line": 2308,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'document.readyState'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "browser:Browser._navigate"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "57f654033b1bb7a0b300b2a172f0b0838f7431a553df9e9f8efee72b98cecd17",
+       "sent_bytes": 19,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "browser:Browser.evaluate#1",
+   "file": "iris/browser.py",
+   "function": "Browser.evaluate",
+   "line": 2378,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "browser:Browser.probe#1",
+   "file": "iris/browser.py",
+   "function": "Browser.probe",
+   "line": 2464,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "cdpdom:discover#1",
+   "file": "iris/cdpdom.py",
+   "function": "discover",
+   "line": 224,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_jsprelude.pierce_count_expr(NODE_LIMIT)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:pierce_count_expr"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "a5a15f7bdae5261039be42bbe5c2d8b2e5bce13a8d42dc65907d6f6002655356",
+       "sent_bytes": 491,
+       "hole_values": [
+        "200000"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cdpdom:evaluate_with#1",
+   "file": "iris/cdpdom.py",
+   "function": "evaluate_with",
+   "line": 303,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "cdpdom:evaluate_with#2.functionDeclaration",
+   "file": "iris/cdpdom.py",
+   "function": "evaluate_with",
+   "line": 306,
+   "kind": "cdp",
+   "argument": "functionDeclaration",
+   "expression": "declaration",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cdpdom:evaluate_with"
+     ],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "expression": "1 + 1"
+       },
+       "sent_sha256": "0e61cf30a1d1b027fcf769bc6fb5064edbd5dfcccd98e063790f35beda837587",
+       "sent_bytes": 90,
+       "hole_values": [
+        "1 + 1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cdpdom:Watch._top_count#1",
+   "file": "iris/cdpdom.py",
+   "function": "Watch._top_count",
+   "line": 344,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_jsprelude.TOP_ELEMENT_COUNT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:TOP_ELEMENT_COUNT"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "849ddb45d3df58ac01bd167be4749f1666f0e6c3703fd9d0479aa9b7d5e6a729",
+       "sent_bytes": 41,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cdpdom:Watch.evaluate#1",
+   "file": "iris/cdpdom.py",
+   "function": "Watch.evaluate",
+   "line": 371,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "cdpdom:Watch.evaluate#2",
+   "file": "iris/cdpdom.py",
+   "function": "Watch.evaluate",
+   "line": 378,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "clipping:_read_through#1",
+   "file": "iris/clipping.py",
+   "function": "_read_through",
+   "line": 405,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "clipping:_source",
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.frameScope",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "18dfec2e758fa210459d5ec1b634d0977cc8bb9259eb649bb8acef463b81f32e",
+       "sent_bytes": 46604,
+       "hole_values": [
+        {
+         "sha256": "995e494fbd90115d149e78a436503d65cf351d97c92d77725341d63b415a23c6",
+         "bytes": 230
+        },
+        "2000",
+        "250000",
+        "5"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contrast:harvest#1",
+   "file": "iris/contrast.py",
+   "function": "harvest",
+   "line": 595,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "picture=0",
+     "assets": [
+      "contrast:_HARVEST",
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.describe",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "ea230352f07e57af6cc6aec416c70d5b19d3aa05293c190c0db44eb2bea0d8ff",
+       "sent_bytes": 52318,
+       "hole_values": [
+        "250000",
+        "600"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "picture=1",
+     "assets": [
+      "contrast:_HARVEST",
+      "effect:picture_js",
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.describe",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "368476241315268d04fd10591732f6cd963ee21cf8fb3d9a33c26eee2a013c48",
+       "sent_bytes": 52282,
+       "hole_values": [
+        "",
+        "390",
+        "844",
+        "250000",
+        "600"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contrast:_add_frames#1",
+   "file": "iris/contrast.py",
+   "function": "_add_frames",
+   "line": 659,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_HARVEST",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "contrast:_HARVEST",
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.describe",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "ea230352f07e57af6cc6aec416c70d5b19d3aa05293c190c0db44eb2bea0d8ff",
+       "sent_bytes": 52318,
+       "hole_values": [
+        "250000",
+        "600"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contrast:_measure_nodes#1",
+   "file": "iris/contrast.py",
+   "function": "_measure_nodes",
+   "line": 736,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_PARSE_COLOURS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "contrast:_PARSE_COLOURS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "55678a20fc408dd4dcf8215faa6232469d6bb627dc07b209c74daced7306612c",
+       "sent_bytes": 806,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contrast:_measure_nodes#2",
+   "file": "iris/contrast.py",
+   "function": "_measure_nodes",
+   "line": 781,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_MEASURE",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "contrast:_MEASURE"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "f0d5c3f9253693eba68d8dcc60847f9d6b80c2ee2dffb015876d94c76e657e1e",
+       "sent_bytes": 7197,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_Scratch.eval#1",
+   "file": "iris/cut.py",
+   "function": "_Scratch.eval",
+   "line": 3904,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "cut:_push_take#1",
+   "file": "iris/cut.py",
+   "function": "_push_take",
+   "line": 3935,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_PUSH_JS % json.dumps(base64.b64encode(block).decode('ascii'))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_PUSH_JS"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "fd": {
+         "$fd": "00ff10"
+        }
+       },
+       "sent_sha256": "e34e3b61cfac8faf9ac544d680f854b108e52b428b5d11c2af5023f2c155b23a",
+       "sent_bytes": 250,
+       "hole_values": [
+        "\"AP8Q\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_push_audio#1",
+   "file": "iris/cut.py",
+   "function": "_push_audio",
+   "line": 4003,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_PUSH_AUDIO_JS % json.dumps(base64.b64encode(block).decode('ascii'))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_PUSH_JS"
+     ],
+     "holes": [
+      "'__iris_aparts'",
+      "'__iris_aparts'",
+      "'__iris_aparts'",
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "data": {
+         "$bytes": "00ff10"
+        },
+        "off": 0
+       },
+       "sent_sha256": "2d22e61104ed1179ba2d6c51a3c5598bd96cfbfd610dcf2aceed524e65cddbdc",
+       "sent_bytes": 253,
+       "hole_values": [
+        "__iris_aparts",
+        "__iris_aparts",
+        "__iris_aparts",
+        "\"AP8Q\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_push_audio#2",
+   "file": "iris/cut.py",
+   "function": "_push_audio",
+   "line": 4004,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_AUDIO_JS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_AUDIO_JS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6ac287d3d70c42e203d806994aef7b71d7698a60f776cbf872682a5e0306a5e0",
+       "sent_bytes": 960,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_push_audio#3",
+   "file": "iris/cut.py",
+   "function": "_push_audio",
+   "line": 4022,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'JSON.stringify(window.__iris_adec)'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_push_audio"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "3f3ba9c1ec138bdaac5f4a1bba0246fd30424100f41e740a84ab60ac1be1f5a6",
+       "sent_bytes": 34,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_pull_output#1",
+   "file": "iris/cut.py",
+   "function": "_pull_output",
+   "line": 4061,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_SLICE_JS % (off, min(off + SLICE_BYTES, size))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_SLICE_JS"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "off": 0,
+        "size": 100
+       },
+       "sent_sha256": "a419aa633aeff608c72cc23023128a239acea09aedd1b22e2454b4e480ad000c",
+       "sent_bytes": 284,
+       "hole_values": [
+        "0",
+        "100"
+       ]
+      },
+      {
+       "inputs": {
+        "off": 40,
+        "size": 100
+       },
+       "sent_sha256": "d61b18b6f57e8465a53e3415f1f02683cee4ed30ed5edf94165e8d930078ecae",
+       "sent_bytes": 285,
+       "hole_values": [
+        "40",
+        "100"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_chrome_pass#1",
+   "file": "iris/cut.py",
+   "function": "_chrome_pass",
+   "line": 4155,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'String(location.protocol)'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_chrome_pass#1"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "e8b0d8b5749f95740a4f1baac528944b99b2483b6785b9244a8160efb3f0cbf7",
+       "sent_bytes": 25,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_chrome_pass#2",
+   "file": "iris/cut.py",
+   "function": "_chrome_pass",
+   "line": 4162,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_PREPARE_JS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_PREPARE_JS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6a02fb3ad8e33ab380f986226c1180f30aa2cc7fe9be6939fc70eeed5771e56b",
+       "sent_bytes": 661,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_chrome_pass#3",
+   "file": "iris/cut.py",
+   "function": "_chrome_pass",
+   "line": 4180,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_RUN_JS % json.dumps(cfg)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_RUN_JS"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "audio": null,
+        "the_plan": {}
+       },
+       "sent_sha256": "719786c9ab63993452e1ecaa519c369d76c1b01af5a2784a4c4dae098aae5404",
+       "sent_bytes": 26510,
+       "hole_values": [
+        "{\"w\": 640, \"h\": 360}"
+       ],
+       "stubs": [
+        {
+         "target": "cut:_run_config",
+         "returns": {
+          "w": 640,
+          "h": 360
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_chrome_pass#4",
+   "file": "iris/cut.py",
+   "function": "_chrome_pass",
+   "line": 4185,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'JSON.stringify(window.__iris_cut)'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_chrome_pass#2"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "4d2633d296830370bac2e01c1280a330c751ea48b25e4ee2b8972170f146eafe",
+       "sent_bytes": 33,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_gif_pass#1",
+   "file": "iris/cut.py",
+   "function": "_gif_pass",
+   "line": 4615,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'String(location.protocol)'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_gif_pass#1"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "e8b0d8b5749f95740a4f1baac528944b99b2483b6785b9244a8160efb3f0cbf7",
+       "sent_bytes": 25,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_gif_pass#2",
+   "file": "iris/cut.py",
+   "function": "_gif_pass",
+   "line": 4621,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_PUSH_JS % json.dumps(base64.b64encode(film[off:off + SLICE_BYTES]).decode('ascii'))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_PUSH_JS"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "film": {
+         "$bytes": "00ff10"
+        },
+        "off": 0
+       },
+       "sent_sha256": "e34e3b61cfac8faf9ac544d680f854b108e52b428b5d11c2af5023f2c155b23a",
+       "sent_bytes": 250,
+       "hole_values": [
+        "\"AP8Q\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_gif_pass#3",
+   "file": "iris/cut.py",
+   "function": "_gif_pass",
+   "line": 4623,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_PREPARE_JS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_PREPARE_JS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6a02fb3ad8e33ab380f986226c1180f30aa2cc7fe9be6939fc70eeed5771e56b",
+       "sent_bytes": 661,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_gif_pass#4",
+   "file": "iris/cut.py",
+   "function": "_gif_pass",
+   "line": 4634,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_GIFENC_LOAD_JS % req['source']",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_GIFENC_LOAD_JS"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "req": {
+         "source": "var gifenc = {};"
+        }
+       },
+       "sent_sha256": "a7abc5b343c6fc41faf352907cc0a69cc7526287abfb3db4ea00a3f3adc6fc30",
+       "sent_bytes": 68,
+       "hole_values": [
+        "var gifenc = {};"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_gif_pass#5",
+   "file": "iris/cut.py",
+   "function": "_gif_pass",
+   "line": 4637,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_GIF_JS % json.dumps(cfg)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_GIF_JS"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "req": {},
+        "film_seconds": 1.5
+       },
+       "sent_sha256": "5a5de7df8227c289f6122c9892c67f1120b814f1d819ce7d742d08943f57d5ee",
+       "sent_bytes": 2725,
+       "hole_values": [
+        "{\"n\": 3}"
+       ],
+       "stubs": [
+        {
+         "target": "cut:gif_page_config",
+         "returns": {
+          "n": 3
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_gif_pass#6",
+   "file": "iris/cut.py",
+   "function": "_gif_pass",
+   "line": 4642,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'JSON.stringify(window.__iris_gif)'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_gif_pass#2"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "fc4f50f4fc2f7213372a0253e9e565f1143413f0f402eb998330eac4b3fc6f4f",
+       "sent_bytes": 33,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut:_calibrate#1",
+   "file": "iris/cut.py",
+   "function": "_calibrate",
+   "line": 5167,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_CALIBRATE_JS % json.dumps({'w': the_plan.output_size[0], 'h': the_plan.output_size[1], 'mime': AUDIO_MIME, 'fps': CAPTURE_FPS})",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "cut:_CALIBRATE_JS"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "the_plan": {
+         "output_size": [
+          640,
+          360
+         ]
+        }
+       },
+       "sent_sha256": "d7420041e870d79439207e97e726b17fd576bd1b8ef98a9714b81758b4ca0f15",
+       "sent_bytes": 2483,
+       "hole_values": [
+        "{\"w\": 640, \"h\": 360, \"mime\": \"video/mp4;codecs=avc1.42E01E,opus\", \"fps\": 30}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doctor_media:browser_check#1",
+   "file": "iris/doctor_media.py",
+   "function": "browser_check",
+   "line": 108,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'String(location.protocol)'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "doctor_media:browser_check"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "e8b0d8b5749f95740a4f1baac528944b99b2483b6785b9244a8160efb3f0cbf7",
+       "sent_bytes": 25,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doctor_media:browser_check#2",
+   "file": "iris/doctor_media.py",
+   "function": "browser_check",
+   "line": 122,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "js",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "doctor_media:_PROBE_JS"
+     ],
+     "holes": [
+      "codecs",
+      "types"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "ed85afee85bf893d83bee0685f45791371be09b8ac33aaaa274b12687fbcd97c",
+       "sent_bytes": 960,
+       "hole_values": [
+        "[\"avc1.42001f\", \"avc1.640028\", \"vp8\", \"vp09.00.10.08\"]",
+        "[\"video/mp4;codecs=avc1.42001f\", \"video/mp4;codecs=avc1.640028\", \"video/webm;codecs=vp8\", \"video/webm;codecs=vp9\"]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emulation:read_back#1",
+   "file": "iris/emulation.py",
+   "function": "read_back",
+   "line": 196,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "emulation:_READ"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "7fd896f3fa5879d3e85ee20a9abd2fdb8117972beb209796621990a8c680361c",
+       "sent_bytes": 222,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emulation:read_back#2",
+   "file": "iris/emulation.py",
+   "function": "read_back",
+   "line": 196,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "emulation:_READ"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "7fd896f3fa5879d3e85ee20a9abd2fdb8117972beb209796621990a8c680361c",
+       "sent_bytes": 222,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emulation:read_back_device#1",
+   "file": "iris/emulation.py",
+   "function": "read_back_device",
+   "line": 471,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_DEVICE_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "emulation:_DEVICE_READ"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "37bda2d0231b193e92dd9418d253aad41c4beec91ccda952dbad0bccf0a69b74",
+       "sent_bytes": 292,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emulation:read_back_device#2",
+   "file": "iris/emulation.py",
+   "function": "read_back_device",
+   "line": 471,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_DEVICE_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "emulation:_DEVICE_READ"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "37bda2d0231b193e92dd9418d253aad41c4beec91ccda952dbad0bccf0a69b74",
+       "sent_bytes": 292,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emulation:_read_until#1",
+   "file": "iris/emulation.py",
+   "function": "_read_until",
+   "line": 775,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_VIEWPORT_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "emulation:_VIEWPORT_READ"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "1e0e95bb46640adcb7a915ec79c01704201e771047556e5041bed859aa801752",
+       "sent_bytes": 121,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filmstrip:_read#1",
+   "file": "iris/filmstrip.py",
+   "function": "_read",
+   "line": 438,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_FILM",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "filmstrip:_FILM"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "88de4dfaff2c456c627b36d42199ce283d84a5034409650cd612109b5029e02a",
+       "sent_bytes": 3914,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frames:_describe#1",
+   "file": "iris/frames.py",
+   "function": "_describe",
+   "line": 506,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_OWNER_FN",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "frames:_OWNER_FN",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "f400449237c161e9174f6efaf4430f06f0125521e41e915ffdcbef62a3244d45",
+       "sent_bytes": 10404,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frames:read_each#1",
+   "file": "iris/frames.py",
+   "function": "read_each",
+   "line": 634,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "frames:scroll_save#1",
+   "file": "iris/frames.py",
+   "function": "scroll_save",
+   "line": 723,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_SCROLL_KEEP.replace('__LIMIT__', '%d' % SCROLL_SCAN_LIMIT)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "frames:_SCROLL_KEEP",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [
+      "'%d' % SCROLL_SCAN_LIMIT"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "a0952214e84bd6f794af1c5b2178e5c044f5035ead406773f933fb17b7ac10bf",
+       "sent_bytes": 10147,
+       "hole_values": [
+        "200000"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frames:scroll_restore#1",
+   "file": "iris/frames.py",
+   "function": "scroll_restore",
+   "line": 751,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_SCROLL_PUT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "frames:_SCROLL_PUT"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "c0de7ce9f0c7d504245ac9cb9b8cf032e468b0aeada6256cff6e770b836fd849",
+       "sent_bytes": 1220,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "graduation:_serve_and_verify#1",
+   "file": "iris/graduation.py",
+   "function": "_serve_and_verify",
+   "line": 895,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "\"document.documentElement ? document.documentElement.outerHTML : ''\"",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "graduation:_serve_and_verify"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "f94bf54c7160f55bda0a67566bbed1b999237769a6a99028c01a836097c0a456",
+       "sent_bytes": 66,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "identity:_call_reader#1.functionDeclaration",
+   "file": "iris/identity.py",
+   "function": "_call_reader",
+   "line": 229,
+   "kind": "cdp",
+   "argument": "functionDeclaration",
+   "expression": "_READER",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "identity:_READER",
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.flatWalk",
+      "jsprelude:piece.own",
+      "jsprelude:piece.renderedText",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "cedb1396bc610e662593637ba2fd5b8b956953954a94ed6d2a28a57c8c197398",
+       "sent_bytes": 68156,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "images:_read_once#1",
+   "file": "iris/images.py",
+   "function": "_read_once",
+   "line": 222,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "images:_READ",
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "4ad2eee38c3fef9081efd55f67a339d4a68779071235651ff9d82a46edf72e3a",
+       "sent_bytes": 21598,
+       "hole_values": [
+        "60"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keyboard:_probe#1",
+   "file": "iris/keyboard.py",
+   "function": "_probe",
+   "line": 596,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expr",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expr"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "keyboard:_probe#2",
+   "file": "iris/keyboard.py",
+   "function": "_probe",
+   "line": 597,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expr",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expr"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "keyboard:_ask_focus#1",
+   "file": "iris/keyboard.py",
+   "function": "_ask_focus",
+   "line": 608,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_FOCUS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "keyboard:_FOCUS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "c63cd9e461651270c2cdb02022677e4f5310886b540bf73609c1aa79fa5bcf5b",
+       "sent_bytes": 5888,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keyboard:_restore#1",
+   "file": "iris/keyboard.py",
+   "function": "_restore",
+   "line": 766,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_END",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "keyboard:_END"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "e0517d3a263f2bdd52cfb7d1c04ed55d49de3025eadab97577841ea8a585490b",
+       "sent_bytes": 5774,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keyboard:_names#1",
+   "file": "iris/keyboard.py",
+   "function": "_names",
+   "line": 816,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_NAMES.replace('__IDS__', json.dumps(ids))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "keyboard:_NAMES"
+     ],
+     "holes": [
+      "json.dumps(ids)"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "ids": [
+         3,
+         4
+        ]
+       },
+       "sent_sha256": "03f7cc68fcab8a6ea39476f917338aba74a8977ffc37f2b653c0faf1ecbc38c6",
+       "sent_bytes": 1487,
+       "hole_values": [
+        "[3, 4]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keyboard:_enumerate#1",
+   "file": "iris/keyboard.py",
+   "function": "_enumerate",
+   "line": 851,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expr",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "keyboard:_enum_expr"
+     ],
+     "holes": [
+      "'%d' % int(WALK_LIMIT)",
+      "'%d' % int(CAND_LIMIT)",
+      "'%d' % int(MAX_EXAMPLES)",
+      "json.dumps(_NATIVE)",
+      "json.dumps(_ACTION)",
+      "json.dumps(_ANCESTORS)",
+      "json.dumps(_EDITABLE)",
+      "json.dumps(list(ROVING))"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "3e2962b1b1cd93ae449b8db8f115ca0f0d242e9f5ffea9c825c6a27ee4f84e5a",
+       "sent_bytes": 19849,
+       "hole_values": [
+        "50000",
+        "3000",
+        "5",
+        "\"a[href], area[href], button, input:not([type=\\\"hidden\\\" i]), select, textarea, summary, [contenteditable=\\\"\\\"], [contenteditable=\\\"true\\\"], [tabindex]\"",
+        "\"a[href], button, input:not([type=\\\"hidden\\\" i]), select, textarea, summary\"",
+        "\"a[href], button, input, select, textarea, summary, label, [tabindex], [contenteditable=\\\"\\\"], [contenteditable=\\\"true\\\"]\"",
+        "\"[contenteditable=\\\"\\\"], [contenteditable=\\\"true\\\"]\"",
+        "[\"tab\", \"option\", \"menuitem\", \"menuitemcheckbox\", \"menuitemradio\", \"treeitem\", \"gridcell\", \"row\", \"radio\"]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keyboard:_enumerate#2",
+   "file": "iris/keyboard.py",
+   "function": "_enumerate",
+   "line": 856,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expr",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "keyboard:_enum_expr"
+     ],
+     "holes": [
+      "'%d' % int(WALK_LIMIT)",
+      "'%d' % int(CAND_LIMIT)",
+      "'%d' % int(MAX_EXAMPLES)",
+      "json.dumps(_NATIVE)",
+      "json.dumps(_ACTION)",
+      "json.dumps(_ANCESTORS)",
+      "json.dumps(_EDITABLE)",
+      "json.dumps(list(ROVING))"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "3e2962b1b1cd93ae449b8db8f115ca0f0d242e9f5ffea9c825c6a27ee4f84e5a",
+       "sent_bytes": 19849,
+       "hole_values": [
+        "50000",
+        "3000",
+        "5",
+        "\"a[href], area[href], button, input:not([type=\\\"hidden\\\" i]), select, textarea, summary, [contenteditable=\\\"\\\"], [contenteditable=\\\"true\\\"], [tabindex]\"",
+        "\"a[href], button, input:not([type=\\\"hidden\\\" i]), select, textarea, summary\"",
+        "\"a[href], button, input, select, textarea, summary, label, [tabindex], [contenteditable=\\\"\\\"], [contenteditable=\\\"true\\\"]\"",
+        "\"[contenteditable=\\\"\\\"], [contenteditable=\\\"true\\\"]\"",
+        "[\"tab\", \"option\", \"menuitem\", \"menuitemcheckbox\", \"menuitemradio\", \"treeitem\", \"gridcell\", \"row\", \"radio\"]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keyboard:_walk_page#1",
+   "file": "iris/keyboard.py",
+   "function": "_walk_page",
+   "line": 885,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_START.replace('__TOP__', 'true' if doc.fid is None else 'false')",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "keyboard:_START"
+     ],
+     "holes": [
+      "'true' if doc.fid is None else 'false'"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "doc": {
+         "fid": null
+        }
+       },
+       "sent_sha256": "fe9aa40f02ebcbebf2092d031cf67d7312c3f65cc1205576902709558814d98f",
+       "sent_bytes": 10913,
+       "hole_values": [
+        "true"
+       ]
+      },
+      {
+       "inputs": {
+        "doc": {
+         "fid": "F1"
+        }
+       },
+       "sent_sha256": "98da8e86d329e67ec9415e639047d09686278d9ce4cb791d8e164b7a0b0dbd73",
+       "sent_bytes": 10914,
+       "hole_values": [
+        "false"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keyboard:_gone#1",
+   "file": "iris/keyboard.py",
+   "function": "_gone",
+   "line": 917,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_GONE.replace('__IDS__', json.dumps(ids))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "keyboard:_GONE"
+     ],
+     "holes": [
+      "json.dumps(ids)"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "ids": [
+         3,
+         4
+        ]
+       },
+       "sent_sha256": "9e4f4529ef1128b42eca7f8da2904f2c07e3495938244866e3c86cec8b4e8687",
+       "sent_bytes": 331,
+       "hole_values": [
+        "[3, 4]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "learn:mount_seconds#1",
+   "file": "iris/learn.py",
+   "function": "mount_seconds",
+   "line": 278,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_MOUNT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "learn:_MOUNT"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "f2dc42c856f4966c9bcee8acaa6e0da354786fe226b4b7efb090ac95b991c26a",
+       "sent_bytes": 1695,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "learn:crawl#1",
+   "file": "iris/learn.py",
+   "function": "crawl",
+   "line": 449,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_LINKS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "learn:_LINKS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "73d602103da5c8b00c96477070dd54df66dd4230fc6731612b31b2412b5f4bec",
+       "sent_bytes": 10543,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:_Compositor.evaluate#1",
+   "file": "iris/live_film.py",
+   "function": "_Compositor.evaluate",
+   "line": 644,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "live_film:_IdleComp.evaluate#1.arg0",
+   "file": "iris/live_film.py",
+   "function": "_IdleComp.evaluate",
+   "line": 667,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera.prepare#1.arg0",
+   "file": "iris/live_film.py",
+   "function": "Camera.prepare",
+   "line": 809,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'window.__irisRec = %s;\\n' % json.dumps({}) + recorder._COMPOSITOR % {'w': w, 'h': h, 'fps': FPS, 'mime': json.dumps(recorder.MIME), 'cursor': json.dumps(CURSOR_STYLE), 'cap_band': direction.CAPTION_BAND, 'cap_margin': direction.CAPTION_MARGIN, 'timeslice': str(recorder.CHUNK_MS)}",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:Camera.prepare",
+      "recorder:_COMPOSITOR"
+     ],
+     "holes": [
+      "p0",
+      "str(int(timeline_film.GAP_MS))",
+      "w",
+      "h",
+      "str(TRACE_CAP)",
+      "str(int(timeline_film.GAP_MS))",
+      "cap_margin",
+      "cap_band",
+      "cursor",
+      "cap_band",
+      "cap_margin",
+      "fps",
+      "mime",
+      "str(STAMP_CAP)",
+      "timeslice"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "self": {
+         "sess": {
+          "browser": {
+           "window": [
+            1280,
+            800
+           ]
+          }
+         }
+        }
+       },
+       "sent_sha256": "b149eacf6e93f51a217daa28252d8bfa603685be51b5f2b6188177b28a59fa41",
+       "sent_bytes": 18914,
+       "hole_values": [
+        "{}",
+        "1000",
+        "1280",
+        "800",
+        "4000",
+        "1000",
+        "0.040000",
+        "0.130000",
+        "\"ring\"",
+        "0.130000",
+        "0.040000",
+        "30",
+        "\"video/mp4;codecs=avc1.42E01E\"",
+        "20000",
+        "500"
+       ]
+      },
+      {
+       "inputs": {
+        "self": {
+         "sess": {
+          "browser": {}
+         }
+        }
+       },
+       "sent_sha256": "b149eacf6e93f51a217daa28252d8bfa603685be51b5f2b6188177b28a59fa41",
+       "sent_bytes": 18914,
+       "hole_values": [
+        "{}",
+        "1000",
+        "1280",
+        "800",
+        "4000",
+        "1000",
+        "0.040000",
+        "0.130000",
+        "\"ring\"",
+        "0.130000",
+        "0.040000",
+        "30",
+        "\"video/mp4;codecs=avc1.42E01E\"",
+        "20000",
+        "500"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera.prepare#2.arg0",
+   "file": "iris/live_film.py",
+   "function": "Camera.prepare",
+   "line": 815,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "_LIVE_JS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:_LIVE_JS"
+     ],
+     "holes": [
+      "min_ms",
+      "max"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6f7d5aad0d1f9f91ecb11c0a471d6b34c4aeec93dd88e8e78173f2e77fbb4916",
+       "sent_bytes": 3237,
+       "hole_values": [
+        "250",
+        "256"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera.prepare#3.arg0",
+   "file": "iris/live_film.py",
+   "function": "Camera.prepare",
+   "line": 817,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "self._arm_caps_js()",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:Camera._arm_caps_js"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "self": {
+         "$new": "live_film.Camera",
+         "attrs": {
+          "take_t0": 1000.0
+         }
+        }
+       },
+       "sent_sha256": "04260697c744669ee52f15c67f565628ac6de6fb0850c32eab5c6b9bd62ea1b1",
+       "sent_bytes": 35,
+       "hole_values": [
+        "83886080",
+        "1800000.0"
+       ],
+       "stubs": [
+        {
+         "target": "live_take:_now",
+         "returns": 1000.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera._mark#1",
+   "file": "iris/live_film.py",
+   "function": "Camera._mark",
+   "line": 901,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'__iris.liveMark(%s,%d,%d)' % (json.dumps(kind), 1 if on else 0, int(ordinal))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:Camera._mark"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "kind": "tab",
+        "on": true,
+        "ordinal": 3
+       },
+       "sent_sha256": "a305aeaa3bd2c8081b485471536c12b5f9ac9771bf75670fa1b4fda83f025786",
+       "sent_bytes": 26,
+       "hole_values": [
+        "\"tab\"",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "inputs": {
+        "kind": "viewport",
+        "on": false,
+        "ordinal": 0
+       },
+       "sent_sha256": "40bfeb256189b81fa7f78f14409e9172d85e504091d6f544d817638327621794",
+       "sent_bytes": 31,
+       "hole_values": [
+        "\"viewport\"",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera._send_busy#1",
+   "file": "iris/live_film.py",
+   "function": "Camera._send_busy",
+   "line": 1096,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'__iris.busy(%s)' % ('true' if on else 'false')",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:Camera._send_busy"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "on": true
+       },
+       "sent_sha256": "7f2b10ab1c6810df52ac7cd43d0be45fb84b5b80849a37b73b08a7112a5f5f41",
+       "sent_bytes": 17,
+       "hole_values": [
+        "true"
+       ]
+      },
+      {
+       "inputs": {
+        "on": false
+       },
+       "sent_sha256": "e2a9fa29a5918be59a05132b5f13a38f897bd5c661fe4a0df982eefdb246fd32",
+       "sent_bytes": 18,
+       "hole_values": [
+        "false"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera._stamp#1",
+   "file": "iris/live_film.py",
+   "function": "Camera._stamp",
+   "line": 1276,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'__iris.stamp(%d,\"%s\")' % (cur['c'] + k * STEP_STRIDE, kind)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:Camera._stamp"
+     ],
+     "holes": [
+      "p0",
+      "kind"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "cur": {
+         "c": 10
+        },
+        "k": 2,
+        "kind": "begin"
+       },
+       "sent_sha256": "3d83cda28d68065a37186b1c384a8cef55d9bb3f4e0482e22a57f0478525d923",
+       "sent_bytes": 29,
+       "hole_values": [
+        "2000010",
+        "begin"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera._sample_dialog#1",
+   "file": "iris/live_film.py",
+   "function": "Camera._sample_dialog",
+   "line": 1512,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'__iris.setDialog(%s)' % ('true' if held else 'false')",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:Camera._sample_dialog"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "self": {
+         "b": {}
+        }
+       },
+       "sent_sha256": "4f4a4a820762c903afba05f52993eed89c15bd9f27b8539b30aeaa6a95e83b04",
+       "sent_bytes": 23,
+       "hole_values": [
+        "false"
+       ]
+      },
+      {
+       "inputs": {
+        "self": {
+         "b": {
+          "pending_dialog": "x"
+         }
+        }
+       },
+       "sent_sha256": "207ef92b8cd8e72c2c4f4f1a2020a247291f817f51341a15e083578ce109cb64",
+       "sent_bytes": 22,
+       "hole_values": [
+        "true"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera._finish#1.arg0",
+   "file": "iris/live_film.py",
+   "function": "Camera._finish",
+   "line": 1696,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "recorder._FILM_BANK",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_FILM_BANK"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "34041fab0902e828ae4a0ef43f1f50b7fe1caab606120418bb0ce4f915655fd5",
+       "sent_bytes": 348,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera._finish#2.arg0",
+   "file": "iris/live_film.py",
+   "function": "Camera._finish",
+   "line": 1704,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'window.__iris.stamps'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:Camera._finish#1"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "4608f4b8d784d09a955dd3f252d544b764971bb9f3a3194bc8b16811c19034d9",
+       "sent_bytes": 20,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera._finish#3.arg0",
+   "file": "iris/live_film.py",
+   "function": "Camera._finish",
+   "line": 1712,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "_LIVE_BANK",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:_LIVE_BANK"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "157a625ce31d5d13a02db02be186af8f93603e658bdecef44eeaa92f750befae",
+       "sent_bytes": 511,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera._finish#4.arg0",
+   "file": "iris/live_film.py",
+   "function": "Camera._finish",
+   "line": 1720,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'({rows: window.__iris.trace, capped: !!window.__iris.trace_capped})'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "live_film:Camera._finish#2"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "990232aff72f002e1b1cbae71d165183294c371b61ed5766b56cc03b257262b7",
+       "sent_bytes": 67,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live_film:Camera._finish#5.arg0",
+   "file": "iris/live_film.py",
+   "function": "Camera._finish",
+   "line": 1732,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "recorder._STOP",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_STOP"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6d26a2d6887701a4e72b89626e8ad6590ab52a5d3c1de23c57f5848222a33c2f",
+       "sent_bytes": 1376,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look:rects_for#1",
+   "file": "iris/look.py",
+   "function": "rects_for",
+   "line": 288,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_RECTS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "look:_RECTS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "e92495443545350712433b046d72c3cdfeca0135446fad4c7df574bf9d3c90a3",
+       "sent_bytes": 211,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look:draw#1.arg0",
+   "file": "iris/look.py",
+   "function": "draw",
+   "line": 320,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "_DRAW % {'png': json.dumps(visual._data_url(png)), 'boxes': json.dumps(boxes), 'step': int(grid), 'scale': ratio}",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "look:_DRAW"
+     ],
+     "holes": [
+      "boxes",
+      "step",
+      "scale",
+      "png"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "boxes": [],
+        "grid": 40,
+        "png": {
+         "$bytes": "89504e470d0a1a0a0000000d49484452"
+        }
+       },
+       "sent_sha256": "bd116ad5675b79158ec3d4e8b3fc0893ab184da329613106808d761b647ed950",
+       "sent_bytes": 2213,
+       "hole_values": [
+        "[]",
+        "40",
+        "1.000000",
+        "\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==\""
+       ]
+      },
+      {
+       "inputs": {
+        "boxes": [
+         {
+          "x": 1,
+          "y": 2
+         }
+        ],
+        "grid": 0,
+        "png": {
+         "$bytes": "89504e470d0a1a0a0000000d49484452"
+        }
+       },
+       "sent_sha256": "43bc56f4efcde3218541de299e646fdea31af53568d4fa93b9905c142bef9913",
+       "sent_bytes": 2228,
+       "hole_values": [
+        "[{\"x\": 1, \"y\": 2}]",
+        "0",
+        "1.000000",
+        "\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look:_scale#1",
+   "file": "iris/look.py",
+   "function": "_scale",
+   "line": 412,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'[document.documentElement.clientWidth,document.documentElement.clientHeight]'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "look:_scale"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "a0c8456e1b85fb101d556510b32682af5fc36ab8c97724b5d165349cad43093d",
+       "sent_bytes": 76,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look:describe_at#1",
+   "file": "iris/look.py",
+   "function": "describe_at",
+   "line": 443,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "if=0,picture=1",
+     "assets": [
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describeNode",
+      "jsprelude:piece.nodePath",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "pixel:_AT_POINT"
+     ],
+     "holes": [
+      "addressable",
+      "x",
+      "y"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "x": 10,
+        "y": 20,
+        "b": null
+       },
+       "sent_sha256": "1314382125fa7915ab5502ca99110ca0fe52d37d203d28006b6a383b12a4879f",
+       "sent_bytes": 21601,
+       "hole_values": [
+        {
+         "sha256": "8b9bd72f4bf46f733d227475babd6b9e93509cb23608daf72d8aa37c3873a059",
+         "bytes": 299
+        },
+        "10",
+        "20"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "if=1,picture=1",
+     "assets": [
+      "effect:picture_js",
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describeNode",
+      "jsprelude:piece.nodePath",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "pixel:_AT_POINT"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "addressable",
+      "x",
+      "y"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "x": 10,
+        "y": 20,
+        "b": {
+         "device": "phone"
+        }
+       },
+       "sent_sha256": "0c008d353151bc084935dcd6493d01847b95c4824bff0dd9cb7227403f4100c2",
+       "sent_bytes": 21521,
+       "hole_values": [
+        "",
+        "390",
+        "844",
+        {
+         "sha256": "8b9bd72f4bf46f733d227475babd6b9e93509cb23608daf72d8aa37c3873a059",
+         "bytes": 299
+        },
+        "10",
+        "20"
+       ],
+       "stubs": [
+        {
+         "target": "effect:css_size",
+         "returns": [
+          390.0,
+          844.0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marks:install#1",
+   "file": "iris/marks.py",
+   "function": "install",
+   "line": 365,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'(window.__irisMarks && window.__irisMarks.v === 1) ? %s : null' % call",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "marks:install#1",
+      "marks:install#2",
+      "marks:install#3"
+     ],
+     "holes": [
+      "p1",
+      "p2"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "group": "g1",
+        "specs": [
+         {
+          "a": 1
+         }
+        ]
+       },
+       "sent_sha256": "f9aa59191b0801584d1405b8707a47ad68a566bd0dded0e3317234f8274b5054",
+       "sent_bytes": 102,
+       "hole_values": [
+        "\"g1\"",
+        "[{\"a\": 1}]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marks:install#2",
+   "file": "iris/marks.py",
+   "function": "install",
+   "line": 368,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'%s.start(%s, %s)' % (_ENGINE, json.dumps(group), json.dumps(specs))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots",
+      "jsprelude:piece.walkText",
+      "marks:_ENGINE#1",
+      "marks:_ENGINE#2",
+      "marks:install#4",
+      "regions:_MEASURE",
+      "regions:_TEXT_FN#1",
+      "regions:_TEXT_FN#2"
+     ],
+     "holes": [
+      "lines",
+      "lines",
+      "keep",
+      "lines",
+      "lines",
+      "keep",
+      "min_gap",
+      "idle_gap",
+      "backoff",
+      "hard_stop",
+      "raw_max",
+      "nodes",
+      "tries",
+      "p1",
+      "p2"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "group": "g1",
+        "specs": [
+         {
+          "a": 1
+         }
+        ]
+       },
+       "sent_sha256": "0782df4591e256e509e2ece6591e917b70e55cebc98d59e9049bbf89dd4b3c20",
+       "sent_bytes": 106091,
+       "hole_values": [
+        "64",
+        "64",
+        "8",
+        "64",
+        "64",
+        "8",
+        "30",
+        "100",
+        "8",
+        "120000",
+        "240",
+        "20000",
+        "2000",
+        "\"g1\"",
+        "[{\"a\": 1}]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marks:install#3",
+   "file": "iris/marks.py",
+   "function": "install",
+   "line": 374,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_ADD_NODE",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "marks:_ADD_NODE"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "cb5c3706f3fe7f635c57c4ad2540fbaef30d5c6f06ff23f0fc9d48f196e50dd2",
+       "sent_bytes": 90,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marks:install#4",
+   "file": "iris/marks.py",
+   "function": "install",
+   "line": 378,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'window.__irisMarks.arm(%s)' % json.dumps(group)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "marks:install#5"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "group": "g1"
+       },
+       "sent_sha256": "ee21dc21692dd25588de29d0389816301612e187312fe999eafaf772a974db83",
+       "sent_bytes": 28,
+       "hole_values": [
+        "\"g1\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marks:_abort#1",
+   "file": "iris/marks.py",
+   "function": "_abort",
+   "line": 401,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'(window.__irisMarks && window.__irisMarks.v === 1) ? window.__irisMarks.abort(%s) : null' % json.dumps(group)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "marks:_abort"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "group": "g1"
+       },
+       "sent_sha256": "cb333349bb12bb3016c5f8e558a8f6fd1fccbe8a7bde92c1d7b849110822d418",
+       "sent_bytes": 90,
+       "hole_values": [
+        "\"g1\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marks:read#1",
+   "file": "iris/marks.py",
+   "function": "read",
+   "line": 414,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "\"(window.__irisMarks && window.__irisMarks.v === 1) ? JSON.stringify(window.__irisMarks.read(%s)) : 'null'\" % json.dumps(group)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "marks:read"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "group": "g1"
+       },
+       "sent_sha256": "9c06027e1cb1266cf5bc8554b158b479c73864f7968e9c9c4377ebf3a4e8e1e8",
+       "sent_bytes": 107,
+       "hole_values": [
+        "\"g1\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measure:_call_on#1.functionDeclaration",
+   "file": "iris/measure.py",
+   "function": "_call_on",
+   "line": 366,
+   "kind": "cdp",
+   "argument": "functionDeclaration",
+   "expression": "fn",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "fn"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "measure:_frame_levels#1",
+   "file": "iris/measure.py",
+   "function": "_frame_levels",
+   "line": 514,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_NODE_FN",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.boxVisible",
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.scrollParent",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback",
+      "measure:_NODE_FN#1",
+      "measure:_NODE_FN#2",
+      "regions:_MEASURE"
+     ],
+     "holes": [
+      "lines",
+      "lines",
+      "keep"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6a1ed81a42455f06b1578a1e7808accb94a609bac9c019ac2a8d50130ca768a3",
+       "sent_bytes": 41366,
+       "hole_values": [
+        "64",
+        "64",
+        "8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measure:_measure_node#1",
+   "file": "iris/measure.py",
+   "function": "_measure_node",
+   "line": 659,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_NODE_FN",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.boxVisible",
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.scrollParent",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback",
+      "measure:_NODE_FN#1",
+      "measure:_NODE_FN#2",
+      "regions:_MEASURE"
+     ],
+     "holes": [
+      "lines",
+      "lines",
+      "keep"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6a1ed81a42455f06b1578a1e7808accb94a609bac9c019ac2a8d50130ca768a3",
+       "sent_bytes": 41366,
+       "hole_values": [
+        "64",
+        "64",
+        "8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measure:_view_context#1",
+   "file": "iris/measure.py",
+   "function": "_view_context",
+   "line": 761,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_VIEWPORT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "measure:_VIEWPORT"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "e51a2f0d626621d00992823a7bcad3d5c9c1f4f25df5fc5f012e4ef110d31e50",
+       "sent_bytes": 98,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measure:call_on#1",
+   "file": "iris/measure.py",
+   "function": "call_on",
+   "line": 805,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "fn",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "fn"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "measure:frame_map#1",
+   "file": "iris/measure.py",
+   "function": "frame_map",
+   "line": 824,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_VIEWPORT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "measure:_VIEWPORT"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "e51a2f0d626621d00992823a7bcad3d5c9c1f4f25df5fc5f012e4ef110d31e50",
+       "sent_bytes": 98,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measure:_selector_nodes#1.functionDeclaration",
+   "file": "iris/measure.py",
+   "function": "_selector_nodes",
+   "line": 868,
+   "kind": "cdp",
+   "argument": "functionDeclaration",
+   "expression": "_FIND_FN",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "measure:_FIND_FN"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "b41c8208346a523f67962863289e936326e98c092b7ebb21d0eba71e0d4bfd5e",
+       "sent_bytes": 10246,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "observe:_where#1",
+   "file": "iris/observe.py",
+   "function": "_where",
+   "line": 986,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'JSON.stringify([location.href, document.title])'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "observe:_where"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "ca3d9c13167b9640e42111bc4d3aa879465af6234728efb80774c9219db9bec7",
+       "sent_bytes": 47,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "occlusion:read#1",
+   "file": "iris/occlusion.py",
+   "function": "read",
+   "line": 481,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_SWEEP",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.candidates",
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describe",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.probePoints",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "occlusion:_SWEEP"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "a0840e3177aef1facdb6da75ae4d28f52bc3a208e4846c7a75c7fa000f91232c",
+       "sent_bytes": 74439,
+       "hole_values": [
+        {
+         "sha256": "995e494fbd90115d149e78a436503d65cf351d97c92d77725341d63b415a23c6",
+         "bytes": 230
+        },
+        "400",
+        "16",
+        "16"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "occlusion:_cover_name#1",
+   "file": "iris/occlusion.py",
+   "function": "_cover_name",
+   "line": 565,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_DESCRIBE_FN",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.describe",
+      "jsprelude:piece.own",
+      "occlusion:_DESCRIBE_FN"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "1e224c3dbb3844e758645434021124bbef38eb5d154dcec25a5b70b5f18f5f1d",
+       "sent_bytes": 4428,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "occlusion:_add_frames#1",
+   "file": "iris/occlusion.py",
+   "function": "_add_frames",
+   "line": 619,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_SWEEP_FRAME",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.candidates",
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describe",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.probePoints",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "occlusion:_SWEEP",
+      "occlusion:_SWEEP_FRAME"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "85503145c6723ec7f2a0547f3b4d66e8a5f1854ce665063b2e95fe810bd9fe07",
+       "sent_bytes": 74438,
+       "hole_values": [
+        {
+         "sha256": "995e494fbd90115d149e78a436503d65cf351d97c92d77725341d63b415a23c6",
+         "bytes": 230
+        },
+        "400",
+        "16",
+        "16"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "offscreen:read#1",
+   "file": "iris/offscreen.py",
+   "function": "read",
+   "line": 218,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "picture=0",
+     "assets": [
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.describe",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "offscreen:_READ"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "d56cde704812444eaa6915a22d1fe0da1aac708acd54cc500066667333019a29",
+       "sent_bytes": 33569,
+       "hole_values": [
+        "4000",
+        "6",
+        "6",
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "picture=1",
+     "assets": [
+      "effect:picture_js",
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.describe",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "offscreen:_READ"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "17732526d0eb06c7384e5342151193e6e3833d03d273f5b574d6d0323990b9fe",
+       "sent_bytes": 33533,
+       "hole_values": [
+        "",
+        "390",
+        "844",
+        "4000",
+        "6",
+        "6",
+        "6"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overflow:read#1",
+   "file": "iris/overflow.py",
+   "function": "read",
+   "line": 182,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.describe",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "overflow:_READ"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "4f06e4a27d4fb5253982a4972b7224e050c117229a2b804b4858aa11956c3d23",
+       "sent_bytes": 27765,
+       "hole_values": [
+        "8000",
+        "4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overflow:_frame_readings#1",
+   "file": "iris/overflow.py",
+   "function": "_frame_readings",
+   "line": 224,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.describe",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "overflow:_READ"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "4f06e4a27d4fb5253982a4972b7224e050c117229a2b804b4858aa11956c3d23",
+       "sent_bytes": 27765,
+       "hole_values": [
+        "8000",
+        "4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prove:can_bite#1",
+   "file": "iris/prove.py",
+   "function": "can_bite",
+   "line": 270,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'JSON.stringify(!!(%s))' % probe",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "prove:can_bite"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "fault": {
+         "$py": "prove:FAULTS['dead-canvas']"
+        }
+       },
+       "sent_sha256": "d84e3156ebade00cf1be933bbd3ed00cddba5a6cb1c0f168167e4012780d3dc0",
+       "sent_bytes": 66,
+       "hole_values": [
+        "document.querySelectorAll('canvas').length > 0"
+       ],
+       "fills": {
+        "p0": "prove:FAULTS#2"
+       }
+      },
+      {
+       "inputs": {
+        "fault": {
+         "$py": "prove:FAULTS['blocked-scripts']"
+        }
+       },
+       "sent_sha256": "c2cd4dfe8089f08d11954878021706c055cd03b692c1887694a65da29a564fb4",
+       "sent_bytes": 123,
+       "hole_values": [
+        "Array.prototype.some.call(document.scripts, function(s){return !!s.src && /\\.jsx?(\\?|$)/.test(s.src);})"
+       ],
+       "fills": {
+        "p0": "prove:FAULTS#3"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prove:apply_fault#1.source",
+   "file": "iris/prove.py",
+   "function": "apply_fault",
+   "line": 284,
+   "kind": "cdp",
+   "argument": "source",
+   "expression": "fault['script']",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "fault['script']"
+     ],
+     "pass_through": true,
+     "cases": [
+      {
+       "inputs": {
+        "fault": {
+         "$py": "prove:FAULTS['thrown-error']"
+        }
+       },
+       "sent_sha256": "7f3246082b74851d2108ddbc13b959aea5a2b7299c443cdab25bfd16c4d36a4a",
+       "sent_bytes": 69,
+       "hole_values": [
+        "throw new Error('iris fault injection: a deliberate uncaught error');"
+       ],
+       "fills": {
+        "fault['script']": "prove:_THROW"
+       }
+      },
+      {
+       "inputs": {
+        "fault": {
+         "$py": "prove:FAULTS['dialog-on-load']"
+        }
+       },
+       "sent_sha256": "aa2ad2e85a28b9fd5d1d523584810203609f42c582e404302f094fc20dfe9d2a",
+       "sent_bytes": 51,
+       "hole_values": [
+        "alert('iris fault injection: a deliberate dialog');"
+       ],
+       "fills": {
+        "fault['script']": "prove:_DIALOG"
+       }
+      },
+      {
+       "inputs": {
+        "fault": {
+         "$py": "prove:FAULTS['emptied-body']"
+        }
+       },
+       "sent_sha256": "86c2b71240c4f859ec50b0c1e89fe2fa72b465f3ab89ec7d4804e52e523a127d",
+       "sent_bytes": 280,
+       "hole_values": [
+        {
+         "sha256": "86c2b71240c4f859ec50b0c1e89fe2fa72b465f3ab89ec7d4804e52e523a127d",
+         "bytes": 280
+        }
+       ],
+       "fills": {
+        "fault['script']": "prove:_EMPTY_BODY"
+       }
+      },
+      {
+       "inputs": {
+        "fault": {
+         "$py": "prove:FAULTS['hidden-content']"
+        }
+       },
+       "sent_sha256": "89997c4584d339cf86d729addfac8e8bd4c19239e0537a210c32a31c1c759c30",
+       "sent_bytes": 253,
+       "hole_values": [
+        {
+         "sha256": "89997c4584d339cf86d729addfac8e8bd4c19239e0537a210c32a31c1c759c30",
+         "bytes": 253
+        }
+       ],
+       "fills": {
+        "fault['script']": "prove:_HIDE_ALL"
+       }
+      },
+      {
+       "inputs": {
+        "fault": {
+         "$py": "prove:FAULTS['dead-canvas']"
+        }
+       },
+       "sent_sha256": "b1c7b6d3f1ee9ac48f0de05e14bc71de1626be0121e5d42043ba7ebb01123f24",
+       "sent_bytes": 309,
+       "hole_values": [
+        {
+         "sha256": "b1c7b6d3f1ee9ac48f0de05e14bc71de1626be0121e5d42043ba7ebb01123f24",
+         "bytes": 309
+        }
+       ],
+       "fills": {
+        "fault['script']": "prove:_KILL_CANVAS"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prove:took_hold#1",
+   "file": "iris/prove.py",
+   "function": "took_hold",
+   "line": 529,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'JSON.stringify(!!(%s))' % probe",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "prove:took_hold"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "fault": {
+         "$py": "prove:FAULTS['hidden-content']"
+        }
+       },
+       "sent_sha256": "f6d4b0ed1524cebabb93dfdf3a80bcbe6023ddc18cee059c7f3e794d25727f30",
+       "sent_bytes": 75,
+       "hole_values": [
+        "getComputedStyle(document.body).visibility === 'hidden'"
+       ],
+       "fills": {
+        "p0": "prove:FAULTS#1"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reach:_handlers#1",
+   "file": "iris/reach.py",
+   "function": "_handlers",
+   "line": 698,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_HANDLER_ARM % json.dumps(kind)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "reach:_HANDLER_ARM"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "kind": "iris-handler-0123456789ab"
+       },
+       "sent_sha256": "2297799386a67f9849ac25c1138a9f1cfebc89783770af83a7dec8d4dce83641",
+       "sent_bytes": 309,
+       "hole_values": [
+        "\"iris-handler-0123456789ab\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reach:_handlers#2",
+   "file": "iris/reach.py",
+   "function": "_handlers",
+   "line": 700,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_HANDLER_SEND % (json.dumps(kind), SCAN_LIMIT)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "reach:_HANDLER_SEND"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "kind": "iris-handler-0123456789ab"
+       },
+       "sent_sha256": "c3072007e302623bcc8032f5a0bd8611f0fc53637b8f7a6c7f22d98c2e8d168a",
+       "sent_bytes": 1472,
+       "hole_values": [
+        "\"iris-handler-0123456789ab\"",
+        "50000"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reach:_handlers#3",
+   "file": "iris/reach.py",
+   "function": "_handlers",
+   "line": 703,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_HANDLER_DISARM % json.dumps(kind)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "reach:_HANDLER_DISARM"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "kind": "iris-handler-0123456789ab"
+       },
+       "sent_sha256": "f082a69a6f3fa676e94dae6830ae757dd0f5decd27ebad10f3325c2e5b282a1d",
+       "sent_bytes": 204,
+       "hole_values": [
+        "\"iris-handler-0123456789ab\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reach:_sweep_read#1",
+   "file": "iris/reach.py",
+   "function": "_sweep_read",
+   "line": 731,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "reach:read#1",
+   "file": "iris/reach.py",
+   "function": "read",
+   "line": 741,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READ",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.describe",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "reach:_READ",
+      "reach:_RECORD_LISTING",
+      "reach:_SWEEP"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "''",
+      "p3",
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "2d97c676f94701681efdc809d1f5fb8553f985c786476f7154a57e0d53ecf41d",
+       "sent_bytes": 34325,
+       "hole_values": [
+        "\"a[href],area[href],button,input,select,textarea,summary,details,audio[controls],video[controls],[contenteditable=''],[contenteditable='true']\"",
+        "\"a[href],area[href],button,input,select,textarea,summary,audio[controls],video[controls]\"",
+        "\"button checkbox combobox link listbox menuitem menuitemcheckbox menuitemradio option radio searchbox slider spinbutton switch tab textbox treeitem\"",
+        "",
+        "50000",
+        "40",
+        "6"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reach:_sweep_for#1",
+   "file": "iris/reach.py",
+   "function": "_sweep_for",
+   "line": 994,
+   "kind": "wrapper",
+   "argument": "expression",
+   "expression": "expr",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.cssHidden",
+      "jsprelude:piece.describe",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "reach:_ADDRESS#1",
+      "reach:_ADDRESS#2",
+      "reach:_ADDRESS#3",
+      "reach:_RECORD_ADDRESS",
+      "reach:_RECORD_LISTING",
+      "reach:_SWEEP",
+      "reach:_WHY_MISSING"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p0",
+      "p1",
+      "__WANT_NAME__",
+      "__WANT_TEXT__",
+      "p0",
+      "__WANT_NTH__",
+      "__WANT_NTH__",
+      "__WANT_NTH__",
+      "__WANT_NTH__",
+      "p0",
+      "__WANT_NAME__",
+      "p1",
+      "__WANT_TEXT__"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "w": {
+         "selector": "div.step",
+         "text": "Next",
+         "nth": null
+        }
+       },
+       "sent_sha256": "dc5aa121cd40f8c3634cbab2167e42f99e07cde72ca9d7c8a74442d3819a8817",
+       "sent_bytes": 35496,
+       "hole_values": [
+        "\"a[href],area[href],button,input,select,textarea,summary,details,audio[controls],video[controls],[contenteditable=''],[contenteditable='true']\"",
+        "\"a[href],area[href],button,input,select,textarea,summary,audio[controls],video[controls]\"",
+        "\"button checkbox combobox link listbox menuitem menuitemcheckbox menuitemradio option radio searchbox slider spinbutton switch tab textbox treeitem\"",
+        "50000",
+        "40",
+        "6",
+        "\"div.step\"",
+        "\"Next\"",
+        "6",
+        "null",
+        "null",
+        "null",
+        "null",
+        "50000",
+        "\"div.step\"",
+        "40",
+        "\"Next\""
+       ]
+      },
+      {
+       "inputs": {
+        "w": {
+         "selector": "li",
+         "text": "",
+         "nth": 2
+        }
+       },
+       "sent_sha256": "acdee4f4457909228b21aed52f3ace94e4e3a07d187e2058ff6541cbc406c2aa",
+       "sent_bytes": 35464,
+       "hole_values": [
+        "\"a[href],area[href],button,input,select,textarea,summary,details,audio[controls],video[controls],[contenteditable=''],[contenteditable='true']\"",
+        "\"a[href],area[href],button,input,select,textarea,summary,audio[controls],video[controls]\"",
+        "\"button checkbox combobox link listbox menuitem menuitemcheckbox menuitemradio option radio searchbox slider spinbutton switch tab textbox treeitem\"",
+        "50000",
+        "40",
+        "6",
+        "\"li\"",
+        "\"\"",
+        "6",
+        "2",
+        "2",
+        "2",
+        "2",
+        "50000",
+        "\"li\"",
+        "40",
+        "\"\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "receipt:Receipt.__enter__#1",
+   "file": "iris/receipt.py",
+   "function": "Receipt.__enter__",
+   "line": 253,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_ARM",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.deepFromPoint",
+      "jsprelude:piece.describeNode",
+      "jsprelude:piece.nodePath",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "receipt:_ARM"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "d4986d80823d0f34dcbaab9315c2093050a79edd4a95ca015412afa0c969a036",
+       "sent_bytes": 22469,
+       "hole_values": [
+        "16"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "receipt:Receipt.__exit__#1",
+   "file": "iris/receipt.py",
+   "function": "Receipt.__exit__",
+   "line": 281,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_DISARM",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "receipt:_DISARM"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "c6734e9808e2948f5b579b5abe8ddf3aa158cf498a07f2e304e4621d43b3c1a4",
+       "sent_bytes": 274,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Relay.__call__#1",
+   "file": "iris/recorder.py",
+   "function": "_Relay.__call__",
+   "line": 847,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'__iris.push(%s,%s,%s,%s)' % (json.dumps('data:image/jpeg;base64,' + data), 'null' if at is None else int(at[0]), 'null' if at is None else int(at[1]), 'true' if down else 'false')",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Relay.__call__"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "msg": {
+         "params": {
+          "data": "QUJD"
+         }
+        },
+        "self": {
+         "width": 640,
+         "height": 360,
+         "click_pending": false
+        }
+       },
+       "sent_sha256": "fa6ffac0bfbf6695df59379ed44a3d9993ece3e0824bd2e6e465691446b2f0b5",
+       "sent_bytes": 56,
+       "hole_values": [
+        "\"data:image/jpeg;base64",
+        "QUJD\"",
+        "320",
+        "180,false"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Relay.cursor#1",
+   "file": "iris/recorder.py",
+   "function": "_Relay.cursor",
+   "line": 868,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'__iris.cursor(%d,%d)' % (int(point[0]), int(point[1]))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Relay.cursor"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "point": [
+         10.4,
+         20.9
+        ]
+       },
+       "sent_sha256": "2ace706fa65aa941a11b46b941237f073df68c3da993ce83230c499b62edcb48",
+       "sent_bytes": 20,
+       "hole_values": [
+        "10",
+        "20"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Relay.ripple_at#1",
+   "file": "iris/recorder.py",
+   "function": "_Relay.ripple_at",
+   "line": 882,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'__iris.ripple(%d,%d)' % (int(point[0]), int(point[1]))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Relay.ripple_at"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "point": [
+         10.4,
+         20.9
+        ]
+       },
+       "sent_sha256": "46eea6bc6186faa46f757350f9f0fd7b7d88cdd03580eaf15092c3d1a7c1092d",
+       "sent_bytes": 20,
+       "hole_values": [
+        "10",
+        "20"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Relay.shield#1",
+   "file": "iris/recorder.py",
+   "function": "_Relay.shield",
+   "line": 891,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'__iris.setShield(%s)' % json.dumps(text if on else None)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Relay.shield"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "on": true,
+        "text": "signing in"
+       },
+       "sent_sha256": "7445696720a7e2ab04ec64487b36df44292ffcb864593a68f69cd1c6c5677851",
+       "sent_bytes": 30,
+       "hole_values": [
+        "\"signing in\""
+       ]
+      },
+      {
+       "inputs": {
+        "on": false,
+        "text": ""
+       },
+       "sent_sha256": "c380c442200fb688351d18bf44621d1adbe59c049b5cca36200cddee597f146f",
+       "sent_bytes": 22,
+       "hole_values": [
+        "null"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Stamps._send#1",
+   "file": "iris/recorder.py",
+   "function": "_Stamps._send",
+   "line": 994,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "'__iris.stamp(%d,\"%s\")' % (n, kind)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Stamps._send"
+     ],
+     "holes": [
+      "n",
+      "kind"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "kind": "begin",
+        "n": 3
+       },
+       "sent_sha256": "39a078d0239dce293fd603dad8595535d1a7da333d2c601ecfd45a8dd7175e59",
+       "sent_bytes": 23,
+       "hole_values": [
+        "3",
+        "begin"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Direction._push#1",
+   "file": "iris/recorder.py",
+   "function": "_Direction._push",
+   "line": 1826,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Direction.caption#1",
+   "file": "iris/recorder.py",
+   "function": "_Direction.caption",
+   "line": 1839,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'__iris.setCaption(%s)' % json.dumps(text)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Direction.caption"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "text": "Step one"
+       },
+       "sent_sha256": "cb94a7b9b159de50d32321c068cc166c765d39bd9bb05ca17c53cac3d019228c",
+       "sent_bytes": 29,
+       "hole_values": [
+        "\"Step one\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Direction.card#1",
+   "file": "iris/recorder.py",
+   "function": "_Direction.card",
+   "line": 1846,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'__iris.setCard(%s)' % json.dumps(text)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Direction.card"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "text": "Title"
+       },
+       "sent_sha256": "333ade1b3f470e475f98980a393f4592aaf513e141f8c643c036477d85baa198",
+       "sent_bytes": 23,
+       "hole_values": [
+        "\"Title\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Direction.mark#1",
+   "file": "iris/recorder.py",
+   "function": "_Direction.mark",
+   "line": 1852,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'__iris.mark()'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Direction.mark"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "3131b938affb1f17ebc1ebfacee0b0185d83a56331893865a02fa432da477d41",
+       "sent_bytes": 13,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Direction.reset#1",
+   "file": "iris/recorder.py",
+   "function": "_Direction.reset",
+   "line": 1889,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'__iris.setView({x:0,y:0,w:1,h:1}, %.4f)' % max(0.0, seconds)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Direction.reset"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "seconds": 0.5
+       },
+       "sent_sha256": "91272755a8ceaafe6ecb575f7885d7705b87b5fef8ae9230224d70da612b9b13",
+       "sent_bytes": 41,
+       "hole_values": [
+        "0.5000"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Direction.zoom#1",
+   "file": "iris/recorder.py",
+   "function": "_Direction.zoom",
+   "line": 1917,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'__iris.setView(%s, %.4f)' % (json.dumps(crop), max(0.0, seconds))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Direction.zoom"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "rect": {
+         "x": 0.1,
+         "y": 0.1,
+         "w": 0.4,
+         "h": 0.4
+        },
+        "factor": 2.0,
+        "seconds": 0.5
+       },
+       "sent_sha256": "40f8d4b082eb21251a99f6ba66386f132976210a58b45ff5e993ad45f59edcc3",
+       "sent_bytes": 64,
+       "hole_values": [
+        "{\"x\": 0.1",
+        "\"y\": 0.1, \"w\": 0.5, \"h\": 0.5}, 0.5000"
+       ],
+       "stubs": [
+        {
+         "target": "direction:crop_for",
+         "returns": {
+          "x": 0.1,
+          "y": 0.1,
+          "w": 0.5,
+          "h": 0.5
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Direction.zoom_on_change#1.arg0",
+   "file": "iris/recorder.py",
+   "function": "_Direction.zoom_on_change",
+   "line": 1933,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'__iris.changedRect(%d, %d)' % (visual.DEFAULT_CHANNEL_TOLERANCE, _DECODE_WAIT_MS)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Direction.zoom_on_change"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "0f51ff96af932a377809e0d559cb977757b1c53c4b46ccd16ab7d5d70781bbf6",
+       "sent_bytes": 26,
+       "hole_values": [
+        "8",
+        "600"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Direction.zoom_on_locator#1",
+   "file": "iris/recorder.py",
+   "function": "_Direction.zoom_on_locator",
+   "line": 1962,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_RECT_FN",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_RECT_FN"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "4ed858429716d67b324bc51d47c11deaf791375ae1f4a7c18857244ac0ff71b6",
+       "sent_bytes": 265,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Spool.service#1.arg0",
+   "file": "iris/recorder.py",
+   "function": "_Spool.service",
+   "line": 2536,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "_PULL_NEXT % self.next",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_PULL_NEXT"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "self": {
+         "next": 3
+        }
+       },
+       "sent_sha256": "a01bb82cf35e0aaa79457d84f7d7cd0fbb66a2f0d7ee0567bed67fb0990d1169",
+       "sent_bytes": 365,
+       "hole_values": [
+        "3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_Spool.service#2.arg0",
+   "file": "iris/recorder.py",
+   "function": "_Spool.service",
+   "line": 2564,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "\"window.__iris.chunks[%d] = null; 'ok'\" % self.next",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_Spool.service"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "self": {
+         "next": 3
+        }
+       },
+       "sent_sha256": "4966d77ade4dced998c80463c9b3d133fc5ec8516a4438de195de23eae66afd2",
+       "sent_bytes": 36,
+       "hole_values": [
+        "3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_write_take#1.arg0",
+   "file": "iris/recorder.py",
+   "function": "_write_take",
+   "line": 2694,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "_STOP",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_STOP"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6d26a2d6887701a4e72b89626e8ad6590ab52a5d3c1de23c57f5848222a33c2f",
+       "sent_bytes": 1376,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_write_take#2.arg0",
+   "file": "iris/recorder.py",
+   "function": "_write_take",
+   "line": 2746,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "_PULL % i",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_PULL"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "i": 2
+       },
+       "sent_sha256": "5e4a31562b186856cdd0c71442dd9e35d341d2fdcf63f6aede0df9419da2dcfb",
+       "sent_bytes": 273,
+       "hole_values": [
+        "2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_write_take#3.arg0",
+   "file": "iris/recorder.py",
+   "function": "_write_take",
+   "line": 2787,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "\"window.__iris.chunks[%d] = null; 'ok'\" % i",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_write_take"
+     ],
+     "holes": [
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "i": 2
+       },
+       "sent_sha256": "cd71b98446f00a3f46645bf1677541443af7628634c1010b5859826cc61db1a1",
+       "sent_bytes": 36,
+       "hole_values": [
+        "2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_film_take#1.arg0",
+   "file": "iris/recorder.py",
+   "function": "_film_take",
+   "line": 3501,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'window.__irisRec = %s;\\n' % json.dumps(_recorder_options(cfg)) + _COMPOSITOR % {'w': cfg.width, 'h': cfg.height, 'fps': cfg.fps, 'mime': json.dumps(MIME_HIGH if cfg.high_profile else MIME), 'cursor': json.dumps(cfg.cursor), 'cap_band': direction.CAPTION_BAND, 'cap_margin': direction.CAPTION_MARGIN, 'timeslice': str(CHUNK_MS) if cfg.chunked else ''}",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_COMPOSITOR",
+      "recorder:_film_take#1"
+     ],
+     "holes": [
+      "p0",
+      "str(int(timeline_film.GAP_MS))",
+      "w",
+      "h",
+      "str(TRACE_CAP)",
+      "str(int(timeline_film.GAP_MS))",
+      "cap_margin",
+      "cap_band",
+      "cursor",
+      "cap_band",
+      "cap_margin",
+      "fps",
+      "mime",
+      "str(STAMP_CAP)",
+      "timeslice"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "cfg": {
+         "width": 640,
+         "height": 360,
+         "fps": 15,
+         "high_profile": false,
+         "cursor": "arrow",
+         "chunked": false,
+         "bitrate": 0
+        }
+       },
+       "sent_sha256": "a609d4a9584b30546ff1310d286047b47fe455e4a7052a093509a73cf891a58d",
+       "sent_bytes": 18911,
+       "hole_values": [
+        "{}",
+        "1000",
+        "640",
+        "360",
+        "4000",
+        "1000",
+        "0.040000",
+        "0.130000",
+        "\"arrow\"",
+        "0.130000",
+        "0.040000",
+        "15",
+        "\"video/mp4;codecs=avc1.42E01E\"",
+        "20000",
+        ""
+       ]
+      },
+      {
+       "inputs": {
+        "cfg": {
+         "width": 1280,
+         "height": 720,
+         "fps": 30,
+         "high_profile": true,
+         "cursor": "none",
+         "chunked": true,
+         "bitrate": 2000000
+        }
+       },
+       "sent_sha256": "af284ce36df421a675f4f741db52fb70ac0719332b3cde408a47e322ff185c1d",
+       "sent_bytes": 18943,
+       "hole_values": [
+        "{\"videoBitsPerSecond\": 2000000}",
+        "1000",
+        "1280",
+        "720",
+        "4000",
+        "1000",
+        "0.040000",
+        "0.130000",
+        "\"none\"",
+        "0.130000",
+        "0.040000",
+        "30",
+        "\"video/mp4;codecs=avc1.640028\"",
+        "20000",
+        "500"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_film_take#2.arg0",
+   "file": "iris/recorder.py",
+   "function": "_film_take",
+   "line": 3701,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "_STOP",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_STOP"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6d26a2d6887701a4e72b89626e8ad6590ab52a5d3c1de23c57f5848222a33c2f",
+       "sent_bytes": 1376,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_film_take#3.arg0",
+   "file": "iris/recorder.py",
+   "function": "_film_take",
+   "line": 3727,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'window.__iris.stamps'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_film_take#2"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "4608f4b8d784d09a955dd3f252d544b764971bb9f3a3194bc8b16811c19034d9",
+       "sent_bytes": 20,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_film_take#4.arg0",
+   "file": "iris/recorder.py",
+   "function": "_film_take",
+   "line": 3736,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'({rows: window.__iris.trace, capped: !!window.__iris.trace_capped})'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_film_take#3"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "990232aff72f002e1b1cbae71d165183294c371b61ed5766b56cc03b257262b7",
+       "sent_bytes": 67,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recorder:_film_take#5.arg0",
+   "file": "iris/recorder.py",
+   "function": "_film_take",
+   "line": 3750,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "_FILM_BANK",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recorder:_FILM_BANK"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "34041fab0902e828ae4a0ef43f1f50b7fe1caab606120418bb0ce4f915655fd5",
+       "sent_bytes": 348,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recurrence:sweep#1",
+   "file": "iris/recurrence.py",
+   "function": "sweep",
+   "line": 329,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_SWEEP",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "recurrence:_SWEEP"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "6b85c7bd774e88387db513affef39f3aac712b63962000b62dafaacb4c7e6c18",
+       "sent_bytes": 2165,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regions:read_node#1",
+   "file": "iris/regions.py",
+   "function": "read_node",
+   "line": 338,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_NODE_FN",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "regions:_MEASURE",
+      "regions:_NODE_FN#1",
+      "regions:_NODE_FN#2"
+     ],
+     "holes": [
+      "lines",
+      "lines",
+      "keep"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "5c70b6546cbeb6000c9bd2fd6ec415c58b454e65004c388aa716f741137b1516",
+       "sent_bytes": 17377,
+       "hole_values": [
+        "64",
+        "64",
+        "8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regions:read_text#1",
+   "file": "iris/regions.py",
+   "function": "read_text",
+   "line": 364,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expr",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.clipBox",
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots",
+      "jsprelude:piece.walkText",
+      "regions:_MEASURE",
+      "regions:_TEXT_EXPR#1",
+      "regions:_TEXT_EXPR#2",
+      "regions:_TEXT_FN#1",
+      "regions:_TEXT_FN#2"
+     ],
+     "holes": [
+      "lines",
+      "lines",
+      "keep",
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "needle": "Hello"
+       },
+       "sent_sha256": "40c784228984fe98fcdbd6e3e9c9a7e69f1d8c86f7250f2856aa588d21328148",
+       "sent_bytes": 64838,
+       "hole_values": [
+        "64",
+        "64",
+        "8",
+        "\"Hello\"",
+        "20000",
+        "2000",
+        "50"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_canvas:canvas_census#1",
+   "file": "iris/ritual_canvas.py",
+   "function": "canvas_census",
+   "line": 176,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_CANVAS_CENSUS_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.frameScope",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.walkRoots",
+      "ritual_canvas:_CANVAS_CENSUS_EXPR"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "2ab61a9c6835ad5d9bca9658920210a20b2ac8fe8d2b792771adec916d9f0835",
+       "sent_bytes": 19511,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_canvas:canvas_paint#1",
+   "file": "iris/ritual_canvas.py",
+   "function": "canvas_paint",
+   "line": 232,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_CANVAS_PAINT_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "ritual_canvas:_CANVAS_PAINT_EXPR"
+     ],
+     "holes": [
+      "str(_CANVAS_READ_CAP)"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "755697347ae8d1413050bf7f0432682ed7f932be5188380f178c5863c4fa0eaa",
+       "sent_bytes": 1060,
+       "hole_values": [
+        "8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_capture:dom_content_reading#1",
+   "file": "iris/ritual_capture.py",
+   "function": "dom_content_reading",
+   "line": 411,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_DOM_CONTENT_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.frameScope",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.shown",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots",
+      "jsprelude:piece.walkText",
+      "ritual_capture:_CONTENT_RULES_JS",
+      "ritual_capture:_DOM_CONTENT_EXPR#1",
+      "ritual_capture:_DOM_CONTENT_EXPR#2"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "9d2c6c2a78b69a14123b58d42331d693a619998c9e26dfa92273281454299375",
+       "sent_bytes": 47642,
+       "hole_values": [
+        "nav, header, footer, [role=\"navigation\"], [role=\"banner\"], [role=\"contentinfo\"]",
+        "250000",
+        "8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_capture:dom_content_reading#2",
+   "file": "iris/ritual_capture.py",
+   "function": "dom_content_reading",
+   "line": 414,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_DOM_CONTENT_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.frameScope",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.shown",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots",
+      "jsprelude:piece.walkText",
+      "ritual_capture:_CONTENT_RULES_JS",
+      "ritual_capture:_DOM_CONTENT_EXPR#1",
+      "ritual_capture:_DOM_CONTENT_EXPR#2"
+     ],
+     "holes": [
+      "p0",
+      "p1",
+      "p0"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "9d2c6c2a78b69a14123b58d42331d693a619998c9e26dfa92273281454299375",
+       "sent_bytes": 47642,
+       "hole_values": [
+        "nav, header, footer, [role=\"navigation\"], [role=\"banner\"], [role=\"contentinfo\"]",
+        "250000",
+        "8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_capture:_read_closed_roots#1",
+   "file": "iris/ritual_capture.py",
+   "function": "_read_closed_roots",
+   "line": 425,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "ritual_capture:content_digest#1.arg1",
+   "file": "iris/ritual_capture.py",
+   "function": "content_digest",
+   "line": 487,
+   "kind": "wrapper",
+   "argument": "arg1",
+   "expression": "_CONTENT_DIGEST_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.frameScope",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.shown",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots",
+      "jsprelude:piece.walkText",
+      "ritual_capture:_CONTENT_DIGEST_EXPR#1",
+      "ritual_capture:_CONTENT_DIGEST_EXPR#2",
+      "ritual_capture:_CONTENT_RULES_JS"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "b66348b55fb17c43da4a755dc07cacd5ba759df069a387a404397a663b0d088e",
+       "sent_bytes": 46797,
+       "hole_values": [
+        "nav, header, footer, [role=\"navigation\"], [role=\"banner\"], [role=\"contentinfo\"]",
+        "250000"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_capture:content_digest#2",
+   "file": "iris/ritual_capture.py",
+   "function": "content_digest",
+   "line": 491,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_CONTENT_DIGEST_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.closest",
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.frameScope",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.shown",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots",
+      "jsprelude:piece.walkText",
+      "ritual_capture:_CONTENT_DIGEST_EXPR#1",
+      "ritual_capture:_CONTENT_DIGEST_EXPR#2",
+      "ritual_capture:_CONTENT_RULES_JS"
+     ],
+     "holes": [
+      "p0",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "b66348b55fb17c43da4a755dc07cacd5ba759df069a387a404397a663b0d088e",
+       "sent_bytes": 46797,
+       "hole_values": [
+        "nav, header, footer, [role=\"navigation\"], [role=\"banner\"], [role=\"contentinfo\"]",
+        "250000"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:_hover_read#1",
+   "file": "iris/ritual_hover.py",
+   "function": "_hover_read",
+   "line": 640,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:_hover_await#1",
+   "file": "iris/ritual_hover.py",
+   "function": "_hover_await",
+   "line": 646,
+   "kind": "wrapper",
+   "argument": "expression",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:_hover_park#1",
+   "file": "iris/ritual_hover.py",
+   "function": "_hover_park",
+   "line": 665,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_HOVER_FRAMES_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "ritual_hover:_HOVER_FRAMES_EXPR"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "b40310c4e24f8c8d836435abb8f850cabbc9960641539337f5ab843885df9192",
+       "sent_bytes": 174,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:_hover_park#2",
+   "file": "iris/ritual_hover.py",
+   "function": "_hover_park",
+   "line": 667,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_hover_watch_expr(selector, index, 'hidden')",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.own",
+      "ritual_hover:_HOVER_INVISIBLE_JS",
+      "ritual_hover:_HOVER_PRELUDE_JS",
+      "ritual_hover:_HOVER_WATCH_EXPR"
+     ],
+     "holes": [
+      "_json.dumps(selector)",
+      "str(int(index))",
+      "_json.dumps(want)"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "selector": ".a:hover",
+        "index": 0
+       },
+       "sent_sha256": "efb377eeca364f45bfa1f56a0c2b2b9aba919309672e90c7606d88b2ab3ada3e",
+       "sent_bytes": 7888,
+       "hole_values": [
+        "\".a:hover\"",
+        "0",
+        "\"hidden\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:_hover_visit_aim#1",
+   "file": "iris/ritual_hover.py",
+   "function": "_hover_visit_aim",
+   "line": 676,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_hover_aim_expr(selector, index)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.candidates",
+      "jsprelude:piece.own",
+      "jsprelude:piece.probePoints",
+      "ritual_hover:_HOVER_AIM_EXPR",
+      "ritual_hover:_HOVER_INVISIBLE_JS",
+      "ritual_hover:_HOVER_PRELUDE_JS"
+     ],
+     "holes": [
+      "_json.dumps(selector)",
+      "str(int(index))"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "selector": ".a:hover",
+        "index": 1
+       },
+       "sent_sha256": "1372af3586a523438e048b00b51a00e6f150663ae50a71c5dfbd0816f42aaba9",
+       "sent_bytes": 13863,
+       "hole_values": [
+        "\".a:hover\"",
+        "1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:_hover_visit_aim#2",
+   "file": "iris/ritual_hover.py",
+   "function": "_hover_visit_aim",
+   "line": 683,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_hover_aim_expr(selector, index)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.candidates",
+      "jsprelude:piece.own",
+      "jsprelude:piece.probePoints",
+      "ritual_hover:_HOVER_AIM_EXPR",
+      "ritual_hover:_HOVER_INVISIBLE_JS",
+      "ritual_hover:_HOVER_PRELUDE_JS"
+     ],
+     "holes": [
+      "_json.dumps(selector)",
+      "str(int(index))"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "selector": ".a:hover",
+        "index": 1
+       },
+       "sent_sha256": "1372af3586a523438e048b00b51a00e6f150663ae50a71c5dfbd0816f42aaba9",
+       "sent_bytes": 13863,
+       "hole_values": [
+        "\".a:hover\"",
+        "1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:_hover_visit_aim#3",
+   "file": "iris/ritual_hover.py",
+   "function": "_hover_visit_aim",
+   "line": 693,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_hover_watch_expr(selector, index, 'visible')",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.own",
+      "ritual_hover:_HOVER_INVISIBLE_JS",
+      "ritual_hover:_HOVER_PRELUDE_JS",
+      "ritual_hover:_HOVER_WATCH_EXPR"
+     ],
+     "holes": [
+      "_json.dumps(selector)",
+      "str(int(index))",
+      "_json.dumps(want)"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "selector": ".a:hover",
+        "index": 1
+       },
+       "sent_sha256": "d2bf307af8d6b2ef49bf092cac9eeb01b4561e5197edfee63d082183c012588f",
+       "sent_bytes": 7889,
+       "hole_values": [
+        "\".a:hover\"",
+        "1",
+        "\"visible\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:_hover_visit_aim#4",
+   "file": "iris/ritual_hover.py",
+   "function": "_hover_visit_aim",
+   "line": 699,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_HOVER_RESTORE_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "ritual_hover:_HOVER_RESTORE_EXPR"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "4bc6035f162fdc7f01f2309c71f4095577024aa7a646467cd3f972fd572d843e",
+       "sent_bytes": 428,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:hover_visit#1",
+   "file": "iris/ritual_hover.py",
+   "function": "hover_visit",
+   "line": 826,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_hover_plan_expr(selectors)",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.candidates",
+      "jsprelude:piece.own",
+      "jsprelude:piece.probePoints",
+      "ritual_hover:_HOVER_BARE_JS",
+      "ritual_hover:_HOVER_INVISIBLE_JS",
+      "ritual_hover:_HOVER_PLAN_EXPR",
+      "ritual_hover:_HOVER_PRELUDE_JS"
+     ],
+     "holes": [
+      "_json.dumps(list(selectors))"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "out": {
+         "plain": [
+          ".a",
+          "#b"
+         ]
+        }
+       },
+       "sent_sha256": "a81489717264ae5e50721f8ea14ce2ecfbe612a07cbf339d1fe6ba0e4493d8c1",
+       "sent_bytes": 19485,
+       "hole_values": [
+        "[\".a\", \"#b\"]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:hover_visit#2",
+   "file": "iris/ritual_hover.py",
+   "function": "hover_visit",
+   "line": 860,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_HOVER_CLEANUP_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "ritual_hover:_HOVER_CLEANUP_EXPR"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "fa355e112c91f3ae432fec62111ac933ac9386b5249568f3bf2bca2320dce700",
+       "sent_bytes": 100,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_hover:hover_gated#1",
+   "file": "iris/ritual_hover.py",
+   "function": "hover_gated",
+   "line": 902,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_HOVER_GATED_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.own",
+      "ritual_hover:_HOVER_BARE_JS",
+      "ritual_hover:_HOVER_GATED_EXPR#1",
+      "ritual_hover:_HOVER_GATED_EXPR#2",
+      "ritual_hover:_HOVER_INVISIBLE_JS",
+      "ritual_hover:_HOVER_PAINT_JS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "2e364846354f5de6607523a5ee26df2981ddff428124f0eb6e8f5d57914b9351",
+       "sent_bytes": 7787,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_verify:_restore_scroll#1",
+   "file": "iris/ritual_verify.py",
+   "function": "_restore_scroll",
+   "line": 51,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_RESTORE_SCROLL",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "ritual_verify:_RESTORE_SCROLL"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "d53fb61105200a70b4a8a1213eecc70c25a5be5a8a868ce3b1cb5652256a27f9",
+       "sent_bytes": 141,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_verify:current_url#1",
+   "file": "iris/ritual_verify.py",
+   "function": "current_url",
+   "line": 474,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'JSON.stringify(location.href)'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "ritual_verify:current_url#1"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "9b16e5997aca1706f1bd2933cdad43220b96b974fdfbbde54324e8545095fa3c",
+       "sent_bytes": 29,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritual_verify:current_url#2",
+   "file": "iris/ritual_verify.py",
+   "function": "current_url",
+   "line": 475,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'JSON.stringify(location.href)'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "ritual_verify:current_url#2"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "9b16e5997aca1706f1bd2933cdad43220b96b974fdfbbde54324e8545095fa3c",
+       "sent_bytes": 29,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stills:secret_held#1",
+   "file": "iris/stills.py",
+   "function": "secret_held",
+   "line": 216,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_SECRET_EXPR",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:piece.flatParent",
+      "jsprelude:piece.own",
+      "jsprelude:piece.rootOf",
+      "jsprelude:piece.secretField",
+      "jsprelude:piece.shows",
+      "jsprelude:piece.slotFallback",
+      "jsprelude:piece.walkRoots",
+      "stills:_SECRET_EXPR"
+     ],
+     "holes": [
+      "str(SECRET_NODES_MAX)"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "5c6faf0d5a19c3498f9bf7475b14a7dad26af5dd37474f601e93a6ca11bdad13",
+       "sent_bytes": 35814,
+       "hole_values": [
+        "20000"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tabs:_loaded#1.arg0",
+   "file": "iris/tabs.py",
+   "function": "_loaded",
+   "line": 283,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "\"document.readyState + '|' + location.href\"",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "tabs:_loaded"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "d10d1475c042a15f206baed2b1e54b0566c4ffc98dbb888f1b28ec1ab8f89747",
+       "sent_bytes": 41,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uploads:_drive#1",
+   "file": "iris/uploads.py",
+   "function": "_drive",
+   "line": 1009,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_FACTS_JS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "uploads:_FACTS_JS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "1dac13712ab981022d3136967415411e41d67f8ddc175825790d7739cc0946ba",
+       "sent_bytes": 449,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uploads:_drive#2",
+   "file": "iris/uploads.py",
+   "function": "_drive",
+   "line": 1064,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_READBACK_JS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "uploads:_READBACK_JS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "8010846aef2436b699fcc3f0e7f305909acacf2a376586a8859b39da5da9f0af",
+       "sent_bytes": 223,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visual:_diff#1",
+   "file": "iris/visual.py",
+   "function": "_diff",
+   "line": 370,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "visual:_DIFF",
+      "visual:_diff"
+     ],
+     "holes": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "baseline_png": {
+         "$bytes": "89504e470d0a1a0a0000000d49484452"
+        },
+        "png": {
+         "$bytes": "89504e470d0a1a0a0000000d49484452"
+        },
+        "tolerance": 4,
+        "want_diff": true
+       },
+       "sent_sha256": "c6bf047f4c5bf11024b4c1ef3de6726f7125ab2cec487933c0c7bfcff57e8138",
+       "sent_bytes": 2214,
+       "hole_values": [
+        "\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==\"",
+        "\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==\"",
+        "4",
+        "true"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visual:Scratch.evaluate#1",
+   "file": "iris/visual.py",
+   "function": "Scratch.evaluate",
+   "line": 442,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "visual:Scratch.load_frames#1.arg0",
+   "file": "iris/visual.py",
+   "function": "Scratch.load_frames",
+   "line": 464,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'window.%s = [];' % name",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "visual:Scratch.load_frames#1"
+     ],
+     "holes": [
+      "name"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "name": "__iris_frames"
+       },
+       "sent_sha256": "8e174ccc1732228907cc0bae32417727ce851e739fa5acbbbc9ffee416b13587",
+       "sent_bytes": 26,
+       "hole_values": [
+        "__iris_frames"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visual:Scratch.load_frames#2.arg0",
+   "file": "iris/visual.py",
+   "function": "Scratch.load_frames",
+   "line": 468,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "'window.%s.push(%s);' % (name, ', '.join((json.dumps(u) for u in urls)))",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "visual:Scratch.load_frames#2"
+     ],
+     "holes": [
+      "name",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "batch": 1,
+        "frames": [
+         {
+          "data": {
+           "$bytes": "89504e470d0a1a0a0000000d49484452"
+          }
+         },
+         {
+          "data": {
+           "$bytes": "89504e470d0a1a0a0000000d49484452"
+          }
+         }
+        ],
+        "i": 0,
+        "name": "__iris_frames"
+       },
+       "sent_sha256": "f2afcb32e98cdcc44ff2b7d26b099031770fcde01bb5820ea138f5271764e672",
+       "sent_bytes": 76,
+       "hole_values": [
+        "__iris_frames",
+        "\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visual:Scratch.json_call#1.arg0",
+   "file": "iris/visual.py",
+   "function": "Scratch.json_call",
+   "line": 479,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "expression=0",
+     "assets": [
+      "visual:Scratch.json_call#2"
+     ],
+     "holes": [
+      "function_source",
+      "name",
+      "p2"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "args": [
+         1,
+         "a"
+        ],
+        "function_source": "function(){}",
+        "name": "__iris_frames"
+       },
+       "sent_sha256": "1f1d404d401aba89584eef2e6f261909366ad65dc80b5f5f358a5260e3bfc119",
+       "sent_bytes": 44,
+       "hole_values": [
+        "function(){}",
+        "__iris_frames",
+        "1, \"a\""
+       ]
+      }
+     ]
+    },
+    {
+     "label": "expression=1",
+     "assets": [
+      "visual:Scratch.json_call#1"
+     ],
+     "holes": [
+      "function_source",
+      "p1"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "args": [
+         1,
+         "a"
+        ],
+        "function_source": "function(){}",
+        "name": "__iris_frames"
+       },
+       "sent_sha256": "897cb3bc587cd2cf9884b8cc3ecdd5830af980848e7265959b759c6fb1ccc5b0",
+       "sent_bytes": 22,
+       "hole_values": [
+        "function(){}",
+        "1, \"a\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visual:viewport_crop#1",
+   "file": "iris/visual.py",
+   "function": "viewport_crop",
+   "line": 605,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_VIEWPORT",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "visual:_VIEWPORT"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "490acdde9e585a1c10ab482bb2596ac57dab8fb19ec09a430b84bcd2c2809f45",
+       "sent_bytes": 132,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visual:ink#1",
+   "file": "iris/visual.py",
+   "function": "ink",
+   "line": 643,
+   "kind": "cdp",
+   "argument": "expression",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "visual:_INK",
+      "visual:ink"
+     ],
+     "holes": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+     ],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {
+        "keep_h": 10,
+        "keep_w": 20,
+        "png": {
+         "$bytes": "89504e470d0a1a0a0000000d49484452"
+        }
+       },
+       "sent_sha256": "7164be6e761c3cbbcb72a2dcc74385e3c6d838101ddc06b5f31d7a1368c894a4",
+       "sent_bytes": 2542,
+       "hole_values": [
+        "\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==\"",
+        "8",
+        "20",
+        "10"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waits:_read_enabled#1",
+   "file": "iris/waits.py",
+   "function": "_read_enabled",
+   "line": 379,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "_ENABLED_JS",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "jsprelude:NATIVE",
+      "jsprelude:piece.own",
+      "waits:_ENABLED_JS"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "413c8f573115d7477b9f63ac8ec668a508f3ef014a82e0a7ebaa6f31eaaaeb4e",
+       "sent_bytes": 4586,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waits:_read_idle#1",
+   "file": "iris/waits.py",
+   "function": "_read_idle",
+   "line": 430,
+   "kind": "wrapper",
+   "argument": "arg",
+   "expression": "'document.readyState'",
+   "variants": [
+    {
+     "label": "",
+     "assets": [
+      "waits:_read_idle"
+     ],
+     "holes": [],
+     "pass_through": false,
+     "cases": [
+      {
+       "inputs": {},
+       "sent_sha256": "57f654033b1bb7a0b300b2a172f0b0838f7431a553df9e9f8efee72b98cecd17",
+       "sent_bytes": 19,
+       "hole_values": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worlds:probe#1.arg0",
+   "file": "iris/worlds.py",
+   "function": "probe",
+   "line": 71,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  },
+  {
+   "id": "worlds:probe#2.arg0",
+   "file": "iris/worlds.py",
+   "function": "probe",
+   "line": 74,
+   "kind": "wrapper",
+   "argument": "arg0",
+   "expression": "expression",
+   "variants": [
+    {
+     "label": "",
+     "assets": [],
+     "holes": [
+      "expression"
+     ],
+     "pass_through": true,
+     "cases": []
+    }
+   ]
+  }
+ ]
+}

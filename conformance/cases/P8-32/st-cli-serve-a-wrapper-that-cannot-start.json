@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "serve",
+  "demo-serve",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-serve-a-wrapper-that-cannot-start",
+ "note": "`iris serve` of a profile whose start command (`npm run dev`) runs in a checkout seeded under HOME where the box has no `npm` (the harness PATH holds python3 only): the shell exits 127 before the port answers, `start-failed`, and nothing is left recorded",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$HOME/demo-serve"
+  ],
+  "files": {
+   "$CFG/iris/profiles/demo-serve.json": {
+    "json": {
+     "format": 2,
+     "name": "demo-serve",
+     "port": 4321,
+     "routes": [
+      "/"
+     ],
+     "start": "npm run dev"
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-serve.json": "600"
+  }
+ },
+ "tag": "serve",
+ "timeout_s": 60
+}

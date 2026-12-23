@@ -1,0 +1,48 @@
+{
+ "case_sha256": "ca1143e087b38294164f8aaab3045d5e4beb72f00560b9bcc42aca5260915e48",
+ "format": 1,
+ "id": "bt-x2-session-open-login-needs-a-holder",
+ "observed": {
+  "exit": 2,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": null,
+   "allow_hosts": null,
+   "arm": "refused:no-holder",
+   "artifact_dir": null,
+   "blackhole": null,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": null,
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "profile_source": "local",
+   "reason": "--login without --hold or --keep-open would sign in for real and then close the session, spending a credential against a live app for nothing. Pass --hold to keep this process around the session, or use iris_open over MCP",
+   "resolver_rule": null,
+   "session": null,
+   "slots_unavailable": null,
+   "state": "refused:no-holder",
+   "uploads": null,
+   "url": "https://remote-demo.example.test:443/"
+  }
+ },
+ "owner": "P8-39",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the profile is the seeded remote file `remote-demo` (host remote-demo.example.test), `refused:no-holder` unchanged."
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--repo",
+  "demo",
+  "--login",
+  "--hold",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-x2-session-open-login-needs-a-login",
+ "note": "`session open --repo demo --login --hold` for a profile file that declares no login: `refused:no-login` and its arm, exit 2",
+ "owner": "P8-39",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 8100,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "signin"
+}

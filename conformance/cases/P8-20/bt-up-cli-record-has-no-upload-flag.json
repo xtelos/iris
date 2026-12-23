@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "record",
+  "x.json",
+  "--allow-uploads=/tmp/x"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-up-cli-record-has-no-upload-flag",
+ "note": "`record` has no upload flag: argparse refuses it with its usage block and exit 2",
+ "owner": "P8-20",
+ "parse": {
+  "stdout": "text"
+ },
+ "silent": true,
+ "tag": "uploads"
+}

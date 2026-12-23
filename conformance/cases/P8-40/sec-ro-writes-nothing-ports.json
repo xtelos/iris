@@ -1,0 +1,51 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "files": {
+  "forbid": [
+   "$SESSIONS",
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "sec-ro-writes-nothing-ports",
+ "needs": [],
+ "note": "iris_ports claims `readOnlyHint` and is called against a private root: the whole root listed afterwards holds nothing the call made, and no sessions file, servers file, slot directory or artifact root exists",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "port": 1
+    },
+    "name": "iris_ports"
+   }
+  }
+ ],
+ "state": {},
+ "tag": "security-readonly"
+}

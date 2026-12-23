@@ -1,0 +1,12 @@
+# The one toolchain the Rust tree builds with (P8-01). An exact release, never `stable`: a gate that
+# follows a moving channel judges a different compiler every week. bin/gate reads `channel` from this
+# file in the ARCHIVED tree and refuses the Rust leg when `rustc --version` is not exactly it
+# (`FAIL rust-toolchain`). Bumping it is one reviewed edit here plus a green gate.
+#
+# It lives in rust/ and not at the repo root because rustup looks for it from the working directory
+# upward and every cargo command runs inside rust/; a root file would also sit beside the Python tree
+# that has nothing to do with it. `minimal` is rustc, cargo and rust-std: the gate builds, tests and runs
+# cargo-deny, so it needs no clippy or rustfmt (a lint leg is a later row's decision).
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"

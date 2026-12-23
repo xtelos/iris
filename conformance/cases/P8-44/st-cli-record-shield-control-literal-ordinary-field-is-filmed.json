@@ -1,0 +1,263 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/p.html",
+  "--json",
+  "--out",
+  "film.mp4",
+  "--no-direction"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "files.film.frames": {
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout**.bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.dropped_frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.end": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.film_seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.forwarded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_decoded": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.frames_relayed": {
+   "max": 100000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.movie_duration_s": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.recorder_span_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.seconds": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.size_bytes": {
+   "max": 1000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.stamp_jitter_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.start": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t0": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.t1": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.container.duration_from_samples_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.container.fps_from_samples": {
+   "max": 240,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.container.fragments": {
+   "max": 61,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.container.samples": {
+   "max": 100000,
+   "min": 1,
+   "rule": "range"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.quality.achieved_bits_per_second": {
+   "max": 2500000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "stdout.steps[*].held_seconds": {
+   "max": 600,
+   "min": 0.5,
+   "rule": "range"
+  },
+  "stdout.timeline.clock.span_check.container_s": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.clock.span_check.diff_s": {
+   "max": 0.25,
+   "min": -0.25,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.clicks[*].t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.clicks[*].window[*]": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.cursor.samples[*][0]": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.film.sha256": {
+   "rule": "any-string"
+  },
+  "stdout.timeline.steps[*].t_acted": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.steps[*].t_action": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.timeline.steps[*].target.t": {
+   "max": 840,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "colours": [
+     {
+      "colour": "#00ffff",
+      "expect": "present",
+      "min_frames": 10,
+      "name": "cyan",
+      "tolerance": 30
+     }
+    ],
+    "kind": "film",
+    "min_frames": 20,
+    "name": "film",
+    "path": "$TMP/artifacts/film.mp4"
+   }
+  ],
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "p.html": "<!doctype html><meta charset=utf-8><title>Form</title><style>body{margin:0;background:#fff;font:4vw sans-serif}input{display:block;box-sizing:border-box;width:96vw;height:16vw;margin:1vw 2vw;font-size:11vw}#r{font-size:11vw;color:#00ffff;background:#000;min-height:14vw}#c{font-size:9vw;color:#ff00ff}</style><label for=f>Nickname</label><input id=f type=text autocomplete=off><div id=r></div><div id=c>0</div><script>var f=document.getElementById('f');f.addEventListener('input',function(){document.getElementById('r').textContent=f.value})</script>"
+  }
+ },
+ "id": "st-cli-record-shield-control-literal-ordinary-field-is-filmed",
+ "needs": [
+  "browser",
+  "ffmpeg"
+ ],
+ "note": "THE CONTROL of the case above: the same page and screenplay over an ordinary text field. The cyan IS in the decoded frames, so the zero count above is the shield and not a decoder that cannot see it",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "record": {
+       "height": 400,
+       "width": 640
+      }
+     },
+     "steps": [
+      {
+       "kind": "pause",
+       "seconds": 1.0
+      },
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Nickname",
+        "role": "textbox"
+       },
+       "value": "fk7a1c02-film-pw",
+       "verb": "type"
+      },
+      {
+       "kind": "pause",
+       "seconds": 1.5
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "shield-film",
+ "timeout_s": 300
+}

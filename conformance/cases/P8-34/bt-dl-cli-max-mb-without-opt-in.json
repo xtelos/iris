@@ -1,0 +1,30 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "$FIXTURE_URL/downloads.html",
+  "--keep-open",
+  "--max-download-mb",
+  "5",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "cli",
+ "fixture": {
+  "server": "popup"
+ },
+ "id": "bt-dl-cli-max-mb-without-opt-in",
+ "needs": [
+  "browser"
+ ],
+ "note": "the CLI face refuses `--max-download-mb` without `--allow-downloads` the same way: `refused:downloads`, exit 1",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "downloads",
+ "timeout_s": 60
+}

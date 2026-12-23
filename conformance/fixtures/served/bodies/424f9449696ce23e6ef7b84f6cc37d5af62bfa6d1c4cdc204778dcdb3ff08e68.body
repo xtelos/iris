@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>resizeask</title><p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p><script>window.__asked=null;addEventListener('resize',function(){if(window.__asked===null){window.__asked='asking';window.__asked=confirm('resized?')}})</script><button id=go onclick="window.__w=innerWidth">go</button>

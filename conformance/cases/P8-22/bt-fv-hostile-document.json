@@ -1,0 +1,42 @@
+{
+ "argv": [
+  "flow",
+  "validate",
+  "$TMP/f.json",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "forbid": [
+  {
+   "regex": "[\\x1b\\x07\u202e\u2028]"
+  }
+ ],
+ "id": "bt-fv-hostile-document",
+ "note": "a document whose step kind holds an ESC, an OSC title, a bidi override and a forged line is `invalid`, and the escape bytes never reach stdout: they are escaped once",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/f.json": {
+    "json": {
+     "format": 2,
+     "header": {
+      "iris_version": "x"
+     },
+     "steps": [
+      {
+       "kind": "x\u001b]0;pwn\u0007\u202e forged line",
+       "verb": "click"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "flow-validate"
+}

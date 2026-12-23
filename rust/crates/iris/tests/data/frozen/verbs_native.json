@@ -1,0 +1,766 @@
+{
+ "_about": "What the frozen Python (recorded at the cutover) answered to each request rust/crates/iris/tests/verbs_native.rs makes on a private root, keyed by <test thread name>#<nth call>; $ROOT is the private root it ran in, $BOOT the boot id, $PORT and $PID the listener a ports test holds. No Python runs in the test. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "_rederived": "iris ships no profile and no flow: every profile is a file in the user's config directory, and 35 of the 152 answers are RE-DERIVED from the Rust front for that (the frozen Python is gone). Which: listings and refusals under `a_profile_file_written_by_iris_learn_write...` and `every_refused_profile_file...` list only the files in the config directory, so a request by a name with no file exits 1; `sandboxes_are_listed_and_refused...` takes a guarded remote profile FILE as the base; `a_flow_name_resolves_in_the_config_directory_only...#1` only renames the flow. The one row that carries the format 1 refusal of a `start` key (`every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#9`; the `EXEC` sentence in localprofiles.rs) took the new tail of that sentence, which names the format 2 file and its guard in place of `profiles.py`; nothing else in it moved. Answers #1 and #3 of the entry-reaper test, which that test discards, are examples written by hand, not recorded. Every other answer is still the frozen Python's.",
+ "answers": {
+  "a_flow_name_resolves_in_the_config_directory_only_and_the_binary_ships_none#1": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"demo-login.json\",\n  \"problems\": [\n    \"$ROOT/config/iris/flows/demo-login.json is format 99 and this iris reads format(s) 1, 2, 3, 4, 5; it will not guess at the difference\"\n  ],\n  \"reason\": \"$ROOT/config/iris/flows/demo-login.json is format 99 and this iris reads format(s) 1, 2, 3, 4, 5; it will not guess at the difference\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "a_profile_file_written_by_iris_learn_write_is_read_as_the_frozen_python_read_it#1": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 1,\n  \"profiles\": [\n    {\n      \"name\": \"learned\",\n      \"landing\": \"http://localhost:43123/\",\n      \"urls\": [\n        \"http://localhost:43123/\",\n        \"http://localhost:43123/about\",\n        \"http://localhost:43123/#/graph\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43123,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\",\n        \"/about\",\n        \"#/graph\"\n      ],\n      \"canvas_routes\": [\n        \"#/graph\"\n      ],\n      \"canvas\": true,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 2.5,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "a_profile_file_written_by_iris_learn_write_is_read_as_the_frozen_python_read_it#2": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 1,\n  \"profiles\": [\n    {\n      \"name\": \"plain\",\n      \"landing\": \"http://localhost:43124/\",\n      \"urls\": [\n        \"http://localhost:43124/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43124,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "a_profile_file_written_by_iris_learn_write_is_read_as_the_frozen_python_read_it#3": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 2,\n  \"profiles\": [\n    {\n      \"name\": \"learned\",\n      \"landing\": \"http://localhost:43123/\",\n      \"urls\": [\n        \"http://localhost:43123/\",\n        \"http://localhost:43123/about\",\n        \"http://localhost:43123/#/graph\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43123,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\",\n        \"/about\",\n        \"#/graph\"\n      ],\n      \"canvas_routes\": [\n        \"#/graph\"\n      ],\n      \"canvas\": true,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 2.5,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"plain\",\n      \"landing\": \"http://localhost:43124/\",\n      \"urls\": [\n        \"http://localhost:43124/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43124,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "a_profile_file_written_by_iris_learn_write_is_read_as_the_frozen_python_read_it#4": {
+   "code": 0,
+   "stdout": "count            2\n  name=learned  landing=http://localhost:43123/  urls=['http://localhost:43123/', 'http://localhost:43123/about', 'http://localhost:43123/#/graph']  host=localhost  port=43123  scheme=http  routes=['/', '/about', '#/graph']  canvas_routes=['#/graph']  canvas=True  login=False  starts_server=False  settle=2.5  aliases=[]  remote=False  kind=local  ready=None  ready_by_route={}  ready_timeout=5.0  source=local  shadows=False\n  name=plain  landing=http://localhost:43124/  urls=['http://localhost:43124/']  host=localhost  port=43124  scheme=http  routes=['/']  canvas_routes=[]  canvas=False  login=False  starts_server=False  settle=0.0  aliases=[]  remote=False  kind=local  ready=None  ready_by_route={}  ready_timeout=5.0  source=local  shadows=False\n",
+   "stderr": ""
+  },
+  "a_profile_file_written_by_iris_learn_write_is_read_as_the_frozen_python_read_it#5": {
+   "code": 0,
+   "stdout": "count            1\n  name=learned  landing=http://localhost:43123/  urls=['http://localhost:43123/', 'http://localhost:43123/about', 'http://localhost:43123/#/graph']  host=localhost  port=43123  scheme=http  routes=['/', '/about', '#/graph']  canvas_routes=['#/graph']  canvas=True  login=False  starts_server=False  settle=2.5  aliases=[]  remote=False  kind=local  ready=None  ready_by_route={}  ready_timeout=5.0  source=local  shadows=False\n",
+   "stderr": ""
+  },
+  "a_record_nothing_confirms_is_dropped_by_the_entry_reaper_exactly_as_the_frozen_python_dropped_it#1": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 0,\n  \"state_file\": \"$ROOT/state/sessions.json\",\n  \"slots\": {\n    \"slots\": 2,\n    \"wait\": 30.0,\n    \"dir\": \"$ROOT/state/slots\",\n    \"state\": \"not-created\",\n    \"occupied\": 0,\n    \"free\": 2,\n    \"holders\": [],\n    \"beyond_k\": [],\n    \"unusable\": {},\n    \"reason\": null,\n    \"fix\": null,\n    \"note\": null,\n    \"held_sessions\": 0,\n    \"arm\": null\n  },\n  \"sessions\": []\n}\n",
+   "stderr": ""
+  },
+  "a_record_nothing_confirms_is_dropped_by_the_entry_reaper_exactly_as_the_frozen_python_dropped_it#2": {
+   "code": null,
+   "stdout": "{\n  \"boot_id\": \"$BOOT\",\n  \"version\": 1,\n  \"sessions\": {}\n}",
+   "stderr": "lock"
+  },
+  "a_record_nothing_confirms_is_dropped_by_the_entry_reaper_exactly_as_the_frozen_python_dropped_it#3": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 0,\n  \"state_file\": \"$ROOT/state/sessions.json\",\n  \"slots\": {\n    \"slots\": 2,\n    \"wait\": 30.0,\n    \"dir\": \"$ROOT/state/slots\",\n    \"state\": \"not-created\",\n    \"occupied\": 0,\n    \"free\": 2,\n    \"holders\": [],\n    \"beyond_k\": [],\n    \"unusable\": {},\n    \"reason\": null,\n    \"fix\": null,\n    \"note\": null,\n    \"held_sessions\": 0,\n    \"arm\": null\n  },\n  \"sessions\": []\n}\n",
+   "stderr": ""
+  },
+  "a_record_nothing_confirms_is_dropped_by_the_entry_reaper_exactly_as_the_frozen_python_dropped_it#4": {
+   "code": null,
+   "stdout": "{\n  \"boot_id\": \"$BOOT\",\n  \"version\": 1,\n  \"sessions\": {}\n}",
+   "stderr": "lock"
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#1": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 2,\n  \"profiles\": [\n    {\n      \"name\": \"good\",\n      \"landing\": \"http://localhost:43001/\",\n      \"urls\": [\n        \"http://localhost:43001/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43001,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"rich\",\n      \"landing\": \"http://localhost:43012/\",\n      \"urls\": [\n        \"http://localhost:43012/\",\n        \"http://localhost:43012/a\",\n        \"http://localhost:43012/#h\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43012,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\",\n        \"/a\",\n        \"#h\"\n      ],\n      \"canvas_routes\": [\n        \"/a\"\n      ],\n      \"canvas\": true,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 3.0,\n      \"aliases\": [\n        [\n          \"/\",\n          \"/a\"\n        ]\n      ],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": {\n        \"role\": \"button\",\n        \"name\": \"Go\",\n        \"nth\": 1\n      },\n      \"ready_by_route\": {\n        \"/a\": {\n          \"text\": \"hello\"\n        },\n        \"#h\": {\n          \"role\": \"link\",\n          \"name\": \"Home\"\n        }\n      },\n      \"ready_timeout\": 7.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#2": {
+   "code": 0,
+   "stdout": "count            2\n  name=good  landing=http://localhost:43001/  urls=['http://localhost:43001/']  host=localhost  port=43001  scheme=http  routes=['/']  canvas_routes=[]  canvas=False  login=False  starts_server=False  settle=0.0  aliases=[]  remote=False  kind=local  ready=None  ready_by_route={}  ready_timeout=5.0  source=local  shadows=False\n  name=rich  landing=http://localhost:43012/  urls=['http://localhost:43012/', 'http://localhost:43012/a', 'http://localhost:43012/#h']  host=localhost  port=43012  scheme=http  routes=['/', '/a', '#h']  canvas_routes=['/a']  canvas=True  login=False  starts_server=False  settle=3.0  aliases=[['/', '/a']]  remote=False  kind=local  ready={'role': 'button', 'name': 'Go', 'nth': 1}  ready_by_route={'/a': {'text': 'hello'}, '#h': {'role': 'link', 'name': 'Home'}}  ready_timeout=7.0  source=local  shadows=False\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#3": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"wide\",\n  \"reason\": \"unknown repo 'wide'; known: good, rich; a local profile file for it (wide.json) was skipped: is writable by group or others (mode 0666): chmod 600 it\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#4": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"notjson\",\n  \"reason\": \"unknown repo 'notjson'; known: good, rich; a local profile file for it (notjson.json) was skipped: is not valid JSON (Expecting property name enclosed in double quotes at line 1 column 3)\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#5": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"mismatch\",\n  \"reason\": \"unknown repo 'mismatch'; known: good, rich; a local profile file for it (mismatch.json) was skipped: name: is 'other' but the file is 'mismatch'.json: a profile file is named for its profile\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#6": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"nan\",\n  \"reason\": \"unknown repo 'nan'; known: good, rich; a local profile file for it (nan.json) was skipped: holds NaN, which is not a JSON number iris will read\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#7": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"dup\",\n  \"reason\": \"unknown repo 'dup'; known: good, rich; a local profile file for it (dup.json) was skipped: port: appears twice in the object; which one wins would depend on the reader\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#8": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"remote\",\n  \"reason\": \"unknown repo 'remote'; known: good, rich; a local profile file for it (remote.json) was skipped: name: is 'REMOTE-DEMO' but the file is 'remote'.json: a profile file is named for its profile\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#9": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"startkey\",\n  \"reason\": \"unknown repo 'startkey'; known: good, rich; a local profile file for it (startkey.json) was skipped: start: it would be a program or a place iris runs or enters: a profile file is data, so a `start` command needs a format 2 file (`format: 2`) in a guarded profiles directory (yours, and not writable by group or others)\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#10": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"badready\",\n  \"reason\": \"unknown repo 'badready'; known: good, rich; a local profile file for it (badready.json) was skipped: profile: profile 'badready': ready role 'nonsense' is not one iris reads. It reads actionable and landmark roles (DisclosureTriangle, alertdialog, banner, button, checkbox, combobox, ...); for rendered prose declare {text}\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#11": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"shadowed\",\n  \"reason\": \"unknown repo 'shadowed'; known: good, rich; a local profile file for it (shadowed.json) was skipped: allow_hosts: allow-host localhost is refused: an internal name: the page could reach services on this machine or network under it. If that is what you want, add --allow-internal-hosts (allow_internal_hosts: true) (a profile file cannot opt in to internal hosts; a caller passes --allow-internal-hosts per call)\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#12": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"format2\",\n  \"reason\": \"unknown repo 'format2'; known: good, rich; a local profile file for it (format2.json) was skipped: format: is '2' and this iris reads format 1 only; it will not guess at the difference\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#13": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 1,\n  \"profiles\": [\n    {\n      \"name\": \"rich\",\n      \"landing\": \"http://localhost:43012/\",\n      \"urls\": [\n        \"http://localhost:43012/\",\n        \"http://localhost:43012/a\",\n        \"http://localhost:43012/#h\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43012,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\",\n        \"/a\",\n        \"#h\"\n      ],\n      \"canvas_routes\": [\n        \"/a\"\n      ],\n      \"canvas\": true,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 3.0,\n      \"aliases\": [\n        [\n          \"/\",\n          \"/a\"\n        ]\n      ],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": {\n        \"role\": \"button\",\n        \"name\": \"Go\",\n        \"nth\": 1\n      },\n      \"ready_by_route\": {\n        \"/a\": {\n          \"text\": \"hello\"\n        },\n        \"#h\": {\n          \"role\": \"link\",\n          \"name\": \"Home\"\n        }\n      },\n      \"ready_timeout\": 7.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#14": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"linked\",\n  \"reason\": \"unknown repo 'linked'; known: good, rich; a local profile file for it (linked.json) was skipped: is a symbolic link, which iris never reads a profile through\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#15": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 1,\n  \"profiles\": [\n    {\n      \"name\": \"good\",\n      \"landing\": \"http://localhost:43001/\",\n      \"urls\": [\n        \"http://localhost:43001/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43001,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#16": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 2,\n  \"profiles\": [\n    {\n      \"name\": \"good\",\n      \"landing\": \"http://localhost:43001/\",\n      \"urls\": [\n        \"http://localhost:43001/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43001,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"rich\",\n      \"landing\": \"http://localhost:43012/\",\n      \"urls\": [\n        \"http://localhost:43012/\",\n        \"http://localhost:43012/a\",\n        \"http://localhost:43012/#h\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43012,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\",\n        \"/a\",\n        \"#h\"\n      ],\n      \"canvas_routes\": [\n        \"/a\"\n      ],\n      \"canvas\": true,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 3.0,\n      \"aliases\": [\n        [\n          \"/\",\n          \"/a\"\n        ]\n      ],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": {\n        \"role\": \"button\",\n        \"name\": \"Go\",\n        \"nth\": 1\n      },\n      \"ready_by_route\": {\n        \"/a\": {\n          \"text\": \"hello\"\n        },\n        \"#h\": {\n          \"role\": \"link\",\n          \"name\": \"Home\"\n        }\n      },\n      \"ready_timeout\": 7.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "every_refused_profile_file_is_refused_and_listed_as_the_frozen_python_did#17": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"unknown@thing\",\n  \"reason\": \"unknown repo 'unknown@thing'; known: good, rich\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#1": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/ok.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#2": {
+   "code": 0,
+   "stdout": "state            valid\nproblems         []\nnotes            []\nreason           the screenplay is valid\npath             $ROOT/config/iris/flows/ok.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#3": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"invalid\",\n  \"problems\": [\n    \"step 1: unknown key 'dwel'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"\n  ],\n  \"notes\": [],\n  \"reason\": \"1 problem(s): step 1: unknown key 'dwel'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\",\n  \"path\": \"$ROOT/config/iris/flows/typo.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": \"invalid\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#4": {
+   "code": 1,
+   "stdout": "state            invalid\nproblems         [\"step 1: unknown key 'dwel'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"]\nnotes            []\nreason           1 problem(s): step 1: unknown key 'dwel'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\npath             $ROOT/config/iris/flows/typo.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#5": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"future.json\",\n  \"problems\": [\n    \"$ROOT/config/iris/flows/future.json is format 99 and this iris reads format(s) 1, 2, 3, 4, 5; it will not guess at the difference\"\n  ],\n  \"reason\": \"$ROOT/config/iris/flows/future.json is format 99 and this iris reads format(s) 1, 2, 3, 4, 5; it will not guess at the difference\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#6": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             future.json\nproblems         ['$ROOT/config/iris/flows/future.json is format 99 and this iris reads format(s) 1, 2, 3, 4, 5; it will not guess at the difference']\nreason           $ROOT/config/iris/flows/future.json is format 99 and this iris reads format(s) 1, 2, 3, 4, 5; it will not guess at the difference\npacing           []\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#7": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"invalid\",\n  \"problems\": [\n    \"step 1: kind '\\\\ud800\\\\ud83d' is not one iris can replay; known: act, check, pause, dialog, wait, navigate\"\n  ],\n  \"notes\": [],\n  \"reason\": \"1 problem(s): step 1: kind '\\\\ud800\\\\ud83d' is not one iris can replay; known: act, check, pause, dialog, wait, navigate\",\n  \"path\": \"$ROOT/config/iris/flows/lonely.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": \"invalid\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#8": {
+   "code": 1,
+   "stdout": "state            invalid\nproblems         [\"step 1: kind '\\\\ud800\\\\ud83d' is not one iris can replay; known: act, check, pause, dialog, wait, navigate\"]\nnotes            []\nreason           1 problem(s): step 1: kind '\\ud800\\ud83d' is not one iris can replay; known: act, check, pause, dialog, wait, navigate\npath             $ROOT/config/iris/flows/lonely.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#9": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"invalid\",\n  \"problems\": [\n    \"step 1: unknown key '\\\\udc00'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"\n  ],\n  \"notes\": [],\n  \"reason\": \"1 problem(s): step 1: unknown key '\\\\udc00'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\",\n  \"path\": \"$ROOT/config/iris/flows/sur_key.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": \"invalid\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#10": {
+   "code": 1,
+   "stdout": "state            invalid\nproblems         [\"step 1: unknown key '\\\\udc00'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"]\nnotes            []\nreason           1 problem(s): step 1: unknown key '\\udc00'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\npath             $ROOT/config/iris/flows/sur_key.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#11": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/bom.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#12": {
+   "code": 0,
+   "stdout": "state            valid\nproblems         []\nnotes            []\nreason           the screenplay is valid\npath             $ROOT/config/iris/flows/bom.json\npacing           []\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#13": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/utf16.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#14": {
+   "code": 0,
+   "stdout": "state            valid\nproblems         []\nnotes            []\nreason           the screenplay is valid\npath             $ROOT/config/iris/flows/utf16.json\npacing           []\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#15": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"latin1.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/latin1.json: 'utf-8' codec can't decode byte 0xe9 in position 33: invalid continuation byte\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/latin1.json: 'utf-8' codec can't decode byte 0xe9 in position 33: invalid continuation byte\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#16": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             latin1.json\nproblems         [\"could not read a flow at $ROOT/config/iris/flows/latin1.json: 'utf-8' codec can't decode byte 0xe9 in position 33: invalid continuation byte\"]\nreason           could not read a flow at $ROOT/config/iris/flows/latin1.json: 'utf-8' codec can't decode byte 0xe9 in position 33: invalid continuation byte\npacing           []\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#17": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"empty.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/empty.json: Expecting value: line 1 column 1 (char 0)\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/empty.json: Expecting value: line 1 column 1 (char 0)\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#18": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             empty.json\nproblems         ['could not read a flow at $ROOT/config/iris/flows/empty.json: Expecting value: line 1 column 1 (char 0)']\nreason           could not read a flow at $ROOT/config/iris/flows/empty.json: Expecting value: line 1 column 1 (char 0)\npacing           []\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#19": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"list.json\",\n  \"problems\": [\n    \"$ROOT/config/iris/flows/list.json is not a flow file\"\n  ],\n  \"reason\": \"$ROOT/config/iris/flows/list.json is not a flow file\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#20": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             list.json\nproblems         ['$ROOT/config/iris/flows/list.json is not a flow file']\nreason           $ROOT/config/iris/flows/list.json is not a flow file\npacing           []\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#21": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"nonsteps.json\",\n  \"problems\": [\n    \"$ROOT/config/iris/flows/nonsteps.json has no step list\"\n  ],\n  \"reason\": \"$ROOT/config/iris/flows/nonsteps.json has no step list\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#22": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             nonsteps.json\nproblems         ['$ROOT/config/iris/flows/nonsteps.json has no step list']\nreason           $ROOT/config/iris/flows/nonsteps.json has no step list\npacing           []\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#23": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"device.json\",\n  \"problems\": [\n    \"$ROOT/config/iris/flows/device.json has a header device must be one of iphone-se, iphone-15, pixel-8, ipad-mini, got 'toaster'\"\n  ],\n  \"reason\": \"$ROOT/config/iris/flows/device.json has a header device must be one of iphone-se, iphone-15, pixel-8, ipad-mini, got 'toaster'\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#24": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             device.json\nproblems         [\"$ROOT/config/iris/flows/device.json has a header device must be one of iphone-se, iphone-15, pixel-8, ipad-mini, got 'toaster'\"]\nreason           $ROOT/config/iris/flows/device.json has a header device must be one of iphone-se, iphone-15, pixel-8, ipad-mini, got 'toaster'\npacing           []\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#25": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/pace.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 3.0,\n      \"pace_source\": \"declared\",\n      \"dwell\": 3,\n      \"dwell_source\": \"recorded\",\n      \"interval\": 3\n    },\n    {\n      \"n\": 2,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 4.0,\n      \"dwell_source\": \"recorded\",\n      \"interval\": 5.5\n    },\n    {\n      \"n\": 3,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#26": {
+   "code": 0,
+   "stdout": "state            valid\nproblems         []\nnotes            []\nreason           the screenplay is valid\npath             $ROOT/config/iris/flows/pace.json\npacing           [{'n': 1, 'pace': 3.0, 'pace_source': 'declared', 'dwell': 3, 'dwell_source': 'recorded', 'interval': 3}, {'n': 2, 'pace': 1.0, 'pace_source': 'default', 'dwell': 4.0, 'dwell_source': 'recorded', 'interval': 5.5}, {'n': 3, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#27": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"../escape.json\",\n  \"problems\": [\n    \"login flow '../escape.json' resolves outside the flows directory; iris will not replay a file from outside it against a live app\"\n  ],\n  \"reason\": \"login flow '../escape.json' resolves outside the flows directory; iris will not replay a file from outside it against a live app\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#28": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"a/../../b.json\",\n  \"problems\": [\n    \"login flow 'a/../../b.json' resolves outside the flows directory; iris will not replay a file from outside it against a live app\"\n  ],\n  \"reason\": \"login flow 'a/../../b.json' resolves outside the flows directory; iris will not replay a file from outside it against a live app\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#29": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"/nonexistent/x.json\",\n  \"problems\": [\n    \"could not read a flow at /nonexistent/x.json: [Errno 2] No such file or directory: '/nonexistent/x.json'\"\n  ],\n  \"reason\": \"could not read a flow at /nonexistent/x.json: [Errno 2] No such file or directory: '/nonexistent/x.json'\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#30": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"/dev/null\",\n  \"problems\": [\n    \"could not read a flow at /dev/null: /dev/null is not a regular file\"\n  ],\n  \"reason\": \"could not read a flow at /dev/null: /dev/null is not a regular file\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#31": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"/dev/zero\",\n  \"problems\": [\n    \"could not read a flow at /dev/zero: /dev/zero is not a regular file\"\n  ],\n  \"reason\": \"could not read a flow at /dev/zero: /dev/zero is not a regular file\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#32": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/.: $ROOT/config/iris/flows/. is not a regular file\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/.: $ROOT/config/iris/flows/. is not a regular file\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "flow_validate_is_equal_to_the_frozen_pythons_answer_on_files_it_reads_and_refuses#33": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \".\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/.: $ROOT/config/iris/flows/. is not a regular file\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/.: $ROOT/config/iris/flows/. is not a regular file\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "ports_lists_a_real_listener_as_the_frozen_python_did#1": {
+   "code": 0,
+   "stdout": "{\n  \"port\": $PORT,\n  \"listeners\": [\n    $PID\n  ],\n  \"state\": \"in-use\",\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "ports_lists_a_real_listener_as_the_frozen_python_did#2": {
+   "code": 0,
+   "stdout": "port             $PORT\nlisteners        [$PID]\nstate            in-use\narm              None\n",
+   "stderr": ""
+  },
+  "ports_lists_a_real_listener_as_the_frozen_python_did#3": {
+   "code": 0,
+   "stdout": "{\n  \"port\": 65535,\n  \"listeners\": [],\n  \"state\": \"free\",\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "ports_lists_a_real_listener_as_the_frozen_python_did#4": {
+   "code": 0,
+   "stdout": "{\n  \"port\": -1,\n  \"listeners\": [],\n  \"state\": \"free\",\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "ports_lists_a_real_listener_as_the_frozen_python_did#5": {
+   "code": 0,
+   "stdout": "{\n  \"port\": 123,\n  \"listeners\": [],\n  \"state\": \"free\",\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "ports_lists_a_real_listener_as_the_frozen_python_did#6": {
+   "code": 0,
+   "stdout": "{\n  \"port\": 7,\n  \"listeners\": [],\n  \"state\": \"free\",\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "profiles_ports_and_flow_validate_run_the_entry_reaper_as_the_frozen_python_did#1": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 1,\n  \"profiles\": [\n    {\n      \"name\": \"demo\",\n      \"landing\": \"http://localhost:5173/\",\n      \"urls\": [\n        \"http://localhost:5173/\",\n        \"http://localhost:5173/about\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 5173,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\",\n        \"/about\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"file\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "profiles_ports_and_flow_validate_run_the_entry_reaper_as_the_frozen_python_did#2": {
+   "code": null,
+   "stdout": "{\n  \"boot_id\": \"$BOOT\",\n  \"version\": 1,\n  \"sessions\": {}\n}",
+   "stderr": "lock"
+  },
+  "profiles_ports_and_flow_validate_run_the_entry_reaper_as_the_frozen_python_did#3": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 1,\n  \"profiles\": [\n    {\n      \"name\": \"demo\",\n      \"landing\": \"http://localhost:5173/\",\n      \"urls\": [\n        \"http://localhost:5173/\",\n        \"http://localhost:5173/about\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 5173,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\",\n        \"/about\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"file\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "profiles_ports_and_flow_validate_run_the_entry_reaper_as_the_frozen_python_did#4": {
+   "code": null,
+   "stdout": "{\n  \"boot_id\": \"$BOOT\",\n  \"version\": 1,\n  \"sessions\": {}\n}",
+   "stderr": "lock"
+  },
+  "profiles_ports_and_flow_validate_run_the_entry_reaper_as_the_frozen_python_did#5": {
+   "code": 0,
+   "stdout": "{\n  \"port\": 1,\n  \"listeners\": [],\n  \"state\": \"free\",\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "profiles_ports_and_flow_validate_run_the_entry_reaper_as_the_frozen_python_did#6": {
+   "code": null,
+   "stdout": "{\n  \"boot_id\": \"$BOOT\",\n  \"version\": 1,\n  \"sessions\": {}\n}",
+   "stderr": "lock"
+  },
+  "profiles_ports_and_flow_validate_run_the_entry_reaper_as_the_frozen_python_did#7": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/ro.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "profiles_ports_and_flow_validate_run_the_entry_reaper_as_the_frozen_python_did#8": {
+   "code": null,
+   "stdout": "{\n  \"boot_id\": \"$BOOT\",\n  \"version\": 1,\n  \"sessions\": {}\n}",
+   "stderr": "lock"
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#1": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 4,\n  \"profiles\": [\n    {\n      \"name\": \"demo\",\n      \"landing\": \"http://localhost:43020/\",\n      \"urls\": [\n        \"http://localhost:43020/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43020,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"remote-demo\",\n      \"landing\": \"https://remote-demo.example.test:443/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:443/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 443,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"remote-demo@p5\",\n      \"landing\": \"https://remote-demo.example.test:18443/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:18443/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 18443,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"sandbox\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"sandbox\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"remote-demo@v6\",\n      \"landing\": \"https://remote-demo.example.test:18444/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:18444/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 18444,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"sandbox\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"sandbox\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#2": {
+   "code": 0,
+   "stdout": "count            4\n  name=demo  landing=http://localhost:43020/  urls=['http://localhost:43020/']  host=localhost  port=43020  scheme=http  routes=['/']  canvas_routes=[]  canvas=False  login=False  starts_server=False  settle=0.0  aliases=[]  remote=False  kind=local  ready=None  ready_by_route={}  ready_timeout=5.0  source=local  shadows=False\n  name=remote-demo  landing=https://remote-demo.example.test:443/app/  urls=['https://remote-demo.example.test:443/app/']  host=remote-demo.example.test  port=443  scheme=https  routes=['/app/']  canvas_routes=[]  canvas=False  login=False  starts_server=False  settle=0.0  aliases=[]  remote=True  kind=local  ready=None  ready_by_route={}  ready_timeout=5.0  source=local  shadows=False\n  name=remote-demo@p5  landing=https://remote-demo.example.test:18443/app/  urls=['https://remote-demo.example.test:18443/app/']  host=remote-demo.example.test  port=18443  scheme=https  routes=['/app/']  canvas_routes=[]  canvas=False  login=False  starts_server=False  settle=0.0  aliases=[]  remote=True  kind=sandbox  ready=None  ready_by_route={}  ready_timeout=5.0  source=sandbox  shadows=False\n  name=remote-demo@v6  landing=https://remote-demo.example.test:18444/app/  urls=['https://remote-demo.example.test:18444/app/']  host=remote-demo.example.test  port=18444  scheme=https  routes=['/app/']  canvas_routes=[]  canvas=False  login=False  starts_server=False  settle=0.0  aliases=[]  remote=True  kind=sandbox  ready=None  ready_by_route={}  ready_timeout=5.0  source=sandbox  shadows=False\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#3": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 1,\n  \"profiles\": [\n    {\n      \"name\": \"remote-demo@p5\",\n      \"landing\": \"https://remote-demo.example.test:18443/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:18443/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 18443,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"sandbox\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"sandbox\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#4": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 1,\n  \"profiles\": [\n    {\n      \"name\": \"remote-demo@v6\",\n      \"landing\": \"https://remote-demo.example.test:18444/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:18444/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 18444,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"sandbox\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"sandbox\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#5": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: sandbox 'badport': port 443 is the shipped 'remote-demo' port, which is the real origin; a sandbox needs a port of its own\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#6": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: sandbox 'badspki': spki is required, the canonical base64 of the 32-byte SHA-256 of the certificate's SubjectPublicKeyInfo, got 'AAAA'\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#7": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: sandbox 'nonloop': connect must be a loopback IP literal (127.0.0.0/8 or ::1), got '10.0.0.1'. A sandbox is reached through a loopback port forward and can never be pointed at another machine\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#8": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: sandbox 'noca': ca_file is required, an absolute path to an existing certificate file, got '/nonexistent/ca'\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#9": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json': sandbox 'missing' is missing required field 'port'\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#10": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json': sandbox 'notobj' must be an object\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#11": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json': sandbox 'wrongbase' declares base 'demo', not 'remote-demo'\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#12": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: 'remote-demo@nothere' names sandbox 'nothere', which '$ROOT/config/iris/sandboxes.json' does not declare (declared: 'badport', 'badspki', 'dot.name', 'local', 'missing', 'noca', 'nonloop', 'notobj', 'p5', 'v6', 'wrongbase')\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#13": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: 'remote-demo@dot.name' names sandbox 'dot.name', which '$ROOT/config/iris/sandboxes.json' does not declare (declared: 'badport', 'badspki', 'dot.name', 'local', 'missing', 'noca', 'nonloop', 'notobj', 'p5', 'v6', 'wrongbase')\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#14": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: sandbox copies derive only from a REMOTE profile (a shipped one, or a guarded profile file), and 'demo' is local: iris runs and stops a local app by pid, so a copy of one would reach teardown\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#15": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unknown-repo\",\n  \"repo\": \"nobase@p5\",\n  \"reason\": \"unknown repo 'nobase@p5'; known: demo, remote-demo\",\n  \"arm\": \"unknown-repo\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#16": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 2,\n  \"profiles\": [\n    {\n      \"name\": \"demo\",\n      \"landing\": \"http://localhost:43020/\",\n      \"urls\": [\n        \"http://localhost:43020/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43020,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"remote-demo\",\n      \"landing\": \"https://remote-demo.example.test:443/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:443/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 443,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#17": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json' must be a JSON object of {sandbox: {...}}\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#18": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 2,\n  \"profiles\": [\n    {\n      \"name\": \"demo\",\n      \"landing\": \"http://localhost:43020/\",\n      \"urls\": [\n        \"http://localhost:43020/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43020,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"remote-demo\",\n      \"landing\": \"https://remote-demo.example.test:443/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:443/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 443,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#19": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json' cannot be read as JSON (JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)); iris will not guess a sandbox\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#20": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 2,\n  \"profiles\": [\n    {\n      \"name\": \"demo\",\n      \"landing\": \"http://localhost:43020/\",\n      \"urls\": [\n        \"http://localhost:43020/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43020,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"remote-demo\",\n      \"landing\": \"https://remote-demo.example.test:443/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:443/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 443,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#21": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: 'remote-demo@p5' names sandbox 'p5', which '$ROOT/config/iris/sandboxes.json' does not declare (declared: 'p')\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#22": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 2,\n  \"profiles\": [\n    {\n      \"name\": \"demo\",\n      \"landing\": \"http://localhost:43020/\",\n      \"urls\": [\n        \"http://localhost:43020/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43020,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"remote-demo\",\n      \"landing\": \"https://remote-demo.example.test:443/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:443/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 443,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#23": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json' cannot be read as JSON (JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)); iris will not guess a sandbox\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#24": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 2,\n  \"profiles\": [\n    {\n      \"name\": \"demo\",\n      \"landing\": \"http://localhost:43020/\",\n      \"urls\": [\n        \"http://localhost:43020/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43020,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"remote-demo\",\n      \"landing\": \"https://remote-demo.example.test:443/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:443/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 443,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#25": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json' cannot be read as JSON (UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 7: invalid continuation byte); iris will not guess a sandbox\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#26": {
+   "code": 0,
+   "stdout": "{\n  \"count\": 2,\n  \"profiles\": [\n    {\n      \"name\": \"demo\",\n      \"landing\": \"http://localhost:43020/\",\n      \"urls\": [\n        \"http://localhost:43020/\"\n      ],\n      \"host\": \"localhost\",\n      \"port\": 43020,\n      \"scheme\": \"http\",\n      \"routes\": [\n        \"/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": false,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    },\n    {\n      \"name\": \"remote-demo\",\n      \"landing\": \"https://remote-demo.example.test:443/app/\",\n      \"urls\": [\n        \"https://remote-demo.example.test:443/app/\"\n      ],\n      \"host\": \"remote-demo.example.test\",\n      \"port\": 443,\n      \"scheme\": \"https\",\n      \"routes\": [\n        \"/app/\"\n      ],\n      \"canvas_routes\": [],\n      \"canvas\": false,\n      \"login\": false,\n      \"starts_server\": false,\n      \"settle\": 0.0,\n      \"aliases\": [],\n      \"remote\": true,\n      \"kind\": \"local\",\n      \"ready\": null,\n      \"ready_by_route\": {},\n      \"ready_timeout\": 5.0,\n      \"source\": \"local\",\n      \"shadows\": false\n    }\n  ]\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#27": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json' cannot be read as JSON (JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 11)); iris will not guess a sandbox\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "sandboxes_are_listed_and_refused_as_the_frozen_python_did#28": {
+   "code": 1,
+   "stdout": "{\n  \"verdict\": \"unverified\",\n  \"state\": \"refused:sandbox\",\n  \"reason\": \"sandbox profile refused: '$ROOT/config/iris/sandboxes.json' cannot be read as JSON (IsADirectoryError: [Errno 21] Is a directory: '$ROOT/config/iris/...(+15 chars)); iris will not guess a sandbox\",\n  \"arm\": \"refused:sandbox\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#1": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#2": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#3": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#4": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#5": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"invalid\",\n  \"problems\": [\n    \"step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"\n  ],\n  \"notes\": [],\n  \"reason\": \"1 problem(s): step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": \"invalid\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#6": {
+   "code": 1,
+   "stdout": "state            invalid\nproblems         [\"step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"]\nnotes            []\nreason           1 problem(s): step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\npath             $ROOT/config/iris/flows/deep.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#7": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#8": {
+   "code": 0,
+   "stdout": "state            valid\nproblems         []\nnotes            []\nreason           the screenplay is valid\npath             $ROOT/config/iris/flows/deep.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#9": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"invalid\",\n  \"problems\": [\n    \"step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\"\n  ],\n  \"notes\": [],\n  \"reason\": \"1 problem(s): step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": \"invalid\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#10": {
+   "code": 1,
+   "stdout": "state            invalid\nproblems         ['step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]']\nnotes            []\nreason           1 problem(s): step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\npath             $ROOT/config/iris/flows/deep.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#11": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#12": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#13": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#14": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#15": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"invalid\",\n  \"problems\": [\n    \"step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"\n  ],\n  \"notes\": [],\n  \"reason\": \"1 problem(s): step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": \"invalid\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#16": {
+   "code": 1,
+   "stdout": "state            invalid\nproblems         [\"step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"]\nnotes            []\nreason           1 problem(s): step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\npath             $ROOT/config/iris/flows/deep.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#17": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#18": {
+   "code": 0,
+   "stdout": "state            valid\nproblems         []\nnotes            []\nreason           the screenplay is valid\npath             $ROOT/config/iris/flows/deep.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#19": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"invalid\",\n  \"problems\": [\n    \"step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\"\n  ],\n  \"notes\": [],\n  \"reason\": \"1 problem(s): step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": \"invalid\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#20": {
+   "code": 1,
+   "stdout": "state            invalid\nproblems         ['step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]']\nnotes            []\nreason           1 problem(s): step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\npath             $ROOT/config/iris/flows/deep.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#21": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#22": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#23": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"valid\",\n  \"problems\": [],\n  \"notes\": [],\n  \"reason\": \"the screenplay is valid\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#24": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#25": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"invalid\",\n  \"problems\": [\n    \"step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"\n  ],\n  \"notes\": [],\n  \"reason\": \"1 problem(s): step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": \"invalid\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#26": {
+   "code": 1,
+   "stdout": "state            invalid\nproblems         [\"step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\"]\nnotes            []\nreason           1 problem(s): step 1: unknown key 'x'; a screenplay step may carry pace, dwell, caption, zoom, id, rect_of, chapter, mark, still, hidden, ramp on top of a flow step\npath             $ROOT/config/iris/flows/deep.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#27": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#28": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             deep.json\nproblems         ['could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode']\nreason           could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\npacing           []\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#29": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"invalid\",\n  \"problems\": [\n    \"step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\"\n  ],\n  \"notes\": [],\n  \"reason\": \"1 problem(s): step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\",\n  \"path\": \"$ROOT/config/iris/flows/deep.json\",\n  \"pacing\": [\n    {\n      \"n\": 1,\n      \"pace\": 1.0,\n      \"pace_source\": \"default\",\n      \"dwell\": 0.0,\n      \"dwell_source\": \"default\",\n      \"interval\": null\n    }\n  ],\n  \"arm\": \"invalid\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#30": {
+   "code": 1,
+   "stdout": "state            invalid\nproblems         ['step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]']\nnotes            []\nreason           1 problem(s): step 1: id must be text, got [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\npath             $ROOT/config/iris/flows/deep.json\npacing           [{'n': 1, 'pace': 1.0, 'pace_source': 'default', 'dwell': 0.0, 'dwell_source': 'default', 'interval': None}]\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#31": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#32": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#33": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#34": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#35": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#36": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             deep.json\nproblems         ['could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode']\nreason           could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\npacing           []\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#37": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#38": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             deep.json\nproblems         ['could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode']\nreason           could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\npacing           []\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#39": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#40": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             deep.json\nproblems         ['could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode']\nreason           could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\npacing           []\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#41": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#42": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#43": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#44": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#45": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#46": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             deep.json\nproblems         ['could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode']\nreason           could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\npacing           []\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#47": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#48": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             deep.json\nproblems         ['could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode']\nreason           could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\npacing           []\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#49": {
+   "code": 1,
+   "stdout": "{\n  \"state\": \"unreadable\",\n  \"path\": \"deep.json\",\n  \"problems\": [\n    \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\"\n  ],\n  \"reason\": \"could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\",\n  \"pacing\": [],\n  \"arm\": \"unreadable\"\n}\n",
+   "stderr": ""
+  },
+  "the_nesting_depth_the_decoder_refuses_is_the_frozen_pythons_for_a_container_end_and_a_scalar_end#50": {
+   "code": 1,
+   "stdout": "state            unreadable\npath             deep.json\nproblems         ['could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode']\nreason           could not read a flow at $ROOT/config/iris/flows/deep.json: it nests deeper than iris can decode\npacing           []\n",
+   "stderr": ""
+  }
+ }
+}

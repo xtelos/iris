@@ -1,0 +1,1 @@
+<h1>Scene</h1><p>a canvas that mounts once its data arrives</p><script>setTimeout(function(){var c=document.createElement('canvas');c.width=200;c.height=150;c.getContext('2d').fillRect(5,5,180,130);document.body.appendChild(c);}, 1200);</script>

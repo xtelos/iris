@@ -1,0 +1,25 @@
+{
+ "case_sha256": "f03c53a3e3dffa00a4f9f70ee1a16836ab9d7003ebc3610e2a5c57e479e894da",
+ "format": 1,
+ "id": "st-sur-argv-echo-profiles-repo",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unknown-repo",
+   "reason": "unknown repo 'r\\U0010ffff\\U000f0000'; known: ",
+   "repo": "r\udbff\udfff\udb80\udc00",
+   "state": "unknown-repo"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the unknown-repo sentence ends `known: ` (no profile is shipped, so no name is known)."
+ }
+}

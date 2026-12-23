@@ -1,0 +1,53 @@
+{
+ "case_sha256": "6021f269e14a0ef281c955855120902fb61789f7cccd72209fd967542385c97c",
+ "format": 1,
+ "id": "st-p37-open-allow-downloads-says-where-it-saves",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": {},
+   "allow_hosts": [],
+   "arm": null,
+   "artifact_dir": "$TMP/artifacts/s2714964",
+   "blackhole": true,
+   "busy": null,
+   "deadline": 1796696980.4615293,
+   "device": null,
+   "dialog_open": null,
+   "downloads": {
+    "allowed": true,
+    "dir": "$TMP/artifacts/s2714964/downloads",
+    "max_files": 16,
+    "max_mb": 25,
+    "total_max_mb": 256
+   },
+   "holder": null,
+   "isolation": "default",
+   "keep_tabs": false,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": 2714964,
+   "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 600s; downloads are SAVED (opted in) into $TMP/artifacts/s2714964/downloads, at most 25 MiB each (enforced at every iris call and at the MCP server's idle tick, 5 s; NOT a hard limit between those), 16 files, named by iris, mode 0600, never opened or run",
+   "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+   "session": "s2714964",
+   "slots_unavailable": null,
+   "state": "opened",
+   "uploads": {
+    "allowed": false
+   },
+   "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+  }
+ },
+ "owner": "P8-37",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

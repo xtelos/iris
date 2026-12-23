@@ -1,0 +1,16 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-init-empty-params",
+ "note": "initialize with empty params answers the server's own protocol version",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {}
+  }
+ ],
+ "tag": "mcp-protocol"
+}

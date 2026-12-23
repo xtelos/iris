@@ -1,0 +1,61 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.sessions[*].age": {
+   "max": 10000000000,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.sessions[*].deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.sessions[*].expires_in": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.sessions[*].holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "stdout.sessions[*].opened_at": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.sessions[*].pid": {
+   "name": "pid",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "reg-version-one-is-kept",
+ "note": "the entry reap of `iris sessions` drops the forged record (a pid that is a string) and REWRITES the file, so the file iris writes carries `version`: 1, kept from the file read (a rewrite preserves it)",
+ "owner": "P8-13",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-live\"\n  },\n  \"s4243\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4243\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": \"4243\",\n   \"pid\": \"4243\",\n   \"starttime\": $STRANGER_START_WRONG,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-forged\"\n  }\n },\n \"version\": 1\n}",
+   "$TMP/tmp/iris-session-live/Default/Preferences": "{}"
+  }
+ },
+ "stranger": true,
+ "tag": "registry-version"
+}

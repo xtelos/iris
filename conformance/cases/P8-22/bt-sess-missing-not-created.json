@@ -1,0 +1,29 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$SESSIONS",
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "bt-sess-missing-not-created",
+ "note": "with no state file, `sessions` lists nothing, says `persisted: false`, and creates neither the file nor a directory for it",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sessions-list"
+}

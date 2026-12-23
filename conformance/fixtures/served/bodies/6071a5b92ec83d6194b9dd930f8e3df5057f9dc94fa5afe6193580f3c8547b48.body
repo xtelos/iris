@@ -1,0 +1,2 @@
+<!doctype html><meta charset=utf-8><title>Upload frame</title><h1>Frame host</h1>
+<iframe src="/form.html" width=600 height=400 title="inner form"></iframe>

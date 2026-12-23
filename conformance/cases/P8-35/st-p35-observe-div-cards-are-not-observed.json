@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "observe",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--settle",
+  "0",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "stdout.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.session": {
+   "name": "session",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>Reach</title><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:90px;cursor:pointer;background:#eee}</style>\n<h1>Who gets the order?</h1>\n<div class=\"card card-outlined\" onclick=\"pick('gift')\">Gift boxes</div>\n<div class=\"card card-item\" onclick=\"pick('desk')\">Stationery</div>\n<a class=\"card\" href=\"/home-office\">Home Office</a>"
+  }
+ },
+ "id": "st-p35-observe-div-cards-are-not-observed",
+ "needs": [
+  "browser"
+ ],
+ "note": "owed from `tests.test_reach` (P8-30's ledger, C-16): a picker page, reduced: two cards with a click handler and no role, one built as a link: `observed-partial`, `offtree_clickable` 2, the sentence `carry no role, tabindex or href` in the reason AND the listing, beside `omitted: 0`",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "observe",
+ "timeout_s": 180
+}

@@ -1,0 +1,28 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "http://127.0.0.1:1/",
+  "--style",
+  "\udbff\udfff\udb80\udc00",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "id": "st-sur-argv-style-name-with-the-marker",
+ "note": "caller text that is not stand-in encoded: a style name of U+10FFFF then U+F0000 is two real characters, and the reason spells them `\\x10ffff\\xf0000` (the first port printed `\\xd800`)",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 60
+}

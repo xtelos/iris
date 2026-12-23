@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "check",
+  "--session",
+  "s404",
+  "--check",
+  "console_clean"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-check-the-human-form-prints-the-refusal",
+ "note": "the human form (no `--json`): one `key   value` line per key of the step",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "check"
+}

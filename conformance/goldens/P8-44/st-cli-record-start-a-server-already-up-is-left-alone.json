@@ -1,0 +1,83 @@
+{
+ "case_sha256": "14ca5f1ff98d430822552998952dbc350941c495777429b0663164f1fec5d8f3",
+ "format": 1,
+ "id": "st-cli-record-start-a-server-already-up-is-left-alone",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:root": [
+    "bin",
+    "bin/npm",
+    "bin/python3",
+    "config",
+    "config/iris",
+    "config/iris/profiles",
+    "config/iris/profiles/demo-serve.json",
+    "cwd",
+    "home",
+    "home/demo-serve",
+    "home/demo-serve/index.html",
+    "out",
+    "slots",
+    "slots/slot-0",
+    "sp.json",
+    "state",
+    "tmp"
+   ]
+  },
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "rehearsed",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": [],
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": false,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "profile_source": "local",
+   "quality": null,
+   "reason": "rehearsal, NOT a take: 1 step(s) replayed against the live app with no camera, so nothing was filmed and nothing was written, but the app's state WAS changed (a rehearsal dispatches exactly as a take does). Ledger: unverified. This is not a verification of the app",
+   "screenplay": "$TMP/sp.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "rehearsed",
+   "steps": [
+    {
+     "arm": null,
+     "held_seconds": 0.5,
+     "kind": "pause",
+     "n": 1,
+     "reason": "held for 0.500s",
+     "resolution": "resolved",
+     "seconds": 0.5,
+     "state": "paused"
+    }
+   ],
+   "stills": null,
+   "teardown": "closed",
+   "timeline": null,
+   "variant": null,
+   "verdict": "unverified",
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: `profile_source` is `local` (a profile file; iris ships no profile, so `shipped` cannot occur); the seeded profile file and the renamed flow, credential and sandbox files are in the private tree listing."
+ }
+}

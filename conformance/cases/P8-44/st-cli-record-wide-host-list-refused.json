@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "record",
+  "ok.json",
+  "--url",
+  "http://127.0.0.1:9/x",
+  "--no-allow-all-hosts",
+  "--allow-host",
+  "*",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-record-wide-host-list-refused",
+ "note": "with the recording default turned off, a wildcard in the per-call host list is refused by the shared validator before a browser exists",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/flows/ok.json": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": null,
+      "device": null,
+      "dpr": null,
+      "iris_version": "0.3.0.dev0",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": null
+     },
+     "steps": [
+      {
+       "kind": "act",
+       "locator": {
+        "name": "Go",
+        "role": "button"
+       },
+       "verb": "click"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tag": "record"
+}

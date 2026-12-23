@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "down",
+  "never-started",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-sess-down-of-a-repo-never-started-has-a-state",
+ "note": "`down never-started`: a result with a `state` and a `reason`, like every other down",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "sessions"
+}

@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "ports",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "ports-free",
+ "note": "port 1 has no listener",
+ "owner": "P8-22",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "ports"
+}

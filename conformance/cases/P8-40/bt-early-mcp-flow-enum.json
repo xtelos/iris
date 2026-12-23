@@ -1,0 +1,37 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-early-mcp-flow-enum",
+ "note": "a name mode outside the enum is refused by name with `choose one of`, before any argv is built",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "check": "visible",
+     "name_mode": "regex",
+     "session": "s"
+    },
+    "name": "iris_check"
+   }
+  }
+ ],
+ "tag": "mcp-face"
+}

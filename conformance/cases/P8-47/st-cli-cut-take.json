@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "cut",
+  "--aspect",
+  "16:9",
+  "--out",
+  "$TMP/out/cut.mp4",
+  "$TMP/nothing.mp4",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-cut-take",
+ "note": "`cut` of a take that is not there: `refused:take` (no browser, decided before anything is launched)",
+ "owner": "P8-47",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "cut"
+}

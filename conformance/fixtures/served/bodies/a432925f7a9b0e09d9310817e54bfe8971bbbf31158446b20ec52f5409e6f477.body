@@ -1,0 +1,15 @@
+<!doctype html><title>Echo</title>
+<style>body{margin:0;background:#fff;font:22px sans-serif}input,textarea,[contenteditable]{font-size:26px;margin:8px;width:400px;display:block;min-height:34px}
+#v{font-size:96px;height:120px;line-height:120px;white-space:nowrap;overflow:hidden;color:#ff00ff}
+#pv{font-size:96px;height:120px;line-height:120px;background:#000;color:#00ffff;white-space:nowrap;overflow:hidden}
+button,a{font-size:22px;margin:8px;padding:8px 16px;display:inline-block}#c{font-size:30px}</style>
+<input id=f aria-label="Nickname"><div id=host></div>
+<div id=v></div><div id=pv></div><div><button id=bump>Bump</button><span id=c>0</span> </div>
+<script>
+var n = 0, $ = function (i) { return document.getElementById(i); };
+$('bump').onclick = function () { $('c').textContent = String(++n); };
+var f = $('f');
+f.oninput = function () { ($('f').dataset.mode === 'pw' ? $('pv') : $('v')).textContent = f.value || f.textContent; };
+var root = $('host').attachShadow({mode: 'open'});
+root.innerHTML = '<input type=password aria-label="Vault">';
+</script>

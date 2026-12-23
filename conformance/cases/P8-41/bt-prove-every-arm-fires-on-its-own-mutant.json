@@ -1,0 +1,53 @@
+{
+ "argv": [
+  "prove",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "app.js": "document.getElementById('root').innerHTML='<h1>Dashboard</h1><p>An ordinary healthy page.</p>';",
+   "index.html": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}</style><div id=root></div><script src='app.js'></script>"
+  }
+ },
+ "id": "bt-prove-every-arm-fires-on-its-own-mutant",
+ "needs": [
+  "browser"
+ ],
+ "note": "on a page whose content is its own bundle's, `prove` breaks it four ways and each arm bites: thrown-error `fail:console`, emptied-body `fail:blank`, blocked-scripts `fail:blank` proven, hidden-content proven or outranked; nothing unproven, state `proven`. The faults run in alphabetical order, so a wipe that survived into thrown-error would read `fail:blank` there (the faults-are-removed test)",
+ "owner": "P8-41",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove",
+ "timeout_s": 300
+}

@@ -1,0 +1,18 @@
+{
+ "case_sha256": "f235715f8ab9a05ba8b6f63385de57dd7262d6bbc80e812ebcc099effcdc3d73",
+ "format": 1,
+ "id": "fr-help-prove",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris prove [-h] [--url URL] [--repo REPO] [--allow-scheme SCHEME]\n                  [--route ROUTE] [--state NAME] [--dpr DPR] [--settle SETTLE]\n                  [--bounce] [--allow-host HOST] [--allow-internal-hosts]\n                  [--json]\n\noptions:\n  -h, --help            show this help message and exit\n  --url URL             any url\n  --repo REPO           a known repo, instead of --url\n  --allow-scheme SCHEME\n                        also open a non-web: target (repeatable; allowable:\n                        file, view-source). By default iris opens http, https,\n                        data: and about:blank only, and `javascript:` is never\n                        allowed\n  --route ROUTE         with --repo\n  --state NAME          with --repo: prove the arms against a named STATE this\n                        profile declares (a route plus a flow that opens it)\n                        rather than against the route as it loads. The state\n                        supplies the route, so --route is not needed and may\n                        not contradict it\n  --dpr DPR\n  --settle SETTLE       seconds to watch the page hold still before capturing\n                        (0 = do not watch, the default; a page that never\n                        holds still is unverified, never a pass)\n  --bounce              with --url, bounce-test canvases so the remount arm\n                        can be proved too\n  --allow-host HOST     (repeatable) keep the blackhole but let THIS host\n                        resolve for this call: a bare hostname\n                        (cdn.example.com) or one `*.` wildcard over a\n                        registrable suffix (*.example.com). Refused before a\n                        browser starts, as refused:allow-host: `*`, `*.com`,\n                        an IP literal, a scheme, path or port, whitespace,\n                        more than 16 entries, cloud metadata names, DNS-\n                        rebinding services (*.nip.io), a wildcard over a\n                        shared suffix (*.github.io) and an internal name\n                        (localhost) unless --allow-internal-hosts. `*.x`\n                        covers subdomains of x, not x. The only blanket escape\n                        is --allow-all-hosts. Joins the profile's own\n                        allowlist for the origin. The verdict's reason names\n                        the widening and `resolver_rule` carries the exact\n                        rule; a request to an allowed host that fails now\n                        counts as the page's (reachability and accountability\n                        widen together)\n  --allow-internal-hosts\n                        the SECOND opt-in for --allow-host: let an INTERNAL\n                        name (localhost, a single-label name, *.local,\n                        *.internal, *.lan, *.corp, ...) through. The page can\n                        then reach services on this machine or network under\n                        that name, and the result says isolation: widened-to-\n                        internal. Cloud metadata names, DNS-rebinding services\n                        and wildcards over shared suffixes stay refused\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

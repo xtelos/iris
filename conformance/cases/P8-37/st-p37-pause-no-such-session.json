@@ -1,0 +1,21 @@
+{
+ "argv": [
+  "pause",
+  "--session",
+  "s404",
+  "--seconds",
+  "0.1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p37-pause-no-such-session",
+ "note": "`pause --seconds 0.1` on a session nobody recorded: `no-such-session`, exit 1, before any argument is read",
+ "owner": "P8-37",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "pause"
+}

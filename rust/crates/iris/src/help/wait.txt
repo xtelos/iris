@@ -1,0 +1,30 @@
+usage: iris wait [-h] --session SESSION --until
+                 {visible,hidden,enabled,disabled,present,absent,url,url-prefix,network-idle}
+                 [--role ROLE] [--name NAME] [--nth NTH] [--name-mode MODE]
+                 [--text TEXT] [--url URL] [--idle-ms IDLE_MS]
+                 [--timeout TIMEOUT] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --session SESSION
+  --until {visible,hidden,enabled,disabled,present,absent,url,url-prefix,network-idle}
+  --role ROLE
+  --name NAME
+  --nth NTH
+  --name-mode MODE      how --name is compared: exact (the default),
+                        normalised (case, whitespace, zero-width folded),
+                        prefix (the name starts with it) or pattern (a glob: *
+                        any run, ? one character, at most 64 characters).
+                        Ambiguity is still REFUSED in every mode. --role may
+                        list up to 5 roles, comma separated (button,link),
+                        matched as any-of.
+  --text TEXT           the page's painted text, with --until present or
+                        absent
+  --url URL             an exact url (--until url) or a prefix (--until url-
+                        prefix), never a pattern
+  --idle-ms IDLE_MS     network-idle: how long no request may be in flight, 50
+                        to 5000 ms (default 500)
+  --timeout TIMEOUT     seconds to wait before unverified:wait-timeout
+                        (default 5.0, at most 120.0); this step's own
+                        deadline, not the flow's
+  --json

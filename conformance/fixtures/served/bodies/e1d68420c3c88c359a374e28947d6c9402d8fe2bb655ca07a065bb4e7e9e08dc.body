@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font:16px sans-serif}</style>
+<style>.btn:disabled{opacity:.5;pointer-events:none}</style>
+<div class=actions><button id=live class=btn>Buy</button>
+<button id=dead class=btn disabled>Pay now</button></div>

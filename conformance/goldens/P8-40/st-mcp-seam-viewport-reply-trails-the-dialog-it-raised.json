@@ -1,0 +1,341 @@
+{
+ "case_sha256": "8f6635febc9f91525ee44e5e8271df43dd1597e7a2d9b4a0de7ddee608d3f459",
+ "format": 1,
+ "id": "st-mcp-seam-viewport-reply-trails-the-dialog-it-raised",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "c": {
+    "decoded": true,
+    "dominant": "#ffffff",
+    "height": 800,
+    "png": true,
+    "present": true,
+    "size_ok": true,
+    "width": 1280
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1795575763.7309325,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 167611,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/resizeask.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/resizeask.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "unverified:viewport",
+     "blackhole": true,
+     "bytes": null,
+     "isolation": "default",
+     "out": null,
+     "reason": "the viewport (width 390, height 800, dpr 1) was asked and NOT read back (the emulation command failed (a dialog is open, so the browser would not answer the command)), so no picture of it was kept",
+     "session": "${session#1}",
+     "state": "unverified:viewport",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/resizeask.html",
+     "viewport": {
+      "applied": false,
+      "asked": {
+       "dpr": 1,
+       "height": 800,
+       "width": 390
+      },
+      "capture": null,
+      "error": "a dialog is open, so the browser would not answer the command",
+      "mobile": false,
+      "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+      "reached": "resize",
+      "read": null,
+      "read_back": false,
+      "reason": "the emulation command failed (a dialog is open, so the browser would not answer the command)",
+      "restore_error": "a dialog is open, so the browser would not answer the command",
+      "restore_note": null,
+      "restored": false,
+      "settle": null,
+      "settled": null,
+      "will_retry": true
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "refused:dialog-open",
+     "blackhole": null,
+     "bytes": null,
+     "isolation": null,
+     "out": null,
+     "reason": "a confirm dialog is open on session ${session#1} ('resized?'), so iris dispatched nothing and made no CDP call: every page-level call blocks until it is answered. Answer it with the `dialog` verb (accept or dismiss)",
+     "session": "${session#1}",
+     "state": "refused:dialog-open",
+     "url": null
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "elapsed": 1.15,
+     "problems": [],
+     "reason": "2 step(s) run and every one was acted",
+     "session_steps": 3,
+     "session_verdict": "acted",
+     "session_worst_step": 3,
+     "state": "acted",
+     "steps": [
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "answered": "accept",
+        "message": "resized?",
+        "type": "confirm"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": false,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": null,
+       "n": 1,
+       "near": null,
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "accepted the confirm dialog ('resized?'); the per-call viewport that dialog kept from being cleared was cleared before the next step",
+       "ref": null,
+       "ref_generation": null,
+       "refs_added": null,
+       "refs_added_total": null,
+       "refs_reason": null,
+       "refs_removed": null,
+       "refs_removed_total": null,
+       "resolved": null,
+       "sensitive": false,
+       "state": "acted",
+       "target": null,
+       "url_after": null,
+       "url_changed": false,
+       "verb": "dialog"
+      },
+      {
+       "arm": null,
+       "console_errors": [],
+       "detail": {
+        "clicks": 1,
+        "received_by": "button#go"
+       },
+       "dialog_open": null,
+       "dialogs": null,
+       "dom_changed": true,
+       "download": null,
+       "dropped_events": 0,
+       "drove_offtree": null,
+       "drove_pixel": null,
+       "humanize": false,
+       "locator": {
+        "name": "go",
+        "nth": 0,
+        "role": "button"
+       },
+       "n": 2,
+       "near": [],
+       "opened_pages": [],
+       "opened_pages_total": 0,
+       "reason": "click on button \"go\"",
+       "ref": {
+        "frame": null,
+        "name": "go",
+        "ref": "e1",
+        "role": "button"
+       },
+       "ref_generation": {
+        "after": 0,
+        "before": 0,
+        "changed": false
+       },
+       "refs_added": [],
+       "refs_added_total": 0,
+       "refs_reason": null,
+       "refs_removed": [],
+       "refs_removed_total": 0,
+       "resolved": {
+        "matches": 1,
+        "name": "go",
+        "name_mode": "exact",
+        "nth": 0,
+        "ref": "e1",
+        "role": "button"
+       },
+       "sensitive": false,
+       "state": "acted",
+       "target": "button \"go\"",
+       "url_after": "http://127.0.0.1:$FIXTURE_PORT/resizeask.html",
+       "url_changed": false,
+       "verb": "click"
+      }
+     ],
+     "steps_run": 2,
+     "steps_total": 2,
+     "stopped_at": null,
+     "verb": "steps"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "blackhole": true,
+     "bytes": 9559,
+     "isolation": "default",
+     "out": "$TMP/artifacts/c.png",
+     "reason": null,
+     "session": "${session#1}",
+     "state": "snapped",
+     "url": "http://127.0.0.1:$FIXTURE_PORT/resizeask.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/resizeask.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

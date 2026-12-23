@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>
+<body style="background:#fff">
+<p id=filled style="padding:8px;font-size:18px;color:#888;-webkit-text-fill-color:#000000">Painted black</p>
+<h2 id=gradient style="margin:0;padding:8px;font-size:40px;color:#ccc;
+background:linear-gradient(90deg,#f00,#00f);-webkit-background-clip:text;background-clip:text;
+-webkit-text-fill-color:transparent">Gradient heading</h2></body>

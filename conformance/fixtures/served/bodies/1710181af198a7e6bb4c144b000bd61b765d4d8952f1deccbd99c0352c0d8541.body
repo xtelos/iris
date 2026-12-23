@@ -1,0 +1,2 @@
+<!doctype html><title>s</title><input id=f aria-label=Nickname><div id=h></div><script>
+document.getElementById('h').attachShadow({mode:'open'}).innerHTML = '<iframe srcdoc="<input type=password>"></iframe>';</script>

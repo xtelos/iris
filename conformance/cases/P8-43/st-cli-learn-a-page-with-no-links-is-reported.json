@@ -1,0 +1,50 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/nolinks.html",
+  "--depth",
+  "2",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.budget_check.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].mounts[*]": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.evidence[*].worst_mount": {
+   "max": 8,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "nolinks.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Dead end</h1><p>Nothing to follow.</p><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<p>Late text that arrives.</p><div style=\"background:#204020;height:400px;width:100%\"></div>'},700);</script>"
+  }
+ },
+ "id": "st-cli-learn-a-page-with-no-links-is-reported",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` of a page that offers no link at all: one route, and `unreachable` says the page offered no same-origin links, so the crawl could not go on from it (never a profile that claims a one-page app without saying so)",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

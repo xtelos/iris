@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>hover</title><style>body{margin:0;font:16px sans-serif}p{margin:0;padding:8px}.row{width:320px;height:40px;margin:8px;background:#e8eef8}</style><style>.nav .sub{display:none}.nav li:hover .sub{display:block}
+.nav li:hover .sub a{transform:translateX(1px)}</style>
+<p>A menu with two rules on one hover target.</p>
+<ul class=nav><li>Menu<div class=sub><a href="#">One</a></div></li></ul>

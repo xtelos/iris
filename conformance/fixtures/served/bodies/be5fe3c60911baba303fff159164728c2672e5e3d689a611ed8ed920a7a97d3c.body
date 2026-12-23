@@ -1,0 +1,1 @@
+<!doctype html><title>Many</title><label>Plainmulti <input type=file id=m multiple></label><script>document.getElementById('m').addEventListener('change',function(e){var dt=new DataTransfer();for(var i=0;i<40;i++)dt.items.add(new File(['q'],'f'+i+'-'+'y'.repeat(2000)+'.txt'));e.target.files=dt.files})</script>

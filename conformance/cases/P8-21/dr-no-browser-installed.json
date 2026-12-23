@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4"
+ },
+ "face": "cli",
+ "id": "dr-no-browser-installed",
+ "note": "no IRIS_CHROME and an empty HOME: nothing is installed, so doctor names the command that installs it (the Python says npx playwright install chromium, the Rust says iris browser install, C-21); exit 1",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "doctor"
+}

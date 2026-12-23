@@ -1,0 +1,4 @@
+<!doctype html><title>Busy</title><body style="margin:0"><canvas id=c width=1280 height=800></canvas>
+<script>var g=document.getElementById('c').getContext('2d'),t=0;
+(function f(){t++;for(var i=0;i<140;i++){g.fillStyle='hsl('+((t*7+i*13)%360)+','+(40+i%50)+'%,'+(20+i%60)+'%)';
+g.fillRect((i*97+t*3)%1180,(i*53+t*5)%700,40+(i%7)*17,30+(i%5)*19);}requestAnimationFrame(f);})();</script>

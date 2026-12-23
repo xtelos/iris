@@ -1,0 +1,18 @@
+{
+ "case_sha256": "fb073053f7f21e59c5784c680632a1c1ae4a8edc78436a9d341e8a1177344847",
+ "format": 1,
+ "id": "fr-help-flow",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris flow [-h] [--session SESSION] [--route ROUTE] [--outside-root]\n                 [--json]\n                 {save,run,validate} path\n\npositional arguments:\n  {save,run,validate}\n  path\n\noptions:\n  -h, --help           show this help message and exit\n  --session SESSION\n  --route ROUTE\n  --outside-root       allow the output path (--out, --film, --dir, a flow's\n                       path) to sit OUTSIDE iris's artifact root, which is\n                       refused by default. The root is $IRIS_ARTIFACT_ROOT,\n                       else the artifacts directory beside the session state\n                       (see `iris doctor`); a RELATIVE output path resolves\n                       inside the root unless this is given, and then it\n                       resolves against the cwd. It is consent to the place,\n                       not to replacing a file that is not an artifact. The\n                       result says `outside_root: true` when a write left the\n                       root\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

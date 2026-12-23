@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Hover</title><style>.m .d{display:none}.m:hover .d{display:block}.m{padding:20px;width:200px;border:1px solid #888}</style><h1>Menu</h1><div class=m onmouseover="alert('hover dialog')">Menu<div class=d>Hidden item</div></div>

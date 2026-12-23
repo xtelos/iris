@@ -1,0 +1,24 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_ARTIFACT_ROOT": "$TMP/envroot",
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$TMP/envroot"
+  ]
+ },
+ "id": "bt-early-doctor-root-env",
+ "note": "doctor names the artifact root and that it came from the environment, and does not make the root",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "doctor"
+}

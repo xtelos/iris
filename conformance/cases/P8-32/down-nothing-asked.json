@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "down",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "down-nothing-asked",
+ "note": "nothing-asked-for, exit 2",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "down"
+}

@@ -1,0 +1,55 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/unlabeled.html",
+  "--json",
+  "--a11y",
+  "--settle",
+  "2"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "bad.png": "this is not a png",
+   "unlabeled.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><h1>Dashboard</h1><div id=r></div><script>setTimeout(function(){document.getElementById('r').innerHTML=\"<button style='position:absolute;left:400px;top:300px;width:120px;height:40px;background:#369'></button><p>Loaded content</p>\"},300)</script>"
+  }
+ },
+ "id": "st-twin-unlabeled-settled",
+ "needs": [
+  "browser"
+ ],
+ "note": "a button with no accessible name, `--a11y`, watched: `fail:unlabeled` (the control of the arm-pair table: the arm is real on this kind of page)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "settle-twins",
+ "timeout_s": 180
+}

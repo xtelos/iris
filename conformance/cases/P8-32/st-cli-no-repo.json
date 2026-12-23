@@ -1,0 +1,36 @@
+{
+ "argv": [
+  "serve",
+  "demo-serve",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-no-repo",
+ "note": "`serve` on a profile file that starts a server whose checkout is not on this box (the private HOME holds none): `refused:no-repo` (no browser, decided before anything is launched)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo-serve.json": {
+    "json": {
+     "format": 2,
+     "name": "demo-serve",
+     "port": 4321,
+     "routes": [
+      "/"
+     ],
+     "start": "npm run dev"
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo-serve.json": "600"
+  }
+ },
+ "tag": "serve"
+}

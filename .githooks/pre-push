@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# iris pre-push hook: the FAST half of the local gate, on the tip of each pushed ref.
+#
+# iris has no CI, so a push is the last cheap place to catch a red tree. This runs `bin/gate --fast`: the tree guards, the
+# Rust build and the browser-free Rust tests, a small browser smoke set, the doctests, cargo deny and a sampled replay of the
+# contract suite (3 to 6 minutes). It is SAMPLED, so it is not the merge gate: the full `bin/gate` is run by hand before a
+# merge, with its stamp quoted in the PR body. The fast gate exits 5 (`fast-sampled`) when it is green and its stamp does not
+# say `pass`; this hook accepts exactly that, and nothing that reads "exit 0 is mergeable" can mistake it for a pass.
+#
+# Git does not version hooks, so this one ships in the repo and is switched on once per clone:
+#
+#     git config core.hooksPath .githooks
+#
+# `iris doctor` deliberately does not check for it (doctor is about the browser and stays
+# read-only). Bypass for one push with `git push --no-verify`, which is on you.
+#
+# It judges the TIP of each pushed ref (git hands us one local sha per ref on stdin), not HEAD,
+# so pushing a branch you are not standing on is still gated on that branch. It does NOT walk
+# the commits between: pushing A-B-C gates C only, at 4 minutes a commit that is the price of
+# staying usable. A push that only deletes refs, or that pushes nothing (an up-to-date push
+# still runs this hook, with an empty stdin), has nothing to judge and passes.
+#
+# Run by hand from a terminal (stdin is a tty) it gates HEAD, so the hook can be tried without
+# a push. That is decided by the tty, never by "no lines were read": git invokes the hook with
+# an empty pipe on a no-op push, and that must not cost a gate run or refuse on a red HEAD.
+set -u
+
+root="$(git rev-parse --show-toplevel)" || exit 1
+zeros="0000000000000000000000000000000000000000"
+shas=""
+if [ -t 0 ]; then
+  shas="HEAD"
+else
+  while read -r lref lsha rref rsha; do
+    [ -n "${lsha:-}" ] || continue
+    case "$lsha" in
+      "$zeros"|*[!0-9a-f]*) continue ;;   # a delete, or not a sha at all
+    esac
+    case " $shas " in *" $lsha "*) ;; *) shas="$shas $lsha" ;; esac
+  done
+fi
+
+for s in $shas; do
+  echo "pre-push: bin/gate --fast on $s"
+  IRIS_GATE_REV="$s" "$root/bin/gate" --fast
+  rc=$?
+  # 5 is the fast gate's green (a sampled result: `fast-sampled`, never `pass`). 0 is accepted too, in case the fast gate is
+  # ever given a full-strength pass; anything else is red or a refusal.
+  if [ "$rc" -eq 5 ] || [ "$rc" -eq 0 ]; then
+    continue
+  elif [ "$rc" -eq 2 ]; then
+    echo "pre-push: the gate refused to run (exit 2: a lock, the disk floor or a bad setting, see above), so nothing was judged: push refused (git push --no-verify to override)" >&2
+    exit 1
+  else
+    echo "pre-push: the gate is red, push refused (git push --no-verify to override)" >&2
+    exit 1
+  fi
+done
+exit 0

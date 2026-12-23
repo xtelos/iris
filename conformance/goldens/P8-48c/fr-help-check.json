@@ -1,0 +1,18 @@
+{
+ "case_sha256": "cb02338819decc53b1b3e6f5993fc14f43b15fc4d7dad856e84bf1975eeff407",
+ "format": 1,
+ "id": "fr-help-check",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris check [-h] --session SESSION --check\n                  {visible,hidden,text,count,attr,url,console_clean,network_ok,not_blank,form_valid}\n                  [--role ROLE] [--name NAME] [--nth NTH] [--name-mode MODE]\n                  [--expected EXPECTED] [--deadline DEADLINE] [--json]\n\noptions:\n  -h, --help            show this help message and exit\n  --session SESSION\n  --check {visible,hidden,text,count,attr,url,console_clean,network_ok,not_blank,form_valid}\n  --role ROLE\n  --name NAME\n  --nth NTH\n  --name-mode MODE      how --name is compared: exact (the default),\n                        normalised (case, whitespace, zero-width folded),\n                        prefix (the name starts with it) or pattern (a glob: *\n                        any run, ? one character, at most 64 characters).\n                        Ambiguity is still REFUSED in every mode. --role may\n                        list up to 5 roles, comma separated (button,link),\n                        matched as any-of.\n  --expected EXPECTED\n  --deadline DEADLINE\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

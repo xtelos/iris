@@ -1,0 +1,37 @@
+{
+ "argv": [
+  "down",
+  "demo",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-down-over-an-unreadable-server-state",
+ "note": "`iris down` with a server state file that does not parse: `state-unreadable`, never `not-recorded` (the file that would know cannot be read, so iris will not say it never started the server)",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/demo.json": {
+    "json": {
+     "format": 1,
+     "name": "demo",
+     "port": 8100,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   },
+   "$IRIS_STATE": "this is not json {"
+  },
+  "modes": {
+   "$CFG/iris/profiles/demo.json": "600"
+  }
+ },
+ "tag": "serve"
+}

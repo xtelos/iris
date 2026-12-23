@@ -1,0 +1,65 @@
+{
+ "argv": [
+  "measure",
+  "--url",
+  "$FIXTURE_URL/page.html",
+  "--ref",
+  "e1",
+  "--ref",
+  "e2",
+  "--ref",
+  "e3",
+  "--ref",
+  "e4",
+  "--ref",
+  "e5",
+  "--ref",
+  "e6",
+  "--ref",
+  "e7",
+  "--ref",
+  "e8",
+  "--ref",
+  "e9",
+  "--ref",
+  "e10",
+  "--ref",
+  "e11",
+  "--ref",
+  "e12",
+  "--ref",
+  "e13",
+  "--ref",
+  "e14",
+  "--ref",
+  "e15",
+  "--ref",
+  "e16",
+  "--ref",
+  "e17",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "page.html": "<!doctype html><meta charset=utf-8><title>p</title><style>body{margin:0;font:16px sans-serif}</style><h1>Measure</h1><button id=go class='primary big' style='color:rgb(10,20,30)'>Go</button><div id=gone style='display:none'>x</div><div id=clip style='width:100px;height:40px;overflow:hidden'><div id=inner style='width:300px;height:20px;background:#ccc'>wide inner</div></div><div id=scroller style='width:150px;height:60px;overflow:auto'><div id=deep style='height:200px;margin-top:100px'>deep</div></div><div id=below style='position:absolute;left:10px;top:2000px;width:50px;height:20px'>below</div><p id=hid style='visibility:hidden'>hidden</p>"
+  }
+ },
+ "id": "st-p35-measure-too-many-refs-is-refused",
+ "note": "seventeen refs: `refused:target`, at most sixteen",
+ "owner": "P8-35",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "measure",
+ "timeout_s": 180
+}

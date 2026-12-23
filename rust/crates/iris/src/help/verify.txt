@@ -1,0 +1,168 @@
+usage: iris verify [-h] [--dpr DPR] [--device NAME] [--out OUT]
+                   [--outside-root] [--settle SETTLE] [--repeat REPEAT]
+                   [--film FILM] [--film-seconds FILM_SECONDS] [--recurrence]
+                   [--widths WIDTHS] [--contrast] [--a11y] [--keyboard]
+                   [--stay] [--after FLOW] [--allow-host HOST]
+                   [--allow-internal-hosts] [--json]
+                   repo route
+
+positional arguments:
+  repo
+  route
+
+options:
+  -h, --help            show this help message and exit
+  --dpr DPR
+  --device NAME         emulate a named phone or tablet (iphone-se, iphone-15,
+                        pixel-8, ipad-mini): its CSS size, pixel ratio, user
+                        agent (client hints where it has them), touch, coarse
+                        pointer and mobile viewport (a page with no viewport
+                        meta lays out at 980 and is scaled to fit). Applied
+                        before the first navigation and READ BACK: a device
+                        the browser did not take is `unverified:device`, never
+                        a capture of something else. Measured on this binary:
+                        none of that is moved by --window. A whole look, so it
+                        cannot be combined with --window, --widths or a --dpr
+                        other than 1. A phone has no mouse: a plain :hover
+                        reveal is not visited under a device
+                        (unverifiable:hover), and the result's
+                        device.checks_skipped lists what did not run
+  --out OUT             write the judged PNG here so you can look at it
+                        yourself
+  --outside-root        allow the output path (--out, --film, --dir, a flow's
+                        path) to sit OUTSIDE iris's artifact root, which is
+                        refused by default. The root is $IRIS_ARTIFACT_ROOT,
+                        else the artifacts directory beside the session state
+                        (see `iris doctor`); a RELATIVE output path resolves
+                        inside the root unless this is given, and then it
+                        resolves against the cwd. It is consent to the place,
+                        not to replacing a file that is not an artifact. The
+                        result says `outside_root: true` when a write left the
+                        root
+  --settle SETTLE       seconds to watch the page hold still before capturing
+                        (0 = do not watch, the default; a page that never
+                        holds still is unverified, never a pass); defaults to
+                        the profile's own budget
+  --repeat REPEAT       run this many times and report the WORST verdict with
+                        the distribution attached. A pass that only happens 7
+                        times in 10 is not a pass
+  --film FILM           film the page for a few seconds after the verdict is
+                        decided and write a contact sheet of the frames here,
+                        with each frame's elapsed time on it and a per-frame
+                        reading (ink, and how much changed since the frame
+                        before) in the JSON. A long film is SUBSAMPLED across
+                        its whole span and says so; it is never truncated. The
+                        film never changes the verdict, and a film iris could
+                        not take says so on its own key rather than failing
+                        the run
+  --film-seconds FILM_SECONDS
+                        how many seconds --film records (default 3.0); clamped
+                        to motion's own bounds and the clamp is reported
+  --recurrence          let frame RECURRENCE refuse a settle: film the page
+                        with what is left of the settle budget and, if it
+                        comes back to a frame it has already shown, report
+                        unverified rather than pass. This is how a loading
+                        spinner stops satisfying a settle window. OFF by
+                        default, and that is measured rather than cautious: a
+                        finished page carrying a looping decoration has the
+                        same pixel signature as a spinner, so this turns a
+                        healthy animated route unverified. OFF means nothing
+                        is filmed and nothing is swept, so it costs nothing;
+                        ON, the finding is reported under 'recurrence' whether
+                        or not it moved the verdict, so try it on a route you
+                        believe is healthy and read that before trusting it on
+                        the rest
+  --widths WIDTHS       run the whole ritual at each of these viewport widths
+                        (e.g. 390,768,1440) and report the WORST verdict with
+                        a per-width breakdown under 'widths'. This is where
+                        horizontal overflow lives: the same page can overshoot
+                        by 520px at 1280 and by 1410px at 390, and a desktop-
+                        only capture cannot see the second. The worst wins,
+                        for --repeat's reason: reporting the best of three
+                        would be a pass in exact proportion to how many widths
+                        happen to be fine. Each width's entry carries its
+                        'overflow' and the count of controls an ancestor clips
+                        away ('clipped', a reading that moves no verdict, None
+                        when it could not be taken or stopped short at the
+                        scan cap or a frame, with 'clipped_at_least' beside
+                        it)
+  --contrast            let a WCAG contrast failure refuse the verdict. iris
+                        measures every text node against the backdrop actually
+                        PAINTED behind it (never a declared background colour,
+                        which is wrong on every gradient and overlay) and
+                        compares it to WCAG 2.2 SC 1.4.3: 4.5:1, or 3:1 for
+                        large text. OFF by default, and that is measured
+                        rather than cautious: the findings on real apps are
+                        GENUINE, and there are enough of them that switching
+                        this on turns every route red for a design decision
+                        made long ago. The reading is reported under
+                        'contrast' either way, so look at it before turning
+                        this on
+  --a11y                read the accessibility tree and let an unlabeled
+                        control or image refuse the verdict. iris reports
+                        anything a screen reader would announce as nothing.
+                        OFF by default, and a run without it reports a11y as
+                        {"read": false} (not read: it is NOT a clean bill)
+                        because it was MEASURED against ordinary pages and
+                        reddens half of them: Wikipedia, Hacker News and the
+                        W3C's own accessibility homepage all go non-pass,
+                        while well-labelled apps stay clean
+  --keyboard            press Tab through the page from its start and report,
+                        as `keyboard`, which actionable controls never took
+                        focus and which `cursor:pointer` elements Tab cannot
+                        reach at all (a div with an onclick). A READING: it
+                        moves no verdict and no exit code. OFF by default
+                        because it presses keys into the page (focus handlers
+                        run, a dialog stops it). At most min(300, 2 x
+                        (tabbable + pointer-only) + 20) presses and a 3 s wall
+                        budget for the whole reading (a page that stops
+                        answering a key can take about 10 s in all: the press
+                        already started, its release, the restore); a walk
+                        that did not finish (cap, budget, a focus trap, a
+                        frame iris cannot read, a dialog) says finished: false
+                        and gives NO never-focused count, never a zero, and a
+                        finished walk that left a frame or a closed root
+                        unread, or controls the page swapped out, gives a
+                        lower bound (at_least: true), never clean: true
+  --stay                read a document that ended on another PATH of the same
+                        origin as unverified (unverified:moved). OFF by
+                        default: the page it ended on is judged, and the move
+                        is named in the reason and in the 'moved' key, because
+                        healthy sites redirect (a trailing slash, a locale, an
+                        app root to its dashboard; those spellings are not a
+                        move)
+  --after FLOW          replay a recorded flow after navigating and before
+                        capturing, so the verdict is about a state that is not
+                        the initial load: a modal, an expanded panel, a
+                        populated form, a route after a search has run. The
+                        path resolves under the repo's flows dir like every
+                        other flow. A flow that does not complete is
+                        'unverified' with the failing step named, never a
+                        pass: a state iris could not reach is a page it cannot
+                        vouch for. Reported on its own 'after' key
+  --allow-host HOST     (repeatable) keep the blackhole but let THIS host
+                        resolve for this call: a bare hostname
+                        (cdn.example.com) or one `*.` wildcard over a
+                        registrable suffix (*.example.com). Refused before a
+                        browser starts, as refused:allow-host: `*`, `*.com`,
+                        an IP literal, a scheme, path or port, whitespace,
+                        more than 16 entries, cloud metadata names, DNS-
+                        rebinding services (*.nip.io), a wildcard over a
+                        shared suffix (*.github.io) and an internal name
+                        (localhost) unless --allow-internal-hosts. `*.x`
+                        covers subdomains of x, not x. The only blanket escape
+                        is --allow-all-hosts. Joins the profile's own
+                        allowlist for the origin. The verdict's reason names
+                        the widening and `resolver_rule` carries the exact
+                        rule; a request to an allowed host that fails now
+                        counts as the page's (reachability and accountability
+                        widen together)
+  --allow-internal-hosts
+                        the SECOND opt-in for --allow-host: let an INTERNAL
+                        name (localhost, a single-label name, *.local,
+                        *.internal, *.lan, *.corp, ...) through. The page can
+                        then reach services on this machine or network under
+                        that name, and the result says isolation: widened-to-
+                        internal. Cloud metadata names, DNS-rebinding services
+                        and wildcards over shared suffixes stay refused
+  --json

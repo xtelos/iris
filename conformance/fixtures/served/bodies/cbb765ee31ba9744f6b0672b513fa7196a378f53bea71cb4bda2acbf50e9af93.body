@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>App</title><main><h1>App</h1><button>Sign out</button></main><script>var PW = localStorage.getItem('pw') || '';
+
+console.error("auth state " + "x".repeat(592 - 15 - 11 - 10) + " password=" + PW + " " + "t".repeat(300));
+
+</script>

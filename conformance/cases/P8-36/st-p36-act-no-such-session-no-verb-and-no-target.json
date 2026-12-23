@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p36-act-no-such-session-no-verb-and-no-target",
+ "note": "no verb and no target at all: the refusal is the session's, decided before the arguments are read on a session nobody recorded: `no-such-session`, whatever the target and before any argument is read",
+ "owner": "P8-36",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-verbs"
+}

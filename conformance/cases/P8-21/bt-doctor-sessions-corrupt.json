@@ -1,0 +1,31 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "text",
+    "path": "$SESSIONS"
+   }
+  ]
+ },
+ "id": "bt-doctor-sessions-corrupt",
+ "note": "a corrupt sessions file is NAMED with the recovery (`move`), and the file is left alone",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{ truncated"
+  }
+ },
+ "tag": "doctor"
+}

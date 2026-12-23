@@ -1,0 +1,18 @@
+{
+ "case_sha256": "5e935101591b42f65138ab35583ec00744d38874380c4e898c8be493797035ad",
+ "format": 1,
+ "id": "fr-help-downloads",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": "usage: iris downloads [-h] --session SESSION [--json]\n\noptions:\n  -h, --help         show this help message and exit\n  --session SESSION\n  --json\n"
+ },
+ "owner": "P8-48c",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

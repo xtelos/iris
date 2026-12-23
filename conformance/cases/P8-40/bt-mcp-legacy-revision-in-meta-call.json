@@ -1,0 +1,22 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-mcp-legacy-revision-in-meta-call",
+ "note": "a tools/call that names a LEGACY revision in modern _meta is refused (-32022), not decorated",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "tools/call",
+   "params": {
+    "_meta": {
+     "io.modelcontextprotocol/protocolVersion": "2025-06-18"
+    },
+    "arguments": {},
+    "name": "iris_doctor"
+   }
+  }
+ ],
+ "tag": "mcp-protocol"
+}

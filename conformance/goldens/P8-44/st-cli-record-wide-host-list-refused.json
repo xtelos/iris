@@ -1,0 +1,48 @@
+{
+ "case_sha256": "4896a9c1ca2dc984cc1c42e7ba60217403d04d57104f2f8b8544909f33c60c67",
+ "format": 1,
+ "id": "st-cli-record-wide-host-list-refused",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "adjusted": [],
+   "arm": "refused:allow-host",
+   "bytes": null,
+   "chunked": false,
+   "container": null,
+   "dialogs": null,
+   "direction": null,
+   "dropped_frames": 0,
+   "failed_step": null,
+   "film_seconds": null,
+   "filmed": null,
+   "forwarded": 0,
+   "frames": 0,
+   "login": null,
+   "out": null,
+   "quality": null,
+   "reason": "refused:allow-host: allow-host * is refused: that would match every host. The only blanket escape is --allow-all-hosts (allow_all_hosts: true), which is named in the verdict; a per-call list is for hosts the page needs",
+   "screenplay": "$TMP/config/iris/flows/ok.json",
+   "seconds": null,
+   "server_teardown": null,
+   "sidecar": null,
+   "state": "refused:allow-host",
+   "steps": [],
+   "stills": null,
+   "teardown": null,
+   "timeline": null,
+   "variant": null,
+   "verdict": null,
+   "vtt": null
+  }
+ },
+ "owner": "P8-44",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

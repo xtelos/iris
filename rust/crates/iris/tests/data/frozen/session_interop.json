@@ -1,0 +1,15 @@
+{
+ "_about": "What the frozen Python (recorded at the cutover) did in the two session_interop scenarios that compare an ending with its own: the two documents (open and close) its held session printed when it was interrupted, with the session id written $SID and the process fields left out, and how its hold ended when the reader of its stdout left before the opened document (exit 120, BrokenPipeError). Keyed by <test thread name>#<nth call>. No Python runs in the test. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "answers": {
+  "a_hold_whose_reader_left_before_the_opened_document_ends_with_it_as_the_frozen_python_did#1": {
+   "code": 120,
+   "stdout": "BrokenPipeError",
+   "stderr": ""
+  },
+  "an_interrupt_ends_the_hold_closes_the_session_and_exits_with_the_close_verdict_as_the_frozen_python_did#1": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"opened\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"holder\": null,\n  \"login\": null,\n  \"blackhole\": true,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": [],\n  \"isolation\": \"default\",\n  \"device\": null,\n  \"keep_tabs\": false,\n  \"downloads\": {\n    \"allowed\": false\n  },\n  \"uploads\": {\n    \"allowed\": false\n  },\n  \"allow_host_sources\": {},\n  \"live_take\": null\n}\n{\n  \"state\": \"closed\",\n  \"arm\": null,\n  \"session\": \"$SID\",\n  \"reason\": \"closed the session this process opened\",\n  \"login\": null,\n  \"blackhole\": null,\n  \"moved\": null,\n  \"owner\": null,\n  \"open_sessions\": null,\n  \"busy\": null,\n  \"slots_unavailable\": null,\n  \"dialog_open\": null,\n  \"allow_hosts\": null,\n  \"resolver_rule\": null,\n  \"isolation\": null,\n  \"device\": null,\n  \"keep_tabs\": null,\n  \"downloads\": null,\n  \"uploads\": null,\n  \"allow_host_sources\": null,\n  \"live_take\": null\n}",
+   "stderr": ""
+  }
+ }
+}

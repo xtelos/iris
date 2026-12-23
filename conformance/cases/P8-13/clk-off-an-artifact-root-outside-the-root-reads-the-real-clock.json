@@ -1,0 +1,74 @@
+{
+ "argv": [
+  "sessions",
+  "--json"
+ ],
+ "env": {
+  "IRIS_ARTIFACT_ROOT": "$EXT/artifacts",
+  "IRIS_BROWSER_SLOTS": "4",
+  "IRIS_CHROME": "/nonexistent",
+  "IRIS_TEST_CLOCK": "1700000000,0.25"
+ },
+ "expect": {
+  "stdout.sessions[*].age": {
+   "max": 10000000000,
+   "min": 1790000000,
+   "rule": "range"
+  },
+  "stdout.sessions[*].deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.sessions[*].expires_in": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.sessions[*].holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "stdout.sessions[*].opened_at": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.sessions[*].pid": {
+   "name": "pid",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "forbid": [
+   "$IRIS_STATE",
+   "$TMP/artifacts",
+   "$TMP/slots"
+  ],
+  "must": [
+   {
+    "kind": "json",
+    "name": "registry",
+    "path": "$SESSIONS"
+   }
+  ],
+  "snapshot": [
+   "$TMP"
+  ],
+  "tree": [
+   "$TMP"
+  ]
+ },
+ "id": "clk-off-an-artifact-root-outside-the-root-reads-the-real-clock",
+ "note": "CONTROL (SPEC C-30), a good clock value 1700000000,0.25 with IRIS_ARTIFACT_ROOT=$EXT/artifacts, a state location OUTSIDE the private root: the seam does not arm and the listing's `age` is the real clock minus opened_at 1.0",
+ "owner": "P8-13",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$SESSIONS": "{\n \"boot_id\": \"$BOOT_ID\",\n \"sessions\": {\n  \"s4242\": {\n   \"artifact_dir\": \"$TMP/artifacts/s4242\",\n   \"blackhole\": true,\n   \"deadline\": 9999999999.0,\n   \"exe\": \"$STRANGER_EXE\",\n   \"holder\": null,\n   \"opened_at\": 1.0,\n   \"pgid\": $STRANGER_PID,\n   \"pid\": $STRANGER_PID,\n   \"starttime\": $STRANGER_START,\n   \"ttl\": 600,\n   \"url\": \"http://localhost:1/\",\n   \"user_data_dir\": \"$TMP/tmp/iris-session-live\"\n  }\n }\n}",
+   "$TMP/tmp/iris-session-live/Default/Preferences": "{}"
+  }
+ },
+ "stranger": true,
+ "tag": "clock-seam"
+}

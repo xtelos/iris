@@ -1,0 +1,43 @@
+<!doctype html><title>marks</title>
+<style>html,body{margin:0;height:3000px;font:16px monospace}.abs{position:absolute;margin:0;left:100px}
+#late{top:140px;opacity:0;transition:none}#stream{top:0}</style>
+<p class=abs style="top:50px">Already here</p>
+<button id=late class=abs>Late button</button>
+<button id=fade class=abs style="top:180px;opacity:0">Fade button</button>
+<p class=abs style="top:260px">Twin line</p>
+<p class=abs style="top:290px">Twin line</p>
+<div id=stream style="margin:320px 0 0 100px;position:relative"><div id=spacer style="height:0"></div></div>
+<script>
+var later = window.setTimeout;
+later(function () {
+  var p = document.createElement('p'); p.style.margin = '0'; p.textContent = 'Streamed line';
+  document.getElementById('stream').appendChild(p);
+}, 300);
+later(function () { window.scrollTo(0, 100); }, 700);
+later(function () { document.getElementById('spacer').style.height = '60px'; }, 1000);
+</script><script>
+(function () {
+  var gopd = Object.getOwnPropertyDescriptor;
+  function set(o, k, v) { try { o[k] = v; } catch (e) {} }
+  var zero = {x: 0, y: 0, width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0};
+  set(performance, 'now', function () { return 1; });
+  set(Date, 'now', function () { return 1; });
+  set(window, 'requestAnimationFrame', function () { return 0; });
+  set(window, 'cancelAnimationFrame', function () {});
+  set(window, 'setInterval', function () { return 0; });
+  set(window, 'clearTimeout', function () {});
+  set(window, 'MutationObserver', function () {
+    this.observe = function () {}; this.disconnect = function () {}; this.takeRecords = function () { return []; };
+  });
+  set(Element.prototype, 'getBoundingClientRect', function () { return zero; });
+  set(Range.prototype, 'getClientRects', function () { return []; });
+  set(window, 'getComputedStyle', function () { return {display: 'none', visibility: 'hidden', opacity: '0'}; });
+  set(JSON, 'stringify', function () { return '{}'; });
+  set(Array.prototype, 'push', function () { return 0; });
+  set(Array.prototype, 'map', function () { return []; });
+  try { Object.defineProperty(window, 'innerWidth', {get: function () { return 3; }}); } catch (e) {}
+  try { Object.defineProperty(window, 'scrollY', {get: function () { return 77; }}); } catch (e) {}
+  window.__irisMarks = {v: 1, start: function () { throw new Error('page'); },
+                        arm: function () { return {ok: false}; }, read: function () { return null; }};
+})();
+</script>

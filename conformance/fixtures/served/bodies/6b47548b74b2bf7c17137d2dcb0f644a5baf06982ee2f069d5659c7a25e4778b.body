@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>S5 A</title>
+<style>body{margin:0;overflow:hidden;background:#000}canvas{display:block}
+#t{position:fixed;top:8px;left:8px;color:#fff;font:30px sans-serif}
+.row{position:fixed;top:56px;left:8px;font:22px sans-serif;color:#fff}
+.row a,.row input,.row button{font-size:22px;margin:4px;padding:4px 8px}
+@media (max-width:700px){body{background:#00a000}canvas{display:none}}
+#v{position:fixed;left:0;top:130px;width:100%;height:120px;line-height:120px;font-size:96px;color:#f0f;background:#000;white-space:nowrap;overflow:hidden}
+#pv{position:fixed;left:0;top:260px;width:100%;height:120px;line-height:120px;font-size:96px;color:#0ff;background:#000;white-space:nowrap;overflow:hidden}
+</style><canvas id=c width=1280 height=800></canvas><div id=t>S5 A</div>
+<div class=row><a id=go target=_blank href="/s5/b.html">Open B</a> <input id=n aria-label="Note"> <input id=pw type=password aria-label="Password"> <button id=reveal>Reveal</button></div><div id=v></div><div id=pv></div>
+<script>var g=document.getElementById('c').getContext('2d'),t=0;
+(function f(){t++;g.fillStyle='hsl(0,'+(70+Math.sin(t/20)*20)+'%,'+(30+Math.sin(t/15)*6)+'%)';g.fillRect(0,0,1280,800);requestAnimationFrame(f)})();
+var n=document.getElementById('n'),pw=document.getElementById('pw');
+if(n)n.oninput=function(e){document.getElementById('v').textContent=e.target.value};
+if(pw)pw.oninput=function(e){document.getElementById('pv').textContent=e.target.value};
+var rv=document.getElementById('reveal');if(rv)rv.onclick=function(){pw.type='text'};
+</script>

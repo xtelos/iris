@@ -1,0 +1,20 @@
+{
+ "argv": [
+  "session",
+  "close",
+  "s102",
+  "--owner=a\nb",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-os-cli-bad-owner-beside-a-sid-refused-newline",
+ "note": "`session close s102 --owner=<newline>`: the sid path never reaches `close_scoped`, so the CLI's own check refuses: `refused:owner`, exit 2",
+ "owner": "P8-34",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "owner-scope"
+}

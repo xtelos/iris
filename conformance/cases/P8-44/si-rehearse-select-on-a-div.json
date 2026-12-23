@@ -1,0 +1,47 @@
+{
+ "argv": [
+  "record",
+  "$TMP/sp.json",
+  "--url",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--rehearse"
+ ],
+ "expect": {
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.steps[*].dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>Rehearse</title><style>body{margin:0;font:16px system-ui}button,div[role=button]{font-size:18px;padding:10px;margin:8px;display:inline-block}</style><div><button id=go>Search all</button> <div role=button aria-label=\"Pick\" tabindex=0>Pick</div></div><div id=out>ready</div><script>document.getElementById('go').onclick=function(){document.getElementById('out').textContent='searched';};</script>"
+  }
+ },
+ "id": "si-rehearse-select-on-a-div",
+ "note": "stand-in: a select step aimed at a div that has role=button: the recorded exchange replays to unverified:not-a-select and nothing is assigned (tests/test_select_focus_named.py:242)",
+ "owner": "P8-44",
+ "parse": {
+  "stdout": "json"
+ },
+ "stand_in": {
+  "fault": null,
+  "transcript": "rehearse-select-div.jsonl"
+ },
+ "state": {
+  "files": {
+   "$TMP/sp.json": "{\"format\": 2, \"header\": {\"route\": \"$FIXTURE_URL/index.html\", \"record\": {\"width\": 640, \"height\": 400}}, \"steps\": [{\"kind\": \"act\", \"verb\": \"select\", \"locator\": {\"role\": \"button\", \"name\": \"Pick\"}, \"value\": \"x\"}]}"
+  }
+ },
+ "tag": "rehearse",
+ "timeout_s": 120
+}

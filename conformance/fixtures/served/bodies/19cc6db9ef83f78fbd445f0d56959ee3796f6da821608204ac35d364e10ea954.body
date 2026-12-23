@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Downloads</title><style>body{font-family:sans-serif;margin:24px}</style><h1>Downloads</h1><p>One control saves a file.</p><a id=dl download href='/attach'>Save the report</a><p><button id=plain onclick="document.title='clicked'">A plain button</button></p>

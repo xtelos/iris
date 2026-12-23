@@ -1,0 +1,25 @@
+{
+ "case_sha256": "d00b5585c701b4fbd50626f0f538c2df5d579de9cf371fb2b13e0b8065827d74",
+ "format": 1,
+ "id": "st-c32-shoot-dev-host-port-of-another-sandbox-is-refused",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "refused:sandbox",
+   "reason": "sandbox profile refused: 'https://remote-demo.example.test:39778/' is on the remote host ('remote-demo.example.test') and port 39778 is not the shipped 'remote-demo' port (443), so it is a sandbox origin, and no entry in '$TMP/config/iris/sandboxes.json' claims it (declared: 'p5'). Refused rather than dialled: the real remote host would answer",
+   "state": "refused:sandbox",
+   "verdict": "unverified"
+  }
+ },
+ "owner": "P8-32",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the app, host and route names are the profile file's (remote-demo, remote-demo.example.test, /signin/, remote-demo-login.json, remote-demo-dev, demo, demo-serve). Some inputs are examples written by hand; their answers were recorded again and read field by field."
+ }
+}

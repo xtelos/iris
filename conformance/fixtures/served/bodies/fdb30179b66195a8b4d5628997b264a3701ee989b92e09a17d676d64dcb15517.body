@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><header><my-app></my-app></header><script>customElements.define('my-app', class extends HTMLElement{constructor(){super(); this.attachShadow({mode:'open'}).innerHTML = '<h1>Site name</h1>';}});</script>

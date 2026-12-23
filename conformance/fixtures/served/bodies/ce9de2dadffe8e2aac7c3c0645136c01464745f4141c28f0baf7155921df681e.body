@@ -1,0 +1,11 @@
+<!doctype html><title>Events</title><style>body{margin:8px;font:16px system-ui}
+button{font-size:18px;padding:10px 20px;margin:8px}#b{width:80px;height:40px;background:#36c}</style>
+<div id=b></div><div><button id=q>Ask soon</button><button id=n>Noop</button></div>
+<div id=out>waiting</div>
+<script>
+var t = 0;
+(function f() { t++; document.getElementById('b').style.transform = 'translateX(' + (t % 300) + 'px)';
+requestAnimationFrame(f); })();
+document.getElementById('q').onclick = function () { setTimeout(function () { confirm('really?'); }, 1500); };
+document.getElementById('n').onclick = function () { document.getElementById('out').textContent = 'noop'; };
+</script>

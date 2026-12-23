@@ -1,0 +1,60 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/now",
+  "--allow-all-hosts",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "now": "<!doctype html><meta charset=utf-8><title>now</title><h1>Now</h1><p>Real text, so the capture clears the blank floor.</p>"
+  }
+ },
+ "id": "bt-lp-allow-all-hosts-makes-a-files-list-moot",
+ "needs": [
+  "browser"
+ ],
+ "note": "`--allow-all-hosts` is the only blanket: `isolation` `off` and the reason says the file's list is moot and names cdn.example.invalid (the profile is on the fixture's port)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/widened.json": "{\"format\": 1, \"name\": \"widened\", \"port\": $FIXTURE_PORT, \"routes\": [\"/now\"], \"allow_hosts\": [\"cdn.example.invalid\"]}"
+  },
+  "modes": {
+   "$CFG/iris/profiles/widened.json": "600"
+  }
+ },
+ "tag": "host-policy",
+ "timeout_s": 240
+}

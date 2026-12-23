@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:9/",
+  "--json",
+  "--allow-host=<not-a-list:dict>"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "bt-ah-cli-placeholder-sentence",
+ "note": "the CLI gives the MCP door's sentence for a non-list placeholder: `must be a list of hostnames, not dict`, refused before a browser",
+ "owner": "P8-32",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "host-policy"
+}

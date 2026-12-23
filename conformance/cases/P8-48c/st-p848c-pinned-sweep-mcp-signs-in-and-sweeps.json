@@ -1,0 +1,133 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "messages[*].payload**.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.elapsed": {
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "scan": [
+   {
+    "exclude": [
+     "$CFG/iris/credentials.json"
+    ],
+    "min_files": 3,
+    "path": "$TMP"
+   }
+  ],
+  "tree": [
+   "$TMP"
+  ],
+  "tree_ignore": [
+   "home/.cache"
+  ]
+ },
+ "fixture": {
+  "files": {
+   "app.js": "setTimeout(function(){document.getElementById('root').innerHTML='<h1>Dashboard</h1><p>Real content that renders every time.</p>'},500);",
+   "p.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;font:16px sans-serif}</style><div id=root></div><script src='/app.js'></script>"
+  },
+  "routes": {
+   "/signin/": {
+    "body": "<!doctype html><meta charset=utf-8><title>Sign in</title><h1>Sign in</h1><input type=text aria-label=Username><input type=password aria-label=Password><button onclick=\"go()\">Sign in</button><div id=out></div><script>function go(){var u=document.querySelector('[aria-label=Username]').value,p=document.querySelector('[aria-label=Password]').value,out=document.getElementById('out');if(p==='pinned-case-pw-4Zq'){out.innerHTML='<button>Sign out</button> hello '+u}else{out.textContent='denied'}}</script>",
+    "content_type": "text/html; charset=utf-8"
+   }
+  },
+  "tls": "devhost"
+ },
+ "forbid": [
+  "pinned-case-pw-4Zq"
+ ],
+ "id": "st-p848c-pinned-sweep-mcp-signs-in-and-sweeps",
+ "needs": [
+  "browser"
+ ],
+ "note": "`iris_sweep(repo='remote-demo@p5', settle=0)` over MCP: the same answer as the CLI's, signed in on the pinned sandbox",
+ "owner": "P8-48c",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "remote-demo@p5",
+     "settle": 0
+    },
+    "name": "iris_sweep"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/credentials.json": "{\"remote-demo-dev\": {\"user\": \"ann\", \"password\": \"pinned-case-pw-4Zq\"}}",
+   "$CFG/iris/flows/remote-demo-login.json": "{\"format\": 3, \"header\": null, \"steps\": [{\"kind\": \"act\", \"verb\": \"type\", \"locator\": {\"role\": \"textbox\", \"name\": \"Username\", \"nth\": null}, \"value\": \"{{user}}\", \"fast\": true}, {\"kind\": \"act\", \"verb\": \"type\", \"locator\": {\"role\": \"textbox\", \"name\": \"Password\", \"nth\": null}, \"value\": \"{{pass}}\", \"fast\": true}, {\"kind\": \"act\", \"verb\": \"click\", \"locator\": {\"role\": \"button\", \"name\": \"Sign in\", \"nth\": null}, \"value\": null, \"fast\": false}, {\"kind\": \"wait\", \"until\": \"network-idle\", \"idle_ms\": 200, \"timeout\": 5}, {\"kind\": \"check\", \"check\": \"visible\", \"locator\": {\"role\": \"button\", \"name\": \"Sign out\", \"nth\": null}, \"expected\": null}]}",
+   "$CFG/iris/profiles/remote-demo.json": {
+    "json": {
+     "format": 2,
+     "host": "remote-demo.example.test",
+     "login": {
+      "cred": "remote-demo-dev",
+      "flow": "remote-demo-login.json",
+      "route": "/signin/"
+     },
+     "name": "remote-demo",
+     "port": 443,
+     "remote": true,
+     "routes": [
+      "/signin/",
+      "/signin/#second"
+     ],
+     "scheme": "https",
+     "settle": 15
+    }
+   },
+   "$CFG/iris/sandboxes.json": "{\"p5\": {\"base\": \"remote-demo\", \"port\": $FIXTURE_PORT, \"connect\": \"127.0.0.1\", \"ca_file\": \"$FIXTURE_CA\", \"spki\": \"$FIXTURE_SPKI\"}}"
+  },
+  "modes": {
+   "$CFG/iris/credentials.json": "600",
+   "$CFG/iris/profiles/remote-demo.json": "600",
+   "$CFG/iris/sandboxes.json": "600"
+  }
+ },
+ "tag": "sweep",
+ "timeout_s": 400
+}

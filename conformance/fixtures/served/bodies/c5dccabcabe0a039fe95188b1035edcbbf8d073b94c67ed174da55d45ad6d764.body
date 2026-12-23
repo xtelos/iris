@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>Account</title>
+<main><label>Password <input id=p type=password aria-label="Password"></label>
+<button id=go type=button style="position:absolute;left:300px;top:200px;width:120px;height:40px">Echo</button></main>
+<script>document.getElementById('go').onclick = function(){
+  console.error("echo: " + "x".repeat(592 - 15 - 6 - 10) + " password=" + document.getElementById('p').value + " " + "t".repeat(300));
+};</script>

@@ -1,0 +1,48 @@
+{
+ "argv": [
+  "media",
+  "remux",
+  "$TMP/artifacts/a.mp4",
+  "$TMP/artifacts/o.mp4",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent",
+  "IRIS_FFMPEG": "$TMP/ffmpeg-stub"
+ },
+ "expect": {
+  "stdout.ffmpeg.identity.dev": {
+   "name": "dev",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.ino": {
+   "name": "ino",
+   "rule": "bind"
+  },
+  "stdout.ffmpeg.identity.mtime_ns": {
+   "min": 1000000000000000000,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "tree": [
+   "$TMP/artifacts"
+  ]
+ },
+ "id": "st-cli-remux-input-missing",
+ "note": "the input is not there: `refused:input` (judged from metadata, before the stub is asked to convert anything)",
+ "owner": "P8-48",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/ffmpeg-stub": "#!/usr/bin/env python3\nimport os, struct, sys, time\nMODE = \"ok\"\na = sys.argv[1:]\n\n\ndef listing(title, flags, rows):\n    return \"%s:\\n %s\\n ---\\n\" % (title, flags) + \"\".join(\" %s %-18s Description of %s\\n\" % (f, n, n) for f, n in rows)\n\n\nMUX = [(\" E\", \"mp4\"), (\" E\", \"webm\")] if MODE != \"incapable\" else [(\" E\", \"webm\")]\nLISTS = {\n    \"-demuxers\": listing(\"File formats\", \"D. = Demuxing supported\", [(\"D \", \"mov,mp4,m4a,3gp,3g2,mj2\"), (\"D \", \"wav\")]),\n    \"-muxers\": listing(\"File formats\", \".E = Muxing supported\", MUX),\n    \"-decoders\": listing(\"Decoders\", \"V..... = Video\", [(\"A....D\", \"aac\"), (\"A....D\", \"pcm_s16le\")]),\n    \"-encoders\": listing(\"Encoders\", \"V..... = Video\", [(\"A....D\", \"aac\")]),\n    \"-filters\": \"Filters:\\n  T.. = Timeline support\\n  A = Audio input/output\\n ... loudnorm           A->A       Description of loudnorm\\n\",\n}\nif \"-version\" in a:\n    print(\"ffmpeg version 9.9.9-stub Copyright (c) the stub authors\")\n    sys.exit(0)\nfor flag in LISTS:\n    if flag in a:\n        sys.stdout.write(LISTS[flag])\n        sys.exit(0)\n\n\ndef bx(kind, payload=b\"\"):\n    return struct.pack(\">I\", 8 + len(payload)) + kind.encode(\"latin-1\") + payload\n\n\nGOOD = (bx(\"ftyp\", b\"isom\\x00\\x00\\x00\\x00isomiso2\") + bx(\"moov\", bx(\"mvhd\", struct.pack(\">BBBBIIII\", 0, 0, 0, 0, 0, 0, 1000, 2500) + b\"\\x00\" * 80))\n        + bx(\"mdat\", b\"\\x00\" * 16))\ndst = a[-1][5:] if a[-1].startswith(\"file:\") else a[-1]\nif MODE == \"fail\":\n    sys.stderr.write(\"stub: could not open the input\\n\")\n    sys.exit(1)\nif MODE == \"nooutput\":\n    sys.exit(0)\nif MODE == \"junk\":\n    open(dst, \"wb\").write(b\"this is not an mp4 file at all\")\n    sys.exit(0)\nif MODE == \"sidecar\":\n    open(dst, \"wb\").write(GOOD)\n    os.makedirs(\"$TMP/artifacts/o.mp4.json\", exist_ok=True)\n    sys.exit(0)\nsys.exit(0)\n"
+  },
+  "modes": {
+   "$TMP/ffmpeg-stub": "755"
+  }
+ },
+ "tag": "media-remux"
+}

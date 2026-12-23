@@ -1,0 +1,25 @@
+{
+ "argv": [
+  "shoot",
+  "file://$TMP/page.html",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {},
+ "face": "cli",
+ "id": "bt-tp-file-refused",
+ "note": "a `file:` target is refused by default: `refused:scheme`, no picture",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$TMP/page.html": "<!doctype html><meta charset=utf-8><title>local</title><h1>A local page</h1><p>Enough ordinary text that the capture clears the blank floor easily.</p>"
+  }
+ },
+ "tag": "shoot-early",
+ "timeout_s": 120
+}

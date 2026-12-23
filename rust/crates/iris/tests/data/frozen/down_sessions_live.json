@@ -1,0 +1,25 @@
+{
+ "_about": "What the frozen Python (recorded at the cutover) answered to `down --sessions` over a live session it held itself (the session id, the holder pid, the page's port and the private root written as tokens), then the exit code of the holder CLI it had started, for the --json run and the human run, keyed by <test thread name>#<nth call>. No Python runs in the test. Provenance: the `iris/` git tree c1b1bc7e7a32582b9ac93791f7f3e03fd3148782 and the `bin/iris` blob f2ddb1ef9e516ad8ddac46e119ad5467f8164e28, last changed by b6be8880: the D-7 frozen commit f22224b (its `iris/` tree is f27d54c4fef9904b5d541f785ea47a19a010bd2d) plus the D-9 and C-10 changes after it, so NOT f22224b itself, which answers some requests differently.",
+ "answers": {
+  "down_sessions_ends_a_confirmed_live_session_as_the_frozen_python_did_and_leaves_the_bystander#1": {
+   "code": 0,
+   "stdout": "{\n  \"state\": \"closed\",\n  \"reason\": \"closed 1 session(s)\",\n  \"sessions_closed\": 1,\n  \"sessions\": [\n    {\n      \"state\": \"terminated\",\n      \"arm\": null,\n      \"session\": \"$SID\",\n      \"url\": \"http://127.0.0.1:$PORT/\",\n      \"reason\": \"teardown reported terminated\",\n      \"pid\": null,\n      \"artifact_dir\": null,\n      \"deadline\": null,\n      \"holder\": \"cli pid $HOLDER\",\n      \"login\": null,\n      \"blackhole\": null,\n      \"moved\": null,\n      \"owner\": null,\n      \"open_sessions\": null,\n      \"busy\": null,\n      \"slots_unavailable\": null,\n      \"dialog_open\": null,\n      \"allow_hosts\": null,\n      \"resolver_rule\": null,\n      \"isolation\": null,\n      \"device\": null,\n      \"keep_tabs\": null,\n      \"downloads\": null,\n      \"uploads\": null,\n      \"allow_host_sources\": null,\n      \"live_take\": null\n    }\n  ],\n  \"arm\": null\n}\n",
+   "stderr": ""
+  },
+  "down_sessions_ends_a_confirmed_live_session_as_the_frozen_python_did_and_leaves_the_bystander#2": {
+   "code": 0,
+   "stdout": "",
+   "stderr": ""
+  },
+  "down_sessions_ends_a_confirmed_live_session_as_the_frozen_python_did_and_leaves_the_bystander#3": {
+   "code": 0,
+   "stdout": "state            closed\nreason           closed 1 session(s)\nsessions_closed  1\narm              None\n  state=terminated  arm=None  session=$SID  url=http://127.0.0.1:$PORT/  reason=teardown reported terminated  pid=None  artifact_dir=None  deadline=None  holder=cli pid $HOLDER  login=None  blackhole=None  moved=None  owner=None  open_sessions=None  busy=None  slots_unavailable=None  dialog_open=None  allow_hosts=None  resolver_rule=None  isolation=None  device=None  keep_tabs=None  downloads=None  uploads=None  allow_host_sources=None  live_take=None\n",
+   "stderr": ""
+  },
+  "down_sessions_ends_a_confirmed_live_session_as_the_frozen_python_did_and_leaves_the_bystander#4": {
+   "code": 0,
+   "stdout": "",
+   "stderr": ""
+  }
+ }
+}

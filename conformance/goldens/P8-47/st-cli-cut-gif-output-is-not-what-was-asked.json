@@ -1,0 +1,31 @@
+{
+ "case_sha256": "acf3eaac955e9a27ed2c7ecca8bd69ed252c85280165ef7d2e0d07fb8b9d1b89",
+ "format": 1,
+ "id": "st-cli-cut-gif-output-is-not-what-was-asked",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "tree:artifacts": [
+    "take.mp4",
+    "take.mp4.json"
+   ]
+  },
+  "stderr": "cut 0.0 / 3.5 s\ncut 1.0 / 3.5 s\ncut 2.0 / 3.5 s\ncut 3.0 / 3.5 s\n",
+  "stdout": {
+   "arm": "unverified:gif-output",
+   "evidence": false,
+   "out": null,
+   "reason": "the encoder's output does not read back as the 480x270, 3-frame, 10 cs GIF that was asked for (480x270, 3 frames, delays [10]); nothing was written",
+   "sidecar": null,
+   "state": "unverified:gif-output"
+  }
+ },
+ "owner": "P8-47",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

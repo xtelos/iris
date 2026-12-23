@@ -1,0 +1,66 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/two_sections.html",
+  "--json",
+  "--window",
+  "900x700",
+  "--contrast"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "stdout**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.dialogs[*].at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "stdout.elapsed": {
+   "min": 0,
+   "rule": "range"
+  },
+  "stdout.png_bytes": {
+   "min": 57,
+   "rule": "range"
+  },
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  }
+ },
+ "face": "cli",
+ "fixture": {
+  "routes": {
+   "/two_sections.html": {
+    "body": "<!doctype html><meta charset=utf-8><style>body{margin:0;font-family:sans-serif}p{margin:0}</style>\n<body style=\"background:#fff\"><div style=\"height:300px\">\n<p style=\"height:60px;color:#000\">a one</p><p style=\"height:60px;color:#000\">a two</p>\n<p style=\"height:60px;color:#000\">a three</p><p style=\"height:60px;color:#000\">a four</p>\n<p style=\"height:60px;color:#000\">a five</p></div>\n<div style=\"height:300px;background:#000\">\n<p style=\"height:60px;color:#ddd\">b one</p><p style=\"height:60px;color:#ddd\">b two</p>\n<p style=\"height:60px;color:#ddd\">b three</p><p style=\"height:60px;color:#ddd\">b four</p>\n<p style=\"height:60px;color:#ddd\">b five</p></div><div style=\"height:900px\"></div></body>",
+    "content_type": "text/html",
+    "status": 200
+   }
+  }
+ },
+ "id": "st-vt-contrast-painted-05",
+ "needs": [
+  "browser"
+ ],
+ "note": "translated from 1 verb-shaped test(s) (TestRectsAreReadInTheCapturesOwnWindow.test_a_page_that_moves_while_it_is_captured_is_unmeasured_not_guessed): `ritual.verify` of `/two_sections.html` with `--window 900x700 --contrast`, which read `unverified` in the test's own process; the answer is held whole, so the assertion the test made about the verdict is a field of this case's golden",
+ "owner": "P8-29",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "checks",
+ "timeout_s": 180
+}

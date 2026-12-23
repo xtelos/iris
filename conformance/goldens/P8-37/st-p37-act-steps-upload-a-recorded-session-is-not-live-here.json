@@ -1,0 +1,106 @@
+{
+ "case_sha256": "977ff7057fff1eeea48c134a63d499781058b5c7851e2fb15f9c9eee9737ce3f",
+ "format": 1,
+ "id": "st-p37-act-steps-upload-a-recorded-session-is-not-live-here",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:servers_json": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "registry": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {
+      "s4242": {
+       "artifact_dir": "$TMP/artifacts/s4242",
+       "blackhole": true,
+       "deadline": 9999999999.0,
+       "exe": "$TMP/stranger1/chrome-headless-shell",
+       "holder": null,
+       "opened_at": 1.0,
+       "pgid": "$STRANGER_PID",
+       "pid": "$STRANGER_PID",
+       "starttime": "$STRANGER_START",
+       "ttl": 600,
+       "url": "http://localhost:1/",
+       "user_data_dir": "$TMP/tmp/iris-session-live"
+      }
+     }
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "snapshot:root": {
+    "added": [],
+    "changed": [],
+    "entries": 15,
+    "removed": [],
+    "same": true
+   }
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "actionable": null,
+   "arm": "refused:not-live-here",
+   "artifact": null,
+   "console_errors": [],
+   "detail": null,
+   "dialog_open": null,
+   "dialogs": null,
+   "dom_after": null,
+   "dom_before": null,
+   "dom_changed": false,
+   "download": null,
+   "dropped_events": 0,
+   "drove_offtree": null,
+   "drove_pixel": null,
+   "effect": null,
+   "glide_adjusted": [],
+   "glide_seconds": null,
+   "humanize": false,
+   "locator": null,
+   "near": null,
+   "opened_pages": null,
+   "opened_pages_total": null,
+   "reason": "session 's4242' is recorded but was opened by another process, and a session cannot be driven from outside the process holding its CDP pipe",
+   "ref": null,
+   "ref_generation": null,
+   "refs_added": null,
+   "refs_added_total": null,
+   "refs_reason": null,
+   "refs_removed": null,
+   "refs_removed_total": null,
+   "resolved": null,
+   "sensitive": false,
+   "state": "refused:not-live-here",
+   "target": null,
+   "url_after": null,
+   "url_before": null,
+   "url_changed": false,
+   "verb": "steps"
+  }
+ },
+ "owner": "P8-37",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

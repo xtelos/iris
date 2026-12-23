@@ -1,0 +1,25 @@
+{
+ "case_sha256": "f8080785329d3137411612b5054b087685437cf626b4b8b44b158d5b7c2a96b6",
+ "format": 1,
+ "id": "st-pf-refused-nan",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "arm": "unknown-repo",
+   "reason": "unknown repo 'nanny'; known: ; a local profile file for it (nanny.json) was skipped: holds NaN, which is not a JSON number iris will read",
+   "repo": "nanny",
+   "state": "unknown-repo"
+  }
+ },
+ "owner": "P8-22",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Read by hand, field by field, against the frozen Python's golden this one replaces; recorded from the Rust front twice (equal under the case's own rules, every run stamped rust) after iris stopped shipping profiles and flows (2026-12-18). What moved: the unknown-repo sentence ends `known: ` (no profile is shipped, so no name is known)."
+ }
+}

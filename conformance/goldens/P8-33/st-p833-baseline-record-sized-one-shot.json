@@ -1,0 +1,56 @@
+{
+ "case_sha256": "d85e7c099ac048eb57218b5aeeb76f30776e16ae45370186e0267e47616114b1",
+ "format": 1,
+ "id": "st-p833-baseline-record-sized-one-shot",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "arm": null,
+   "baseline": "$TMP/baselines/sized.png",
+   "bbox": null,
+   "changed": 0,
+   "comparison": "recorded",
+   "diff_path": null,
+   "dimensions": null,
+   "environment": [],
+   "fraction": 0.0,
+   "name": "sized",
+   "out_error": null,
+   "reason": "wrote a baseline for 'sized' (8074 bytes)",
+   "session": "s1686596",
+   "state": "recorded",
+   "teardown": "closed",
+   "tolerance": null,
+   "total": 0,
+   "viewport": {
+    "applied": true,
+    "asked": {
+     "dpr": 1,
+     "height": 800,
+     "width": 390
+    },
+    "capture": null,
+    "error": null,
+    "mobile": false,
+    "note": "read_back means the browser reported the asked size and ratio to the document and, for a capture, that the picture is that many pixels; whether the page's own styles respond to that width is the page's, and the override ends with the call",
+    "reached": "launch",
+    "read": {
+     "dpr": 1,
+     "height": 800,
+     "width": 390
+    },
+    "read_back": true,
+    "reason": null
+   }
+  }
+ },
+ "owner": "P8-33",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

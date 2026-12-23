@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "prove",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p848c-odd-prove-no-target-no-browser",
+ "note": "`prove` with no `--url` and no `--repo` and no browser: the frozen verb's `url` is None, which skips the target policy and reaches the browser check, `unverified` over a `null` url",
+ "owner": "P8-48c",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "prove"
+}

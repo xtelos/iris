@@ -1,0 +1,14 @@
+<!doctype html><title>Hide</title>
+<style>html,body{margin:0;height:600px;overflow:hidden;background:#101820}
+#m{position:absolute;width:64px;height:64px;background:#2080ff;border:0;padding:0;left:80px;top:260px}
+#prep{position:absolute;left:10px;top:10px;width:120px;height:40px}
+#ov{position:fixed;left:0;top:0;width:100%;height:100%;background:#ff00ff;display:none;z-index:9}
+</style>
+<button id=m aria-label="Marker"></button><button id=prep>Prep</button><div id=ov></div>
+<script>
+var pos=[[500,100],[860,420],[80,420]], i=0, m=document.getElementById('m');
+m.onclick=function(){var p=pos[i%pos.length]; i++; m.style.left=p[0]+'px'; m.style.top=p[1]+'px';};
+document.getElementById('prep').onclick=function(){
+  var o=document.getElementById('ov'); o.style.display='block';
+  setTimeout(function(){o.style.display='none';},1500);};
+</script>

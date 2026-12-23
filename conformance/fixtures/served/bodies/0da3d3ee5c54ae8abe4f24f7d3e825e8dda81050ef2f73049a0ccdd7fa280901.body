@@ -1,0 +1,1 @@
+<!doctype html><title>console</title><script>console.error('boom '+String.fromCharCode(27)+'[31m'+String.fromCharCode(27)+']0;pwned'+String.fromCharCode(7)+' \u202e end');</script><body>hello</body>

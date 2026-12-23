@@ -1,0 +1,25 @@
+{
+ "argv": [
+  "cut",
+  "--aspect",
+  "16:9",
+  "--gif",
+  "--gif-width",
+  "100",
+  "--out",
+  "$TMP/out/cut.gif",
+  "$TMP/nothing.mp4",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-cli-cut-gif-width",
+ "note": "a GIF width outside 240 to 800: `refused:gif-width` (no browser, decided before anything is launched)",
+ "owner": "P8-47",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "cut-gif"
+}

@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Two Hosts</title>
+<link rel="stylesheet" href="http://cdn.test.localhost:46569/style.css">
+<style>@font-face { font-family: Probe; src: url(http://cdn.test.localhost:46569/probe.ttf); }
+body { font-family: Probe, sans-serif; }</style>
+<h1>Two Hosts</h1>
+<p>Body copy that renders whatever happens.</p>
+<script src="http://cdn.test.localhost:46569/lib.js"></script>

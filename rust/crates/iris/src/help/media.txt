@@ -1,0 +1,10 @@
+usage: iris media [-h] {remux} ...
+
+positional arguments:
+  {remux}
+    remux     copy a (usually --chunked) take into a progressive mp4 whose
+              duration header is right; needs an ffmpeg that can read and
+              write mp4, else refused:ffmpeg-absent / refused:ffmpeg-incapable
+
+options:
+  -h, --help  show this help message and exit

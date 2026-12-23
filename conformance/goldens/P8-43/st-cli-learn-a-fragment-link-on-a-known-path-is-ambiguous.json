@@ -1,0 +1,79 @@
+{
+ "case_sha256": "6f680847f45558bf68a6e7350d1260a512103f0f2adc3b016bc075403375033b",
+ "format": 1,
+ "id": "st-cli-learn-a-fragment-link-on-a-known-path-is-ambiguous",
+ "observed": {
+  "exit": 0,
+  "stderr": "",
+  "stdout": {
+   "ambiguous": [
+    "/anchors.html#one",
+    "/anchors.html#two"
+   ],
+   "arm": null,
+   "budget_check": {
+    "budget": 2.0,
+    "reason": null,
+    "route": "/anchors.html",
+    "settled": true,
+    "watched": 1.7651964079996105
+   },
+   "evidence": [
+    {
+     "canvases": 0,
+     "census": {
+      "embeds": 0,
+      "frames": 0,
+      "readable": 0,
+      "shadow_canvases": 0,
+      "total": 0,
+      "visible": 0
+     },
+     "mounts": [
+      0.698
+     ],
+     "notes": [],
+     "route": "/anchors.html",
+     "samples": 1,
+     "worst_mount": 0.698
+    },
+    {
+     "canvases": 0,
+     "census": {
+      "embeds": 0,
+      "frames": 0,
+      "readable": 0,
+      "shadow_canvases": 0,
+      "total": 0,
+      "visible": 0
+     },
+     "mounts": [
+      0.258
+     ],
+     "notes": [],
+     "route": "/other.html",
+     "samples": 1,
+     "worst_mount": 0.258
+    }
+   ],
+   "reason": "2 route(s) measured, worst mount 0.70s, settle 2.0",
+   "routes": [
+    "/anchors.html",
+    "/other.html"
+   ],
+   "skipped": [],
+   "stanza": "    \"127\": Profile(\n        \"127\", 46413,\n        routes=(\n            '/anchors.html',\n            '/other.html',\n        ),\n        settle=2.0,\n    ),",
+   "start": "http://127.0.0.1:$FIXTURE_PORT/anchors.html",
+   "state": "learned",
+   "unreachable": []
+  }
+ },
+ "owner": "P8-43",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

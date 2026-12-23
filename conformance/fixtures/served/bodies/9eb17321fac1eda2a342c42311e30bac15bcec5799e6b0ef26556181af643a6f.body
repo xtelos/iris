@@ -1,0 +1,1 @@
+<!doctype html><title>Scroll</title><style>html,body{margin:0}body{height:3000px;background:linear-gradient(rgb(255,0,0),rgb(0,0,255))}#d{position:fixed;left:0;top:0;width:80px;height:30px}</style><button id=d>Down</button><script>document.getElementById('d').onclick=function(){window.scrollTo(0,300)};</script>

@@ -1,0 +1,34 @@
+{
+ "argv": [
+  "learn",
+  "$FIXTURE_URL/block.html",
+  "--depth",
+  "0",
+  "--film-seconds",
+  "3",
+  "--samples",
+  "1"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "face": "cli",
+ "fixture": {
+  "files": {
+   "block.html": "<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0}</style><h1>Block</h1><div id=host></div><script>setTimeout(function(){document.getElementById('host').innerHTML='<div style=\"background:#204020;height:400px;width:100%\"></div>'},1200);</script>"
+  },
+  "port": 41873
+ },
+ "id": "st-cli-learn-the-human-form-says-no-settle-was-emitted",
+ "lane": "serial",
+ "needs": [
+  "browser"
+ ],
+ "note": "`learn` with no `--json` of a page whose late paint is a block with no text: the settle check counts CONTENT, so it watches the whole budget and sees nothing change, the budget is NOT emitted, and the human form says `NO settle= WAS EMITTED` with the reason (and the JSON form of the same page has `budget_check.settled` false)",
+ "owner": "P8-43",
+ "parse": {
+  "stdout": "text"
+ },
+ "tag": "learn",
+ "timeout_s": 300
+}

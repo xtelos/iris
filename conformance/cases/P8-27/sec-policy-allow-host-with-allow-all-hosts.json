@@ -1,0 +1,29 @@
+{
+ "argv": [
+  "shoot",
+  "http://localhost:1/",
+  "--allow-all-hosts",
+  "--allow-host",
+  "cdn.example.com",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "expect": {
+  "stdout.preflight.reason": {
+   "rule": "free-text"
+  },
+  "stdout.reason": {
+   "rule": "free-text"
+  }
+ },
+ "face": "cli",
+ "id": "sec-policy-allow-host-with-allow-all-hosts",
+ "note": "`--allow-all-hosts` and `--allow-host` together: the blanket wins and the answer says the blackhole was off",
+ "owner": "P8-27",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "security-policy"
+}

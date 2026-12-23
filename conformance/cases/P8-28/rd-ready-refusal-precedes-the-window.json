@@ -1,0 +1,22 @@
+{
+ "argv": [
+  "shoot",
+  "http://127.0.0.1:1/",
+  "--window",
+  "garbage",
+  "--ready-text",
+  "",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "rd-ready-refusal-precedes-the-window",
+ "note": "the readiness refusal comes BEFORE the window parse (cmd_shoot order), so the answer is the readiness one and carries no null viewport",
+ "owner": "P8-28",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "ready"
+}

@@ -1,0 +1,53 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "bt-pf-repo-both-mcp",
+ "note": "the MCP half: the same file, the same listing as `bt-pf-repo-both-cli` (its payload is the CLI's `profiles` list)",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "repo": "both"
+    },
+    "name": "iris_profiles"
+   }
+  }
+ ],
+ "state": {
+  "files": {
+   "$CFG/iris/profiles/both.json": {
+    "json": {
+     "format": 1,
+     "name": "both",
+     "port": 43003,
+     "routes": [
+      "/",
+      "/about"
+     ]
+    }
+   }
+  },
+  "modes": {
+   "$CFG/iris/profiles/both.json": "600"
+  }
+ },
+ "tag": "mcp-face"
+}

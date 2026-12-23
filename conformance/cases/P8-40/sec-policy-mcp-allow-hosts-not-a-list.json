@@ -1,0 +1,36 @@
+{
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "mcp",
+ "id": "sec-policy-mcp-allow-hosts-not-a-list",
+ "note": "`allow_hosts` as a bare string instead of a list is refused, never read as one host",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "allow_hosts": "cdn.example.com",
+     "url": "http://localhost:1/"
+    },
+    "name": "iris_shoot"
+   }
+  }
+ ],
+ "tag": "security-policy"
+}

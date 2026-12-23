@@ -1,0 +1,1 @@
+<style>body{margin:0;font-family:sans-serif}#a{opacity:0}</style><div id=a></div><script>setTimeout(function(){document.getElementById('a').innerHTML='<h1>Dashboard</h1>'+'<p>row</p>'.repeat(80);},300);</script>

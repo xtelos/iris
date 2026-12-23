@@ -1,0 +1,586 @@
+{
+ "case_sha256": "ae54f1139983ab00eaaf615b77724cc29b8b7dd9bde0e781c302e33b286fc386",
+ "format": 1,
+ "id": "sec-cred-field-one-time-code",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "scan:_TMP": {
+    "enough": true
+   },
+   "tree:root": [
+    "artifacts",
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "sessions.json.lock",
+    "state",
+    "tmp"
+   ]
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.3.0.dev0"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1796417362.052372,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 907079,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/login.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/login.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "",
+       "name_digest": "e3b0c44298fc1c14",
+       "role": "form"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 1,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/login.html   title: \"Login\"\n[ctx]  form\n[e1]   textbox    \"User\"\n[e2]   textbox    \"Code\"\n[e3]   button     \"Sign in\"\n[e4]   link       \"Reset\"\n4 actionable node(s), 4 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 1,
+       "name": "User",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "textbox"
+      },
+      {
+       "backend_node_id": 12,
+       "frame": null,
+       "generation": 1,
+       "name": "Code",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e2",
+       "role": "textbox"
+      },
+      {
+       "backend_node_id": 14,
+       "frame": null,
+       "generation": 1,
+       "name": "Sign in",
+       "name_chars": 7,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e3",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 1,
+       "name": "Reset",
+       "name_chars": 5,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e4",
+       "role": "link"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 13,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 4,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "Login",
+     "total": 4,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/login.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        265,
+        8,
+        179,
+        21
+       ],
+       "credential_field": true,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        354.5,
+        18.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "input#p",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       354.5,
+       18.5
+      ],
+      "reason": "textbox \"Code\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 12,
+       "frame": null,
+       "generation": 1,
+       "name": "Code",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e5",
+       "role": "textbox"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.02
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [
+      "console.error: bad password f [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password fk [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]",
+      "console.error: bad password [redacted] [source: http://127.0.0.1:$FIXTURE_PORT/login.html]"
+     ],
+     "detail": {
+      "adjusted": [],
+      "cadence": 0.0,
+      "cadence_requested": 0.0,
+      "chars_inserted_without_key_events": 0,
+      "chars_sent": 18,
+      "fires_key_events": true,
+      "landed": true,
+      "read_after": true,
+      "sensitive": true,
+      "tag": "input",
+      "text": "[redacted]",
+      "text_surface": true,
+      "took": true,
+      "typed_with": "dispatchKeyEvent",
+      "typing_seconds": 0.0,
+      "value_after": "[redacted]",
+      "value_before": "",
+      "value_mid": null
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/login.html",
+      "pw:[redacted]",
+      13,
+      367
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/login.html",
+      "Login",
+      13,
+      342
+     ],
+     "dom_changed": true,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Code",
+      "nth": 0,
+      "role": "textbox"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "type on textbox \"Code\"; 18 console error(s) appeared",
+     "ref": {
+      "backend_node_id": 12,
+      "frame": null,
+      "generation": 1,
+      "name": "Code",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e5",
+      "role": "textbox"
+     },
+     "ref_generation": {
+      "after": 1,
+      "before": 1,
+      "changed": false
+     },
+     "refs_added": [
+      {
+       "name": "Sign in as [redacted]",
+       "ref": "e6",
+       "role": "button"
+      }
+     ],
+     "refs_added_total": 1,
+     "refs_reason": null,
+     "refs_removed": [
+      {
+       "name": "Sign in",
+       "ref": "e3",
+       "role": "button"
+      }
+     ],
+     "refs_removed_total": 1,
+     "resolved": {
+      "matches": 1,
+      "name": "Code",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e5",
+      "role": "textbox"
+     },
+     "sensitive": true,
+     "session_steps": 3,
+     "session_verdict": "unverified",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "textbox \"Code\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/login.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/login.html",
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": "observed-partial",
+     "blackhole": true,
+     "budget": 2000,
+     "context": [
+      {
+       "name": "",
+       "name_digest": "e3b0c44298fc1c14",
+       "role": "form"
+      }
+     ],
+     "frames": 1,
+     "frames_empty": 0,
+     "frames_unread": [],
+     "generation": 2,
+     "isolation": "default",
+     "landmarks": 1,
+     "landmarks_shown": 1,
+     "listing": "url: http://127.0.0.1:$FIXTURE_PORT/login.html   title: \"pw:[redacted]\"\n[ctx]  form\n[e7]   textbox    \"User\"\n[e8]   textbox    \"Code\" value=\"[redacted]\"\n[e9]   button     \"Sign in as [redacted]\"\n[e10]  link       \"Reset\"\n4 actionable node(s), 4 shown, 0 omitted (char budget 2000); 1 landmark(s); PAGE NEVER HELD STILL, this listing may already be out of date",
+     "nodes": [
+      {
+       "backend_node_id": 9,
+       "frame": null,
+       "generation": 2,
+       "name": "User",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e7",
+       "role": "textbox"
+      },
+      {
+       "backend_node_id": 12,
+       "frame": null,
+       "generation": 2,
+       "name": "Code",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e8",
+       "role": "textbox"
+      },
+      {
+       "backend_node_id": 14,
+       "frame": null,
+       "generation": 2,
+       "name": "Sign in as [redacted]",
+       "offtree": null,
+       "pixel": null,
+       "ref": "e9",
+       "role": "button"
+      },
+      {
+       "backend_node_id": 16,
+       "frame": null,
+       "generation": 2,
+       "name": "Reset",
+       "name_chars": 5,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e10",
+       "role": "link"
+      }
+     ],
+     "observation": null,
+     "offtree": {
+      "clickable": [],
+      "cursor_only": 0,
+      "examined": 13,
+      "handler": 0,
+      "handoff_short": false,
+      "n_clickable": 0,
+      "nested": 0,
+      "truncated": false,
+      "unread_scopes": 0,
+      "wrapped": 0
+     },
+     "offtree_clickable": 0,
+     "omitted": 0,
+     "reason": "iris looked but cannot claim it saw everything: the page was still changing when iris stopped looking, so this listing may already be wrong",
+     "session": "${session#1}",
+     "settled": false,
+     "shown": 4,
+     "stable_for": 0.0,
+     "state": "observed-partial",
+     "teardown": null,
+     "title": "pw:[redacted]",
+     "total": 4,
+     "truncated": true,
+     "unaddressable": 0,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/login.html",
+     "watched": 0.0
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "count": 1,
+     "persisted": true,
+     "sessions": [
+      {
+       "age": 1.0,
+       "allow_host_sources": {},
+       "allow_hosts": [],
+       "artifact_dir": "$TMP/artifacts/${session#1}",
+       "blackhole": true,
+       "device": null,
+       "expires_in": 120.0,
+       "holder": "iris mcp pid $MCP_PID",
+       "isolation": "default",
+       "live_here": true,
+       "mine": true,
+       "opened_at": 1796417242.052372,
+       "owner": null,
+       "pid": 907079,
+       "reaping": false,
+       "session": "${session#1}",
+       "url": "http://127.0.0.1:$FIXTURE_PORT/login.html"
+      }
+     ],
+     "slots": {
+      "arm": null,
+      "beyond_k": [],
+      "dir": "$TMP/slots",
+      "fix": null,
+      "free": 4,
+      "held_sessions": 1,
+      "holders": [],
+      "note": null,
+      "occupied": 0,
+      "reason": null,
+      "slots": 4,
+      "state": "not-created",
+      "unusable": {},
+      "wait": 30.0
+     },
+     "state_file": "$TMP/sessions.json"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/login.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

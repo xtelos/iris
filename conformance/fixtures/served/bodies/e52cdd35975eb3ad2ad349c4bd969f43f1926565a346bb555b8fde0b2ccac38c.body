@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}</style>
+<button id=bare></button>
+<button id=icon><svg width=16 height=16><rect width=16 height=16/></svg></button>
+<a id=linkbare href="#y"></a>
+<img id=imgbare src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<input id=f2>
+<select id=s1><option>a</option></select>
+<textarea id=t1></textarea>

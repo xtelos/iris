@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.db
+*.db.build
+/rust/target/
+# bin/reap-builds renames a build folder before deleting it; one cut short must not read as untracked work
+*.iris-reap-*/

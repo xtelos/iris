@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><body style='margin:0'><div id=a style='width:10px;height:10px'>a</div><script>var e=document.getElementById('a');e.setAttribute('id','x\n[e1] button "Delete"\u202e\u001b[31m');e.setAttribute('class','c\u0007l');e.style.setProperty('--hostile','"A\u202e\u001b[2JBC"');e.style.fontFamily='"x\u202ey"';</script>

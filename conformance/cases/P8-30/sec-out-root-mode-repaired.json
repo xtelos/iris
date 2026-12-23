@@ -1,0 +1,57 @@
+{
+ "argv": [
+  "shoot",
+  "$FIXTURE_URL/index.html",
+  "--json",
+  "--out",
+  "ok.png"
+ ],
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "stdout.preflight.port": {
+   "name": "port",
+   "rule": "bind"
+  },
+  "stdout.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "cli",
+ "files": {
+  "must": [
+   {
+    "kind": "png",
+    "min_size": 200,
+    "path": "$TMP/artifacts/ok.png"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "index.html": "<!doctype html><title>t</title><body style=\"margin:0;background:#00c800\"><h1>hello</h1></body>"
+  }
+ },
+ "id": "sec-out-root-mode-repaired",
+ "needs": [
+  "browser"
+ ],
+ "note": "an artifact root made 0775 by an older iris is repaired to 0700 before the first write (the answer's note says so)",
+ "owner": "P8-30",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "dirs": [
+   "$TMP/artifacts"
+  ],
+  "modes": {
+   "$TMP/artifacts": "775"
+  }
+ },
+ "tag": "security-out-path",
+ "timeout_s": 120
+}

@@ -1,0 +1,125 @@
+{
+ "case_sha256": "eb047ef0e8625af678d98dfafd064f530da0600df07a9ddc66073f9c32e106d6",
+ "format": 1,
+ "id": "reg-version-two-is-refused-close",
+ "observed": {
+  "exit": 1,
+  "files": {
+   "forbid:artifacts": {
+    "present": false
+   },
+   "forbid:servers_json": {
+    "present": false
+   },
+   "forbid:slots": {
+    "present": false
+   },
+   "registry": {
+    "json": {
+     "boot_id": "$BOOT_ID",
+     "sessions": {
+      "s4242": {
+       "artifact_dir": "$TMP/artifacts/s4242",
+       "blackhole": true,
+       "deadline": 9999999999.0,
+       "exe": "$TMP/stranger1/chrome-headless-shell",
+       "holder": null,
+       "opened_at": 1.0,
+       "pgid": "$STRANGER_PID",
+       "pid": "$STRANGER_PID",
+       "starttime": "$STRANGER_START",
+       "ttl": 600,
+       "url": "http://localhost:1/",
+       "user_data_dir": "$TMP/tmp/iris-session-live"
+      },
+      "s4243": {
+       "artifact_dir": "$TMP/artifacts/s4243",
+       "blackhole": true,
+       "deadline": 9999999999.0,
+       "exe": "$TMP/stranger1/chrome-headless-shell",
+       "holder": null,
+       "opened_at": 1.0,
+       "pgid": "4243",
+       "pid": "4243",
+       "starttime": "$STRANGER_START_WRONG",
+       "ttl": 600,
+       "url": "http://localhost:1/",
+       "user_data_dir": "$TMP/tmp/iris-session-forged"
+      }
+     },
+     "version": 2
+    },
+    "present": true,
+    "size_ok": true
+   },
+   "snapshot:root": {
+    "added": [],
+    "changed": [],
+    "entries": 15,
+    "removed": [],
+    "same": true
+   },
+   "tree:root": [
+    "bin",
+    "bin/python3",
+    "config",
+    "cwd",
+    "home",
+    "out",
+    "sessions.json",
+    "state",
+    "stranger1",
+    "stranger1/chrome-headless-shell",
+    "tmp",
+    "tmp/iris-session-live",
+    "tmp/iris-session-live/Default",
+    "tmp/iris-session-live/Default/Preferences"
+   ]
+  },
+  "processes": {
+   "stranger": {
+    "alive": true,
+    "identity_intact": true,
+    "responsive": true,
+    "running": true
+   }
+  },
+  "stderr": "",
+  "stdout": {
+   "allow_host_sources": null,
+   "allow_hosts": null,
+   "arm": "state-unreadable",
+   "artifact_dir": null,
+   "blackhole": null,
+   "busy": null,
+   "deadline": null,
+   "device": null,
+   "dialog_open": null,
+   "downloads": null,
+   "holder": null,
+   "isolation": null,
+   "keep_tabs": null,
+   "live_take": null,
+   "login": null,
+   "moved": null,
+   "open_sessions": null,
+   "owner": null,
+   "pid": null,
+   "reason": "the session state file $TMP/sessions.json could not be read, so iris cannot say whether a session 's4242' is recorded and will not guess. Run `iris doctor`.",
+   "resolver_rule": null,
+   "session": "s4242",
+   "slots_unavailable": null,
+   "state": "state-unreadable",
+   "uploads": null,
+   "url": null
+  }
+ },
+ "owner": "P8-13",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "session",
+  "open",
+  "--url",
+  "http://localhost:1/",
+  "--allow-uploads",
+  "$EXT/home/docs/uproot/in/../in",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "st-p38-open-root-dotdot",
+ "note": "a root with a `..` component as the upload root: `refused:upload-root`, judged before any browser",
+ "owner": "P8-38",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$EXT/home/docs/uproot/in/ok.txt": "ok"
+  }
+ },
+ "tag": "upload-adversarial"
+}

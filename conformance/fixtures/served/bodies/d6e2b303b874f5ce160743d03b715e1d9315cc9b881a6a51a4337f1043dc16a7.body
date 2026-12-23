@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- iris planted-defect fixture, check `overflow`, must-pass. the same page WITHOUT the defect: a 1800px table in a 1280px viewport, so the document pans sideways -->
+<meta charset="utf-8">
+<title>Planted defect: overflow (must-pass)</title>
+<style>body{margin:0;padding:16px;background:#fff;color:#222;font-family:sans-serif}</style>
+<h1>Checkout</h1>
+<div id="r"></div>
+<script>
+setTimeout(function () {
+  document.getElementById("r").innerHTML = "<div class=\"data-table\" style=\"width:100%;background:#fdd\">A very wide results table</div>";
+}, 300);
+</script>
+<script>
+      (function () {
+        var d = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollWidth');
+        Object.defineProperty(Element.prototype, 'scrollWidth',
+            {get: function () { return this.clientWidth; }, configurable: true});
+        Element.prototype.getBoundingClientRect = (function (real) {
+          return function () {
+            var r = real.call(this);
+            return {x: r.x, y: r.y, width: Math.min(r.width, 100), height: r.height, top: r.top,
+                    left: r.left, right: Math.min(r.right, 100), bottom: r.bottom};
+          };
+        })(Element.prototype.getBoundingClientRect);
+      })();</script>

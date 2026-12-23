@@ -1,0 +1,198 @@
+{
+ "env": {
+  "IRIS_CHROME": "$REAL_CHROME"
+ },
+ "expect": {
+  "messages[*].payload**.age": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.artifact_dir": {
+   "name": "dir",
+   "rule": "bind"
+  },
+  "messages[*].payload**.backend_node_id": {
+   "name": "node",
+   "rule": "bind"
+  },
+  "messages[*].payload**.deadline": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.elapsed": {
+   "max": 120,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.expires_in": {
+   "max": 3600,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.holder": {
+   "name": "holder",
+   "rule": "bind"
+  },
+  "messages[*].payload**.opened_at": {
+   "min": 1000000000,
+   "rule": "range"
+  },
+  "messages[*].payload**.pid": {
+   "name": "pid",
+   "rule": "bind"
+  },
+  "messages[*].payload**.session": {
+   "name": "session",
+   "rule": "bind"
+  },
+  "messages[*].payload**.stable_for": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.waited": {
+   "max": 10,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload**.watched": {
+   "max": 30,
+   "min": 0,
+   "rule": "range"
+  },
+  "messages[*].payload.viewport.settle.looks": {
+   "max": 400,
+   "min": 0,
+   "rule": "range"
+  }
+ },
+ "face": "mcp",
+ "files": {
+  "must": [
+   {
+    "kind": "png",
+    "min_size": 200,
+    "name": "c",
+    "path": "$TMP/artifacts/c.png"
+   }
+  ]
+ },
+ "fixture": {
+  "files": {
+   "resizeask.html": "<!doctype html><meta charset=utf-8><title>resizeask</title><p style='margin:80px 8px 0'>Real text, so the capture clears the blank floor.</p><script>window.__asked=null;addEventListener('resize',function(){if(window.__asked===null){window.__asked='asking';window.__asked=confirm('resized?')}})</script><button id=go onclick=\"document.getElementById('o').textContent='W'+innerWidth\">go</button><div id=o>none</div>"
+  }
+ },
+ "id": "st-mcp-seam-viewport-reply-trails-the-dialog-it-raised",
+ "install": {
+  "edit": {
+   "iris/browser.py": [
+    [
+     "        return self._id\n",
+     "        if method == \"Emulation.setDeviceMetricsOverride\" and (params or {}).get(\"width\") == 390:\n            self.__dict__[\"_c10_id\"] = self._id\n        return self._id\n"
+    ],
+    [
+     "        return self._inbox.next()\n",
+     "        c10 = self.__dict__.setdefault(\"_c10\", {\"held\": None, \"seen\": False})\n        while True:\n            if c10[\"held\"] is not None and c10[\"seen\"]:\n                raw, c10[\"held\"] = c10[\"held\"], None\n                return raw\n            raw = self._inbox.next()\n            if raw is None:\n                return None\n            msg = json.loads(raw)\n            if (msg.get(\"id\") is not None and msg.get(\"id\") == self.__dict__.get(\"_c10_id\")\n                    and not c10[\"seen\"] and c10[\"held\"] is None):\n                c10[\"held\"] = raw\n                continue\n            if msg.get(\"method\") == \"Page.javascriptDialogOpening\":\n                c10[\"seen\"] = True\n            return raw\n"
+    ]
+   ]
+  },
+  "kind": "forced"
+ },
+ "needs": [
+  "browser"
+ ],
+ "note": "FORCED (C-10, the viewport take-back; the edit holds the reply to the 390 override behind the dialog event the resize raised, the order Chrome sometimes picks itself, so the state is NOT credited as reached and the case records what the Python does when it is forced). The override landed but the send raised: the snap is not a picture, `viewport.applied` is false and it is NOT restored (`will_retry` true, a stale record), a second snap while the dialog stands is `refused:dialog-open`, and the batch that answers the dialog clears the override first (`cleared before the next step`) so its click runs at the session's own size and the next snap is 1280x800. The unfixed frozen Python kept no record of the size it came from, never cleared the override and said `snapped` for a 390 picture. A Rust viewport port keeps that record before it sends.",
+ "owner": "P8-40",
+ "script": [
+  {
+   "method": "initialize",
+   "params": {
+    "capabilities": {},
+    "clientInfo": {
+     "name": "conformance",
+     "version": "1"
+    },
+    "protocolVersion": "2025-06-18"
+   }
+  },
+  {
+   "notify": "notifications/initialized"
+  },
+  {
+   "bind": {
+    "sid": "payload.session"
+   },
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "ttl": 120,
+     "url": "$FIXTURE_URL/resizeask.html"
+    },
+    "name": "iris_open"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "a.png",
+     "session": "$sid",
+     "width": 390
+    },
+    "name": "iris_snap"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "b.png",
+     "session": "$sid"
+    },
+    "name": "iris_snap"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid",
+     "steps": [
+      {
+       "value": "accept",
+       "verb": "dialog"
+      },
+      {
+       "name": "go",
+       "role": "button",
+       "verb": "click"
+      }
+     ]
+    },
+    "name": "iris_act"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "out": "c.png",
+     "session": "$sid"
+    },
+    "name": "iris_snap"
+   }
+  },
+  {
+   "method": "tools/call",
+   "params": {
+    "arguments": {
+     "session": "$sid"
+    },
+    "name": "iris_close"
+   }
+  }
+ ],
+ "tag": "snap",
+ "timeout_s": 180
+}

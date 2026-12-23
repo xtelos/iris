@@ -1,0 +1,30 @@
+{
+ "case_sha256": "4f2a5f8e51ea2b05e107f615da1e514ab951b5a69465fca1b5a16d965fb15f83",
+ "format": 1,
+ "id": "bt-tab-cli-no-such-session",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "active": null,
+   "arm": "no-such-session",
+   "closed": null,
+   "count": null,
+   "loaded": null,
+   "reason": "iris has no record of a session 's99999'",
+   "session": "s99999",
+   "state": "no-such-session",
+   "switched_to": null,
+   "tab": null,
+   "tabs": null
+  }
+ },
+ "owner": "P8-37",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": "f22224b32267d159f2025af39a5c897db9f91c89",
+  "impl": "bin/iris",
+  "iris_tree_sha256": "cb4a9d598e0cf0290ea46c2d4af87149631c354b05fcc0eb046a517753820253",
+  "iris_version": "0.3.0.dev0"
+ }
+}

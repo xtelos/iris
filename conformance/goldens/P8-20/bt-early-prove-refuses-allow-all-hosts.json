@@ -1,0 +1,20 @@
+{
+ "case_sha256": "11ce581058d4570d9c622ee7464b7c3ae00321a17b72678490823e7709b234f5",
+ "format": 1,
+ "id": "bt-early-prove-refuses-allow-all-hosts",
+ "observed": {
+  "exit": 2,
+  "stderr": "usage: iris [-h] [--version]\n            {doctor,media,cut,profiles,sessions,ports,shoot,prove,sweep,verify,serve,down,session,snap,observe,measure,pause,look,act,check,wait,tabs,tab,upload,downloads,record,flow,baseline,learn,mcp}\n            ...\niris: error: unrecognized arguments: demo --allow-all-hosts\n",
+  "stdout": ""
+ },
+ "owner": "P8-20",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "replaces_frozen": true,
+  "reviewed_by": "Recorded again from the Rust front, twice per case (equal under the case's own rules, every run stamped rust), and compared field by field with the golden it replaces: only the sentence that moved differs (a take or cut note, the help text of learn, session open, shoot, sweep or verify, or the root `--version` flag; a stand-in case carries the current transcript hash)."
+ }
+}

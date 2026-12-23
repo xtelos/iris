@@ -52,7 +52,7 @@ fn a_sigint_ends_the_server_by_the_signal_after_it_answered_and_says_keyboard_in
     stdout.read_line(&mut line).unwrap();
     assert_eq!(line, "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {}}\n", "the server answered a ping before the signal");
     // THE PID IS THE ONE THIS TEST SPAWNED AND HOLDS, signalled through a pidfd opened while the child is unwaited (so the pid cannot
-    // have been reused), never a plain `kill(pid)`: `iris-proc/tests/census.rs` allows that only in `iris-proc/src/sys.rs`, and its
+    // have been reused), never a plain `kill(pid)`: `iris-proc/tests/census.rs` allows that only in `iris-os/src/linux/sys.rs`, and its
     // `Sig` has no SIGINT on purpose.
     // SAFETY: two raw syscalls on an int pid of this test's own unwaited child and the fd they return, closed below.
     let fd = unsafe { libc::syscall(libc::SYS_pidfd_open, libc::pid_t::try_from(pid).unwrap(), 0) };

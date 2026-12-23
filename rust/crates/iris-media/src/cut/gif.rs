@@ -325,7 +325,7 @@ pub fn expected_rule() -> &'static str {
 /// `rule_in_process(pid, starttime)`: true when the process carries exactly one `--host-resolver-rules=` and its value is the blackhole and nothing else; false when it carries another value, none, or two; `None` when its
 /// command line could not be read, or when the process answering to `pid` is not the one recorded at spawn.
 ///
-/// The command line is read by `iris-proc` (`/proc/<pid>/cmdline` is read nowhere else, `tests/census.rs`), through a held pidfd: `pid` is pinned and its identity read again through the pin, and a process whose start
+/// The command line is read by `iris-os` (`/proc/<pid>/cmdline` is read nowhere else, `iris-proc`'s `tests/census.rs`), through a held pidfd: `pid` is pinned and its identity read again through the pin, and a process whose start
 /// time is not `starttime` (the number was reused, so this is a stranger's command line) answers `None`, never a verdict. A command line that filled the snapshot's bound ([`iris_proc::snapshot::CMDLINE_MAX`], 64 KiB;
 /// a browser's is under a kilobyte) may have been cut short, so a rule absent from it proves nothing: `None` as well.
 #[must_use]

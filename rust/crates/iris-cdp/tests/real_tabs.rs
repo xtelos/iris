@@ -214,11 +214,13 @@ fn nav_entry_an_unreadable_session_is_none_within_the_timeout() {
     // the timeout is the read's own: a browser that never replies is given up on after the time the caller gave, none included. It is asked of a silent STAND-IN and not of the live page,
     // because a spent time does not mean "send nothing": the message is still written and a reply already in hand is still read, so a live browser's answer races the look
     let silent = Browser::open_pipe(std::path::Path::new("/bin/sh"), vec!["-c".into(), "exec sleep 60".into()], DialogPolicy::Dismiss, false).expect("spawn the stand-in");
-    for wait in [Duration::ZERO, Duration::from_millis(300)] {
+    // the two bounds exclude each other: no fixed deadline of the read's own is both under `LONG` and at least `LONG`
+    const LONG: Duration = Duration::from_secs(4);
+    for wait in [Duration::ZERO, LONG] {
         let began = Instant::now();
         assert_eq!(silent.nav_entry("any-session", wait), None, "{wait:?}");
         let took = began.elapsed();
-        assert!(took >= wait && took < Duration::from_secs(20), "the read was given {wait:?} and took {took:?}");
+        assert_eq!(took >= LONG, wait == LONG, "the read was given {wait:?} and took {took:?}");
     }
     assert!(rig.browser.nav_entry(rig.s(), Duration::from_secs(5)).is_some(), "the same session answers when it is given time");
     // a held dialog blocks the page: the read is refused at once and nothing is sent

@@ -867,7 +867,7 @@ impl Browser {
                         Err(CdpError::Timeout { .. }) if left < LAST_POLL_GRACE && last != UNREAD => {}
                         // a probe the page does not answer is a BUSY PAGE and stays the timeout it is (the Python re-raises a `CdpTimeout` from the poll:
                         // `_navigate`'s `except BrowserError` re-raises it, "A TIMEOUT IS A BUSY PAGE, NOT A MISSING WORLD"); `NotReady` is only the
-                        // deadline passing while the document keeps answering something other than `complete`
+                        // deadline passing while the document keeps answering something other than `complete`, or cutting its last poll (the arm above)
                         Err(e) => return Err(e),
                     }
                 }

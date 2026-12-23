@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 
 use common::{chrome, serial, within, Rig};
 use iris_cdp::codec::{self, Value};
-use iris_cdp::{Browser, CdpError, Cursor, Deadline, DialogPolicy, Entry, LaunchError, LaunchOptions};
+use iris_cdp::{Browser, CdpError, Cursor, Deadline, DialogPolicy, Entry, LaunchError, LaunchOptions, Page};
 use iris_proc::profile::ProfileDir;
 use iris_proc::snapshot;
 
@@ -22,6 +22,41 @@ fn stand_in(script: &str) -> Browser {
 
 fn version_call(b: &Browser, wait: Duration) -> Result<Value, CdpError> {
     b.call(None, "Browser.getVersion", codec::dict(vec![]), Deadline::after(wait))
+}
+
+/// A stand-in that has ALREADY written every reply a `navigate` needs up to its first readyState polls (`polls` of them, each "loading"), and nothing after, so which call goes unanswered
+/// is fixed by the script and never by a clock. Returns once the last reply is in the log.
+fn loading_then_silent(polls: u64) -> (Browser, Page) {
+    let mut replies = String::from(r#"{"id":1,"result":{"frameId":"F","loaderId":"L"}}\0{"id":2,"result":{"frameTree":{"frame":{"id":"F"}}}}\0{"id":3,"result":{"executionContextId":7}}\0"#);
+    for n in 0..polls {
+        replies.push_str(&format!(r#"{{"id":{},"result":{{"result":{{"type":"string","value":"loading"}}}}}}\0"#, 4 + n));
+    }
+    let b = stand_in(&format!("printf '{replies}' >&4; exec sleep 30"));
+    let last = 3 + polls;
+    b.wait_for(Cursor(1), within(20), "the replies", |e| matches!(e.entry, Entry::Response { id, .. } if id == last)).expect("the stand-in wrote its replies");
+    (b, Page { session: "S".into(), target_id: "T".into() })
+}
+
+fn navigate_for(polls: u64, wait: Duration) -> CdpError {
+    let (b, page) = loading_then_silent(polls);
+    b.navigate(&page, "http://stand.in/", Deadline::after(wait)).expect_err("the document never completes")
+}
+
+/// A load that runs out is `NotReady` even when the last readyState poll was sent with too little of the deadline left to be answered: on a slow box that poll's silence is the deadline's,
+/// and calling it a CDP timeout lost the document's state and the stalled-request note.
+#[test]
+fn a_poll_the_loads_own_deadline_cut_short_is_not_ready_and_not_a_cdp_timeout() {
+    let err = navigate_for(1, Duration::from_millis(300));
+    assert!(matches!(&err, CdpError::NotReady { last_state, .. } if last_state == "loading"), "{err}");
+}
+
+/// The control: a page that stops answering with most of the deadline still left is a busy page and stays the timeout, and so does one that never answered a poll at all.
+#[test]
+fn a_poll_that_goes_unanswered_with_time_to_spare_or_before_any_answer_stays_a_cdp_timeout() {
+    for (polls, wait) in [(1, Duration::from_secs(3)), (0, Duration::from_millis(300))] {
+        let err = navigate_for(polls, wait);
+        assert!(matches!(&err, CdpError::Timeout { what, .. } if what.starts_with("Runtime.evaluate")), "{polls} answered polls, {wait:?}: {err}");
+    }
 }
 
 #[test]

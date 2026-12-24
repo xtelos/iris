@@ -8,14 +8,13 @@
 //! find a running Chrome and talk to it: there is no port, no socket name, no WebSocket URL, and a Chrome whose pipe was closed
 //! exits by itself. A session is real only inside the process that holds this value.
 
-use std::os::fd::OwnedFd;
-use std::os::unix::process::CommandExt;
-use std::process::Command;
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
+use iris_os::pipe::Pipes;
+use iris_os::spawn::Command;
 use iris_proc::supervise::{Spec, Supervised, Supervisor};
 
 use crate::codec::{self, Value};
@@ -24,7 +23,6 @@ use crate::deadline::Deadline;
 use crate::error::CdpError;
 use crate::launch::{self, LaunchError, LaunchOptions};
 use crate::log::{Cursor, Read, Stamped};
-use crate::pipe::{self, Pipes};
 use crate::{generated, Command as CdpCommand};
 
 /// What `Browser.getVersion` said, read once at launch.
@@ -136,18 +134,17 @@ impl Browser {
         launch::refuse_forbidden(&args)?;
         let env = env.to_vec();
         let pipes = Pipes::make().map_err(|e| LaunchError::Spawn(format!("the pipes: {e}")))?;
-        let (child_read, child_write) = pipes.child.raw();
+        let grant = pipes.child.grant();
         let supervisor = Supervisor::global().map_err(|e| LaunchError::Spawn(e.to_string()))?;
         let rest = args;
-        let spawned = supervisor.spawn(Spec::browser(program).keeping(&[3, 4]), move |cmd: &mut Command| {
+        let spawned = supervisor.spawn(Spec::browser(program).keeping(grant.keep_fds()), move |cmd: &mut Command| {
             cmd.args(&rest);
             for (name, value) in &env {
                 cmd.env(name, value);
             }
-            // SAFETY: the hook runs between fork and exec and calls only `dup2` (async-signal-safe); the two descriptors stay open
-            // because the caller holds `pipes` until `spawn` has returned, and neither is 3 or 4 (`Pipes::make` reserved those).
+            // SAFETY: `pipes` is held until `spawn` has returned (it is taken apart below it).
             unsafe {
-                cmd.pre_exec(move || pipe::place(child_read, child_write));
+                grant.add_to(cmd);
             }
         });
         let Pipes { reservation, child, parent } = pipes;
@@ -157,10 +154,10 @@ impl Browser {
         let child = spawned.map_err(|e| LaunchError::Spawn(e.to_string()))?;
         let shared = Arc::new(Shared::new(Writer::new(parent.write, trace), dialogs));
         let reader_shared = Arc::clone(&shared);
-        let read_fd: OwnedFd = parent.read;
+        let read = parent.read;
         let reader = std::thread::Builder::new()
             .name("iris-cdp-reader".to_string())
-            .spawn(move || actor::reader_main(reader_shared, read_fd))
+            .spawn(move || actor::reader_main(reader_shared, read))
             .map_err(|e| LaunchError::Spawn(format!("the reader task: {e}")))?;
         Ok(Browser { shared, child: Some(child), reader: Mutex::new(Some(reader)), version: None, emulated: Mutex::new(Emulated::default()) })
     }

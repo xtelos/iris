@@ -16,19 +16,33 @@ fn sources() -> Vec<(String, String)> {
     out
 }
 
+/// The `iris-os` files that hold this crate's system calls (the pipes) and the MCP server's wait.
+fn os_sources() -> Vec<(String, String)> {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../iris-os/src/linux");
+    ["pipe.rs", "stop.rs"].iter().map(|n| (format!("iris-os/{n}"), fs::read_to_string(dir.join(n)).unwrap())).collect()
+}
+
+/// `(file, count)` for each file whose code holds `needle`.
+fn holders<'a>(src: &'a [(String, String)], needle: &str) -> Vec<(&'a str, usize)> {
+    src.iter().map(|(n, t)| (n.as_str(), code_lines(t).filter(|l| l.contains(needle)).count())).filter(|(_, c)| *c > 0).collect()
+}
+
 fn code_lines(text: &str) -> impl Iterator<Item = &str> {
     text.lines().filter(|l| !l.trim_start().starts_with("//"))
 }
 
-/// C-7: one reader task per browser. The only `read` of the pipe is in `actor.rs`, in `reader_main`, and the only thread this crate
-/// starts is that reader, once, from `Browser::open_pipe`.
+/// C-7: one reader task per browser. The only read of the pipe is `Receiver::read_within`, called once, in `actor.rs`, in
+/// `reader_main`; the one `libc::read` behind it is in `iris-os/src/linux/pipe.rs`; and the only thread this crate starts is that
+/// reader, once, from `Browser::open_pipe`.
 #[test]
 fn there_is_one_reader_of_the_pipe_and_one_thread_that_runs_it() {
     let src = sources();
-    let reads: Vec<&str> = src.iter().filter(|(_, t)| code_lines(t).any(|l| l.contains("libc::read("))).map(|(n, _)| n.as_str()).collect();
-    assert_eq!(reads, ["actor.rs"], "libc::read on the pipe is the reader's alone");
-    let actor = &src.iter().find(|(n, _)| n == "actor.rs").unwrap().1;
-    assert_eq!(code_lines(actor).filter(|l| l.contains("libc::read(")).count(), 1);
+    assert_eq!(holders(&src, "read_within("), [("actor.rs", 1)], "the read of the pipe is the reader's alone");
+    assert_eq!(holders(&src, "libc::"), [], "a system call of this crate's belongs in iris-os");
+    assert_eq!(holders(&os_sources()[..1], "libc::read("), [("iris-os/pipe.rs", 1)], "the pipe has one read");
+    let planted = [("tabs.rs".to_string(), "let n = pipe.read_within(&mut chunk, wait);".to_string()), ("watch.rs".to_string(), "unsafe { libc::read(fd, p, 1) };".to_string())];
+    assert_eq!(holders(&planted, "read_within("), [("tabs.rs", 1)], "a second reader is seen");
+    assert_eq!(holders(&planted, "libc::"), [("watch.rs", 1)], "a system call is seen");
     let threads: Vec<(&str, usize)> = src.iter().map(|(n, t)| (n.as_str(), code_lines(t).filter(|l| l.contains("thread::Builder") || l.contains("thread::spawn")).count())).filter(|(_, c)| *c > 0).collect();
     assert_eq!(threads, [("browser.rs", 1)], "the reader is the only thread iris-cdp starts: {threads:?}");
     let browser = &src.iter().find(|(n, _)| n == "browser.rs").unwrap().1;
@@ -39,7 +53,7 @@ fn there_is_one_reader_of_the_pipe_and_one_thread_that_runs_it() {
 /// protocol, so a pipe that fails is a named state and not a retry through anything else.
 #[test]
 fn the_crate_has_no_socket_no_websocket_and_no_http_door() {
-    for (name, text) in sources() {
+    for (name, text) in sources().into_iter().chain(os_sources()) {
         if name == "generated.rs" {
             continue;
         }

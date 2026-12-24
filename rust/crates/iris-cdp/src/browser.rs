@@ -838,7 +838,7 @@ impl Browser {
 
     fn await_complete(&self, page: &Page, frame_hint: &str, deadline: Deadline) -> Result<(), CdpError> {
         let started = Instant::now();
-        let mut last = String::from("(unread)");
+        let mut last = String::from(UNREAD);
         let mut no_world_since: Option<Instant> = None;
         let frame_owned = self.top_frame(&page.session, floored(deadline)).or_else(|e| if matches!(e, CdpError::Timeout { .. }) { Err(e) } else { Ok(frame_hint.to_string()) })?;
         let frame_id = frame_owned.as_str();
@@ -851,6 +851,7 @@ impl Browser {
             match self.world(&page.session, frame_id, floored(deadline)) {
                 Ok(world) => {
                     no_world_since = None;
+                    let left = deadline.remaining();
                     match self.probe_with(&world, "document.readyState", false, floored(deadline)) {
                         Ok(Value::Str(s)) => {
                             if s == "complete" {
@@ -861,9 +862,12 @@ impl Browser {
                         Ok(other) => last = format!("{other:?}"),
                         // a redirect destroys the context under the poll: retried until the deadline
                         Err(CdpError::Remote { message, .. }) if retriable(&message) => {}
+                        // the load's own clock cut this poll: the document has been answering, and a slow box's answer did not fit in what was left, so it is the load
+                        // that ran out (the check below says so, with the stall note), not a page that stopped answering
+                        Err(CdpError::Timeout { .. }) if left < LAST_POLL_GRACE && last != UNREAD => {}
                         // a probe the page does not answer is a BUSY PAGE and stays the timeout it is (the Python re-raises a `CdpTimeout` from the poll:
                         // `_navigate`'s `except BrowserError` re-raises it, "A TIMEOUT IS A BUSY PAGE, NOT A MISSING WORLD"); `NotReady` is only the
-                        // deadline passing while the document keeps answering something other than `complete`
+                        // deadline passing while the document keeps answering something other than `complete`, or cutting its last poll (the arm above)
                         Err(e) => return Err(e),
                     }
                 }
@@ -884,6 +888,13 @@ impl Browser {
         }
     }
 }
+
+/// The `last_state` of a document that has not yet answered the readyState poll.
+const UNREAD: &str = "(unread)";
+
+/// A readyState poll that goes out with less than this of the load's deadline left, after the document has already answered, is cut by the deadline and its silence says nothing about
+/// the page: it is `NotReady`, not a CDP timeout. A page that stops answering with more than this left is still the timeout it is (a busy page).
+const LAST_POLL_GRACE: Duration = Duration::from_millis(500);
 
 /// The least a call of the readyState poll is given (`max(0.05, remaining)` in `browser.py` `probe` and `world_context`). A call that goes out with
 /// 1 to 3 ms left would otherwise time out on a page that is answering, and a slow subresource would read as a CDP timeout instead of the

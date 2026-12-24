@@ -27,6 +27,10 @@ NPM = "$TMP/bin/npm"
 REPO = "$HOME/demo-serve"
 
 
+#: a pause holds at least the seconds asked (`PAUSE`), and what it measured is the run's own clock (entry `range-record-take`): 0.5 on one run, 0.501 on the next
+HELD = {"stdout.steps[*].held_seconds": {"rule": "range", "min": 0.5, "max": 600}}
+
+
 def _screenplay(steps):
     return {"format": 3, "header": {"record": {"width": 640, "height": 400}}, "steps": steps}
 
@@ -64,7 +68,7 @@ def build():
     _case("st-cli-record-start-a-rehearsal-serves-then-stops-the-server",
           "`record --rehearse --repo demo-serve` over the same planted server: a rehearsal dispatches exactly as a take does, so it brings the dev server up and stops it too. The answer is `rehearsed` "
           "(exit 1: a ledger of pauses alone is never a resolved rehearsal), `teardown` `closed` and no `server_teardown`; the start ran (`started.marker`)",
-          ["--rehearse"])
+          ["--rehearse"], expect=dict(_light(), **HELD))
     _case("st-cli-record-start-runs-before-the-screenplay-is-judged",
           "`record --repo demo-serve` of a screenplay that does not exist: `cmd_record` starts the dev server FIRST and `record()` refuses the screenplay after it (`refused:screenplay`, the same sentence "
           "a run with no profile gets), and the server it started is stopped on the way out. The only trace of the order is `started.marker` in the checkout, which a refusal judged first would never have written",
@@ -78,4 +82,4 @@ def build():
     _case("st-cli-record-start-a-server-already-up-is-left-alone",
           "`record --rehearse --repo demo-serve` while something already answers on the profile's port (the fixture, bound on 4321): iris starts nothing (the planted `npm` would have written `started.marker`; "
           "it is absent), records nothing and stops nothing, and the rehearsal runs against the server that was already up",
-          ["--rehearse"], fixture={"port": PORT, "routes": {"/": {"status": 200, "body": INDEX}}})
+          ["--rehearse"], expect=dict(_light(), **HELD), fixture={"port": PORT, "routes": {"/": {"status": 200, "body": INDEX}}})

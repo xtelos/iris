@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use common::{serial, within, Reply, Rig, Site};
 use iris_cdp::codec::{self, Value};
-use iris_cdp::{Capture, CaptureLimits, Deadline, StartOutcome};
+use iris_cdp::{Browser, Capture, CaptureLimits, Deadline, DialogPolicy, StartOutcome};
 
 const ANIMATED: &str = "<body style=\"margin:0\"><div id=b style=\"width:300px;height:300px\"></div><script>let i=0;(function f(){document.getElementById('b').style.background='hsl('+((i++*7)%360)+',80%,50%)';requestAnimationFrame(f)})()</script></body>";
 
@@ -93,28 +93,27 @@ fn t08_the_wall_clock_bound_covers_the_start_call() {
 /// F1 of the P8-19 review. A capture never returns a set of frames with a gap and calls it complete. An animating page that also
 /// logs 400 console messages every 20 ms pushes tens of thousands of events through the ordered log, whose bound evicts the OLDEST:
 /// a capture that read its frames back out of the log got the newest 11 of 179 (and "50 received, 32 returned" on a quiet 10 s PNG
-/// capture). The frames of a capture live in the capture's own buffer, so every one is kept. Chrome's frame `sessionId` cannot show a
-/// hole: it is the ack handle, the same for every frame of one stream and different per stream (1, 3, 5, 7 across successive captures,
-/// measured by review in P8-19's round 2), so the proof is the two checks below.
+/// capture). The frames of a capture live in the capture's own buffer, so every one is kept.
+///
+/// A STAND-IN plays that page, so the flood and the frames are there by construction. A real Chrome on a loaded box made neither: it
+/// delivered 7 to 9 frames in the 3 s window, or too few console events to evict anything, and the test failed without the product
+/// having dropped a frame. The stand-in writes 30 frames, each followed by 200 console events, once the capture's start has reached it.
 #[test]
 fn f1_a_console_flood_cannot_evict_the_frames_of_a_capture() {
-    let _g = serial();
-    let page = format!("{ANIMATED}<script>setInterval(function(){{for(var i=0;i<400;i++)console.log('flood '+i)}},20)</script>");
-    let site = Site::start(move |_| Reply::html(&page));
-    let rig = Rig::new();
-    rig.go(&site.url("/"));
-    let started = Instant::now();
-    let got = rig.browser.capture_frames(rig.s(), Duration::from_millis(3000), "jpeg", 1).expect("capture");
-    assert!(rig.browser.log_dropped() > 1000, "the flood really did overflow the ordered log ({} evicted): this test would pass for the wrong reason otherwise", rig.browser.log_dropped());
+    let mut out = String::from("{\"id\":1,\"result\":{}}\0");
+    for n in 1..=30 {
+        out.push_str(&format!("{{\"method\":\"Page.screencastFrame\",\"sessionId\":\"S\",\"params\":{{\"data\":\"AAAA\",\"sessionId\":{n},\"metadata\":{{}}}}}}\0"));
+        out.push_str(&"{\"method\":\"Runtime.consoleAPICalled\",\"sessionId\":\"S\",\"params\":{}}\0".repeat(200));
+    }
+    let file = std::env::temp_dir().join(format!("iris-cdp-flood-{}.bin", std::process::id()));
+    std::fs::write(&file, out).expect("the stand-in's script of replies");
+    let script = format!("head -c 1 <&3 >/dev/null; cat '{}' >&4; exec sleep 30", file.display());
+    let b = Browser::open_pipe(std::path::Path::new("/bin/sh"), vec!["-c".into(), script], DialogPolicy::Dismiss, false).expect("spawn the stand-in");
+    let got = b.capture_frames("S", Duration::from_millis(3000), "jpeg", 1).expect("capture");
+    let _ = std::fs::remove_file(&file);
+    assert!(b.log_dropped() > 1000, "the flood really did overflow the ordered log ({} evicted): this test would pass for the wrong reason otherwise", b.log_dropped());
     let Capture::Frames(frames) = got else { panic!("a flood must keep every frame or say it lost some, never a partial set as complete: {got:?}") };
-    assert!(frames.len() >= 20, "{}", frames.len());
-    // (Chrome's frame `sessionId` is the ack handle, one value for the whole stream, so it cannot show a hole.) Two things can: the film
-    // STARTS at the start of the window (the oldest frames are the ones an evicting log loses), and it holds every frame the reader
-    // received, with only the few still in flight when the stop was sent left over.
-    assert!(frames[0].at.duration_since(started) < Duration::from_millis(600), "the first frame kept is the first frame of the window: {:?} in", frames[0].at.duration_since(started));
-    std::thread::sleep(Duration::from_millis(400));
-    let (received, _) = rig.browser.frame_counts();
-    assert!(received >= frames.len() as u64 && received - (frames.len() as u64) <= 6, "the reader received {received} frames and the capture returned {}", frames.len());
+    assert_eq!(frames.iter().map(|f| f.number).collect::<Vec<_>>(), (1..=30).collect::<Vec<i64>>(), "every frame that was sent, the oldest included, in the order it came");
     assert!(frames.windows(2).all(|w| w[0].seq < w[1].seq), "in log order");
 }
 

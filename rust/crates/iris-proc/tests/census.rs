@@ -10,12 +10,12 @@
 //!   is mine": a name matches a stranger (`chrome-headless-shell` is run by other tools on this box).
 //! * a path ending `/comm`, or the word `"comm"`: forbidden everywhere (`/proc/<pid>/comm` is truncated to 15 bytes and is whatever
 //!   the process says it is).
-//! * a path ending `/cmdline`: only `iris-proc/src/snapshot.rs` reads one, for ONE recorded pid it was handed (the check that a
+//! * a path ending `/cmdline`: only `iris-os/src/linux/snapshot.rs` reads one, for ONE recorded pid it was handed (the check that a
 //!   recorded browser's own command line names the recorded profile directory; P8-18, `docs/gotchas/sessions-processes-state.md`).
-//! * listing `/proc` (`read_dir` on it): only `iris-proc/src/snapshot.rs` and `iris-state/src/identity.rs`, both of which ask by
+//! * listing `/proc` (`read_dir` on it): only `iris-os/src/linux/snapshot.rs` and `iris-state/src/identity.rs`, both of which ask by
 //!   process GROUP number, never by name, and only to decide whether a group is empty. `snapshot.rs` also walks PARENT LINKS from one
 //!   recorded leader (`descendants_in`, P8-32: the children a dev server moved out of its group), reading `stat` and nothing else.
-//! * `libc::kill(`: only `iris-proc/src/sys.rs`, whose one caller refuses a group below 2 and takes a `Sig` that has no zero. `killpg`
+//! * `libc::kill(`: only `iris-os/src/linux/sys.rs`, whose one caller refuses a group below 2 and takes a `Sig` that has no zero. `killpg`
 //!   and a `kill -0` are forbidden everywhere.
 //! * the slot pool (`iris-proc/src/slots.rs`) names no signal and no pidfd at all: a pid it reads from `/proc/locks` is displayed.
 //!
@@ -39,8 +39,8 @@ const FORBIDDEN_EVERYWHERE: &[(&str, &str)] = &[
 
 /// `(needle, why, files allowed to contain it, as paths relative to the crates directory)`.
 const FILE_RULES: &[(&str, &str, &[&str])] = &[
-    ("/cmdline\"", "only the snapshot reads one command line, for one recorded pid", &["iris-proc/src/snapshot.rs"]),
-    ("libc::kill(", "only sys.rs sends a plain kill, to a group of at least two", &["iris-proc/src/sys.rs"]),
+    ("/cmdline\"", "only the snapshot reads one command line, for one recorded pid", &["iris-os/src/linux/snapshot.rs"]),
+    ("libc::kill(", "only sys.rs sends a plain kill, to a group of at least two", &["iris-os/src/linux/sys.rs"]),
 ];
 
 fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
@@ -67,7 +67,7 @@ fn lists_proc(line: &str) -> bool {
     line.contains("read_dir(") && (line.contains("\"/proc\"") || line.contains("self.root") || line.contains("proc_root"))
 }
 
-const LISTS_PROC_BY_GROUP: &[&str] = &["iris-proc/src/snapshot.rs", "iris-state/src/identity.rs"];
+const LISTS_PROC_BY_GROUP: &[&str] = &["iris-os/src/linux/snapshot.rs", "iris-state/src/identity.rs"];
 
 /// Every violation under `crates` (the directory that holds the crates), as `file:line: rule`.
 fn scan(crates: &Path) -> Vec<String> {
@@ -121,7 +121,7 @@ fn no_source_file_in_the_tree_enumerates_processes_by_name() {
     let violations = scan(&dir);
     assert!(violations.is_empty(), "{}", violations.join("\n"));
     // and it really read the tree: the files the rules name exist and were scanned
-    for must in ["iris-proc/src/snapshot.rs", "iris-proc/src/sys.rs", "iris-proc/src/slots.rs", "iris-state/src/identity.rs"] {
+    for must in ["iris-os/src/linux/snapshot.rs", "iris-os/src/linux/sys.rs", "iris-proc/src/slots.rs", "iris-state/src/identity.rs"] {
         assert!(dir.join(must).is_file(), "{must}");
     }
 }

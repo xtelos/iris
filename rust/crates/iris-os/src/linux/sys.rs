@@ -10,7 +10,7 @@
 //!   below 2 is refused before the call, so a forged or truncated `pgid` cannot be one of them ([`kill_group`]).
 //!
 //! Every `unsafe` block in the crate that calls the system is in this file, plus the `pre_exec` closures of
-//! `supervise.rs`, which can call nothing that allocates.
+//! `spawn.rs`, which can call nothing that allocates.
 
 use std::io;
 use std::os::fd::{AsRawFd, BorrowedFd, FromRawFd, OwnedFd, RawFd};

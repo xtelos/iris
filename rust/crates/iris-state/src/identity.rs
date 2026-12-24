@@ -88,11 +88,11 @@ fn state_and_group(stat: &str) -> Option<(char, u32)> {
     Some((f.first()?.chars().next()?, f.get(2)?.parse().ok()?))
 }
 
-/// The uid this process runs as (the owner of `/proc/self`: no libc call, so no `unsafe` and no crate). `None` when it cannot be read.
+/// The uid this process runs as, `None` when it cannot be read. Asked of the same module the start time comes from, so a
+/// platform supplies both or neither: the orphan sweep needs the two together.
 #[must_use]
 pub fn own_uid() -> Option<u32> {
-    use std::os::unix::fs::MetadataExt;
-    fs::metadata("/proc/self").ok().map(|m| m.uid())
+    iris_proc::snapshot::own_uid()
 }
 
 /// The Linux reader: `/proc` itself, or another root for a test that wants a fake tree.

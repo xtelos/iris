@@ -21,7 +21,7 @@ publish.workspace = true
 # both are workspace siblings that `iris-ritual` already depends on, so Cargo.lock does not change.
 #
 # P8-48 stage 1 (the `ffmpeg` adapter, `src/ffmpeg/`) adds NO dependency: `iris-proc` for the supervised tool child, `iris-state` for `access` and the temporary directory, `iris-verdict` for the escape and `Value`, `libc` for
-# `O_NOFOLLOW`. The `unsafe` it needs is all in `iris-proc`; `src/ffmpeg/` has none.
+# `O_NOFOLLOW`. The `unsafe` it needs is all in `iris-os` and `iris-proc`; `src/ffmpeg/` has none.
 [dependencies]
 iris-cdp = { path = "../iris-cdp" }
 iris-proc = { path = "../iris-proc" }

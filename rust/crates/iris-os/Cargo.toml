@@ -1,0 +1,16 @@
+[package]
+name = "iris-os"
+description = "The operating system calls under iris's process supervision, in one crate so that other platforms can be added: process identity, held handles, the spawn door, the interrupt and the listener table. Linux is the one implementation."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# One crates.io dependency, `libc` (P8-18), and the first one in Cargo.lock. This crate has to make system calls `std` does not
+# wrap: `prctl(PR_SET_PDEATHSIG)`, `pidfd_open` and `pidfd_send_signal` (and `poll` on a pidfd), `setsid`, `close_range`,
+# `sigaction`. Declaring those by hand would put the numeric constants and the variadic signatures of each architecture in this
+# tree, a worse bet than the one crate every Rust program on Linux already trusts. `rustix` was the other candidate: a larger
+# surface than these dozen calls need. Nothing else is added.
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"

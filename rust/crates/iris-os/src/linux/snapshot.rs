@@ -8,7 +8,7 @@
 //! `None` when they disagree, so a [`Snapshot`] is one process or nothing.
 //!
 //! Nothing here enumerates processes. [`read_in`] opens `/proc/<pid>/...` for the one pid it was given, and
-//! `tests/census.rs` fails a source file that lists `/proc` outside the group scan below (a scan by process GROUP number, the
+//! `iris-proc`'s `tests/census.rs` fails a source file that lists `/proc` outside the group scan below (a scan by process GROUP number, the
 //! teardown's own question), or reads a `comm` or a command line anywhere else.
 
 use std::fs;

@@ -196,7 +196,7 @@ fn exited_without_reaping(pid: u32, timeout: Duration) -> Wait {
 
 #[cfg(unix)]
 fn kill_group(pid: u32) {
-    // the one place a group is signalled is `iris-proc`'s `sys.rs` (the census test of that crate says so); the leader is still a
+    // the one place a group is signalled is `iris-os`'s `sys.rs` (the census test in `iris-proc/tests/census.rs` says so); the leader is still a
     // zombie (or a running child we spawned a moment ago), so the group number is ours
     let _ = iris_proc::sys::kill_group(pid, iris_proc::sys::Sig::Kill);
 }

@@ -359,7 +359,7 @@ fn end_of_thing(toks: &[Tok], mut i: usize) -> usize {
 /// What a module's production code does about starting a process and naming the Python's file.
 #[derive(Debug, Default, PartialEq, Eq)]
 struct Starts {
-    /// The identifiers that start or replace a process: `Command` (and so `std::process::Command`, `use ... as`, `CommandExt`), a method `.spawn`, `exec` in any form and the C calls.
+    /// The identifiers that start or replace a process: `Command` (and so `std::process::Command`, `use ... as`, `CommandExt`), `Containment` (what `iris_os::spawn::spawn` is given), a method `.spawn`, `exec` in any form and the C calls.
     idents: std::collections::BTreeSet<String>,
     /// The first argument of each `Command::new(`: `Some(literal)` when it is a string literal, `None` when it is any other expression (a path somebody built).
     programs: Vec<Option<String>>,
@@ -368,7 +368,7 @@ struct Starts {
 }
 
 fn starts(text: &str) -> Starts {
-    const IDENTS: &[&str] = &["Command", "CommandExt", "Supervisor", "execv", "execve", "execvp", "execvpe", "execl", "execle", "execlp", "fexecve", "posix_spawn", "posix_spawnp", "fork", "vfork", "popen", "system"];
+    const IDENTS: &[&str] = &["Command", "CommandExt", "Supervisor", "Containment", "execv", "execve", "execvp", "execvpe", "execl", "execle", "execlp", "fexecve", "posix_spawn", "posix_spawnp", "fork", "vfork", "popen", "system"];
     let toks = without_tests(&lex(text));
     let mut found = Starts::default();
     for (i, t) in toks.iter().enumerate() {
@@ -719,6 +719,7 @@ fn the_scans_flag_each_way_of_starting_the_located_python_and_not_a_test_module(
         ("the method form of exec", "fn f(mut c: Command) { let _ = c.exec(); }", true, true),
         ("a C exec", "fn f() { unsafe { libc::execv(p, a) }; }", true, true),
         ("a supervised start of the checkout's file", "fn f() { let s = iris_proc::supervise::Supervisor::global().unwrap(); s.spawn(Spec::tool(crate::doctor::checkout().unwrap(), l), |c| c).unwrap(); }", true, true),
+        ("the platform crate's own spawn", "fn f(p: &OsStr) { iris_os::spawn::spawn(&Containment { program: p, args: &[] }, |_| {}).unwrap(); }", false, true),
         ("a fork", "fn f() { unsafe { libc::fork() }; }", false, true),
         ("Command under another name", "use std::process::Command as Run; fn f(p: &Path) { Run::new(p).spawn().unwrap(); }", false, true),
         ("a call after a // inside a string", "fn f(p: &Path) { let u = \"http://x\"; Command::new(p).spawn().unwrap(); }", false, true),

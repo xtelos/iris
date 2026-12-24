@@ -2,7 +2,9 @@
 
 pub mod interrupt;
 pub mod pin;
+pub mod pipe;
 pub mod procnet;
 pub mod snapshot;
 pub mod spawn;
+pub mod stop;
 pub mod sys;

@@ -98,11 +98,11 @@ name = "iris-cdp"
 version = "0.0.1"
 dependencies = [
  "iris-cdp-gen",
+ "iris-os",
  "iris-proc",
  "iris-session",
  "iris-state",
  "iris-verdict",
- "libc",
 ]
 
 [[package]]
@@ -118,6 +118,7 @@ name = "iris-mcp"
 version = "0.0.1"
 dependencies = [
  "iris-cdp",
+ "iris-os",
  "iris-ritual",
  "iris-script",
  "iris-state",

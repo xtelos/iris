@@ -7,7 +7,7 @@ license.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
-# Workspace siblings only, and no crate from crates.io but `libc` (already in Cargo.lock): every crate in the lock is inside the trust boundary, and the
+# Workspace siblings only, and no crate from crates.io (`libc` in the tests): every crate in the lock is inside the trust boundary, and the
 # JSON this reads has to be read as the frozen Python's `json.loads` reads it (`NaN` is a number, a lone surrogate is a refused message), which a
 # general-purpose JSON crate does not do. The stdio layer is written in-house, as the SPEC's `rmcp` row allows when the crate does not match the frozen
 # server's JSON-RPC layer (P8-02 measured 12 cases it did not).
@@ -16,10 +16,14 @@ publish.workspace = true
 #   iris-state    `json::dumps_indent2` (the text of a tool result is `json.dumps(payload, indent=2)`)
 #   iris-ritual   `graduation::sha256_hex` (the digest of a cut url, and the schema hash of the pinned golden in the table test)
 #   iris-cdp      the cancellation flag of a call's thread (`deadline::cancel_scope`)
+#   iris-os       the wait on stdin and on a request to stop (`stop`)
 [dependencies]
 iris-cdp = { path = "../iris-cdp" }
+iris-os = { path = "../iris-os" }
 iris-ritual = { path = "../iris-ritual" }
 iris-script = { path = "../iris-script" }
 iris-state = { path = "../iris-state" }
 iris-verdict = { path = "../iris-verdict" }
+
+[dev-dependencies]
 libc = "0.2"

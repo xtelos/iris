@@ -8,6 +8,9 @@
 //! * a listed file spawns with `open_pipe(` (which passes no environment, so no private `HOME`) where it should say `open_pipe_env(`;
 //! * a listed file has fewer calls to `sandbox_pin::arm(` than spawns, or a call of it whose second argument is not the plan's pin (`plan.pin...`: `None`, a stray value or a made-up one does not count).
 //!
+//! It also fails when a file outside `iris-cdp`'s two names `iris_os::pipe`, the only way to make the pipe a browser is driven on: a launch built on it would pass the
+//! list above by.
+//!
 //! A TEXT guard has the usual limits (it cannot see a spawn built through a wrapper), which is why the list is closed and short and each entry says why it is there. The behaviour is
 //! proved against a real browser by `crates/iris/tests/sandbox_pin_doors.rs` (every door, both a stand-in certificate and the true one).
 
@@ -148,4 +151,36 @@ fn every_file_that_spawns_a_browser_is_listed_and_every_listed_launch_takes_the_
     for (name, _) in SPAWNERS {
         assert!(seen.iter().any(|s| s == name), "{name} is listed as a launch and no longer spawns a browser: update the list");
     }
+}
+
+/// The files that may name `iris_os::pipe`: the launch, and the reader and writer of the pipes it made.
+const PIPE_USERS: &[&str] = &["iris-cdp/src/actor.rs", "iris-cdp/src/browser.rs"];
+
+/// Files outside `iris-os` and off [`PIPE_USERS`] whose code reaches the pipes, by path or through a `use` list.
+fn opens_the_pipe_unlisted<'a>(files: &'a [(String, String)]) -> Vec<&'a str> {
+    files
+        .iter()
+        .filter(|(p, _)| !p.starts_with("iris-os/") && !PIPE_USERS.contains(&p.as_str()))
+        .filter(|(_, t)| code_lines(t).iter().any(|l| l.contains("iris_os::pipe") || l.contains("Pipes::make(") || (l.contains("iris_os::{") && l.contains("pipe"))))
+        .map(|(p, _)| p.as_str())
+        .collect()
+}
+
+#[test]
+fn only_the_launch_and_the_reader_reach_the_browser_pipe() {
+    let mut files = Vec::new();
+    for krate in std::fs::read_dir(crates_dir()).unwrap().flatten() {
+        sources(&krate.path().join("src"), &mut files);
+    }
+    let files: Vec<(String, String)> = files.iter().map(|f| (f.strip_prefix(crates_dir()).unwrap().to_string_lossy().replace('\\', "/"), std::fs::read_to_string(f).unwrap())).collect();
+    assert_eq!(opens_the_pipe_unlisted(&files), Vec::<&str>::new(), "a new door to a browser pipe: launch through `iris_cdp::Browser`, which takes the sandbox pin");
+    for user in PIPE_USERS {
+        assert!(files.iter().any(|(p, t)| p == user && t.contains("iris_os::pipe")), "{user} no longer names the pipes: the list is stale");
+    }
+    for body in ["let p = iris_os::pipe::Pipes::make()?;", "use iris_os::{pipe, spawn};", "let p = Pipes::make()?;", "use iris_os::pipe as chrome;"] {
+        let planted = vec![("iris-ritual/src/x.rs".to_string(), body.to_string())];
+        assert_eq!(opens_the_pipe_unlisted(&planted), vec!["iris-ritual/src/x.rs"], "{body}");
+    }
+    let prose = vec![("iris-ritual/src/x.rs".to_string(), "// iris_os::pipe in prose".to_string())];
+    assert!(opens_the_pipe_unlisted(&prose).is_empty());
 }

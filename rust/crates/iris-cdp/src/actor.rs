@@ -20,12 +20,11 @@
 //! **Every await has a deadline**, the reader's own writes included: its acknowledgements go out through the same bounded writer.
 
 use std::collections::{HashMap, HashSet, VecDeque};
-use std::io;
-use std::os::fd::{AsRawFd, OwnedFd};
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
+use iris_os::pipe::{Got, Receiver, Sender, Wrote, PIPE_BUF};
 use iris_verdict::text;
 
 use crate::codec::{self, Value};
@@ -199,9 +198,6 @@ struct Control {
     ack: bool,
 }
 
-/// What a pipe write is atomic up to (POSIX `PIPE_BUF`, 4096 on Linux): a control message is kept under it.
-const PIPE_BUF: usize = 4096;
-
 /// The writing half. ONE message is on the pipe at a time (two callers' bytes must not interleave), so there is a gate, and:
 ///
 /// * **Acquiring the gate is bounded by the caller's own deadline.** A second caller behind a blocked write gets a named
@@ -218,7 +214,7 @@ const PIPE_BUF: usize = 4096;
 pub(crate) struct Writer {
     busy: Mutex<bool>,
     freed: Condvar,
-    fd: Mutex<Option<OwnedFd>>,
+    fd: Mutex<Option<Sender>>,
     closing: AtomicBool,
     poisoned: AtomicBool,
     trace: Option<Mutex<Vec<String>>>,
@@ -242,7 +238,7 @@ fn lock_ok<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 }
 
 impl Writer {
-    pub(crate) fn new(fd: OwnedFd, trace: bool) -> Writer {
+    pub(crate) fn new(fd: Sender, trace: bool) -> Writer {
         Writer {
             busy: Mutex::new(false),
             freed: Condvar::new(),
@@ -342,7 +338,7 @@ impl Writer {
     }
 
     /// Write queued control messages while the pipe has room, whole ones only. Holder of the gate only.
-    fn drain(&self, fd: Option<&OwnedFd>) {
+    fn drain(&self, fd: Option<&Sender>) {
         let mut q = lock_ok(&self.outbox);
         while let Some(front) = q.front() {
             let Some(fd) = fd.filter(|_| !self.poisoned.load(Ordering::SeqCst)) else {
@@ -350,19 +346,18 @@ impl Writer {
                 q.clear();
                 return;
             };
-            // SAFETY: `fd` is open (the caller holds the fd lock) and the slice is in bounds.
-            let n = unsafe { libc::write(fd.as_raw_fd(), front.bytes.as_ptr().cast(), front.bytes.len()) };
-            if n == front.bytes.len() as isize {
-                self.trace_push(&front.bytes);
-                if front.ack {
-                    self.acked.fetch_add(1, Ordering::SeqCst);
+            match fd.write_within(&front.bytes, || Duration::ZERO, Duration::ZERO) {
+                Wrote::Bytes(n) if n == front.bytes.len() => {
+                    self.trace_push(&front.bytes);
+                    if front.ack {
+                        self.acked.fetch_add(1, Ordering::SeqCst);
+                    }
+                    q.pop_front();
+                    continue;
                 }
-                q.pop_front();
-                continue;
-            }
-            let err = io::Error::last_os_error().raw_os_error();
-            if n < 0 && matches!(err, Some(libc::EAGAIN | libc::EINTR)) {
-                return; // no room now: the next holder of the gate, or the reader's retry, writes it
+                // no room now: the next holder of the gate, or the reader's retry, writes it
+                Wrote::Again | Wrote::Expired => return,
+                _ => {}
             }
             // closed, or (impossible under PIPE_BUF) a short write: the control messages cannot be sent, said by the counter
             self.control_dropped.fetch_add(q.len() as u64, Ordering::SeqCst);
@@ -391,7 +386,7 @@ impl Writer {
         result
     }
 
-    fn write_all(&self, fd: &OwnedFd, buf: &[u8], deadline: Deadline) -> Result<(), CdpError> {
+    fn write_all(&self, fd: &Sender, buf: &[u8], deadline: Deadline) -> Result<(), CdpError> {
         let started = Instant::now();
         let mut off = 0;
         while off < buf.len() {
@@ -401,33 +396,20 @@ impl Writer {
                 }
                 return Err(CdpError::Closed("the pipe to the browser was closed on this side".into()));
             }
-            // SAFETY: `fd` is open (the caller holds the fd lock) and the slice is in bounds.
-            let n = unsafe { libc::write(fd.as_raw_fd(), buf[off..].as_ptr().cast(), buf.len() - off) };
-            if n >= 0 {
-                off += n as usize;
-                continue;
-            }
-            let err = io::Error::last_os_error();
-            match err.raw_os_error() {
-                Some(libc::EINTR) => {}
-                Some(libc::EAGAIN) => {
-                    let left = deadline.remaining();
-                    if left.is_zero() {
-                        if off > 0 {
-                            self.poisoned.store(true, Ordering::SeqCst);
-                        }
-                        return Err(CdpError::Timeout { what: "room in the pipe to the browser (it is not reading)".into(), waited: started.elapsed(), malformed: 0, missed: 0 });
+            match fd.write_within(&buf[off..], || deadline.remaining(), Duration::from_millis(50)) {
+                Wrote::Bytes(n) => off += n,
+                Wrote::Again => {}
+                Wrote::Expired => {
+                    if off > 0 {
+                        self.poisoned.store(true, Ordering::SeqCst);
                     }
-                    let slice = left.min(Duration::from_millis(50)).as_millis().max(1) as i32;
-                    let mut p = libc::pollfd { fd: fd.as_raw_fd(), events: libc::POLLOUT, revents: 0 };
-                    // SAFETY: one valid `pollfd`.
-                    unsafe { libc::poll(&raw mut p, 1, slice) };
+                    return Err(CdpError::Timeout { what: "room in the pipe to the browser (it is not reading)".into(), waited: started.elapsed(), malformed: 0, missed: 0 });
                 }
-                Some(libc::EPIPE) => {
+                Wrote::Gone => {
                     // the browser is gone: every later write meets the same EPIPE and says `Closed` again (not a torn stream)
                     return Err(CdpError::Closed("the browser's end of the pipe is gone (it exited)".into()));
                 }
-                _ => {
+                Wrote::Failed(err) => {
                     if off > 0 {
                         self.poisoned.store(true, Ordering::SeqCst);
                     }
@@ -577,7 +559,7 @@ impl Inbox {
 
 /// The reader task. Ends on EOF, on a stream it refuses, or when `stop` is set (it polls every 100 ms, so a stop is never lost to a
 /// quiet pipe).
-pub(crate) fn reader_main(shared: Arc<Shared>, fd: OwnedFd) {
+pub(crate) fn reader_main(shared: Arc<Shared>, mut pipe: Receiver) {
     let mut inbox = Inbox::default();
     let mut chunk = vec![0u8; 64 << 10];
     loop {
@@ -585,38 +567,26 @@ pub(crate) fn reader_main(shared: Arc<Shared>, fd: OwnedFd) {
             shared.close_stream("the reader was stopped");
             return;
         }
-        let mut p = libc::pollfd { fd: fd.as_raw_fd(), events: libc::POLLIN, revents: 0 };
-        // SAFETY: one valid `pollfd`.
         shared.writer.try_flush();
         let deferred = crate::watch::tick(&shared);
         let tick = if shared.writer.has_pending_control() || deferred { 10 } else { 100 };
-        let r = unsafe { libc::poll(&raw mut p, 1, tick) };
-        if r == 0 {
-            continue;
-        }
-        if r < 0 {
-            if io::Error::last_os_error().raw_os_error() == Some(libc::EINTR) {
-                continue;
+        let n = match pipe.read_within(&mut chunk, Duration::from_millis(tick)) {
+            Got::Bytes(n) => n,
+            Got::Nothing => continue,
+            Got::Closed => {
+                shared.close_stream("browser closed the pipe");
+                return;
             }
-            shared.close_stream(&format!("poll on the pipe failed: {}", io::Error::last_os_error()));
-            return;
-        }
-        // SAFETY: `fd` is open and `chunk` is a valid writable buffer of its length.
-        let n = unsafe { libc::read(fd.as_raw_fd(), chunk.as_mut_ptr().cast(), chunk.len()) };
-        if n == 0 {
-            shared.close_stream("browser closed the pipe");
-            return;
-        }
-        if n < 0 {
-            match io::Error::last_os_error().raw_os_error() {
-                Some(libc::EINTR | libc::EAGAIN) => continue,
-                _ => {
-                    shared.close_stream(&format!("read from the pipe failed: {}", io::Error::last_os_error()));
-                    return;
-                }
+            Got::WaitFailed(err) => {
+                shared.close_stream(&format!("poll on the pipe failed: {err}"));
+                return;
             }
-        }
-        inbox.feed(&chunk[..n as usize]);
+            Got::ReadFailed(err) => {
+                shared.close_stream(&format!("read from the pipe failed: {err}"));
+                return;
+            }
+        };
+        inbox.feed(&chunk[..n]);
         while let Some(msg) = inbox.next() {
             handle(&shared, &msg);
         }

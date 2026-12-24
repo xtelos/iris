@@ -18,11 +18,11 @@
 
 use std::ffi::OsString;
 use std::io::Write;
-use std::os::fd::RawFd;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Condvar, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
+use iris_os::stop::{Input, Turn, SIGHUP, SIGINT, SIGTERM};
 use iris_verdict::{userinfo, Value};
 
 use crate::backend::{Backend, Cause, Done, Failure, Who};
@@ -290,49 +290,28 @@ impl Shared<'_> {
 }
 
 /// Read until EOF, a stop, or a closed stdout. Returns the cause and `None`, or `Some(code)` when the input could not be read at all.
-fn read_loop<'scope, 'env>(sh: &'env Shared<'env>, scope: &'scope std::thread::Scope<'scope, 'env>, fd: RawFd) -> Result<(), i32> {
+fn read_loop<'scope, 'env>(sh: &'env Shared<'env>, scope: &'scope std::thread::Scope<'scope, 'env>, input: Input) -> Result<(), i32> {
     let mut buf: Vec<u8> = Vec::new();
     let mut scanned = 0usize;
     let mut chunk = vec![0u8; 65536];
-    let wake = sh.stop.fileno();
     loop {
         if sh.stop.requested() || sh.broken.load(Ordering::SeqCst) {
             return Ok(());
         }
-        let mut fds = [libc::pollfd { fd, events: libc::POLLIN, revents: 0 }, libc::pollfd { fd: wake, events: libc::POLLIN, revents: 0 }];
-        // SAFETY: `poll` over two descriptors in a local array, no timeout.
-        let n = unsafe { libc::poll(fds.as_mut_ptr(), 2, -1) };
-        if n < 0 {
-            if std::io::Error::last_os_error().kind() == std::io::ErrorKind::Interrupted {
-                continue;
+        let got = match sh.stop.read_input(input, &mut chunk) {
+            Ok(Turn::Bytes(n)) => n,
+            Ok(Turn::Again) => continue,
+            Err(_) => return Err(1),
+            Ok(Turn::Closed) => {
+                // an unterminated last line at EOF is still a request
+                if !buf.iter().all(u8::is_ascii_whitespace) {
+                    let tail = std::mem::take(&mut buf);
+                    dispatch(sh, scope, &tail);
+                }
+                return Ok(());
             }
-            return Err(1);
-        }
-        if fds[1].revents != 0 {
-            sh.stop.drain();
-            continue;
-        }
-        if fds[0].revents == 0 {
-            continue;
-        }
-        // SAFETY: reading into a buffer this function owns.
-        let got = unsafe { libc::read(fd, chunk.as_mut_ptr().cast(), chunk.len()) };
-        if got < 0 {
-            let kind = std::io::Error::last_os_error().kind();
-            if matches!(kind, std::io::ErrorKind::Interrupted | std::io::ErrorKind::WouldBlock) {
-                continue;
-            }
-            return Err(1);
-        }
-        if got == 0 {
-            // an unterminated last line at EOF is still a request
-            if !buf.iter().all(u8::is_ascii_whitespace) {
-                let tail = std::mem::take(&mut buf);
-                dispatch(sh, scope, &tail);
-            }
-            return Ok(());
-        }
-        buf.extend_from_slice(&chunk[..usize::try_from(got).unwrap_or(0)]);
+        };
+        buf.extend_from_slice(&chunk[..got]);
         while let Some(i) = buf[scanned..].iter().position(|b| *b == b'\n') {
             let end = scanned + i;
             let line: Vec<u8> = buf.drain(..=end).take(end).collect();
@@ -456,7 +435,7 @@ fn ticker(sh: &Shared<'_>, quit: &(Mutex<bool>, Condvar)) {
 
 /// Serve `input` (a descriptor) until EOF or a stop, answering on `out`. Returns the process's exit code: 0, 1 when the input cannot be read, or 128 plus the
 /// signal that stopped it. Every session the backend holds is closed before it returns.
-pub fn serve(backend: &dyn Backend, input: RawFd, out: Box<dyn Write + Send>, opts: &Options) -> i32 {
+pub fn serve(backend: &dyn Backend, input: Input, out: Box<dyn Write + Send>, opts: &Options) -> i32 {
     install_panic_hook();
     let Ok(stop) = Stop::new() else {
         eprintln!("iris mcp: could not make the stop pipe");
@@ -491,7 +470,7 @@ pub fn serve(backend: &dyn Backend, input: RawFd, out: Box<dyn Write + Send>, op
         }
         // THE ORDER. A signal cancels every call and answers nothing more; EOF lets the calls in flight finish and answer (the frozen server answered every
         // queued line first), unless a signal arrives while it waits.
-        let graceful = |sig: i32| sig == libc::SIGTERM || sig == libc::SIGHUP;
+        let graceful = |sig: i32| sig == SIGTERM || sig == SIGHUP;
         if stopped_by_signal && graceful(sh.stop.signum()) {
             // SIGTERM and SIGHUP: the handler only set a flag, so the call in flight finishes and is answered; nothing that had not started runs
             sh.draining.store(true, Ordering::SeqCst);
@@ -521,9 +500,9 @@ pub fn serve(backend: &dyn Backend, input: RawFd, out: Box<dyn Write + Send>, op
         let _ = ticker_thread.join();
         let cause = match sh.stop.signum() {
             0 => Cause::Eof,
-            s if s == libc::SIGTERM => Cause::Sigterm,
-            s if s == libc::SIGHUP => Cause::Sighup,
-            s if s == libc::SIGINT => Cause::Sigint,
+            SIGTERM => Cause::Sigterm,
+            SIGHUP => Cause::Sighup,
+            SIGINT => Cause::Sigint,
             _ => Cause::Signal,
         };
         if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| sh.backend.shutdown(cause))).is_err() {
@@ -532,15 +511,11 @@ pub fn serve(backend: &dyn Backend, input: RawFd, out: Box<dyn Write + Send>, op
         sh.stopping.store(true, Ordering::SeqCst);
     });
     let signum = shared.stop.signum();
-    if signum == libc::SIGINT && opts.die_by_sigint {
+    if signum == SIGINT && opts.die_by_sigint {
         // the sessions are closed and nothing is left to say: put the disposition back and take the signal, as the interpreter does after an unhandled `KeyboardInterrupt`
         drop(handlers);
         eprintln!("KeyboardInterrupt");
-        // SAFETY: the default disposition for SIGINT, then the signal to this thread; if it somehow survives, the exit code below is the shell's own reading of it.
-        unsafe {
-            libc::signal(libc::SIGINT, libc::SIG_DFL);
-            libc::raise(libc::SIGINT);
-        }
+        iris_os::stop::die_by_sigint();
     }
     match signum {
         0 => code,

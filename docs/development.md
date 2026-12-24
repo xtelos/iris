@@ -11,11 +11,13 @@ iris is a Rust workspace under `rust/`. This page covers building it, running th
 
 ## Build and test
 
+Run each line from the repository root. The cargo lines change into `rust/` first, because rustup reads the toolchain pin from the working directory upward and a `--manifest-path` does not count.
+
 ```sh
-cargo build --release --locked --manifest-path rust/Cargo.toml
-cd rust && cargo test --locked -p iris-verdict     # one crate at a time
-cd rust && cargo deny check                        # licences, advisories, bans
-python3 -m unittest discover -s bin/tests -t .     # the gate's own tests, from the repository root
+(cd rust && cargo build --release --locked)
+(cd rust && cargo test --locked -p iris-verdict)   # one crate at a time
+(cd rust && cargo deny check)                      # licences, advisories, bans
+python3 -m unittest discover -s bin/tests -t .     # the gate's own tests
 ```
 
 Tests that open a real browser fail, never skip, when none is available: a suite that silently skips them would be a false green.
@@ -57,13 +59,14 @@ There is no CI. `bin/gate` is the merge gate, and you run it by hand. It runs on
 | --- | --- | --- |
 | `bin/gate` | Everything: fresh build, every Rust test (browser-free first, then browser tests in parallel, then the real-time tests alone), doctests, `cargo deny`, the pinned-toolchain check, the whole contract replay and the tooling suites. About 35 to 40 minutes. | 0 pass, 1 fail |
 | `bin/gate --fast` | A sampled run: browser-free tests, a smoke set of browser tests and a sample of the replay. A few minutes. The pre-push hook runs it. | 5, never 0: a sampled green is not a merge pass |
-| `bin/gate --docs-only` | `--fast`, only for a diff from `origin/main` that touches nothing outside `docs/` and `*.md`. Any other diff is refused. | 0, or 2 for a refusal |
+| `bin/gate --docs-only` | `--fast`, only for a diff from `origin/main` that touches nothing outside `docs/` and `*.md`. Any other diff is refused. | 0 pass, 1 fail, 2 refused |
+| `bin/gate --nightly` | Everything `bin/gate` runs, plus every `sec-` replay case under a shallow and a deep `TMPDIR`. | 0 pass, 1 fail |
 
 The last line of the gate's output is its stamp (`iris gate: <sha> pass full ...`). A pull request quotes it, so a reviewer can see which commit was judged and how.
 
-Each leg has a floor on the number of tests that actually ran, so a box with no browser fails instead of passing over skips. The floors are exact counts at the top of `bin/gate`, and a change that adds tests raises them to the new count. The gate refuses to start (exit 2) when the disk is short, another gate is running, or no `chrome-headless-shell` under `~/.cache/ms-playwright` matches `PIN.json`.
+Each leg has a floor on the number of tests that actually ran, so a box with no browser fails instead of passing over skips. The floors are exact counts at the top of `bin/gate`, and a change that adds tests raises them to the new count. The gate refuses to start (exit 2, no stamp) when the disk is short (under 40 GiB free by default, `IRIS_GATE_MIN_FREE_GB` changes it, and on WSL the Windows drive is checked too), when another gate is running, or when no `chrome-headless-shell` under `~/.cache/ms-playwright/chromium_headless_shell-*` matches `PIN.json`. The copy `iris browser install` makes lives elsewhere and does not count.
 
-`bin/` and `conformance/` are part of the tree and are what the gate runs: `bin/gate` and the Python it calls (`gate_nextest.py`, `gate_replay.py`, `gate_tooling.py`), `bin/vendor-check` for the vendored JavaScript, and the contract suite in `conformance/`.
+`bin/` and `conformance/` are part of the tree and are what the gate runs: `bin/gate` and the Python it calls (`gate_nextest.py`, `gate_replay.py`, `gate_tooling.py`), `bin/vendor-check` for the vendored JavaScript, `bin/rust-metadata-check` for the shape of the workspace, `bin/reap-builds` to clear idle build folders before a run, and the contract suite in `conformance/`.
 
 Turn on the pre-push hook once per clone:
 

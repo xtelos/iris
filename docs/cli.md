@@ -83,7 +83,7 @@ iris learn http://localhost:5173/ --name myapp --write   # measure an app and sa
 | `NOT-PROVEN` | iris broke the page and still returned `pass`. |
 | `inert`, `blind`, `did-not-bite`, `could-not-inject`, `not-attempted` | The fault could not be tested on this page, or the answer says nothing about the arm. None of them counts as noticed. |
 
-The overall `state` is `not-proven` when any fault left a `pass`, else `unverified` when any row is in the last group (with arm `unverified:budget` when the call ran out of time), else `proven`. Two cases come first. A baseline that is not a `pass` ends the run as `refused:not-passing`, because a deliberate fault cannot be told from a failure already there. A browser that fails mid-run gives `unverified` with an empty `unproven` list, whatever the rows before it said, so a `NOT-PROVEN` row taken earlier does not make the run `not-proven`. So `proven` means every fault changed the verdict, including ones a higher arm took first. It does not mean each named arm fired on your app, and it says nothing about the app itself.
+The overall `state` is `not-proven` when any fault left a `pass`, else `unverified` when any row is in the last group (with arm `unverified:budget` when the call ran out of time, and `unknown` otherwise), else `proven`. Two cases come first. A baseline that is not a `pass` ends the run as `refused:not-passing`, because a deliberate fault cannot be told from a failure already there. A browser that fails mid-run gives `unverified` with an empty `unproven` list, whatever the rows before it said, so a `NOT-PROVEN` row taken earlier does not make the run `not-proven`. So `proven` means every fault changed the verdict, including ones a higher arm took first. It does not mean each named arm fired on your app, and it says nothing about the app itself.
 
 ### Start and stop a dev server
 
@@ -153,7 +153,7 @@ iris baseline record home --url http://localhost:5173/
 iris baseline compare home --url http://localhost:5173/ --out diff.png
 ```
 
-Baselines live in `$XDG_STATE_HOME/iris/baselines` (`--dir` names another place). Comparing against a name with no recorded baseline is `unverified:no-baseline`: iris will not invent a baseline from the capture in front of it. A compare that matches reads `visual-match`, and one that differs by more than the tolerance reads `fail:visual` (`--channel-tolerance` and `--pixel-fraction` set the tolerance). A baseline records the environment it was taken in (size, ratio, how the size was applied), and a compare in a different environment is `unverified:baseline-env`, never a diff of two unlike things.
+Baselines live in `$XDG_STATE_HOME/iris/baselines` (`--dir` names another place). A baseline is always taken and compared with third-party hosts blackholed: when a profile's `allow_hosts` widens the target's origin, `record` and `compare` both answer `refused:widened-session`. Comparing against a name with no recorded baseline is `unverified:no-baseline`: iris will not invent a baseline from the capture in front of it. A compare that matches reads `visual-match`, and one that differs by more than the tolerance reads `fail:visual` (`--channel-tolerance` and `--pixel-fraction` set the tolerance). A baseline records the environment it was taken in (size, ratio, how the size was applied), and a compare in a different environment is `unverified:baseline-env`, never a diff of two unlike things.
 
 ## The artifact root
 

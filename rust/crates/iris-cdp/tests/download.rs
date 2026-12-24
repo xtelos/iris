@@ -35,7 +35,7 @@ fn u1_a_reported_download_with_a_silent_lifecycle_is_a_named_download_not_the_ol
 /// The control: the same silence WITHOUT Chrome saying download is not turned into a download (nothing is invented). It reads on, and
 /// with no world to ask it is a named non-pass, never an `Ok`. Since P8-27 the first thing it asks is the top frame (`Page.getFrameTree`, as the
 /// frozen Python's `_top_frame_id` does), and a browser that never answers THAT is a `Timeout` in the Python's own words (and a world or a probe
-/// the page never answers is a `Timeout` too: `NotReady` is only a document that keeps answering something other than `complete`).
+/// the page never answers is a `Timeout` too: `NotReady` is only a document that has answered something other than `complete` until the load ran out).
 #[test]
 fn u1_the_same_silence_without_is_download_is_not_called_a_download() {
     let (got, _) = navigate_with_silent_lifecycle(r#"{"id":1,"result":{"frameId":"F","loaderId":"L","errorText":"net::ERR_ABORTED"}}"#, Duration::from_millis(3200));

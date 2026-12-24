@@ -146,7 +146,7 @@ def build():
     _case("st-cli-record-rehearse-signs-in-first-and-says-so",
           "a REHEARSAL of a profile that signs in: it signs in (the shield is a no-op with no relay) and typed a credential, so its answer says so (`login.state` `signed-in`, the reason says iris signed in first) "
           "rather than `login: null`, which would read as 'no sign-in happened'; the credential is in no answer or file",
-          ["--rehearse"])
+          ["--rehearse"], expect_extra={"stdout.steps[*].held_seconds": {"rule": "range", "min": 1.5, "max": 600}})
     _case("st-cli-record-rehearse-no-credential-refuses-the-login",
           "a REHEARSAL whose credentials file holds no entry for the profile's key: the sign-in is refused before anything is typed, the take is `refused:login` with an empty ledger and the "
           "screenplay is not dispatched",

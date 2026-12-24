@@ -26,6 +26,11 @@
    "name": "port",
    "rule": "bind"
   },
+  "stdout.ready.polls": {
+   "max": 11,
+   "min": 1,
+   "rule": "range"
+  },
   "stdout.ready.waited_s": {
    "max": 3,
    "min": 0,

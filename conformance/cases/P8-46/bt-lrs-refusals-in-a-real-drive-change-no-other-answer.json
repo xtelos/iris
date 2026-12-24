@@ -60,6 +60,11 @@
    "max": 30,
    "min": 0,
    "rule": "range"
+  },
+  "messages[7].payload.polls": {
+   "max": 7,
+   "min": 1,
+   "rule": "range"
   }
  },
  "face": "mcp",

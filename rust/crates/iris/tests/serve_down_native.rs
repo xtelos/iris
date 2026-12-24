@@ -367,7 +367,7 @@ fn a_down_run_from_a_worker_that_left_the_servers_group_answers_and_signals_neit
         let root = w.root.display();
         let script = |port: &str| {
             format!(
-                "#!/bin/sh\nsetsid sh -c 'sleep 2; echo \"$$ $(cut -d\" \" -f22 /proc/$$/stat)\" > {root}/shell.pid; {iris} down {repo} --json > {root}/down.out 2> {root}/down.err; echo $? > {root}/down.rc' > /dev/null 2>&1 &\nexec python3 {root}/bin/srv.py {port}\n",
+                "#!/bin/sh\nsetsid sh -c 'n=0; while [ ! -e {root}/up ] && [ $n -lt 300 ]; do sleep 0.1; n=$((n+1)); done; echo \"$$ $(cut -d\" \" -f22 /proc/$$/stat)\" > {root}/shell.pid; {iris} down {repo} --json > {root}/down.out 2> {root}/down.err; echo $? > {root}/down.rc' > /dev/null 2>&1 &\nexec python3 {root}/bin/srv.py {port}\n",
                 iris = iris.display(),
                 repo = w.repo
             )
@@ -376,8 +376,11 @@ fn a_down_run_from_a_worker_that_left_the_servers_group_answers_and_signals_neit
         let (up, code, err) = w.run(&["serve", w.repo, "--json"]);
         assert_eq!(up.str("state").as_deref(), Some("started"), "rust={rust}: {up:?} {err}");
         assert_eq!(code, 0);
+        // the worker's `down` waits for this file and not for a fixed time: a `serve` slower than that time had its server taken down before it answered
+        std::fs::write(w.root.join("up"), "").unwrap();
         let end = Instant::now() + Duration::from_secs(30);
-        while !w.root.join("down.rc").exists() && Instant::now() < end {
+        // a whole line, not the file alone: the shell creates it before `echo` writes to it
+        while !std::fs::read_to_string(w.root.join("down.rc")).is_ok_and(|t| t.ends_with('\n')) && Instant::now() < end {
             std::thread::sleep(Duration::from_millis(100));
         }
         let rc = std::fs::read_to_string(w.root.join("down.rc")).unwrap_or_default();

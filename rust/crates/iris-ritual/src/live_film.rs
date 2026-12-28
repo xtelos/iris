@@ -19,6 +19,7 @@ use std::sync::{Arc, Weak};
 use std::time::{Duration, Instant};
 
 use iris_cdp::{Browser, GateWatch, NavWatch};
+use iris_os::files;
 use iris_state::dirs::ProcessEnv;
 use iris_state::outpath::Door;
 use iris_verdict::{text, Value};
@@ -1552,13 +1553,7 @@ fn free_bytes(dir: &std::path::Path) -> Option<u64> {
     if probe.as_os_str().is_empty() {
         probe = std::path::PathBuf::from(".");
     }
-    let c = std::ffi::CString::new(probe.to_string_lossy().as_bytes()).ok()?;
-    // SAFETY: zeroed `statvfs` and a NUL-terminated path, both live across the call.
-    let mut st: libc::statvfs = unsafe { std::mem::zeroed() };
-    if unsafe { libc::statvfs(c.as_ptr(), &raw mut st) } != 0 {
-        return None;
-    }
-    Some(u64::from(st.f_bavail).saturating_mul(u64::from(st.f_frsize)))
+    files::volume(&probe.to_string_lossy()).ok().map(|v| v.available_bytes)
 }
 
 /// What a start builds: the pump and the camera over one session's browser and page, or the camera's failure in fixed words.

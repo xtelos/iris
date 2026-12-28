@@ -10,7 +10,6 @@
 
 use std::collections::HashMap;
 use std::io::Read as _;
-use std::os::unix::fs::MetadataExt;
 
 use iris_verdict::Value;
 
@@ -372,7 +371,7 @@ pub fn read_bounded(path: &str, max_bytes: u64) -> Film {
         out.error = Some(format!("{path} is not a regular file, so there is no container to read"));
         return out;
     }
-    let size = meta.size();
+    let size = meta.len();
     if size > max_bytes {
         out.size_bytes = Some(size);
         out.error = Some(format!("{path} is {size} bytes, past the {max_bytes} this reader will pull into memory; it was not parsed"));

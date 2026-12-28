@@ -163,6 +163,7 @@ version = "0.0.1"
 dependencies = [
  "iris-browser",
  "iris-cdp",
+ "iris-os",
  "iris-proc",
  "iris-script",
  "iris-session",
@@ -177,10 +178,10 @@ dependencies = [
 name = "iris-script"
 version = "0.0.1"
 dependencies = [
+ "iris-os",
  "iris-session",
  "iris-state",
  "iris-verdict",
- "libc",
 ]
 
 [[package]]
@@ -190,7 +191,6 @@ dependencies = [
  "iris-os",
  "iris-state",
  "iris-verdict",
- "libc",
 ]
 
 [[package]]

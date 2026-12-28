@@ -15,4 +15,3 @@ publish.workspace = true
 iris-os = { path = "../iris-os" }
 iris-state = { path = "../iris-state" }
 iris-verdict = { path = "../iris-verdict" }
-libc = "0.2"

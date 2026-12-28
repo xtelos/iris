@@ -28,6 +28,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use iris_os::{files, flock};
 use iris_script::pyrepr;
 use iris_state::dirs::Env;
 use iris_state::json;
@@ -446,7 +447,6 @@ pub fn key_path(env: &dyn Env) -> PathBuf {
 }
 
 fn secret(env: &dyn Env) -> Result<Vec<u8>, LedgerError> {
-    use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
     let path = key_path(env);
     for _ in 0..2 {
         match fs::read(&path) {
@@ -465,15 +465,15 @@ fn secret(env: &dyn Env) -> Result<Vec<u8>, LedgerError> {
         }
         let made = (|| -> std::io::Result<()> {
             let dir = path.parent().unwrap_or(Path::new("."));
-            fs::DirBuilder::new().recursive(true).mode(0o700).create(dir)?;
+            files::dir_builder(0o700).recursive(true).create(dir)?;
             let tmp = dir.join(format!(".graduation-key-{}-{}", std::process::id(), system_now()));
-            let mut f = fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&tmp)?;
+            let mut f = files::create_private_write_new(&tmp)?;
             let mut bytes = [0u8; 32];
             let mut rng = fs::File::open("/dev/urandom")?;
             std::io::Read::read_exact(&mut rng, &mut bytes)?;
             f.write_all(hex(&bytes).as_bytes())?;
             drop(f);
-            fs::set_permissions(&tmp, fs::Permissions::from_mode(0o600))?;
+            files::set_permission_bits(&tmp, 0o600)?;
             let linked = fs::hard_link(&tmp, &path);
             let _ = fs::remove_file(&tmp);
             match linked {
@@ -1032,39 +1032,26 @@ pub fn build_entry(name: &str, page: &str, kind: &str, sha: &str, label: &str, l
 }
 
 /// An exclusive lock on `<ledger>.lock`, released on drop. Polls rather than blocks forever.
-struct LedgerLock(i32);
+struct LedgerLock(#[allow(dead_code, reason = "held for the lock: closing the file releases it")] fs::File);
 
 impl LedgerLock {
     fn take(path: &Path, wait: Duration) -> Result<LedgerLock, LedgerError> {
-        use std::os::unix::ffi::OsStrExt;
         let mut lock_path = path.as_os_str().to_os_string();
         lock_path.push(".lock");
-        let c = std::ffi::CString::new(Path::new(&lock_path).as_os_str().as_bytes()).map_err(|_| LedgerError("the ledger path holds a NUL".to_string()))?;
-        // SAFETY: `open` with a NUL-terminated path and plain flags.
-        let fd = unsafe { libc::open(c.as_ptr(), libc::O_CREAT | libc::O_RDWR | libc::O_CLOEXEC, 0o600) };
-        if fd < 0 {
-            return err(format!("cannot open {}: {}", Path::new(&lock_path).display(), std::io::Error::last_os_error()));
+        if lock_path.as_encoded_bytes().contains(&0) {
+            return err("the ledger path holds a NUL".to_string());
         }
+        let file = files::open_lock_file_following(&lock_path).map_err(|e| LedgerError(format!("cannot open {}: {e}", Path::new(&lock_path).display())))?;
         let end = Instant::now() + wait;
         loop {
-            // SAFETY: `fd` is a descriptor this function owns.
-            if unsafe { libc::flock(fd, libc::LOCK_EX | libc::LOCK_NB) } == 0 {
-                return Ok(LedgerLock(fd));
+            if matches!(flock::try_lock_exclusive(&file), Ok(true)) {
+                return Ok(LedgerLock(file));
             }
             if Instant::now() >= end {
-                // SAFETY: closing the descriptor opened above.
-                unsafe { libc::close(fd) };
                 return err(format!("another `record` holds {}.lock and did not let go in {}s: nothing was written", path.display(), wait.as_secs()));
             }
             std::thread::sleep(Duration::from_millis(50));
         }
-    }
-}
-
-impl Drop for LedgerLock {
-    fn drop(&mut self) {
-        // SAFETY: closing the descriptor this guard owns releases the lock.
-        unsafe { libc::close(self.0) };
     }
 }
 

@@ -26,6 +26,8 @@ use std::fs;
 use std::io::Read;
 use std::path::Path;
 
+use iris_os::errno::{self, Errno};
+use iris_os::{account, files};
 use iris_state::contain::normpath;
 use iris_verdict::numeric::{is_finite_number, py_repr};
 use iris_verdict::pystr;
@@ -895,43 +897,32 @@ pub fn parse(doc: &Value, stem: Option<&str>) -> R<Profile> {
 // The directory, read.
 // ---------------------------------------------------------------------------------------------------------------------
 
-/// `os.strerror(errno)`.
-fn strerror(n: i32) -> String {
-    // SAFETY: `strerror` returns a NUL-terminated string valid until the next call on this thread; it is copied at once.
-    unsafe {
-        let p = libc::strerror(n);
-        if p.is_null() { String::new() } else { std::ffi::CStr::from_ptr(p).to_string_lossy().into_owned() }
-    }
-}
-
 /// `_open_judged`: the bytes of one profile file after the file-level checks.
 fn open_judged(path: &Path) -> R<Vec<u8>> {
-    use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
-    let file = fs::OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC).open(path);
+    let file = files::open_read_no_follow(path);
     let file = match file {
         Ok(f) => f,
         Err(e) => {
             let n = e.raw_os_error().unwrap_or(0);
-            if n == libc::ELOOP {
+            if errno::classify(n) == Some(Errno::Loop) {
                 return refuse(None, "is a symbolic link, which iris never reads a profile through");
             }
-            return refuse(None, format!("cannot be opened ({})", crate::pyprint::printable(&strerror(n), Some(60)).as_str()));
+            return refuse(None, format!("cannot be opened ({})", crate::pyprint::printable(&files::strerror(n), Some(60)).as_str()));
         }
     };
     let meta = match file.metadata() {
         Ok(m) => m,
-        Err(e) => return refuse(None, format!("cannot be opened ({})", crate::pyprint::printable(&strerror(e.raw_os_error().unwrap_or(0)), Some(60)).as_str())),
+        Err(e) => return refuse(None, format!("cannot be opened ({})", crate::pyprint::printable(&files::strerror(e.raw_os_error().unwrap_or(0)), Some(60)).as_str())),
     };
     if !meta.file_type().is_file() {
         return refuse(None, "is not a regular file");
     }
-    // SAFETY: `geteuid` takes no argument and cannot fail.
-    let me = unsafe { libc::geteuid() };
-    if meta.uid() != me {
-        return refuse(None, format!("is owned by uid {}, not this user (uid {me})", meta.uid()));
+    let me = account::effective_uid();
+    if files::owner_uid(&meta) != me {
+        return refuse(None, format!("is owned by uid {}, not this user (uid {me})", files::owner_uid(&meta)));
     }
-    if meta.mode() & 0o022 != 0 {
-        return refuse(None, format!("is writable by group or others (mode {:04o}): chmod 600 it", meta.mode() & 0o7777));
+    if files::permission_bits(&meta) & 0o022 != 0 {
+        return refuse(None, format!("is writable by group or others (mode {:04o}): chmod 600 it", files::permission_bits(&meta)));
     }
     if meta.len() as usize > MAX_BYTES {
         return refuse(None, format!("is {} bytes, larger than the {MAX_BYTES} a profile file may be", meta.len()));
@@ -1087,7 +1078,7 @@ pub fn read_capped(directory: &str, fs: &dyn crate::guard::Fs, max_listed: usize
     let mut table = Table { dir: directory.to_string(), state: "ok", note: None, profiles: BTreeMap::new(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
     let meta = match fs::metadata(directory) {
         Ok(m) => m,
-        Err(e) if matches!(e.kind(), std::io::ErrorKind::NotFound) || e.raw_os_error() == Some(libc::ENOTDIR) => {
+        Err(e) if matches!(e.kind(), std::io::ErrorKind::NotFound) || e.raw_os_error().and_then(errno::classify) == Some(Errno::NotDirectory) => {
             if dangling_link(Path::new(directory)) {
                 // something is there and iris cannot read through it: not the same as nothing being there
                 table.state = "unreadable";
@@ -1099,7 +1090,7 @@ pub fn read_capped(directory: &str, fs: &dyn crate::guard::Fs, max_listed: usize
         }
         Err(e) => {
             table.state = "unreadable";
-            table.note = Some(format!("could not be listed ({})", crate::pyprint::printable(&strerror(e.raw_os_error().unwrap_or(0)), Some(60)).as_str()));
+            table.note = Some(format!("could not be listed ({})", crate::pyprint::printable(&files::strerror(e.raw_os_error().unwrap_or(0)), Some(60)).as_str()));
             return table;
         }
     };
@@ -1128,7 +1119,7 @@ pub fn read_capped(directory: &str, fs: &dyn crate::guard::Fs, max_listed: usize
                     }
                     Err(e) => {
                         table.state = "unreadable";
-                        table.note = Some(format!("could not be listed ({})", crate::pyprint::printable(&strerror(e.raw_os_error().unwrap_or(0)), Some(60)).as_str()));
+                        table.note = Some(format!("could not be listed ({})", crate::pyprint::printable(&files::strerror(e.raw_os_error().unwrap_or(0)), Some(60)).as_str()));
                         return table;
                     }
                 }
@@ -1136,7 +1127,7 @@ pub fn read_capped(directory: &str, fs: &dyn crate::guard::Fs, max_listed: usize
         }
         Err(e) => {
             table.state = "unreadable";
-            table.note = Some(format!("could not be listed ({})", crate::pyprint::printable(&strerror(e.raw_os_error().unwrap_or(0)), Some(60)).as_str()));
+            table.note = Some(format!("could not be listed ({})", crate::pyprint::printable(&files::strerror(e.raw_os_error().unwrap_or(0)), Some(60)).as_str()));
             return table;
         }
     }

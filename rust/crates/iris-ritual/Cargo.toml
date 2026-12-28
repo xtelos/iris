@@ -23,8 +23,9 @@ iris-script = { path = "../iris-script" }
 iris-session = { path = "../iris-session" }
 iris-state = { path = "../iris-state" }
 iris-verdict = { path = "../iris-verdict" }
-# D-14: `libc` is also how `src/sandbox_trust.rs` reaches `libnss3.so` (`dlopen`, `dlsym`) to build a pinned run's private certificate store; no crate is added for it.
-libc = "0.2"
+# The system calls under the download and upload doors, the pinned run's private certificate store (`dlopen`) and the rest are in the
+# workspace sibling `iris-os`.
+iris-os = { path = "../iris-os" }
 # P8-29: the graduation ledger hashes (SHA-256 and the per-machine HMAC). `ring` is already in the lock file through `iris-browser`, so no new crate enters
 # the trust boundary; `default-features = false, features = ["std"]` is the same selection `iris-browser` makes.
 ring = { version = "0.17", default-features = false, features = ["std"] }
@@ -32,3 +33,6 @@ ring = { version = "0.17", default-features = false, features = ["std"] }
 # uses, so no crate enters Cargo.lock for it. The certificate verdict is written in this crate (it must be OpenSSL's, not webpki's); `rustls` supplies the
 # record layer, the key exchange and the signature arithmetic (`ring`, through the provider's own tables).
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[dev-dependencies]
+libc = "0.2"

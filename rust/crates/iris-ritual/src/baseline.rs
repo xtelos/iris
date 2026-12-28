@@ -81,24 +81,10 @@ fn number(n: f64) -> Value {
 }
 
 /// `platform.system()`, which the Python stamps as `os`: on a POSIX box it is `os.uname().sysname` as the kernel says it (`Linux` on Linux, `Darwin` on macOS,
-/// `FreeBSD` on FreeBSD), read the same way here; on Windows the Python answers `Windows`. Anything this build cannot name stays null (nothing invented), where the
+/// `FreeBSD` on FreeBSD), read the same way here (`iris_os`). Anything this build cannot name stays null (nothing invented), where the
 /// Python would print an empty string.
 fn system_name() -> Option<String> {
-    #[cfg(unix)]
-    {
-        // SAFETY: `uname` fills the whole struct it is given and nothing else; a zeroed `utsname` is a valid initial value (arrays of `c_char`).
-        let mut u: libc::utsname = unsafe { std::mem::zeroed() };
-        if unsafe { libc::uname(&mut u) } != 0 {
-            return None;
-        }
-        let bytes: Vec<u8> = u.sysname.iter().take_while(|c| **c != 0).map(|c| *c as u8).collect();
-        let name = String::from_utf8(bytes).ok()?;
-        (!name.is_empty()).then_some(name)
-    }
-    #[cfg(not(unix))]
-    {
-        (std::env::consts::OS == "windows").then(|| "Windows".to_string())
-    }
+    iris_os::sys::system_name()
 }
 
 /// `environment(b, viewport)`: what this capture was taken under. Unknown stays null; nothing invented.

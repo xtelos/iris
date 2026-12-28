@@ -24,7 +24,7 @@ fn py_oserror_name(n: i32) -> &'static str {
     }
 }
 
-/// `os.access(path, mode)` (the REAL uid, as the Python's is), public since P8-48: `ffmpeg` locating asks `X_OK` of a file by what the kernel says. See [`files::access`].
+/// `os.access(path, mode)` (the REAL uid, as the Python's is), public so that `ffmpeg` locating can ask `X_OK` of a file by what the kernel says. See [`files::access`].
 pub use iris_os::files::access;
 
 fn lexists(path: &str) -> bool {

@@ -1,0 +1,96 @@
+{
+ "case_sha256": "fe5d8ae66034cefd38c0622ec5082c24111cafeda306de3952870b239fad2b82",
+ "format": 1,
+ "id": "reg-doctor-playwright-build-with-a-link",
+ "observed": {
+  "exit": 1,
+  "stderr": "",
+  "stdout": {
+   "artifact_root": {
+    "escape": "--outside-root / outside_root: true",
+    "path": "$TMP/artifacts",
+    "source": "default"
+   },
+   "chrome_error": null,
+   "chrome_exit_status": null,
+   "chrome_shell": null,
+   "chrome_shell_state": "absent",
+   "chrome_version": null,
+   "flows_dir": "$TMP/config/iris/flows",
+   "flows_fallback_dir": null,
+   "flows_in_checkout": 0,
+   "flows_in_checkout_note": "this iris reads no checkout and ships no flows of its own; every flow is read from flows_dir",
+   "full_chromium_is_not_a_fallback": "it hangs on this box even on a data: URL; iris will not use it",
+   "note": "Playwright's browser is not trusted: $TMP/home/.cache/ms-playwright/chromium_headless_shell-1/chrome-headless-shell-linux64/extra is a symbolic link, which an install never holds (iris will not run it: `chmod g-w,o-w` that path, run `iris browser install`, or set IRIS_CHROME)",
+   "ok": false,
+   "profiles": {
+    "arm": "absent",
+    "collisions": [],
+    "count": 0,
+    "dir": "$TMP/config/iris/profiles",
+    "invalid": [],
+    "local_only": [],
+    "note": null,
+    "shadowing": [],
+    "state": "absent",
+    "widening": []
+   },
+   "servers_state": "$TMP/servers.json",
+   "servers_state_note": null,
+   "servers_state_writable": true,
+   "sessions": [],
+   "sessions_open": 0,
+   "sessions_state": "$TMP/sessions.json",
+   "sessions_state_note": null,
+   "sessions_state_writable": true,
+   "slots": {
+    "arm": null,
+    "beyond_k": [],
+    "dir": "$TMP/slots",
+    "fix": null,
+    "free": 4,
+    "held_sessions": 0,
+    "holders": [],
+    "note": null,
+    "occupied": 0,
+    "reason": null,
+    "slots": 4,
+    "state": "not-created",
+    "unusable": {},
+    "wait": 30.0
+   },
+   "target_policy": {
+    "allowable_by_flag": [
+     "file",
+     "view-source"
+    ],
+    "allowed_schemes": [
+     "http",
+     "https",
+     "data",
+     "about:blank"
+    ],
+    "arm": "refused:scheme",
+    "env": "IRIS_ALLOW_SCHEMES",
+    "env_allowed": [],
+    "env_ignored": [],
+    "everything_else": "refused",
+    "flag": "--allow-scheme SCHEME (repeatable; not offered over MCP)",
+    "host_reach": "any http(s) host is reachable, loopback and internal services included; there is no host allowlist (the SSRF half of S-01 is accepted by design)",
+    "never_allowed": [
+     "javascript"
+    ],
+    "state": "refused:scheme"
+   }
+  }
+ },
+ "owner": "P8-21",
+ "recorded_with": {
+  "browser_build": null,
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "reviewed_by": "the implementing agent, against discover.rs playwright_build and trust.rs; the golden diff is for review"
+ }
+}

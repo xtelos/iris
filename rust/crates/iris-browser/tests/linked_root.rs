@@ -96,7 +96,7 @@ fn a_refused_install_names_the_path_and_what_is_wrong_and_advises_chmod_only_for
     chmod(&l.top.join("srv"), 0o777);
     let why = refusal(&l);
     assert!(why.contains(&format!("{} is writable by everyone", l.top.join("srv").display())), "{why}");
-    assert!(why.contains("`chmod g-w,o-w`") && why.contains("iris will not run it"), "{why}");
+    assert!(why.contains("`chmod g-w,o-w` that path, then remove ") && why.contains("run `iris browser install` again") && why.contains("iris will not run it"), "{why}");
 
     let l = Linked::new("advice-link");
     symlink("/bin/true", l.real_dir().join("planted")).unwrap();

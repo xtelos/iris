@@ -164,11 +164,11 @@ pub fn installed_for_use_with(root: &Path, version: &str, build: &Build, honour_
     let (binary, recorded) = match inspect(root, version, build, honour_shield) {
         Ok(found) => found,
         Err(problem) => {
-            let advice = if problem.write_bit {
-                format!("{}, or set IRIS_CHROME", crate::trust::TAKE_WRITE_AWAY)
-            } else {
-                format!("remove {} and run `iris browser install` again, or set IRIS_CHROME", dir.display())
-            };
+            // Only the browser binary is hashed, so whoever could write here may have changed the files it loads: a corrected permission is
+            // not enough on its own, and on a path inside the build it is not needed, because the build goes.
+            let inside = problem.path.starts_with(&dir) || fs::canonicalize(&dir).is_ok_and(|real| problem.path.starts_with(real));
+            let first = if problem.write_bit && !inside { format!("{}, then ", crate::trust::TAKE_WRITE_AWAY) } else { String::new() };
+            let advice = format!("{first}remove {} and run `iris browser install` again, or set IRIS_CHROME", dir.display());
             // the path and what is wrong with it come first: a door that shortens a long sentence keeps them
             return Use::Refused(format!(
                 "{}: the browser installed at {} is not a complete, trusted install of chrome-headless-shell {version}, so iris will not run it ({advice})",

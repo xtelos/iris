@@ -297,7 +297,7 @@ pub fn is_link_or_not_directory(e: &io::Error) -> bool {
 /// NUL is `false`. It asks what the kernel says and never reads mode bits (a mode-755 file on a `noexec` mount, or an owner-only
 /// file of somebody else's, is not executable by this user whatever its bits say). Takes any path, so a name that is not UTF-8 is
 /// asked about as it is.
-pub fn access(path: impl AsRef<Path>, mode: i32) -> bool {
+fn access(path: impl AsRef<Path>, mode: i32) -> bool {
     let Ok(c) = CString::new(path.as_ref().as_os_str().as_bytes()) else { return false };
     // SAFETY: `c` is a NUL-terminated path that outlives the call.
     unsafe { libc::access(c.as_ptr(), mode) == 0 }

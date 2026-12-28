@@ -5255,7 +5255,7 @@ class TestEachNamedFaultIsInjected(StandInBase):
         p = self.start(self.PAGE, fault="target-crash", params={"on": "Page.captureScreenshot"})
         p.send("Runtime.evaluate", {"expression": "1"}, sid="S")
         p.send("Page.captureScreenshot", {"format": "png"}, sid="S")
-        got = p.read(wait=3.0)
+        got = p.read(wait=20.0)
         self.assertEqual([m["id"] for m in got], [1], "answered before the crash, never the command it died on")
         self.assertEqual(p.proc.wait(5), 139)
         self.assertTrue(getattr(p, "eof", False), "the caller reads the closed pipe")

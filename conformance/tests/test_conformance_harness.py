@@ -154,7 +154,7 @@ class TestSeed(unittest.TestCase):
         # The seed is the 20 cases P8-07 recorded; the security rows of P8-09 (tag `security-*`) are held by
         # `tests/test_security_rows.py`, and the census test below covers both sets.
         cls.everything = schema.load_cases()
-        cls.cases = [c for c in cls.everything if not c["id"].startswith(("sec-", "bt-", "si-", "st-", "clk-", "reg-", "fr-", "dr-", "rd-", "tls-"))]
+        cls.cases = [c for c in cls.everything if not c["id"].startswith(("sec-", "bt-", "si-", "st-", "clk-", "reg-", "fr-", "dr-", "rd-", "tls-", "ph-"))]
 
     def test_the_seed_is_twenty_cli_cases_with_one_owner_each(self):
         self.assertEqual(len(self.cases), 20)

@@ -84,7 +84,7 @@ What the shield does not cover:
 - A page that turns an ordinary field into a password field while iris is typing into it is shielded from the end of that step, so that step's typing is in the film.
 - iris reads the field, not what you typed: a secret typed into a field it reads as ordinary is filmed.
 
-A flow or screenplay step that would type a `{{user}}` or `{{pass}}` placeholder is refused. `flow save` leaves out, and names in `skipped`, a step that typed into a credential field, a step holding a password the session typed, a step whose value was meant for a field iris never read, and a step that answered a prompt with text. A dialog answer whose text reached no page (a dismissed prompt) is saved without the text, and the save's `reason` says so instead.
+A flow or screenplay step that would type a `{{user}}` or `{{pass}}` placeholder is refused. `flow save` leaves out, and names in `skipped`, a step that typed into a credential field, a step holding a password the session typed, a step holding a credential placeholder, a step whose value was meant for a field iris never read, and a step that answered a prompt with text. A dialog answer whose text reached no page (a dismissed prompt) is saved without the text, and the save's `reason` says so instead.
 
 ## Cutting a take
 

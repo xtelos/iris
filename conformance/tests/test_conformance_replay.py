@@ -87,7 +87,7 @@ class TestTheSeedReplaysEqual(Replays):
     @classmethod
     def setUpClass(cls):
         cls.everything = schema.load_cases()
-        cls.cases = [c for c in cls.everything if not c["id"].startswith(("sec-", "bt-", "si-", "st-", "clk-", "reg-", "fr-", "dr-", "rd-", "tls-"))]
+        cls.cases = [c for c in cls.everything if not c["id"].startswith(("sec-", "bt-", "si-", "st-", "clk-", "reg-", "fr-", "dr-", "rd-", "tls-", "ph-"))]
 
     def test_replay_equal_against_the_recorded_goldens(self):
         """The seed replays equal. In the no-browser leg the two cases that need a real browser are selected out; in

@@ -26,7 +26,7 @@ ABSENT. Nothing under `iris/` changed to make this so; what changed is in `confo
 
 **How `bin/gate` replays (the cutover gate, D-24).** The gate does not call `python3 -m conformance.harness replay` once: it runs `bin/gate_replay.py`, which loads the same cases
 and the same quarantine and calls `suite.run_suite` in lanes, against the conformance front the gate built into its own directory and COPIED OUT of the build tree (a conformance build
-finds a checkout by walking up from its own path, and a worktree under another checkout would find that one). The replayed set is every case the harness loads (2131), less any id named in `conformance/contract/replay-excluded.json` with a written reason and the gate step that judges it
+finds a checkout by walking up from its own path, and a worktree under another checkout would find that one). The replayed set is every case the harness loads (2135), less any id named in `conformance/contract/replay-excluded.json` with a written reason and the gate step that judges it
 case for case (none today; the five families the old module skipped replay equal against the Rust front). The stamp's `of=` is the whole loaded set and `excluded=N` appears beside it when N is above 0. Lanes: `free` (no browser, 8 workers), `light` (a browser, 8 workers),
 `heavy` (a browser and a real-time answer: a settle window, a film, a take, a popup, a learn budget, a tab, viewport or `ls` case, and every quarantined case; 4 workers), then the `serial`
 lane alone, then the `sec-` rows that print a path (a golden naming `$TMP`) again under a TMPDIR eight levels deep (`--nightly`: every `sec-` row under a one-level and an eight-level TMPDIR).

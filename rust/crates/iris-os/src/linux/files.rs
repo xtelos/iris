@@ -194,6 +194,24 @@ pub fn change_stamp(meta: &Metadata) -> ChangeStamp {
     ChangeStamp { size: meta.size(), mtime: meta.mtime(), mtime_nsec: meta.mtime_nsec(), ctime: meta.ctime(), ctime_nsec: meta.ctime_nsec(), links: meta.nlink() }
 }
 
+/// The gid of the group that owns the file.
+#[must_use]
+pub fn group_gid(meta: &Metadata) -> u32 {
+    meta.gid()
+}
+
+/// May its group write it?
+#[must_use]
+pub fn is_group_writable(meta: &Metadata) -> bool {
+    meta.mode() & 0o020 != 0
+}
+
+/// May a member of its group pass through it?
+#[must_use]
+pub fn is_searchable_by_group(meta: &Metadata) -> bool {
+    meta.mode() & 0o010 != 0
+}
+
 /// May everybody write it?
 #[must_use]
 pub fn is_world_writable(meta: &Metadata) -> bool {

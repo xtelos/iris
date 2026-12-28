@@ -11,15 +11,16 @@
 //! anyone can write into (`/tmp`) could otherwise exec a `bin/iris` somebody planted in a parent. A candidate is refused unless the
 //! `bin/iris`, the `iris/cli.py` beside it and every directory from there up to `/` belong to this user or to root, no file there is
 //! world-writable, and no directory is world-writable without the sticky bit (a sticky one lets nobody replace what is not theirs, which
-//! is what `/tmp` is; a directory with no search permission for others shields everything below it, because nobody else can reach
-//! it). Group write is trusted (the usual private group of one); a checkout on a world-writable mount, such as a Windows
-//! drive under WSL, is refused by name and the human moves it. A conformance build also honours `IRIS_FRONT_PYTHON` (a path to a
+//! is what `/tmp` is; a directory nobody else can pass shields everything below it). Group write is the same question as world write
+//! unless the group is this user's own private group (`iris_browser::trust`, whose rule this is); a checkout on a world-writable mount,
+//! such as a Windows drive under WSL, is refused by name and the human moves it. A conformance build also honours `IRIS_FRONT_PYTHON` (a path to a
 //! `bin/iris`), so the harness can point a binary built anywhere (and a copy of the install tree a case edits) at its Python.
 
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use iris_browser::trust;
 use iris_os::{account, files};
 
 /// How the front runs the Python. The real one execs; a test's records what it was asked.
@@ -43,10 +44,9 @@ fn current_uid() -> u32 {
 }
 
 /// Why `path` (a file or a directory) cannot be trusted as part of the place the Python runs from, or `None`. `uid` is the user
-/// the front runs as; root's ownership is trusted too (a system install). `shielded` says a directory above this one has no search
-/// permission for others, so nobody outside the owner and the group can reach what is below it, and a world-writable bit down there
-/// lets nobody in (on one box the checkouts' parent is 0777 under a 0750 home).
-fn untrusted(path: &Path, uid: u32, directory: bool, shielded: bool) -> (Option<String>, bool) {
+/// the front runs as; root's ownership is trusted too (a system install). `shielded` says a directory above this one keeps everybody else
+/// out of what is below it, so a write bit down there lets nobody in (on one box the checkouts' parent is 0777 under a 0750 home).
+fn untrusted(path: &Path, uid: u32, directory: bool, shielded: bool, private: &dyn Fn(u32) -> bool) -> (Option<String>, bool) {
     let meta = match std::fs::metadata(path) {
         Ok(m) => m,
         Err(e) => return (Some(format!("{} cannot be read ({e})", path.display())), shielded),
@@ -58,33 +58,38 @@ fn untrusted(path: &Path, uid: u32, directory: bool, shielded: bool) -> (Option<
     if owner != uid && owner != 0 {
         return (Some(format!("{} is owned by uid {owner}, not by this user (uid {uid}) or root", path.display())), shielded);
     }
-    if !shielded && files::is_world_writable(&meta) && !(directory && files::is_sticky(&meta)) {
-        return (Some(format!("{} is writable by everyone{}", path.display(), if directory { " and not sticky" } else { "" })), shielded);
+    if let Some(why) = (!shielded).then(|| trust::write_problem(path, &meta, private)).flatten() {
+        return (Some(why), shielded);
     }
-    (None, shielded || (directory && !files::is_searchable_by_others(&meta)))
+    (None, shielded || (directory && trust::shields(&meta, private)))
 }
 
 /// The first reason the install tree rooted at `dir` (holding `bin/iris` and `iris/cli.py`) cannot be trusted, or `None`. Directories
 /// are judged from `/` downward, so a shielding directory is known before what is under it is judged.
-fn tree_problem(dir: &Path, uid: u32) -> Option<String> {
+fn tree_problem(dir: &Path, uid: u32, private: &dyn Fn(u32) -> bool) -> Option<String> {
     let mut chain: Vec<PathBuf> = dir.join("bin").ancestors().map(Path::to_path_buf).collect();
     chain.reverse();
     let mut shielded = false;
     for d in &chain {
-        let (problem, now) = untrusted(d, uid, true, shielded);
+        let (problem, now) = untrusted(d, uid, true, shielded, private);
         if problem.is_some() {
             return problem;
         }
         shielded = now;
     }
-    untrusted(&dir.join("bin").join("iris"), uid, false, shielded).0
-        .or_else(|| untrusted(&dir.join("iris").join("cli.py"), uid, false, shielded).0)
-        .or_else(|| untrusted(&dir.join("iris"), uid, true, shielded).0)
+    untrusted(&dir.join("bin").join("iris"), uid, false, shielded, private).0
+        .or_else(|| untrusted(&dir.join("iris").join("cli.py"), uid, false, shielded, private).0)
+        .or_else(|| untrusted(&dir.join("iris"), uid, true, shielded, private).0)
 }
 
 /// The nearest TRUSTED `bin/iris` above `exe` that sits beside `iris/cli.py` and is not `exe` itself, judged as `uid`. When there is
 /// none the error says why: the first candidate refused and the reason, or that no candidate exists.
 pub fn locate_with(exe: &Path, uid: u32) -> Result<PathBuf, String> {
+    locate_judging(exe, uid, &trust::private_group_of_this_user())
+}
+
+/// [`locate_with`] with the account question injected.
+fn locate_judging(exe: &Path, uid: u32, private: &dyn Fn(u32) -> bool) -> Result<PathBuf, String> {
     let exe = std::fs::canonicalize(exe).map_err(|e| format!("iris: cannot read this binary's own path: {e}"))?;
     let mut refused: Option<String> = None;
     for dir in exe.ancestors().skip(1) {
@@ -93,7 +98,7 @@ pub fn locate_with(exe: &Path, uid: u32) -> Result<PathBuf, String> {
             continue;
         }
         let Ok(real_dir) = std::fs::canonicalize(dir) else { continue };
-        match tree_problem(&real_dir, uid) {
+        match tree_problem(&real_dir, uid, private) {
             None => return Ok(candidate),
             Some(why) => {
                 refused.get_or_insert_with(|| format!("iris: refusing the Python fallback at {}: {why}", candidate.display()));
@@ -310,6 +315,20 @@ mod tests {
         chmod(&root.join("bin/iris"), 0o777);
         let err = locate_with(&exe, me).unwrap_err();
         assert!(err.contains(&inner.join("bin/iris").display().to_string()), "the NEAREST refusal is the one named: {err}");
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn a_tree_a_shared_group_can_write_is_refused_and_a_private_group_is_not() {
+        let (root, exe) = planted("group");
+        let me = current_uid();
+        for (which, mode) in [("", 0o775), ("bin", 0o775), ("bin/iris", 0o775), ("iris/cli.py", 0o664)] {
+            chmod(&root.join(which), mode);
+            let err = locate_judging(&exe, me, &|_| false).unwrap_err();
+            assert!(err.contains("is writable by its group"), "{which}: {err}");
+            assert_eq!(locate_judging(&exe, me, &|_| true), Ok(root.join("bin/iris")), "{which}");
+            chmod(&root.join(which), mode & !0o020);
+        }
         fs::remove_dir_all(&root).unwrap();
     }
 

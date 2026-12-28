@@ -17,7 +17,8 @@
 //! * [`files`]: opens that follow no link, a directory held open and worked in by name, a file's owner, mode, identity and link
 //!   count, access and free-space questions, and the sync of a directory;
 //! * [`flock`]: a lock on an open file, and the kernel's table of who holds one;
-//! * [`account`]: the real and effective uid this process runs as, and its home in the password database;
+//! * [`account`]: the real and effective uid this process runs as, its home in the password database, and whether a group is a user's own
+//!   private one;
 //! * [`path`]: what is absolute, how two parts join, dots, the last component, the parent, the parts, and whether one path is
 //!   inside another, all from the text alone;
 //! * [`errno`]: which failure an error number is, for a caller that words each one itself;

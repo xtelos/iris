@@ -94,7 +94,7 @@ pub fn final_dir(root: &Path, version: &str, build: &Build) -> PathBuf {
 }
 
 /// The installed binary of `build`, when a complete install of exactly this build is there AND the tree can be trusted
-/// (`trust::tree_problem`: owned by this user or root, nothing world-writable, no link): the directory is a real directory, its receipt
+/// (`trust::tree_problem`: owned by this user or root, nothing another user can write, no link): the directory is a real directory, its receipt
 /// is byte-for-byte the one this build writes (with the binary hash it records, equal to the pin's when the pin has one), and the binary
 /// is a plain executable file. Hashes nothing (a diagnostic stays cheap); a half-extracted tree cannot pass because the tree only ever
 /// appears by rename. Used for discovery only in `discover::Mode::Installed`: see `discover.rs`; [`installed_for_use`] adds the hash check.

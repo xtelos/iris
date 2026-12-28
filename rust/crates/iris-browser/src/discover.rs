@@ -168,16 +168,13 @@ fn playwright_build(dir: &Path, candidate: std::ffi::OsString) -> Discovery {
     match judged {
         Ok(exec) => Discovery::Found { path: lossy_os(&candidate), exec: exec.into_os_string(), source: Source::PlaywrightCache },
         Err(problem) => {
-            // a build somebody else could write may already be changed and iris holds no hash for it, so the advice is to replace it,
-            // never to correct its permissions and go on; a directory above it is not part of it, and is corrected first
             let build = std::fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf());
-            let first = if problem.write_bit && !problem.path.starts_with(&build) { format!("{}, then ", crate::trust::TAKE_WRITE_AWAY) } else { String::new() };
+            let advice = crate::trust::remedy(&problem, &build, &format!("delete the build at {} and download it again, or run `iris browser install`", lossy_os(build.as_os_str())));
             Discovery::InstalledRefused {
                 // the path and what is wrong with it come first: a door that shortens a long sentence keeps them
                 reason: format!(
-                    "Playwright's browser is not trusted: {} (iris will not run it: {first}delete the build at {} and download it again, or run `iris browser install`, or set IRIS_CHROME)",
-                    problem.why,
-                    lossy_os(build.as_os_str())
+                    "Playwright's browser is not trusted: {} (iris will not run it: {advice}, or set IRIS_CHROME)",
+                    problem.why
                 ),
             }
         }

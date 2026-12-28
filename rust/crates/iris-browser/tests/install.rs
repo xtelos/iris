@@ -477,6 +477,27 @@ fn an_extracted_binary_that_is_not_the_pinned_one_is_refused() {
 }
 
 #[test]
+fn a_build_that_somebody_else_could_write_is_removed_before_it_is_installed_again() {
+    use std::os::unix::fs::PermissionsExt;
+    let scratch = Scratch::new("replace");
+    let archive = zip(&good_items());
+    let pin = pin_for(&archive);
+    let (out, _) = run(&scratch, archive.clone());
+    let dir = out.binary.unwrap().parent().unwrap().to_path_buf();
+    let fetch = MemFetch::new(archive);
+    let removed = format!("remove {} and run this again", dir.display());
+    // above the build: its permission is corrected first, and the build still goes. The build itself: it goes, and that is all
+    for (at, chmod_first) in [(dir.parent().unwrap().to_path_buf(), true), (dir.clone(), false)] {
+        std::fs::set_permissions(&at, std::fs::Permissions::from_mode(0o777)).unwrap();
+        let out = install::install_with(&scratch.root(), V, &pin, &fetch, &Limits::default(), false);
+        std::fs::set_permissions(&at, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert_eq!(out.cause.as_deref(), Some("untrusted-root"), "{}", out.reason);
+        assert!(out.reason.contains(&removed), "{}", out.reason);
+        assert_eq!(out.reason.contains("chmod"), chmod_first, "{}", out.reason);
+    }
+}
+
+#[test]
 fn a_root_under_a_directory_the_trust_rule_rejects_is_refused_up_front_and_installs_nothing() {
     use std::os::unix::fs::PermissionsExt;
     let scratch = Scratch::new("untrusted-root");

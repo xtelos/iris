@@ -164,14 +164,10 @@ pub fn installed_for_use_with(root: &Path, version: &str, build: &Build, honour_
     let (binary, recorded) = match inspect(root, version, build, honour_shield) {
         Ok(found) => found,
         Err(problem) => {
-            // Only the browser binary is hashed, so whoever could write here may have changed the files it loads: a corrected permission is
-            // not enough on its own, and on a path inside the build it is not needed, because the build goes.
-            let inside = problem.path.starts_with(&dir) || fs::canonicalize(&dir).is_ok_and(|real| problem.path.starts_with(real));
-            let first = if problem.write_bit && !inside { format!("{}, then ", crate::trust::TAKE_WRITE_AWAY) } else { String::new() };
-            let advice = format!("{first}remove {} and run `iris browser install` again, or set IRIS_CHROME", dir.display());
+            let advice = crate::trust::remedy(&problem, &dir, &format!("remove {} and run `iris browser install` again", dir.display()));
             // the path and what is wrong with it come first: a door that shortens a long sentence keeps them
             return Use::Refused(format!(
-                "{}: the browser installed at {} is not a complete, trusted install of chrome-headless-shell {version}, so iris will not run it ({advice})",
+                "{}: the browser installed at {} is not a complete, trusted install of chrome-headless-shell {version}, so iris will not run it ({advice}, or set IRIS_CHROME)",
                 problem.why,
                 dir.display()
             ));
@@ -375,12 +371,20 @@ pub fn install_with(root: &Path, version: &str, build: &Build, fetch: &dyn Fetch
     }
     // THE TRUST RULE IS JUDGED BEFORE ANYTHING IS MADE OR WRITTEN. A tree under a directory the rule rejects would be installed and then never
     // accepted (`installed_binary` says no, and the next run loops on "exists and is not a complete install"), so it is refused up front.
-    if let Some(problem) = crate::trust::ancestors_fault(&final_dir(root, version, build), honour_shield, &crate::trust::private_group_of_this_user(), &files::has_access_acl) {
-        let first = if problem.write_bit { format!("{}, or ", crate::trust::TAKE_WRITE_AWAY) } else { String::new() };
+    let dest = final_dir(root, version, build);
+    if let Some(problem) = crate::trust::ancestors_fault(&dest, honour_shield, &crate::trust::private_group_of_this_user(), &files::has_access_acl) {
+        // a build that is already there is replaced and never accepted by the next run just because its permissions were corrected
+        let first = if fs::symlink_metadata(&dest).is_ok() && (problem.write_bit || problem.path.starts_with(&dest)) {
+            format!("{}, or ", crate::trust::remedy(&problem, &dest, &format!("remove {} and run this again", dest.display())))
+        } else if problem.write_bit {
+            format!("{}, or ", crate::trust::TAKE_WRITE_AWAY)
+        } else {
+            String::new()
+        };
         return failed(
             INSTALL_FAILED,
             "untrusted-root",
-            format!("iris will not install under {}: {}; {first}point XDG_DATA_HOME (or HOME) at a directory only you can write. Nothing was downloaded or installed", root.display(), problem.why),
+            format!("iris will not install under {}: {}; {first}{}. Nothing was downloaded or installed", root.display(), problem.why, crate::trust::ELSEWHERE),
         );
     }
     // first of all, before even an already-complete install is reported: whatever a killed install left is swept every time
@@ -393,7 +397,6 @@ pub fn install_with(root: &Path, version: &str, build: &Build, fetch: &dyn Fetch
             binary: Some(binary),
         };
     }
-    let dest = final_dir(root, version, build);
     if fs::symlink_metadata(&dest).is_ok() {
         return failed(
             INSTALL_FAILED,

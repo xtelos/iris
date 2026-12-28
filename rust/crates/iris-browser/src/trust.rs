@@ -43,6 +43,25 @@ impl Problem {
 /// What to say to do about a write permission that lets somebody else in.
 pub(crate) const TAKE_WRITE_AWAY: &str = "`chmod g-w,o-w` that path";
 
+/// What to do about `problem` when a build stands at `build` and `replace` says how to replace it.
+///
+/// The build always goes: iris hashes the browser binary at most and never the files it loads, so whoever could write to it, or above it,
+/// may have changed them, and a corrected permission is not enough on its own. A directory above the build has to be put right first. When
+/// a permission is not what is wrong up there (its owner, say), a new build in the same place would be refused too, so it goes elsewhere.
+pub(crate) fn remedy(problem: &Problem, build: &Path, replace: &str) -> String {
+    let inside = problem.path.starts_with(build) || fs::canonicalize(build).is_ok_and(|real| problem.path.starts_with(real));
+    if inside {
+        replace.to_string()
+    } else if problem.write_bit {
+        format!("{TAKE_WRITE_AWAY}, then {replace}")
+    } else {
+        format!("{ELSEWHERE} and run `iris browser install`")
+    }
+}
+
+/// Where a build can go when the directories above this one cannot be trusted.
+pub(crate) const ELSEWHERE: &str = "point XDG_DATA_HOME (or HOME) at a directory only you can write";
+
 /// "Is this gid a group with nobody in it but the user iris runs as, or nobody but root?", asked of the account files once per gid.
 /// Root's own group counts because root's ownership does: a system directory that is `root:root` and group-writable lets nobody new in.
 #[must_use]
@@ -235,4 +254,23 @@ fn chain_problem(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool
         shielded = honour_shield && (shielded || shields(d, &meta, private, has_acl));
     }
     None
+}
+
+#[cfg(test)]
+mod remedy_tests {
+    use super::{remedy, Problem};
+    use std::path::Path;
+
+    #[test]
+    fn the_build_is_replaced_and_moved_when_what_is_above_it_cannot_be_put_right() {
+        let build = Path::new("/no-such-place/browser/1");
+        let say = |path: &str, write_bit: bool| remedy(&Problem { path: path.into(), why: String::new(), write_bit }, build, "replace it");
+        assert_eq!(say("/no-such-place/browser/1/lib.so", true), "replace it");
+        assert_eq!(say("/no-such-place/browser/1", false), "replace it");
+        assert_eq!(say("/no-such-place", true), "`chmod g-w,o-w` that path, then replace it");
+        let owner = say("/no-such-place", false);
+        assert!(owner.contains("XDG_DATA_HOME") && !owner.contains("replace it") && !owner.contains("chmod"), "{owner}");
+        // a neighbour whose name only starts the same is not inside
+        assert!(say("/no-such-place/browser/10", true).starts_with("`chmod"));
+    }
 }

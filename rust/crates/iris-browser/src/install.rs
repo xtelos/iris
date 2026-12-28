@@ -24,11 +24,13 @@
 //!
 //! This module executes nothing it downloaded. Running the new binary (`--version`) is a separate, later step the caller takes.
 
-use std::fs::{self, DirBuilder, File, OpenOptions};
+use std::fs::{self, File};
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use iris_os::account::effective_uid;
+use iris_os::files;
 use ring::digest::{Context, SHA256};
 
 use crate::extract::{self, Cause, Limits, RECEIPT};
@@ -223,13 +225,7 @@ impl Staging {
         for attempt in 0..8u32 {
             let nanos = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.subsec_nanos());
             let path = root.join(format!("{STAGING_PREFIX}{pid}-{nanos:08x}-{attempt}"));
-            let mut b = DirBuilder::new();
-            #[cfg(unix)]
-            {
-                use std::os::unix::fs::DirBuilderExt;
-                b.mode(0o700);
-            }
-            match b.create(&path) {
+            match files::dir_builder(0o700).create(&path) {
                 Ok(()) => {
                     // this install's claim on the directory: an exclusive lock on a file inside it, held until the guard drops (or the
                     // process dies, which is the point: the kernel releases it)
@@ -264,11 +260,8 @@ const SWEEP_NO_LOCK_AGE: std::time::Duration = std::time::Duration::from_secs(60
 /// a symbolic link, which is left alone and never followed) owned by this user; it is older than [`SWEEP_MIN_AGE`]; and nobody holds
 /// the lock on its `.held` file (a live install does, and the kernel drops it when that process dies). A name, a pid in a name, or a
 /// start time is never what decides: an install that holds the lock is live whatever it is called. Returns how many were removed.
-#[cfg(unix)]
 pub fn sweep_abandoned(root: &Path) -> usize {
-    use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
-    // SAFETY: `geteuid` takes no argument and cannot fail.
-    let me = unsafe { libc::geteuid() };
+    let me = effective_uid();
     let Ok(entries) = fs::read_dir(root) else { return 0 };
     let mut removed = 0;
     for entry in entries.flatten() {
@@ -279,14 +272,14 @@ pub fn sweep_abandoned(root: &Path) -> usize {
         }
         let path = root.join(name);
         let Ok(meta) = fs::symlink_metadata(&path) else { continue };
-        if !meta.file_type().is_dir() || meta.uid() != me {
+        if !meta.file_type().is_dir() || files::owner_uid(&meta) != me {
             continue;
         }
         let age = meta.modified().ok().and_then(|m| SystemTime::now().duration_since(m).ok()).unwrap_or_default();
         if age < SWEEP_MIN_AGE {
             continue;
         }
-        let held = fs::OpenOptions::new().read(true).write(true).custom_flags(libc::O_NOFOLLOW).open(path.join(HELD));
+        let held = files::open_read_write_no_follow(path.join(HELD));
         let abandoned = match held {
             Ok(f) => f.try_lock().is_ok(),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => age >= SWEEP_NO_LOCK_AGE,
@@ -297,11 +290,6 @@ pub fn sweep_abandoned(root: &Path) -> usize {
         }
     }
     removed
-}
-
-#[cfg(not(unix))]
-pub fn sweep_abandoned(_root: &Path) -> usize {
-    0
 }
 
 impl Drop for Staging {
@@ -355,15 +343,8 @@ impl Write for Download {
     }
 }
 
-#[cfg(unix)]
 fn private_file(path: &Path) -> std::io::Result<File> {
-    use std::os::unix::fs::OpenOptionsExt;
-    OpenOptions::new().read(true).write(true).create_new(true).mode(0o600).open(path)
-}
-
-#[cfg(not(unix))]
-fn private_file(path: &Path) -> std::io::Result<File> {
-    OpenOptions::new().read(true).write(true).create_new(true).open(path)
+    files::create_private_read_write(path)
 }
 
 fn failed(state: &'static str, cause: &str, reason: String) -> Outcome {
@@ -410,13 +391,8 @@ pub fn install_with(root: &Path, version: &str, build: &Build, fetch: &dyn Fetch
         );
     }
     let mut made_root = MadeRoot { made: MadeRoot::missing(&dest), keep: false };
-    let mut b = DirBuilder::new();
+    let mut b = files::dir_builder(0o700);
     b.recursive(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::DirBuilderExt;
-        b.mode(0o700);
-    }
     if let Err(e) = b.create(root) {
         return failed(INSTALL_FAILED, "root", format!("could not make the install directory {}: {e}", root.display()));
     }
@@ -466,13 +442,7 @@ pub fn install_with(root: &Path, version: &str, build: &Build, fetch: &dyn Fetch
         }
     };
     let tree = staging.path.join("tree");
-    let mut tb = DirBuilder::new();
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::DirBuilderExt;
-        tb.mode(0o755);
-    }
-    if let Err(e) = tb.create(&tree) {
+    if let Err(e) = files::dir_builder(0o755).create(&tree) {
         return failed(INSTALL_FAILED, "staging", format!("could not make {}: {e}", tree.display()));
     }
     if let Err(r) = extract::extract(&mut archive, &tree, build.top_dir, limits) {
@@ -508,13 +478,8 @@ pub fn install_with(root: &Path, version: &str, build: &Build, fetch: &dyn Fetch
 
     // 7. the rename is the install
     if let Some(parent) = dest.parent() {
-        let mut pb = DirBuilder::new();
+        let mut pb = files::dir_builder(0o700);
         pb.recursive(true);
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::DirBuilderExt;
-            pb.mode(0o700);
-        }
         if let Err(e) = pb.create(parent) {
             return failed(INSTALL_FAILED, "rename", format!("could not make {}: {e}", parent.display()));
         }

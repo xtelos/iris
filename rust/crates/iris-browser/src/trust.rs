@@ -14,14 +14,10 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-#[cfg(unix)]
-fn me() -> u32 {
-    // SAFETY: `geteuid` takes no argument and cannot fail.
-    unsafe { libc::geteuid() }
-}
+use iris_os::account::effective_uid;
+use iris_os::files;
 
 /// The first reason `dir` (and everything in it) cannot be trusted, or `None`.
-#[cfg(unix)]
 #[must_use]
 pub fn tree_problem(dir: &Path) -> Option<String> {
     tree_problem_with(dir, true)
@@ -29,17 +25,14 @@ pub fn tree_problem(dir: &Path) -> Option<String> {
 
 /// [`tree_problem`], with the shielding rule switched off (`honour_shield == false`): a world-writable bit is then a problem even below a
 /// directory nobody else can reach. For a test, which cannot choose where its temporary directory is.
-#[cfg(unix)]
 #[must_use]
 pub fn tree_problem_with(dir: &Path, honour_shield: bool) -> Option<String> {
-    use std::os::unix::fs::MetadataExt;
-    let uid = me();
+    let uid = effective_uid();
     let judge = |path: &Path, meta: &fs::Metadata, shielded: bool| -> Option<String> {
-        if meta.uid() != uid && meta.uid() != 0 {
-            return Some(format!("{} is owned by uid {}, not by this user (uid {uid}) or root", path.display(), meta.uid()));
+        if files::owner_uid(meta) != uid && files::owner_uid(meta) != 0 {
+            return Some(format!("{} is owned by uid {}, not by this user (uid {uid}) or root", path.display(), files::owner_uid(meta)));
         }
-        let mode = meta.mode();
-        if !shielded && mode & 0o002 != 0 && !(meta.is_dir() && mode & 0o1000 != 0) {
+        if !shielded && files::is_world_writable(meta) && !(meta.is_dir() && files::is_sticky(meta)) {
             return Some(format!("{} is writable by everyone{}", path.display(), if meta.is_dir() { " and not sticky" } else { "" }));
         }
         None
@@ -59,7 +52,7 @@ pub fn tree_problem_with(dir: &Path, honour_shield: bool) -> Option<String> {
         if let Some(p) = judge(d, &meta, shielded) {
             return Some(p);
         }
-        shielded = honour_shield && (shielded || meta.mode() & 0o001 == 0);
+        shielded = honour_shield && (shielded || !files::is_searchable_by_others(&meta));
     }
     fn walk(at: &Path, shielded: bool, judge: &dyn Fn(&Path, &fs::Metadata, bool) -> Option<String>) -> Option<String> {
         let entries = match fs::read_dir(at) {
@@ -90,11 +83,9 @@ pub fn tree_problem_with(dir: &Path, honour_shield: bool) -> Option<String> {
 
 /// The first reason the directories that EXIST on the way down to `path` (which need not exist yet) cannot be trusted, or `None`: what an
 /// install judges BEFORE it makes or writes anything, so it refuses up front instead of installing a tree it would then never accept.
-#[cfg(unix)]
 #[must_use]
 pub fn ancestors_problem(path: &Path, honour_shield: bool) -> Option<String> {
-    use std::os::unix::fs::MetadataExt;
-    let uid = me();
+    let uid = effective_uid();
     let mut chain: Vec<PathBuf> = path.ancestors().map(Path::to_path_buf).collect();
     chain.reverse();
     let mut shielded = false;
@@ -107,32 +98,13 @@ pub fn ancestors_problem(path: &Path, honour_shield: bool) -> Option<String> {
         if !meta.is_dir() {
             return Some(format!("{} is not a directory", d.display()));
         }
-        if meta.uid() != uid && meta.uid() != 0 {
-            return Some(format!("{} is owned by uid {}, not by this user (uid {uid}) or root", d.display(), meta.uid()));
+        if files::owner_uid(&meta) != uid && files::owner_uid(&meta) != 0 {
+            return Some(format!("{} is owned by uid {}, not by this user (uid {uid}) or root", d.display(), files::owner_uid(&meta)));
         }
-        let mode = meta.mode();
-        if !shielded && mode & 0o002 != 0 && mode & 0o1000 == 0 {
+        if !shielded && files::is_world_writable(&meta) && !files::is_sticky(&meta) {
             return Some(format!("{} is writable by everyone and not sticky", d.display()));
         }
-        shielded = honour_shield && (shielded || mode & 0o001 == 0);
+        shielded = honour_shield && (shielded || !files::is_searchable_by_others(&meta));
     }
-    None
-}
-
-#[cfg(not(unix))]
-#[must_use]
-pub fn ancestors_problem(_path: &Path, _honour_shield: bool) -> Option<String> {
-    None
-}
-
-#[cfg(not(unix))]
-#[must_use]
-pub fn tree_problem(_dir: &Path) -> Option<String> {
-    None
-}
-
-#[cfg(not(unix))]
-#[must_use]
-pub fn tree_problem_with(_dir: &Path, _honour_shield: bool) -> Option<String> {
     None
 }

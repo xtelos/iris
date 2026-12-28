@@ -4880,8 +4880,10 @@ class StandInProc:
         return self.n
 
     def read(self, wait=2.0, want=None):
-        """Messages that arrive within `wait` seconds (stops at `want` of them, or at EOF)."""
+        """Messages that arrive within `wait` seconds (stops at `want` of them, or at EOF). The seconds count from the stand-in being up: a
+        busy machine that takes a second to start an interpreter is not a stand-in that stayed silent."""
         import select
+        self.wait_started()
         out, end = [], time.monotonic() + wait
         while time.monotonic() < end and (want is None or len(out) < want):
             while b"\0" in self.buf:
@@ -4900,6 +4902,18 @@ class StandInProc:
             raw, self.buf = self.buf.split(b"\0", 1)
             out.append(json.loads(raw))
         return out
+
+    def wait_started(self, timeout=30.0):
+        """Until the stand-in's log says it has started, or it has ended, or `timeout` seconds."""
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            if os.path.exists(self.log):
+                with open(self.log) as fh:
+                    if '"start"' in fh.read():
+                        return
+            if self.proc.poll() is not None:
+                return
+            time.sleep(0.005)
 
     def close_commands(self):
         os.close(self.c_w)
@@ -4999,22 +5013,13 @@ class TestTheStandInIsABrowserToIris(StandInBase):
         log = execute.standin_log(p.log)
         self.assertEqual(log["unscripted"], 1, "the harness reads this count and fails the case: standin-unscripted")
 
-    def wait_started(self, p):
-        end = time.monotonic() + 10
-        while time.monotonic() < end:
-            if os.path.exists(p.log):
-                with open(p.log) as fh:
-                    if '"start"' in fh.read():
-                        break
-            time.sleep(0.005)
-
     def test_CONTROL_an_unscripted_question_is_counted_when_iris_closes_the_pipe_and_SIGTERMs_at_once(self):
         """iris's `Browser._close_process` closes fd 3 and 4 and calls `terminate()` with nothing between: the count must already be
         on disk, or be put there by the signal handler, however the race falls (ten fresh stand-ins)."""
         for n in range(10):
             with self.subTest(run=n):
                 p = self.start(self.PAGE, name="sig%d.jsonl" % n)
-                self.wait_started(p)
+                p.wait_started()
                 p.send("DOM.getDocument", {"depth": -1})
                 p.close_commands()
                 p.proc.terminate()
@@ -5022,7 +5027,7 @@ class TestTheStandInIsABrowserToIris(StandInBase):
                 self.assertEqual(execute.standin_log(p.log)["unscripted"], 1)
         # the control for the control: a question it was taught, killed the same way, counts nothing
         q = self.start(self.PAGE, name="sigok.jsonl")
-        self.wait_started(q)
+        q.wait_started()
         q.send("Target.getTargets")
         q.close_commands()
         q.proc.terminate()
@@ -5250,7 +5255,7 @@ class TestEachNamedFaultIsInjected(StandInBase):
         p = self.start(self.PAGE, fault="target-crash", params={"on": "Page.captureScreenshot"})
         p.send("Runtime.evaluate", {"expression": "1"}, sid="S")
         p.send("Page.captureScreenshot", {"format": "png"}, sid="S")
-        got = p.read(wait=3.0)
+        got = p.read(wait=20.0)
         self.assertEqual([m["id"] for m in got], [1], "answered before the crash, never the command it died on")
         self.assertEqual(p.proc.wait(5), 139)
         self.assertTrue(getattr(p, "eof", False), "the caller reads the closed pipe")

@@ -12,12 +12,13 @@
 //!   the process says it is).
 //! * a path ending `/cmdline`: only `iris-os/src/linux/snapshot.rs` reads one, for ONE recorded pid it was handed (the check that a
 //!   recorded browser's own command line names the recorded profile directory; P8-18, `docs/gotchas/sessions-processes-state.md`).
-//! * listing `/proc` (`read_dir` on it): only `iris-os/src/linux/snapshot.rs` and `iris-state/src/identity.rs`, both of which ask by
-//!   process GROUP number, never by name, and only to decide whether a group is empty. `snapshot.rs` also walks PARENT LINKS from one
+//! * listing `/proc` (`read_dir` on it): only `iris-os/src/linux/snapshot.rs`, which asks by
+//!   process GROUP number, never by name, and only to decide whether a group is empty. It also walks PARENT LINKS from one
 //!   recorded leader (`descendants_in`, P8-32: the children a dev server moved out of its group), reading `stat` and nothing else.
 //! * `libc::kill(`: only `iris-os/src/linux/sys.rs`, whose one caller refuses a group below 2 and takes a `Sig` that has no zero. `killpg`
 //!   and a `kill -0` are forbidden everywhere.
-//! * the slot pool (`iris-proc/src/slots.rs`) names no signal and no pidfd at all: a pid it reads from `/proc/locks` is displayed.
+//! * the slot pool (`iris-proc/src/slots.rs`, and the directory and lock calls under it in `iris-os/src/linux/files.rs` and
+//!   `flock.rs`) names no signal and no pidfd at all: a pid it reads from `/proc/locks` is displayed.
 //!
 //! A planted violation fails it (`a_planted_enumeration_fails_the_census`), so a census that scanned nothing would not pass.
 
@@ -64,10 +65,12 @@ fn is_comment(line: &str) -> bool {
 
 /// Does this line list `/proc` (a `read_dir` whose argument is the proc root)?
 fn lists_proc(line: &str) -> bool {
-    line.contains("read_dir(") && (line.contains("\"/proc\"") || line.contains("self.root") || line.contains("proc_root"))
+    line.contains("read_dir(") && (line.contains("\"/proc\"") || line.contains("self.root") || line.to_lowercase().contains("proc_root"))
 }
 
-const LISTS_PROC_BY_GROUP: &[&str] = &["iris-os/src/linux/snapshot.rs", "iris-state/src/identity.rs"];
+const LISTS_PROC_BY_GROUP: &[&str] = &["iris-os/src/linux/snapshot.rs"];
+
+const SIGNALS_NOTHING: &[&str] = &["iris-proc/src/slots.rs", "iris-os/src/linux/files.rs", "iris-os/src/linux/flock.rs"];
 
 /// Every violation under `crates` (the directory that holds the crates), as `file:line: rule`.
 fn scan(crates: &Path) -> Vec<String> {
@@ -101,9 +104,9 @@ fn scan(crates: &Path) -> Vec<String> {
                 }
             }
             if lists_proc(line) && !LISTS_PROC_BY_GROUP.contains(&rel.as_str()) {
-                at("lists /proc outside the two group scans");
+                at("lists /proc outside the group scan");
             }
-            if rel == "iris-proc/src/slots.rs" && ["signal", "pidfd", "kill"].iter().any(|w| line.to_lowercase().contains(w)) {
+            if SIGNALS_NOTHING.contains(&rel.as_str()) && ["signal", "pidfd", "kill"].iter().any(|w| line.to_lowercase().contains(w)) {
                 at("the slot pool signals nothing and names no pidfd");
             }
         }
@@ -121,7 +124,7 @@ fn no_source_file_in_the_tree_enumerates_processes_by_name() {
     let violations = scan(&dir);
     assert!(violations.is_empty(), "{}", violations.join("\n"));
     // and it really read the tree: the files the rules name exist and were scanned
-    for must in ["iris-os/src/linux/snapshot.rs", "iris-os/src/linux/sys.rs", "iris-proc/src/slots.rs", "iris-state/src/identity.rs"] {
+    for must in ["iris-os/src/linux/snapshot.rs", "iris-os/src/linux/sys.rs", "iris-os/src/linux/files.rs", "iris-os/src/linux/flock.rs", "iris-proc/src/slots.rs", "iris-state/src/identity.rs"] {
         assert!(dir.join(must).is_file(), "{must}");
     }
 }
@@ -148,6 +151,7 @@ fn a_planted_enumeration_fails_the_census() {
         ("a comm read", "fn f() { let _ = std::fs::read_to_string(format!(\"/proc/{}/comm\", 1)); }", "comm"),
         ("a command line scan", "fn f() { let _ = std::fs::read(format!(\"/proc/{}/cmdline\", 1)); }", "command line"),
         ("a /proc listing", "fn f() { for _ in std::fs::read_dir(\"/proc\").unwrap() {} }", "lists /proc"),
+        ("a /proc listing by the constant", "fn f() { for _ in std::fs::read_dir(snapshot::PROC_ROOT).unwrap() {} }", "lists /proc"),
         ("a plain kill", "fn f() { unsafe { libc::kill(1, 15) }; }", "plain kill"),
         ("a killpg", "fn f() { unsafe { libc::killpg(1, 15) }; }", "group"),
         ("a ps", "fn f() { std::process::Command::new(\"ps\"); }", "ps lists"),

@@ -9,8 +9,8 @@
 //! * **A broadcast.** `kill(-1, sig)` signals everything the user owns and `kill(0, sig)` the caller's own group; a group number
 //!   below 2 is refused before the call, so a forged or truncated `pgid` cannot be one of them ([`kill_group`]).
 //!
-//! Every `unsafe` block in the crate that calls the system is in this file, plus the `pre_exec` closures of
-//! `spawn.rs`, which can call nothing that allocates.
+//! Every other module of this crate that makes a system call `std` does not wrap keeps its `unsafe` block beside the code that
+//! needs it. The `pre_exec` closures of `spawn.rs` and the signal handlers can call nothing that allocates.
 
 use std::io;
 use std::os::fd::{AsRawFd, BorrowedFd, FromRawFd, OwnedFd, RawFd};
@@ -378,6 +378,14 @@ pub fn die_by_interrupt() -> ! {
 pub fn thread_id() -> u32 {
     // SAFETY: `gettid` takes nothing and cannot fail.
     unsafe { libc::syscall(libc::SYS_gettid) as u32 }
+}
+
+/// How many CPUs are online (`_SC_NPROCESSORS_ONLN`), `None` when the system will not say.
+#[must_use]
+pub fn online_cpus() -> Option<usize> {
+    // SAFETY: `sysconf` takes an integer name and returns a number.
+    let cpus = unsafe { libc::sysconf(libc::_SC_NPROCESSORS_ONLN) };
+    usize::try_from(cpus).ok().filter(|n| *n >= 1)
 }
 
 #[cfg(test)]

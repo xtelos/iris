@@ -7,7 +7,7 @@
 //!
 //! The guard is judged from the PATHS, through a seam ([`Fs`]) so every refusal has a test that does not need another user's file:
 //!
-//! 1. this process's user id can be read, and the mode and owner of a path can be read (Windows cannot: the powers are then REFUSED, never assumed safe);
+//! 1. this process's user id can be read, and the mode and owner of a path can be read (where they cannot, the powers are REFUSED, never assumed safe);
 //! 2. the profiles directory is a real directory (not a symlink, nothing in its path resolves elsewhere: `realpath(dir)` is `realpath(parent)/<its name>`), owned by
 //!    this user and not writable by group or others;
 //! 3. the file is a regular file (not a symlink), owned by this user, not writable by group or others;
@@ -20,6 +20,8 @@
 //! judges the PATH again, so a swap between the read and the judgement is seen, and so a test can say "another uid" without owning one.
 
 use std::path::{Path, PathBuf};
+
+use iris_os::files;
 
 /// The two facts of a path the guard reads.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -45,33 +47,15 @@ pub trait Fs {
 /// The operating system's answers.
 pub struct RealFs;
 
-#[cfg(unix)]
 impl Fs for RealFs {
     fn euid(&self) -> Option<u32> {
-        // SAFETY: `geteuid` takes no argument and cannot fail.
-        Some(unsafe { libc::geteuid() })
+        Some(iris_os::account::effective_uid())
     }
 
     fn lstat(&self, path: &Path) -> Result<Stat, String> {
-        use std::os::unix::fs::MetadataExt;
         let m = std::fs::symlink_metadata(path).map_err(|e| e.to_string())?;
         let t = m.file_type();
-        Ok(Stat { uid: m.uid(), mode: m.mode() & 0o7777, is_dir: t.is_dir(), is_file: t.is_file(), is_symlink: t.is_symlink() })
-    }
-
-    fn realpath(&self, path: &Path) -> Result<PathBuf, String> {
-        std::fs::canonicalize(path).map_err(|e| e.to_string())
-    }
-}
-
-#[cfg(not(unix))]
-impl Fs for RealFs {
-    fn euid(&self) -> Option<u32> {
-        None
-    }
-
-    fn lstat(&self, _path: &Path) -> Result<Stat, String> {
-        Err("this platform reports no owner or permission bits".to_string())
+        Ok(Stat { uid: files::owner_uid(&m), mode: files::permission_bits(&m), is_dir: t.is_dir(), is_file: t.is_file(), is_symlink: t.is_symlink() })
     }
 
     fn realpath(&self, path: &Path) -> Result<PathBuf, String> {

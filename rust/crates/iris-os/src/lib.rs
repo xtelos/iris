@@ -1,6 +1,8 @@
-//! `iris-os`: the operating system calls under iris's process supervision, the DevTools pipe and the MCP server's wait, in one crate, so that another platform can be added
+//! `iris-os`: the operating system calls under iris's process supervision, the DevTools pipe, the MCP server's wait and the doors to
+//! its files, in one crate, so that another platform can be added
 //! as a directory beside `linux/` that answers to the same names. What is done with the answers (which child is guarded, what an
-//! interrupt tears down, when a process may be signalled) stays in `iris-proc`, which re-exports what its callers use.
+//! interrupt tears down, when a process may be signalled) stays in `iris-proc`, which re-exports what its callers use, and which
+//! path is refused, in which words and in which order it is checked stays with the crate that owns the door.
 //!
 //! * [`spawn`]: the one door a supervised child is started through, the containment it is started under, and the handle held on it;
 //! * [`snapshot`]: `(exe, start time)`, state, group and command line of one process, and this process's own uid;
@@ -9,7 +11,11 @@
 //! * [`procnet`]: the kernel's list of listening TCP sockets;
 //! * [`pipe`]: the two pipes to a browser, how its ends are handed to it, and a read or a write with a time limit (what is said on them is `iris-cdp`'s);
 //! * [`stop`]: the MCP server's wait for stdin or a request to stop, and the handlers behind that request (what a stop does is `iris-mcp`'s);
-//! * [`sys`]: the Linux system calls `std` does not wrap, with no signal 0 and no broadcast to be had from them.
+//! * [`sys`]: the Linux system calls `std` does not wrap, with no signal 0 and no broadcast to be had from them;
+//! * [`files`]: opens that follow no link, a directory held open and worked in by name, a file's owner, mode, identity and link
+//!   count, access and free-space questions, and the sync of a directory;
+//! * [`flock`]: a lock on an open file, and the kernel's table of who holds one;
+//! * [`account`]: the effective uid this process runs as, and its home in the password database.
 //!
 //! **A process's start time and its owner's uid are one capability.** Both are in [`snapshot`], and a platform supplies both or
 //! neither: a sweep that can read whose a profile directory is but not whether its creator still runs would remove the directory
@@ -24,4 +30,4 @@ compile_error!("iris-os has no implementation for this platform: Linux is the on
 mod linux;
 
 #[cfg(target_os = "linux")]
-pub use linux::{interrupt, pin, pipe, procnet, snapshot, spawn, stop, sys};
+pub use linux::{account, files, flock, interrupt, pin, pipe, procnet, snapshot, spawn, stop, sys};

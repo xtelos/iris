@@ -12,6 +12,7 @@ publish.workspace = true
 # agree with the frozen Python's `json` module about what a file means (its error messages are part of the answer), which a
 # general-purpose JSON crate does not.
 [dependencies]
+iris-os = { path = "../iris-os" }
 iris-state = { path = "../iris-state" }
 iris-verdict = { path = "../iris-verdict" }
 libc = "0.2"

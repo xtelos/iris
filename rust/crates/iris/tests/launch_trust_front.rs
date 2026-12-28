@@ -1,5 +1,6 @@
-//! The media verbs wait for a browser slot too: `iris cut` and `iris doctor --media` judge the browser again once they hold it. Both are
-//! run as the built binary, with a planted script as the Playwright build and the box's one slot held by this test.
+//! Every verb that waits for a browser slot judges the browser again once it holds one. Each is run as the built binary, with a planted
+//! script as the Playwright build and the box's one slot held by this test: one test per place a browser is launched from (the one-shot,
+//! the one-shot session, the shared start of `prove`, and the scratch browser of `cut` and `doctor --media`).
 
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
@@ -98,5 +99,39 @@ fn a_cut_judges_the_browser_again_after_its_wait_for_a_slot() {
 fn doctor_media_judges_the_browser_again_after_its_wait_for_a_slot() {
     let root = Root::new("media");
     let out = root.run_while_the_build_changes(&["doctor", "--media", "--json"]);
+    root.assert_refused(&out);
+}
+
+/// An http server on a loopback port that answers every request with a page, for the preflight the url verbs make before a browser.
+fn serve_a_page() -> String {
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://127.0.0.1:{}/", listener.local_addr().unwrap().port());
+    std::thread::spawn(move || {
+        for mut stream in listener.incoming().flatten() {
+            let _ = std::io::Read::read(&mut stream, &mut [0u8; 4096]);
+            let _ = std::io::Write::write_all(&mut stream, b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: 9\r\nConnection: close\r\n\r\n<p>ok</p>");
+        }
+    });
+    url
+}
+
+#[test]
+fn shoot_judges_the_browser_again_after_its_wait_for_a_slot() {
+    let root = Root::new("shoot");
+    let out = root.run_while_the_build_changes(&["shoot", &serve_a_page(), "--json"]);
+    root.assert_refused(&out);
+}
+
+#[test]
+fn a_one_shot_session_judges_the_browser_again_after_its_wait_for_a_slot() {
+    let root = Root::new("measure");
+    let out = root.run_while_the_build_changes(&["measure", "--url", &serve_a_page(), "--selector", "p", "--json"]);
+    root.assert_refused(&out);
+}
+
+#[test]
+fn prove_judges_the_browser_again_after_its_wait_for_a_slot() {
+    let root = Root::new("prove");
+    let out = root.run_while_the_build_changes(&["prove", "--url", &serve_a_page(), "--json"]);
     root.assert_refused(&out);
 }

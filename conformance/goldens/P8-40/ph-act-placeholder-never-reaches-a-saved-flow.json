@@ -22,18 +22,18 @@
        800
       ]
      },
-     "recorded_at": 1798473498.123983,
+     "recorded_at": 1798481965.894674,
      "skipped": [
       {
        "n": 3,
        "state": "refused:credential-step",
        "verb": "text",
-       "why": "this step's recorded text holds a sign-in placeholder, so it is not written: iris writes a sign-in placeholder into no flow, because a sign-in fills a real credential in wherever one stands. The step is NOT in this flow, so a replay does less than the session did."
+       "why": "this step's recorded text holds a sign-in placeholder, so it is not written: iris writes a sign-in placeholder into no step of a flow, because a sign-in fills a real credential in for one. The step is NOT in this flow, so a replay does less than the session did."
       }
      ],
      "steps": [
       {
-       "at": 1798473498.0069776,
+       "at": 1798481965.7566545,
        "fast": false,
        "kind": "act",
        "locator": {
@@ -75,7 +75,7 @@
      "artifact_dir": "$TMP/artifacts/${session#1}",
      "blackhole": true,
      "busy": null,
-     "deadline": 1798473616.5754442,
+     "deadline": 1798482084.2483013,
      "device": null,
      "dialog_open": null,
      "downloads": {
@@ -89,7 +89,7 @@
      "moved": null,
      "open_sessions": null,
      "owner": null,
-     "pid": 497958,
+     "pid": 113649,
      "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
      "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
      "session": "${session#1}",
@@ -209,7 +209,7 @@
       },
       "state": "actionable",
       "top": null,
-      "waited": 0.03
+      "waited": 0.04
      },
      "arm": null,
      "artifact": null,
@@ -348,7 +348,7 @@
      "session_verdict": "fail:assert",
      "session_worst_step": 3,
      "state": "fail:assert",
-     "waited": 0.03
+     "waited": 0.08
     },
     "result": {
      "content": [
@@ -386,7 +386,7 @@
        "n": 3,
        "state": "refused:credential-step",
        "verb": "text",
-       "why": "this step's recorded text holds a sign-in placeholder, so it is not written: iris writes a sign-in placeholder into no flow, because a sign-in fills a real credential in wherever one stands. The step is NOT in this flow, so a replay does less than the session did."
+       "why": "this step's recorded text holds a sign-in placeholder, so it is not written: iris writes a sign-in placeholder into no step of a flow, because a sign-in fills a real credential in for one. The step is NOT in this flow, so a replay does less than the session did."
       }
      ],
      "state": "saved",
@@ -452,6 +452,6 @@
   "impl": "rust-reviewed",
   "iris_tree_sha256": null,
   "iris_version": null,
-  "reviewed_by": "implementer agent: read each answer against the refusal wording and the saved file"
+  "reviewed_by": "coordinator agent: only the two reworded sentences differ from the golden this branch first recorded, read against flow.rs"
  }
 }

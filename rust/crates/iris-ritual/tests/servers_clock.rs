@@ -156,7 +156,16 @@ fn an_appearing_wait_that_sees_a_holder_it_cannot_name_ends_at_once_and_says_so(
 /// range (inside it, a `connect()` elsewhere on the box can take the port in that second, the child then dies of EADDRINUSE, and `start-failed` is
 /// TRUE with the message of the defect the test is after).
 fn late_binding_wrapper(port: i64) -> String {
-    format!("setsid sh -c 'sleep 1; exec python3 -m http.server {port}' >/dev/null 2>&1 < /dev/null &")
+    format!("{} &", late_binder(port, "1"))
+}
+
+/// A detached child that listens on `port` `after` seconds from its start. Its interpreter comes up DURING that time and not after it: iris looks for
+/// two seconds, and a busy machine that took one more second to start an interpreter once the sleep was over bound the port too late to be seen.
+fn late_binder(port: i64, after: &str) -> String {
+    let program = "import socket,sys,time; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); \
+                   time.sleep(max(0.0,int(sys.argv[1])/1e9+float(sys.argv[3])-time.time())); s.bind((\"0.0.0.0\",int(sys.argv[2]))); s.listen(5); time.sleep(60)";
+    let program = program.replace('"', "\\\"");
+    format!("setsid sh -c 'exec python3 -S -c \"{program}\" \"$(date +%s%N)\" {port} {after}' >/dev/null 2>&1 < /dev/null")
 }
 
 #[test]
@@ -184,7 +193,7 @@ fn a_wall_clock_step_inside_the_start_wait_does_not_lose_a_child_that_binds_late
     let ctx = Ctx { env: &private.env, clock: &clock };
     // a wrapper that STAYS alive while its detached child comes up 1.5 s in: the start never confirms (the child is outside the recorded group), so
     // it times out by design and the survivor check after the teardown is what finds the child
-    let start = format!("setsid sh -c 'sleep 1.5; exec python3 -m http.server {port}' >/dev/null 2>&1 < /dev/null & sleep 30");
+    let start = format!("{} & sleep 30", late_binder(port, "1.5"));
     let began = Instant::now();
     let out = servers::start(&ctx, &private.profile(port, &start), 3.0);
     let took = began.elapsed();

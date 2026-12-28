@@ -21,7 +21,7 @@
    "flows_in_checkout": 0,
    "flows_in_checkout_note": "this iris reads no checkout and ships no flows of its own; every flow is read from flows_dir",
    "full_chromium_is_not_a_fallback": "it hangs on this box even on a data: URL; iris will not use it",
-   "note": "Playwright's browser is not trusted: $TMP/home/.cache/ms-playwright/chromium_headless_shell-1/chrome-headless-shell-linux64/extra is a symbolic link, which an install never holds (iris will not run it: `chmod g-w,o-w` that path, run `iris browser install`, or set IRIS_CHROME)",
+   "note": "Playwright's browser is not trusted: $TMP/home/.cache/ms-playwright/chromium_headless_shell-1/chrome-headless-shell-linux64/extra is a symbolic link, which an install never holds (iris will not run it: delete the build at $TMP/home/.cache/ms-playwright/chromium_headless_shell-1 and download it again, or run `iris browser install`, or set IRIS_CHROME)",
    "ok": false,
    "profiles": {
     "arm": "absent",

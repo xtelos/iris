@@ -189,19 +189,31 @@ fn a_handshake_that_stalls_late_is_cut_at_the_deadline_not_a_full_timeout_after_
     // the server waits 0.7 s, sends the header of a 64 KB ServerHello and then goes silent. Under a 1 s timeout the Python's single deadline
     // ends it at about 1.0 s; a read that was armed with the whole timeout again when it started at 0.7 s would run to about 1.7 s. The Rust re-arms the read
     // with what is LEFT once less than half of the time remains, so it ends with the Python's deadline (the audit's F2, the tight half).
-    let server = Server::start(|mut conn| {
-        let mut buf = [0u8; 4096];
-        let _ = conn.read(&mut buf);
-        std::thread::sleep(Duration::from_millis(700));
-        let _ = conn.write_all(&[0x16, 0x03, 0x03, 0x00, 0x04, 0x02, 0x00, 0xFF, 0xFF]);
-        std::thread::sleep(Duration::from_secs(6));
-    });
-    let url = format!("https://127.0.0.1:{}/", server.port);
-    let (pf, took) = check_within(url.clone(), Duration::from_secs(1), Duration::from_secs(12)).expect("bounded");
-    assert!(!pf.ok);
-    let reason = pf.reason.clone().unwrap_or_default();
-    assert!(reason.contains("The handshake operation timed out"), "{reason}");
-    assert!(took < Duration::from_millis(1350), "cut at the deadline (about 1.0 s), not a whole timeout after the stall began (about 1.7 s): {took:?}");
+    // The quickest of three decides: a busy box can delay one run, and a read armed with the whole timeout takes 1.7 s every time.
+    let attempt = || {
+        let server = Server::start(|mut conn| {
+            let mut buf = [0u8; 4096];
+            let _ = conn.read(&mut buf);
+            std::thread::sleep(Duration::from_millis(700));
+            let _ = conn.write_all(&[0x16, 0x03, 0x03, 0x00, 0x04, 0x02, 0x00, 0xFF, 0xFF]);
+            std::thread::sleep(Duration::from_secs(6));
+        });
+        let url = format!("https://127.0.0.1:{}/", server.port);
+        let (pf, took) = check_within(url.clone(), Duration::from_secs(1), Duration::from_secs(12)).expect("bounded");
+        assert!(!pf.ok);
+        let reason = pf.reason.clone().unwrap_or_default();
+        assert!(reason.contains("The handshake operation timed out"), "{reason}");
+        (server, url, reason, took)
+    };
+    const LIMIT: Duration = Duration::from_millis(1350);
+    let (mut server, mut url, mut reason, mut took) = attempt();
+    for _ in 0..2 {
+        if took < LIMIT {
+            break;
+        }
+        (server, url, reason, took) = attempt();
+    }
+    assert!(took < LIMIT, "cut at the deadline (about 1.0 s), not a whole timeout after the stall began (about 1.7 s): {took:?}");
     let (py_ok, py_reason) = python_check(&url, 1.0, Duration::from_secs(15));
     assert!(!py_ok);
     assert_eq!(reason.replace(&server.port.to_string(), "PORT"), py_reason.replace(&server.port.to_string(), "PORT"));

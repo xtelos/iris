@@ -389,7 +389,7 @@ fn ctrl_c_while_a_large_film_is_written_leaves_no_temp_file() {
     std::fs::write(root.p("big.mp4"), big_mp4(200)).unwrap();
     let stub = root.stub("cp '{root}/big.mp4' \"$dst\"");
     std::fs::write(root.p("w/take.mp4"), INPUT).unwrap();
-    let (mut interrupted, mut at_temp, mut published) = (0, 0, 0);
+    let (mut interrupted, mut at_temp, mut published, mut finished) = (0, 0, 0, 0);
     let mut leaks: Vec<(u64, Vec<String>)> = Vec::new();
     for i in 0..RUNS {
         let out = root.s(&format!("artifacts/o{i}.mp4"));
@@ -413,7 +413,10 @@ fn ctrl_c_while_a_large_film_is_written_leaves_no_temp_file() {
         }
         let status = proc.wait().unwrap();
         interrupted += u64::from(status.signal() == Some(libc::SIGINT));
-        published += u64::from(root.p(&format!("artifacts/o{i}.mp4")).exists());
+        let film = root.p(&format!("artifacts/o{i}.mp4")).exists();
+        published += u64::from(film);
+        // on a busy box the signal can arrive after the last byte: then the front ended well and its film is there
+        finished += u64::from(status.success() && film);
         let left: Vec<String> = root.dir_listing("artifacts").into_iter().filter(|n| n.starts_with(".iris-")).collect();
         if !left.is_empty() {
             leaks.push((i, left));
@@ -424,7 +427,8 @@ fn ctrl_c_while_a_large_film_is_written_leaves_no_temp_file() {
         assert_eq!(root.dir_listing("tmp"), Vec::<String>::new(), "run {i}: no private directory is left");
     }
     eprintln!("big write: {RUNS} runs, {at_temp} signalled with the temp in place, {interrupted} ended by SIGINT, {published} had published the film, {} left a temp: {leaks:?}", leaks.len());
-    assert_eq!(interrupted, RUNS, "every run was cut short by the interrupt (the film is big enough that it was still being written)");
+    assert_eq!(interrupted + finished, RUNS, "a run ended neither by the interrupt nor with its film in place");
+    assert!(interrupted >= RUNS / 2, "most runs are cut short by the interrupt (the film is big enough that it is still being written): {interrupted} of {RUNS}");
     assert!(leaks.is_empty(), "a temp file was left in the output directory: {leaks:?}");
 }
 

@@ -138,7 +138,7 @@ The file never holds a user name or a password. `flow` is the file name of a flo
 { "demo-login": { "user": "someone@example.test", "password": "..." } }
 ```
 
-Write the sign-in flow by hand: `iris flow save` refuses a step that types into a credential field. It must end in a `check` that only the signed-in app can satisfy, such as `visible` on a heading, `text` with an `expected` value, `count` or `attr`. A flow with no check, or one whose last check is `console_clean`, `not_blank`, `url`, `network_ok` or `hidden`, is refused before any credential is read, because it could not tell being signed in from being bounced back to the sign-in page.
+Write the sign-in flow by hand: `iris flow save` refuses a step that types into a credential field or holds a placeholder, and it never replaces a flow that carries one. It must end in a `check` that only the signed-in app can satisfy, such as `visible` on a heading, `text` with an `expected` value, `count` or `attr`. A flow with no check, or one whose last check is `console_clean`, `not_blank`, `url`, `network_ok` or `hidden`, is refused before any credential is read, because it could not tell being signed in from being bounced back to the sign-in page.
 
 A key with no entry, or an entry without a non-empty `user` and `password`, is a refusal. iris never signs in as nobody and photographs the logged-out shell. The sign-in replay stops at the first step that did not work, so a missed username field never goes on to type the password, and a typed value never reaches a reason, a step detail or a log.
 

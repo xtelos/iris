@@ -50,7 +50,7 @@ Every verb here also exists on the command line (`iris session open`, `iris obse
 
 Every act answers with `refs_added` and `refs_removed` (what appeared and disappeared), and a stale ref after a navigation is `unverified:stale-ref`.
 
-An act never types a credential placeholder (`{{user}}`, `{{pass}}`), and a typed value into a password field is never echoed in a reason, a step detail or a log.
+An act never types a credential placeholder (`{{user}}`, `{{pass}}`): one in any text you give it (the value, a prompt's `text`, a drag's `to`, a ref, role, name, `offtree` selector or text, or point) is `refused:credential-step`, before anything is typed or logged, over MCP and from the CLI alike. Other braces, such as `{{name}}`, are ordinary text. A typed value into a password field is never echoed in a reason, a step detail or a log.
 
 ### Asserting and waiting
 
@@ -92,7 +92,7 @@ Over MCP, `iris_flow` with `action: "save"` writes the steps a session took (`pa
 
 A replay runs every step. A step that fails does not stop it: a later act still dispatches against the live app, and a flow that failed at step 3 and recovered by step 7 is a failed flow. The result's `verdict` and `failed_step` name the failure, and a wait that timed out is `unverified:wait-timeout`. Two replays do stop at the first step that did not work, because continuing would be wrong for them: a sign-in (a profile's `login`) must not go on to type a password after its username step missed the field, and a flow replayed by `verify --after` or a profile's `states` must reach its state or say it did not. A replay in a session opened without the device the flow was saved under reports the difference under `environment`.
 
-Flows live in `$XDG_CONFIG_HOME/iris/flows` (`~/.config/iris/flows`) and are read from there by name. A flow that still carries a credential placeholder is refused before anything is dispatched. `flow save` leaves out, and names in `skipped`, a step that typed into a credential field, a step holding a password the session typed into one, a step whose value or expectation was meant for a field iris never read, and a step that answered a prompt with text. A replay of a flow without its prompt step dismisses that prompt. A hand-written flow may carry the `text` itself.
+Flows live in `$XDG_CONFIG_HOME/iris/flows` (`~/.config/iris/flows`) and are read from there by name. A flow that still carries a credential placeholder is refused before anything is dispatched. `flow save` leaves out, and names in `skipped`, a step that typed into a credential field, a step holding a password the session typed into one, a step whose value or expectation was meant for a field iris never read, a step holding a credential placeholder anywhere, and a step that answered a prompt with text. It never replaces a file that carries a placeholder in a step, which is a sign-in flow written by hand (`refused:out`): save under another name. A replay of a flow without its prompt step dismisses that prompt. A hand-written flow may carry the `text` itself.
 
 ## Sharing one server
 

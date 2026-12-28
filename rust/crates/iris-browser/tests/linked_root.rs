@@ -76,9 +76,37 @@ fn a_target_or_a_directory_above_it_that_others_can_write_is_refused_although_a_
         let l = Linked::new(tag);
         chmod(&l.top.join(which), 0o777);
         match l.judge() {
-            Use::Refused(_) => {}
+            Use::Refused(why) => assert!(why.contains(&l.top.join(which).display().to_string()), "{tag}: {why}"),
             other => panic!("{tag}: {other:?}"),
         }
         assert!(trust::ancestors_problem(&l.root().join("not-made-yet"), true).is_some(), "{tag}: an install would agree to go there");
     }
+}
+
+fn refusal(l: &Linked) -> String {
+    match l.judge() {
+        Use::Refused(why) => why,
+        other => panic!("{other:?}"),
+    }
+}
+
+#[test]
+fn a_refused_install_names_the_path_and_what_is_wrong_and_advises_chmod_only_for_a_write_bit() {
+    let l = Linked::new("advice-write");
+    chmod(&l.top.join("srv"), 0o777);
+    let why = refusal(&l);
+    assert!(why.contains(&format!("{} is writable by everyone", l.top.join("srv").display())), "{why}");
+    assert!(why.contains("`chmod g-w,o-w`") && why.contains("iris will not run it"), "{why}");
+
+    let l = Linked::new("advice-link");
+    symlink("/bin/true", l.real_dir().join("planted")).unwrap();
+    let why = refusal(&l);
+    assert!(why.contains(&format!("{} is a symbolic link", l.real_dir().join("planted").display())), "{why}");
+    assert!(why.contains("iris browser install") && why.contains("remove ") && !why.contains("chmod"), "{why}");
+
+    let l = Linked::new("advice-receipt");
+    fs::write(l.real_dir().join("INSTALLED.json"), "{}").unwrap();
+    let why = refusal(&l);
+    assert!(why.contains(&l.real_dir().join("INSTALLED.json").display().to_string()), "{why}");
+    assert!(why.contains("iris browser install") && !why.contains("chmod"), "{why}");
 }

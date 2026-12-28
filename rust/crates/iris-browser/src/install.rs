@@ -36,6 +36,7 @@ use ring::digest::{Context, SHA256};
 use crate::extract::{self, Cause, Limits, RECEIPT};
 use crate::fetch::{Fetch, FetchError};
 use crate::pin::{Build, CHROME_VERSION};
+use crate::trust::Problem;
 use crate::zip::Archive;
 
 /// What the install said.
@@ -107,23 +108,30 @@ pub fn installed_binary(root: &Path, version: &str, build: &Build) -> Option<Pat
 /// temporary directory is, so it cannot rely on a world-writable bit being a problem there).
 #[must_use]
 pub fn installed_binary_with(root: &Path, version: &str, build: &Build, honour_shield: bool) -> Option<PathBuf> {
+    inspect(root, version, build, honour_shield).ok().map(|(binary, _)| binary)
+}
+
+/// The installed binary, under the resolved path that was judged, and the hash its receipt records; or the path at fault and why.
+fn inspect(root: &Path, version: &str, build: &Build, honour_shield: bool) -> Result<(PathBuf, String), Problem> {
     let dir = final_dir(root, version, build);
-    if !fs::symlink_metadata(&dir).ok()?.file_type().is_dir() {
-        return None;
+    if !fs::symlink_metadata(&dir).is_ok_and(|m| m.file_type().is_dir()) {
+        return Err(Problem::other(&dir, format!("{} is not a plain directory", dir.display())));
     }
     // from here on the resolved path: what was judged is what is read and run
-    let dir = crate::trust::judged_tree(&dir, honour_shield).ok()?;
+    let dir = crate::trust::judged_tree(&dir, honour_shield)?;
     let receipt = dir.join(RECEIPT);
-    if !fs::symlink_metadata(&receipt).ok()?.file_type().is_file() {
-        return None;
+    let fault = |what: &str| Problem::other(&receipt, format!("{} {what}", receipt.display()));
+    if !fs::symlink_metadata(&receipt).is_ok_and(|m| m.file_type().is_file()) {
+        return Err(fault("is missing or is not a plain file"));
     }
     let mut text = String::new();
-    File::open(&receipt).ok()?.take(4096).read_to_string(&mut text).ok()?;
-    let recorded = recorded_binary_hash(&text)?;
-    if text != receipt_text(version, build, recorded) || build.binary_sha256.is_some_and(|pinned| pinned != recorded) {
-        return None;
-    }
-    extract::check_binary(&dir, build.binary).ok()
+    File::open(&receipt).and_then(|f| f.take(4096).read_to_string(&mut text)).map_err(|e| fault(&format!("cannot be read ({e})")))?;
+    let recorded = recorded_binary_hash(&text).filter(|r| text == receipt_text(version, build, r) && build.binary_sha256.is_none_or(|pinned| pinned == *r)).ok_or_else(|| fault("is not the receipt of this build"))?;
+    let binary = extract::check_binary(&dir, build.binary).map_err(|_| {
+        let binary = dir.join(build.binary);
+        Problem::other(&binary, format!("{} is missing, not a plain file or not executable", binary.display()))
+    })?;
+    Ok((binary, recorded.to_string()))
 }
 
 /// What using the installed build comes to, decided at the moment of use (P8-27).
@@ -153,25 +161,28 @@ pub fn installed_for_use_with(root: &Path, version: &str, build: &Build, honour_
     if fs::symlink_metadata(&dir).is_err() {
         return Use::NotInstalled;
     }
-    let Some(binary) = installed_binary_with(root, version, build, honour_shield) else {
-        return Use::Refused(format!(
-            "the browser installed at {} is not a complete, trusted install of chrome-headless-shell {version} (its receipt, its owner or its permissions are wrong): run `iris browser install` to replace it, or point IRIS_CHROME at a browser",
-            dir.display()
-        ));
-    };
-    let mut text = String::new();
-    let recorded = File::open(binary.with_file_name(RECEIPT))
-        .ok()
-        .and_then(|f| f.take(4096).read_to_string(&mut text).ok())
-        .and_then(|_| recorded_binary_hash(&text).map(str::to_string));
-    let Some(recorded) = recorded else {
-        return Use::Refused(format!("the receipt of the browser installed at {} could not be read", dir.display()));
+    let (binary, recorded) = match inspect(root, version, build, honour_shield) {
+        Ok(found) => found,
+        Err(problem) => {
+            let advice = if problem.write_bit {
+                format!("{}, or set IRIS_CHROME", crate::trust::TAKE_WRITE_AWAY)
+            } else {
+                format!("remove {} and run `iris browser install` again, or set IRIS_CHROME", dir.display())
+            };
+            // the path and what is wrong with it come first: a door that shortens a long sentence keeps them
+            return Use::Refused(format!(
+                "{}: the browser installed at {} is not a complete, trusted install of chrome-headless-shell {version}, so iris will not run it ({advice})",
+                problem.why,
+                dir.display()
+            ));
+        }
     };
     match file_sha256(&binary) {
         Ok(now) if now == recorded => Use::Ready(binary),
         Ok(now) => Use::Refused(format!(
-            "the installed browser {} hashes to {now}, not the {recorded} its install receipt recorded: it has changed since it was installed, so iris will not run it (run `iris browser install` to replace it)",
-            binary.display()
+            "the installed browser {} hashes to {now}, not the {recorded} its install receipt recorded: it has changed since it was installed, so iris will not run it (remove {} and run `iris browser install` again)",
+            binary.display(),
+            dir.display()
         )),
         Err(e) => Use::Refused(format!("the installed browser {} could not be read to check its hash ({e})", binary.display())),
     }
@@ -364,11 +375,12 @@ pub fn install_with(root: &Path, version: &str, build: &Build, fetch: &dyn Fetch
     }
     // THE TRUST RULE IS JUDGED BEFORE ANYTHING IS MADE OR WRITTEN. A tree under a directory the rule rejects would be installed and then never
     // accepted (`installed_binary` says no, and the next run loops on "exists and is not a complete install"), so it is refused up front.
-    if let Some(why) = crate::trust::ancestors_problem(&final_dir(root, version, build), honour_shield) {
+    if let Some(problem) = crate::trust::ancestors_fault(&final_dir(root, version, build), honour_shield, &crate::trust::private_group_of_this_user()) {
+        let first = if problem.write_bit { format!("{}, or ", crate::trust::TAKE_WRITE_AWAY) } else { String::new() };
         return failed(
             INSTALL_FAILED,
             "untrusted-root",
-            format!("iris will not install under {}: {why}; point XDG_DATA_HOME (or HOME) at a directory only you can write. Nothing was downloaded or installed", root.display()),
+            format!("iris will not install under {}: {}; {first}point XDG_DATA_HOME (or HOME) at a directory only you can write. Nothing was downloaded or installed", root.display(), problem.why),
         );
     }
     // first of all, before even an already-complete install is reported: whatever a killed install left is swept every time

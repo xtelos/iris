@@ -24,6 +24,24 @@ use std::path::{Path, PathBuf};
 use iris_os::account::{effective_uid, is_private_group};
 use iris_os::files;
 
+/// Why a path cannot be trusted: the path at fault, the sentence about it, and whether taking a write permission away would answer it
+/// (an owner, a link or a file that cannot be read is not answered that way).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Problem {
+    pub path: PathBuf,
+    pub why: String,
+    pub write_bit: bool,
+}
+
+impl Problem {
+    pub(crate) fn other(path: &Path, why: String) -> Problem {
+        Problem { path: path.to_path_buf(), why, write_bit: false }
+    }
+}
+
+/// What to say to do about a write permission that lets somebody else in.
+pub(crate) const TAKE_WRITE_AWAY: &str = "`chmod g-w,o-w` that path";
+
 /// "Is this gid a group with nobody in it but the user iris runs as, or nobody but root?", asked of the account files once per gid.
 /// Root's own group counts because root's ownership does: a system directory that is `root:root` and group-writable lets nobody new in.
 #[must_use]
@@ -75,15 +93,19 @@ pub fn tree_problem_with(dir: &Path, honour_shield: bool) -> Option<String> {
 /// [`tree_problem_with`] with the account question injected.
 #[must_use]
 pub fn tree_problem_judging(dir: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<String> {
+    tree_fault(dir, honour_shield, private).map(|p| p.why)
+}
+
+fn tree_fault(dir: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<Problem> {
     let uid = effective_uid();
-    let judge = |path: &Path, meta: &fs::Metadata, shielded: bool| -> Option<String> {
+    let judge = |path: &Path, meta: &fs::Metadata, shielded: bool| -> Option<Problem> {
         if files::owner_uid(meta) != uid && files::owner_uid(meta) != 0 {
-            return Some(format!("{} is owned by uid {}, not by this user (uid {uid}) or root", path.display(), files::owner_uid(meta)));
+            return Some(Problem::other(path, format!("{} is owned by uid {}, not by this user (uid {uid}) or root", path.display(), files::owner_uid(meta))));
         }
         if shielded {
             return None;
         }
-        write_problem(path, meta, private)
+        write_problem(path, meta, private).map(|why| Problem { path: path.to_path_buf(), why, write_bit: true })
     };
     // from `/` downward, so a shielding directory is known before what is under it is judged
     let mut chain: Vec<PathBuf> = dir.ancestors().map(Path::to_path_buf).collect();
@@ -92,26 +114,26 @@ pub fn tree_problem_judging(dir: &Path, honour_shield: bool, private: &dyn Fn(u3
     for d in &chain {
         let meta = match fs::metadata(d) {
             Ok(m) => m,
-            Err(e) => return Some(format!("{} cannot be read ({e})", d.display())),
+            Err(e) => return Some(Problem::other(d, format!("{} cannot be read ({e})", d.display()))),
         };
         if !meta.is_dir() {
-            return Some(format!("{} is not a directory", d.display()));
+            return Some(Problem::other(d, format!("{} is not a directory", d.display())));
         }
         if let Some(p) = judge(d, &meta, shielded) {
             return Some(p);
         }
         shielded = honour_shield && (shielded || shields(&meta, private));
     }
-    fn walk(at: &Path, shielded: bool, judge: &dyn Fn(&Path, &fs::Metadata, bool) -> Option<String>) -> Option<String> {
+    fn walk(at: &Path, shielded: bool, judge: &dyn Fn(&Path, &fs::Metadata, bool) -> Option<Problem>) -> Option<Problem> {
         let entries = match fs::read_dir(at) {
             Ok(e) => e,
-            Err(e) => return Some(format!("{} cannot be listed ({e})", at.display())),
+            Err(e) => return Some(Problem::other(at, format!("{} cannot be listed ({e})", at.display()))),
         };
         for entry in entries.flatten() {
             let path = entry.path();
-            let Ok(meta) = fs::symlink_metadata(&path) else { return Some(format!("{} cannot be read", path.display())) };
+            let Ok(meta) = fs::symlink_metadata(&path) else { return Some(Problem::other(&path, format!("{} cannot be read", path.display()))) };
             if meta.file_type().is_symlink() {
-                return Some(format!("{} is a symbolic link, which an install never holds", path.display()));
+                return Some(Problem::other(&path, format!("{} is a symbolic link, which an install never holds", path.display())));
             }
             if let Some(p) = judge(&path, &meta, shielded) {
                 return Some(p);
@@ -121,7 +143,7 @@ pub fn tree_problem_judging(dir: &Path, honour_shield: bool, private: &dyn Fn(u3
                     return Some(p);
                 }
             } else if !meta.is_file() {
-                return Some(format!("{} is not a plain file", path.display()));
+                return Some(Problem::other(&path, format!("{} is not a plain file", path.display())));
             }
         }
         None
@@ -139,6 +161,10 @@ pub fn ancestors_problem(path: &Path, honour_shield: bool) -> Option<String> {
 /// [`ancestors_problem`] with the account question injected.
 #[must_use]
 pub fn ancestors_problem_judging(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<String> {
+    ancestors_fault(path, honour_shield, private).map(|p| p.why)
+}
+
+pub(crate) fn ancestors_fault(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<Problem> {
     if let Some(why) = chain_problem(path, honour_shield, private) {
         return Some(why);
     }
@@ -146,7 +172,7 @@ pub fn ancestors_problem_judging(path: &Path, honour_shield: bool, private: &dyn
     match fs::canonicalize(deepest) {
         Ok(real) if real != deepest => chain_problem(&real, honour_shield, private),
         Ok(_) => None,
-        Err(e) => Some(format!("{} cannot be resolved ({e})", deepest.display())),
+        Err(e) => Some(Problem::other(deepest, format!("{} cannot be resolved ({e})", deepest.display()))),
     }
 }
 
@@ -156,20 +182,20 @@ pub fn ancestors_problem_judging(path: &Path, honour_shield: bool, private: &dyn
 ///
 /// # Errors
 /// The first reason it cannot be trusted.
-pub fn judged_tree(dir: &Path, honour_shield: bool) -> Result<PathBuf, String> {
+pub fn judged_tree(dir: &Path, honour_shield: bool) -> Result<PathBuf, Problem> {
     let private = private_group_of_this_user();
-    if let Some(why) = ancestors_problem_judging(dir, honour_shield, &private) {
+    if let Some(why) = ancestors_fault(dir, honour_shield, &private) {
         return Err(why);
     }
-    let real = fs::canonicalize(dir).map_err(|e| format!("{} cannot be resolved ({e})", dir.display()))?;
-    match tree_problem_judging(&real, honour_shield, &private) {
+    let real = fs::canonicalize(dir).map_err(|e| Problem::other(dir, format!("{} cannot be resolved ({e})", dir.display())))?;
+    match tree_fault(&real, honour_shield, &private) {
         Some(why) => Err(why),
         None => Ok(real),
     }
 }
 
 /// One walk from `/` down the directories of `path` that exist.
-fn chain_problem(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<String> {
+fn chain_problem(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<Problem> {
     let uid = effective_uid();
     let mut chain: Vec<PathBuf> = path.ancestors().map(Path::to_path_buf).collect();
     chain.reverse();
@@ -178,16 +204,16 @@ fn chain_problem(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool
         let meta = match fs::metadata(d) {
             Ok(m) => m,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => break,
-            Err(e) => return Some(format!("{} cannot be read ({e})", d.display())),
+            Err(e) => return Some(Problem::other(d, format!("{} cannot be read ({e})", d.display()))),
         };
         if !meta.is_dir() {
-            return Some(format!("{} is not a directory", d.display()));
+            return Some(Problem::other(d, format!("{} is not a directory", d.display())));
         }
         if files::owner_uid(&meta) != uid && files::owner_uid(&meta) != 0 {
-            return Some(format!("{} is owned by uid {}, not by this user (uid {uid}) or root", d.display(), files::owner_uid(&meta)));
+            return Some(Problem::other(d, format!("{} is owned by uid {}, not by this user (uid {uid}) or root", d.display(), files::owner_uid(&meta))));
         }
         if let Some(why) = (!shielded).then(|| write_problem(d, &meta, private)).flatten() {
-            return Some(why);
+            return Some(Problem { path: d.clone(), why, write_bit: true });
         }
         shielded = honour_shield && (shielded || shields(&meta, private));
     }

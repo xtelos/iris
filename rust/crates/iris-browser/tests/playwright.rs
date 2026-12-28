@@ -99,3 +99,19 @@ fn a_link_inside_the_build_is_refused_and_a_linked_build_directory_runs_what_was
     std::os::unix::fs::symlink("/bin/true", elsewhere.join("planted")).unwrap();
     assert!(c.refusal().contains("is a symbolic link"));
 }
+
+#[test]
+fn the_advice_for_a_refused_build_is_to_replace_it_not_to_change_its_permissions() {
+    let c = Cache::new("advice");
+    c.lay(1);
+    chmod(&c.shell(1), 0o757);
+    let why = c.refusal();
+    let build = fs::canonicalize(c.build(1)).unwrap();
+    assert!(why.contains(&format!("delete the build at {}", build.display())) && why.contains("download it again"), "{why}");
+    assert!(why.contains("iris browser install") && why.contains("IRIS_CHROME") && !why.contains("chmod"), "{why}");
+    // a directory above the build is not part of it: its permission is the thing to correct, and the build is still replaced
+    chmod(&c.shell(1), 0o755);
+    chmod(&c.root.join("home/.cache"), 0o777);
+    let why = c.refusal();
+    assert!(why.contains("`chmod g-w,o-w`") && why.contains("delete the build at"), "{why}");
+}

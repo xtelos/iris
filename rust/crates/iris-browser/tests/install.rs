@@ -490,6 +490,7 @@ fn a_root_under_a_directory_the_trust_rule_rejects_is_refused_up_front_and_insta
     // the first run used to say `installed` (and the tree was never accepted); now it is refused, by name, before anything is made
     let out = install::install_with(&root, V, &pin, &fetch, &Limits::default(), false);
     assert_eq!(out.state, INSTALL_FAILED, "{}", out.reason);
+    assert!(out.reason.contains("`chmod g-w,o-w`"), "{}", out.reason);
     assert_eq!(out.cause.as_deref(), Some("untrusted-root"));
     assert!(out.reason.contains("writable by everyone") && out.reason.contains("Nothing was downloaded or installed"), "{}", out.reason);
     assert_eq!(fetch.calls.get(), 0, "nothing was downloaded");

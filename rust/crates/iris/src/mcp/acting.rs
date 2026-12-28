@@ -207,6 +207,9 @@ fn act_held(host: &Host<'_>, parsed: &Parsed, sid: &str) -> Out {
             }
         }
     } else {
+        if let Some(refused) = crate::act_cli::placeholder_refusal(parsed) {
+            return Ok(refused);
+        }
         let Some(verb) = verb else {
             return Ok(step_result("unverified:no-target", None, "act needs a verb (--verb), or --steps for a list of them. Nothing was sent.", vec![]));
         };

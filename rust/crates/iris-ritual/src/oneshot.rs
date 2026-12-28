@@ -1006,7 +1006,15 @@ fn run_browser_inner(req: &Request, world: &World<'_>, hooks: &Hooks<'_>, prepar
     };
     // the slot may have been a long wait: what is about to run is judged again, now
     if let Err(why) = world.recheck(exe) {
-        return Outcome::Result(result::unverified(&Unverified { window, call_allow_hosts: &widened, arm: Some("refused:no-browser"), ..Unverified::new(url, &why, blackhole) }));
+        // what was measured before the wait stays, as in the slot refusals above
+        return Outcome::Result(result::unverified(&Unverified {
+            preflight: Some(&pf),
+            window,
+            resolver_rule: plan.rule.as_deref(),
+            call_allow_hosts: &widened,
+            arm: Some("refused:no-browser"),
+            ..Unverified::new(url, &result::say_widened(&why, call_hosts, blackhole, &local_hosts), blackhole)
+        }));
     }
     let mut opts = LaunchOptions::new(exe, profile.path());
     let (w, h) = window.unwrap_or((1280, 800));

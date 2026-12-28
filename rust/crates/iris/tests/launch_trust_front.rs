@@ -118,8 +118,13 @@ fn serve_a_page() -> String {
 #[test]
 fn shoot_judges_the_browser_again_after_its_wait_for_a_slot() {
     let root = Root::new("shoot");
-    let out = root.run_while_the_build_changes(&["shoot", &serve_a_page(), "--json"]);
+    let out = root.run_while_the_build_changes(&["shoot", &serve_a_page(), "--allow-host", "example.com", "--json"]);
     root.assert_refused(&out);
+    // what was measured before the wait is kept, as a busy refusal keeps it: the target answered, under this rule, with this host added
+    let doc = iris_script::pyjson::loads_text(&out.stdout).unwrap();
+    assert_eq!(doc.get("preflight").and_then(|p| p.get("ok")), Some(&iris_verdict::Value::Bool(true)), "{doc:?}");
+    assert!(doc.get("resolver_rule").and_then(iris_verdict::Value::as_str).is_some_and(|r| r.contains("example.com")), "{doc:?}");
+    assert!(doc.get("reason").and_then(iris_verdict::Value::as_str).is_some_and(|r| r.matches("example.com").count() >= 1), "{doc:?}");
 }
 
 #[test]

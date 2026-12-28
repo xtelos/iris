@@ -58,8 +58,9 @@ const STATE_JS: &str = include_str!("../../../iris-js/assets/cut/chrome_pass.2.j
 pub enum PassError {
     /// `CutFailed`: a named state and its sentence (`run` answers `_result(state, reason)`).
     Failed(CutFailed),
-    /// `browser.SlotsRefused`: the pool gave no slot (`refused:busy`, `refused:slots-unavailable`); `reason` is `str(exc)`.
-    Slots { state: String, reason: String },
+    /// No browser was started: the pool gave no slot (`browser.SlotsRefused`: `refused:busy`, `refused:slots-unavailable`, `reason` is `str(exc)`), or the browser failed the check made once
+    /// the slot was held (`refused:no-browser`).
+    NotStarted { state: String, reason: String },
     /// `(BrowserError, OSError, ValueError, KeyError, TypeError)` out of the browser's own calls: the exception's class name, which `run` words as `the browser could not be driven (...)`, and
     /// `str(exc)` when the port knows it in the Python's own words (`None` where it does not carry one). `iris cut` prints the class alone, as the frozen Python does; `iris doctor --media`
     /// prints both (`(BrowserError: browser closed the pipe)`).
@@ -167,6 +168,8 @@ pub struct World<'a> {
     pub platform: Platform,
     /// The browser the discovery found and the probe ran: the one a cut launches.
     pub exe: &'a Path,
+    /// Asked once the slot is held, right before the launch: is `exe` still what iris would run (`iris_browser::discover::recheck`)? An `Err` is the sentence, and nothing is run.
+    pub recheck: &'a dyn Fn() -> Result<(), String>,
 }
 
 /// `pathlib.Path(page).as_uri()`.
@@ -212,7 +215,7 @@ impl ScratchBrowser {
     /// A fresh browser in a new `iris-cut-` profile directory (`browser.Browser(shell, ud, dpr=1)`, with the blackhole of D-19).
     ///
     /// # Errors
-    /// [`PassError::Slots`] when the pool gives no slot; [`PassError::Driven`] for a directory that cannot be made or a browser that does not start.
+    /// [`PassError::NotStarted`] when the pool gives no slot; [`PassError::Driven`] for a directory that cannot be made or a browser that does not start.
     pub fn open(world: &World<'_>) -> Result<ScratchBrowser, PassError> {
         ScratchBrowser::open_with(world, &ScratchSpec::CUT)
     }
@@ -220,14 +223,15 @@ impl ScratchBrowser {
     /// [`ScratchBrowser::open`] for another scratch page and prefix (`iris doctor --media`, D-20: the same blackhole).
     ///
     /// # Errors
-    /// [`PassError::Slots`] when the pool gives no slot; [`PassError::Driven`] for a directory that cannot be made or a browser that does not start.
+    /// [`PassError::NotStarted`] when the pool gives no slot; [`PassError::Driven`] for a directory that cannot be made or a browser that does not start.
     pub fn open_with(world: &World<'_>, spec: &ScratchSpec<'_>) -> Result<ScratchBrowser, PassError> {
         let tmp = dirs::temp_dir(world.env).map_err(|e| PassError::driven_saying("FileNotFoundError", &temp_dir_words(e)))?;
         let profile = ProfileDir::create_prefixed(Path::new(&tmp), spec.prefix).map_err(|e| io_class(&e, Some(&tmp)))?;
         let page = profile.path().join("scratch.html");
         std::fs::write(&page, spec.page).map_err(|e| io_class(&e, Some(&page.to_string_lossy())))?;
         let page_uri = file_uri(&page);
-        let slot = acquire_slot(world.env, world.platform).map_err(|r| PassError::Slots { state: r.state, reason: r.reason })?;
+        let slot = acquire_slot(world.env, world.platform).map_err(|r| PassError::NotStarted { state: r.state, reason: r.reason })?;
+        (world.recheck)().map_err(|reason| PassError::NotStarted { state: "refused:no-browser".to_string(), reason })?;
         let mut opts = LaunchOptions::new(world.exe, profile.path());
         opts.dpr = 1;
         opts.dialogs = DialogPolicy::Dismiss;

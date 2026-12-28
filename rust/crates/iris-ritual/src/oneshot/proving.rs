@@ -249,6 +249,7 @@ fn start_browser(exe: &Path, world: &World<'_>, window: Option<(i64, i64)>, dpr:
     };
     let tmp = dirs::temp_dir(world.env).map(PathBuf::from).map_err(|e| OpenError::Failed(format!("no usable temporary directory ({e:?})")))?;
     let profile = ProfileDir::create(&tmp).map_err(|e| OpenError::Failed(format!("could not make a profile directory in {}: {e}", tmp.display())))?;
+    world.recheck(exe).map_err(|why| OpenError::Refused { state: "refused:no-browser".to_string(), reason: why })?;
     let mut opts = LaunchOptions::new(exe.to_path_buf(), profile.path());
     // a prove run has no window of its own (the browser's 1280 x 800); a sweep under `--device` is launched at the device's
     let (w, h) = window.map_or((1280_u32, 800_u32), |(w, h)| (u32::try_from(w).unwrap_or(1280), u32::try_from(h).unwrap_or(800)));

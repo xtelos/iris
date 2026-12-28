@@ -154,7 +154,9 @@ pub fn decide(parsed: &Parsed, discovery: Mode) -> Answer {
             return emit(res, as_json);
         }
     };
-    let world = chrome::World { env: &env, platform: iris_state::dirs::Platform::current(), exe: Path::new(&exec) };
+    let judged = crate::observe_cli::world_of(&env, discovery);
+    let recheck = || judged.recheck(Path::new(&exec));
+    let world = chrome::World { env: &env, platform: iris_state::dirs::Platform::current(), exe: Path::new(&exec), recheck: &recheck };
     let run = Run { out: &ask.out, outside_root: ask.outside_root, browser_version: &version, audio_offset_ms: ask.audio_offset_ms };
     let res = run_mp4(&ready, &run, &world, &door, &mut reporter());
     drop(scope);

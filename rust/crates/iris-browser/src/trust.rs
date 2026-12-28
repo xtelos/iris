@@ -41,7 +41,7 @@ pub fn write_problem(path: &Path, meta: &fs::Metadata, private: &dyn Fn(u32) -> 
     }
     if files::is_group_writable(meta) && !private(files::group_gid(meta)) {
         return Some(format!(
-            "{} is writable by its group (gid {}){unsticky}, and that is not this user's private group (one that is, with nobody else in it, or one that cannot be looked up): `chmod g-w` it",
+            "{} is writable by its group (gid {}){unsticky}, which is not your private group or could not be looked up",
             path.display(),
             files::group_gid(meta)
         ));

@@ -70,12 +70,12 @@ pub struct Probed {
 }
 
 /// What the front found before this crate is asked anything (it owns the browser discovery and the probe; this crate names neither).
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub enum Shell<'a> {
     /// `paths.chrome_shell()` is `None`. `refused` is the one reason a discovery that found an installed browser it will not run gives (the Python has no such case).
     Absent { refused: Option<&'a str> },
-    /// A browser was found and probed.
-    Found { exe: &'a Path, probe: Probed },
+    /// A browser was found and probed. `recheck` is asked again once a browser slot is held ([`World::recheck`]).
+    Found { exe: &'a Path, probe: Probed, recheck: &'a dyn Fn() -> Result<(), String> },
 }
 
 /// What a test can change about one check. The front never sets any of it: [`Options::default`] is the Python's own call.
@@ -126,7 +126,7 @@ fn probe_script(template: &str) -> String {
 /// What a pass error says as an `unchecked` answer: the pool's own state for a refusal of a slot, and the class for a browser that could not be driven.
 fn from_pass_error(e: &PassError, version: &str) -> Value {
     match e {
-        PassError::Slots { state, reason } => unchecked(state, &printable(reason, 300), Some(version)),
+        PassError::NotStarted { state, reason } => unchecked(state, &printable(reason, 300), Some(version)),
         // `"the browser could not be driven (%s: %s)" % (type(exc).__name__, text.printable(str(exc), 200))`
         PassError::Driven(class, message) => unchecked("unchecked", &format!("the browser could not be driven ({class}: {})", printable(message.as_deref().unwrap_or(""), 200)), Some(version)),
         PassError::Failed(_) => unchecked("unchecked", "the scratch page threw while it was read", Some(version)),
@@ -220,19 +220,19 @@ fn judge(raw: &Value, version: &str) -> Value {
 /// failed). Anything but `ok` leaves every claim `null`. The browser, its slot and its profile directory are gone on every path, before this returns.
 #[must_use]
 pub fn browser_check(env: &dyn Env, platform: Platform, shell: &Shell<'_>, opts: &Options<'_>) -> Value {
-    let (exe, probe) = match shell {
+    let (exe, probe, recheck) = match shell {
         Shell::Absent { refused: None } => {
             return unchecked("absent", &format!("chrome-headless-shell is not installed (run: {INSTALL_COMMAND}), so WebCodecs could not be checked"), None);
         }
         Shell::Absent { refused: Some(why) } => return unchecked("absent", &format!("{}, so WebCodecs could not be checked", printable(why, 300)), None),
-        Shell::Found { exe, probe } => (*exe, probe),
+        Shell::Found { exe, probe, recheck } => (*exe, probe, *recheck),
     };
     if probe.state != "ok" {
         let state = if probe.state == "will-not-run" { "will-not-run" } else { "unchecked" };
         return unchecked(state, &printable(probe.error.as_deref().unwrap_or("None"), 300), None);
     }
     let version = probe.version.as_deref().unwrap_or("None");
-    let world = World { env, platform, exe };
+    let world = World { env, platform, exe, recheck };
     let spec = ScratchSpec { prefix: PROFILE_PREFIX, page: SCRATCH_PAGE, call_timeout_s: opts.timeout_s };
     let sb = match ScratchBrowser::open_with(&world, &spec) {
         Ok(sb) => sb,
@@ -417,7 +417,7 @@ mod tests {
         let exe = Path::new("/nonexistent");
         for (state, want) in [("will-not-run", "will-not-run"), ("unprobed", "unchecked"), ("anything else", "unchecked")] {
             let probe = Probed { state: state.to_string(), version: Some("v".into()), error: Some("it said\u{7} no".into()) };
-            let got = browser_check(&env, Platform::current(), &Shell::Found { exe, probe }, &Options::default());
+            let got = browser_check(&env, Platform::current(), &Shell::Found { exe, probe, recheck: &|| Ok(()) }, &Options::default());
             assert_eq!(got.get("state").and_then(Value::as_str), Some(want));
             assert_eq!(got.get("chrome_version"), Some(&Value::Null));
             assert_eq!(got.get("error").and_then(Value::as_str), Some("it said\\x07 no"), "the probe's text is escaped");

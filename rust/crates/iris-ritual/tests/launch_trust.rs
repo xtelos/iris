@@ -1,10 +1,12 @@
-//! What iris will execute as its browser: a build from Playwright's cache is judged by the layout-trust rule before it is run.
+//! What iris will execute as its browser: a build from Playwright's cache is judged by the layout-trust rule before it is run, and judged
+//! again after the wait for a browser slot.
 //! No real browser: the planted "browser" is a shell script that leaves a marker file when it is executed.
 
 use std::collections::HashMap;
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
+use std::time::Duration;
 
 use iris_browser::discover::Mode;
 use iris_browser::pin::Target;
@@ -68,4 +70,23 @@ fn a_playwright_build_everybody_can_write_is_not_executed() {
     let why = home.launch().expect_err("an untrusted build is refused");
     assert!(why.contains("writable by everyone") && why.contains("chrome-headless-shell"), "{why}");
     assert!(!home.marker().exists(), "the untrusted build was executed");
+}
+
+#[test]
+fn a_build_that_stops_being_trusted_while_iris_waits_for_a_slot_is_not_executed() {
+    let mut home = Home::new("slot");
+    home.env.insert("IRIS_BROWSER_SLOTS".to_string(), "1".to_string());
+    home.env.insert("IRIS_BROWSER_SLOT_WAIT".to_string(), "60".to_string());
+    let slots = iris_proc::slots::slot_dir(&home.root.join("state/sessions.json"));
+    let held = iris_proc::slots::acquire(&slots, 1, Duration::from_secs(5)).expect("the test takes the one slot");
+    let why = std::thread::scope(|scope| {
+        let run = scope.spawn(|| home.launch());
+        // long enough for the launch to have judged the build once and to be waiting; a change made too early is refused in other words
+        std::thread::sleep(Duration::from_secs(2));
+        fs::set_permissions(home.shell(), fs::Permissions::from_mode(0o757)).unwrap();
+        drop(held);
+        run.join().unwrap().expect_err("the changed build is refused")
+    });
+    assert!(why.contains("checked again just before the launch") && why.contains("writable by everyone"), "{why}");
+    assert!(!home.marker().exists(), "the changed build was executed");
 }

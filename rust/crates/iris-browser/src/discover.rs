@@ -176,8 +176,8 @@ fn playwright_build(dir: &Path, candidate: std::ffi::OsString) -> Discovery {
         Ok(exec) => Discovery::Found { path: lossy_os(&candidate), exec: exec.into_os_string(), source: Source::PlaywrightCache },
         Err(why) => Discovery::InstalledRefused {
             reason: format!(
-                "iris will not run the browser in Playwright's cache at {}: {why}. Take the write permission it names away (`chmod g-w,o-w` on that path), run `iris browser install`, or point IRIS_CHROME at a browser",
-                lossy_os(&candidate)
+                // the path and what is wrong with it come first: a door that shortens a long sentence keeps them
+                "Playwright's browser is not trusted: {why} (iris will not run it: `chmod g-w,o-w` that path, run `iris browser install`, or set IRIS_CHROME)"
             ),
         },
     }
@@ -215,6 +215,20 @@ pub fn discover_with(mode: Mode, override_value: Option<&OsStr>, env: &dyn Env, 
         }
     }
     Discovery::Absent
+}
+
+/// The decision again, for the moment before `exe` is run: a launch may have waited minutes for a browser slot since discovery judged the
+/// binary. `Ok` only when discovery, asked now, still names this very file (an installed build is hashed again).
+///
+/// # Errors
+/// The sentence that says why nothing is to be run.
+pub fn recheck(mode: Mode, override_value: Option<&OsStr>, env: &dyn Env, target: Target, exe: &Path) -> Result<(), String> {
+    const WHEN: &str = "checked again just before the launch";
+    match discover_with(mode, override_value, env, target) {
+        Discovery::Found { exec, .. } if Path::new(&exec) == exe => Ok(()),
+        Discovery::InstalledRefused { reason } => Err(format!("{WHEN}: {reason}")),
+        _ => Err(format!("{WHEN}: {} is no longer the browser iris would run, so no browser was started", shown(exe.as_os_str()))),
+    }
 }
 
 /// The text to show for a path as the Python's `_printable` shows it.

@@ -415,7 +415,7 @@ fn stage_answer(e: StageError) -> Value {
     match e {
         StageError::Refused(r) => result(&r.state, Some(&r.reason)),
         StageError::Pass(PassError::Failed(f)) => result(&f.state, Some(&f.reason)),
-        StageError::Pass(PassError::Slots { state, reason }) => result(&state, Some(&printable(&reason, 300))),
+        StageError::Pass(PassError::NotStarted { state, reason }) => result(&state, Some(&printable(&reason, 300))),
         StageError::Pass(PassError::Driven(class, _)) => result("unverified:gif-failed", Some(&format!("the browser could not be driven for the GIF ({class})"))),
     }
 }

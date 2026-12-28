@@ -960,6 +960,10 @@ impl<'a> Host<'a> {
             Ok(p) => p,
             Err(e) => return failed(format!("could not make a profile directory in {}: {e}", self.tmp.as_str())),
         };
+        // a probe may have waited for its slot, and a held session for its preflight: what is about to run is judged again, now
+        if let Err(why) = discover::recheck(self.world.discovery, self.world.chrome_override.as_deref(), self.world.env, self.world.target, exe) {
+            return finish("refused:no-browser", None, Some(url), &why, vec![]);
+        }
         let mut opts = LaunchOptions::new(exe, profile.path());
         let (w, h) = req.window.unwrap_or((1280, 800));
         opts.window = (u32::try_from(w).unwrap_or(u32::MAX), u32::try_from(h).unwrap_or(u32::MAX));

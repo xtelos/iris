@@ -28,7 +28,7 @@ use std::path::Path;
 
 use iris_os::errno::{self, Errno};
 use iris_os::{account, files};
-use iris_state::contain::normpath;
+use iris_os::path::{self, normalize};
 use iris_verdict::numeric::{is_finite_number, py_repr};
 use iris_verdict::pystr;
 use iris_verdict::Value;
@@ -689,8 +689,8 @@ fn powers(items: &[(String, Value)]) -> R<Granted> {
             Value::Str(f) if flow_name_ok(f) => f.clone(),
             _ => return refuse(Some("login"), format!("a login's flow must be a flow NAME (letters, digits, - _ . and /, at most 200), got {}", q(flow_v, 40))),
         };
-        let norm = normpath(&flow);
-        if norm != flow || norm.starts_with("..") || flow.starts_with('/') || flow.split('/').any(|p| p == "..") {
+        let norm = normalize(&flow);
+        if norm != flow || norm.starts_with("..") || path::is_absolute(&flow) || path::names(&flow).any(|p| p == "..") {
             return refuse(Some("login"), format!("a login's flow must be a plain relative name inside the flows directory, got {}", q(flow_v, 40)));
         }
         let cred_v = get(l, "cred").expect("checked");
@@ -851,8 +851,8 @@ pub fn parse(doc: &Value, stem: Option<&str>) -> R<Profile> {
                 );
             }
         };
-        let norm = normpath(&flow);
-        if norm != flow || norm.starts_with("..") || flow.starts_with('/') || flow.split('/').any(|p| p == "..") {
+        let norm = normalize(&flow);
+        if norm != flow || norm.starts_with("..") || path::is_absolute(&flow) || path::names(&flow).any(|p| p == "..") {
             return refuse(Some("states"), format!("a state's flow must be a plain relative name inside the flows directory, got {}", q(flow_v, 40)));
         }
         states.push((sname.clone(), sroute, flow));

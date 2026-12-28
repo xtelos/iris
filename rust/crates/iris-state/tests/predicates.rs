@@ -34,9 +34,9 @@ fn answer(op: &str, args: &[Value], tmp: &TempRoot, root: &ArtifactsRoot, procs:
     let s = |i: usize| args[i].as_str().map(str::to_string);
     let b = |x: bool| Value::Bool(x);
     match op {
-        "normpath" => Value::Str(contain::normpath(&s(0).unwrap())),
-        "dirname" => Value::Str(contain::dirname(&s(0).unwrap())),
-        "basename" => Value::Str(contain::basename(&s(0).unwrap()).to_string()),
+        "normpath" => Value::Str(iris_os::path::normalize(&s(0).unwrap())),
+        "dirname" => Value::Str(iris_os::path::parent(&s(0).unwrap())),
+        "basename" => Value::Str(iris_os::path::file_name(&s(0).unwrap()).to_string()),
         "profile" => b(contain::contain_profile_dir(&s(0).unwrap(), tmp).is_ok()),
         "profile-nonstring" => b(session::contained_profile_dir(Some(&args[0]), tmp).is_some()),
         "artifact" => b(contain::contain_artifact_dir(&s(0).unwrap(), &s(1).unwrap(), root).is_ok()),

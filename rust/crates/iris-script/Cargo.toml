@@ -9,7 +9,7 @@ publish.workspace = true
 
 # Workspace siblings only (SPEC crate table, C-25): `iris-verdict` for `Value`, the Python reprs and the one escape,
 # `iris-session` for the host allowlist validator a screenplay header goes through (`hostlist.check`) and the lone-surrogate
-# stand-in a JSON document can hold, `iris-state` for `posixpath.normpath`. No crate from crates.io, on purpose: the document
+# stand-in a JSON document can hold, `iris-state` for the per-OS directories, `iris-os` for the text rules of a local path. No crate from crates.io, on purpose: the document
 # has to agree with the frozen Python's `json` module about what it says (its refusal sentences quote the decoder).
 # Nothing here depends on a browser crate, and no verdict crate is depended on by a media crate through this one (invariant I-8).
 [dependencies]

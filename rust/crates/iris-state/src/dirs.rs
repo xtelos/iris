@@ -13,6 +13,8 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
+use iris_os::path;
+
 /// The environment a location is resolved from. `Sync` because a host that several threads share (P8-34, the MCP server) reads it from each.
 pub trait Env: Sync {
     /// The variable's value, or `None` when it is unset OR set to something that is not UTF-8 (see [`Env::not_unicode`]).
@@ -85,7 +87,7 @@ fn var(env: &dyn Env, name: &'static str) -> Result<Option<String>, DirsError> {
 /// `~/x` is `/x`), else the password database's home for the current uid (read from `/etc/passwd`).
 fn expanduser_home(env: &dyn Env) -> Result<String, DirsError> {
     if let Some(home) = var(env, "HOME")? {
-        return Ok(home.trim_end_matches('/').to_string());
+        return Ok(path::trim_trailing_separators(&home).to_string());
     }
     passwd_home().ok_or(DirsError::NoHome)
 }
@@ -100,12 +102,6 @@ fn nonempty(env: &dyn Env, name: &'static str) -> Result<Option<String>, DirsErr
     Ok(var(env, name)?.filter(|v| !v.is_empty()))
 }
 
-/// `os.path.join(base, "iris")`: a base that already ends in a slash gets none added (so `/c/` is `/c/iris`, `/c//` is `/c//iris`), because
-/// a doubled slash is a different printed path from the Python's.
-fn join_iris(base: &str) -> String {
-    if base.ends_with('/') { format!("{base}iris") } else { format!("{base}/iris") }
-}
-
 /// The directory iris keeps state in (the registries, their locks, the slot files, the artifacts), as text.
 pub fn state_dir(platform: Platform, env: &dyn Env) -> Result<String, DirsError> {
     match platform {
@@ -114,7 +110,8 @@ pub fn state_dir(platform: Platform, env: &dyn Env) -> Result<String, DirsError>
                 Some(b) => b,
                 None => format!("{}/.local/state", expanduser_home(env)?),
             };
-            Ok(join_iris(&base))
+            // `os.path.join(base, "iris")`: a base that already ends in a slash gets none added (a doubled slash is a different printed path from the Python's)
+            Ok(path::child_of(&base, "iris"))
         }
         Platform::MacOs => Ok(format!("{}/Library/Application Support/iris", expanduser_home(env)?)),
         // State is never roaming: it holds pids and locks.
@@ -128,11 +125,12 @@ pub fn state_dir(platform: Platform, env: &dyn Env) -> Result<String, DirsError>
 pub fn config_dir(platform: Platform, env: &dyn Env) -> Result<String, DirsError> {
     match platform {
         Platform::Linux => {
-            let base = match nonempty(env, "XDG_CONFIG_HOME")?.filter(|b| b.starts_with('/')) {
+            let base = match nonempty(env, "XDG_CONFIG_HOME")?.filter(|b| path::is_absolute(b)) {
                 Some(b) => b,
                 None => format!("{}/.config", expanduser_home(env)?),
             };
-            Ok(join_iris(&base))
+            // `os.path.join(base, "iris")`: a base that already ends in a slash gets none added (a doubled slash is a different printed path from the Python's)
+            Ok(path::child_of(&base, "iris"))
         }
         Platform::MacOs => Ok(format!("{}/Library/Application Support/iris", expanduser_home(env)?)),
         Platform::Windows => nonempty(env, "APPDATA")?.map(|d| format!("{d}\\iris")).ok_or(DirsError::NoHome),
@@ -146,7 +144,7 @@ pub fn config_dir(platform: Platform, env: &dyn Env) -> Result<String, DirsError
 pub fn data_dir(platform: Platform, env: &dyn Env) -> Result<String, DirsError> {
     match platform {
         Platform::Linux => {
-            let base = match nonempty(env, "XDG_DATA_HOME")?.filter(|b| b.starts_with('/')) {
+            let base = match nonempty(env, "XDG_DATA_HOME")?.filter(|b| path::is_absolute(b)) {
                 Some(b) => b,
                 None => format!("{}/.local/share", expanduser_home(env)?),
             };
@@ -273,14 +271,15 @@ pub fn temp_dir(env: &dyn Env) -> Result<String, TempDirError> {
     pick_temp_dir(&candidates, &mut || names.next_name())
 }
 
-/// `os.path.abspath` for text that may be relative: joined to the current directory and normalised.
-fn absolute(path: &str) -> String {
-    if path.starts_with('/') {
-        return crate::contain::normpath(path);
+/// `os.path.abspath` for text that may be relative: joined to the current directory and normalised. The join always adds a
+/// separator, so from `/` a relative name keeps two leading slashes, which `os.path.abspath` would not.
+fn absolute(text: &str) -> String {
+    if path::is_absolute(text) {
+        return path::normalize(text);
     }
     match std::env::current_dir() {
-        Ok(cwd) => crate::contain::normpath(&format!("{}/{path}", cwd.display())),
-        Err(_) => crate::contain::normpath(path),
+        Ok(cwd) => path::normalize(&path::separated(&cwd.display().to_string(), text)),
+        Err(_) => path::normalize(text),
     }
 }
 

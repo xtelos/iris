@@ -104,7 +104,7 @@ fn main() -> ExitCode {
     };
     // The temp root is decided as the Python decides it and must BE the private TMPDIR: any other answer (an unwritable TMPDIR
     // sending the probe to TEMP, TMP or the box's /tmp) would judge profile directories against a place that is not the sandbox.
-    let private_tmp = env.get("TMPDIR").map(|t| iris_state::contain::normpath(&t));
+    let private_tmp = env.get("TMPDIR").map(|t| iris_os::path::normalize(&t));
     let tmp = match dirs::temp_dir(&env) {
         Ok(d) if Some(&d) == private_tmp.as_ref() => TempRoot::new(&d),
         Ok(other) => {

@@ -24,8 +24,8 @@ pub fn is_absolute_bytes(path: &[u8]) -> bool {
     path.starts_with(b"/")
 }
 
-/// Is `path` the text of the file system's root? Text only: `//`, `/.` and `/a/..` are not it, so a caller that means those
-/// too asks after [`normalize`] or a real path.
+/// Is `path` the text of the file system's root? Text only: `//`, `/.` and `/a/..` are not it. A caller that must never act on
+/// the root asks this of the REAL path: [`normalize`] settles `/.` and `/a/..` but keeps `//`.
 #[must_use]
 pub fn is_root(path: &str) -> bool {
     path == "/"
@@ -51,14 +51,16 @@ pub fn join(base: &str, path: &str) -> String {
 }
 
 /// `rest` below `dir`, where `rest` NEVER replaces `dir`, even when it is absolute (then the text holds both). An empty `dir`
-/// is `rest` alone; a `dir` that ends in a separator gets no second one. For a `rest` known to be a plain name or relative.
+/// is `rest` alone; a `dir` that ends in a separator gets no second one. For a `rest` known to be a plain name or relative: a
+/// `..` in it is kept, so the result can lie outside `dir`.
 #[must_use]
 pub fn join_relative(dir: &str, rest: &str) -> String {
     if dir.is_empty() || ends_with_separator(dir) { format!("{dir}{rest}") } else { format!("{dir}/{rest}") }
 }
 
 /// The path of `name` inside the directory `dir`: one separator, none added to a `dir` that ends in one. Unlike
-/// [`join_relative`], an EMPTY `dir` still gets the separator, so `name` is then read from the root.
+/// [`join_relative`], an EMPTY `dir` still gets the separator, so `name` is then read from the root. `name` is not checked: one
+/// that holds a separator or is `..` leads elsewhere.
 #[must_use]
 pub fn child_of(dir: &str, name: &str) -> String {
     if ends_with_separator(dir) { format!("{dir}{name}") } else { format!("{dir}/{name}") }
@@ -176,7 +178,8 @@ pub fn without_dot_components(path: &str) -> String {
     }
 }
 
-/// Does a NORMALISED relative path climb out of the directory it starts in?
+/// Does a NORMALISED relative path climb out of the directory it starts in? `false` says nothing about an absolute path, or about
+/// one that was not normalised (`a/../..` answers `false`).
 #[must_use]
 pub fn leads_above(normalized: &str) -> bool {
     normalized == ".." || normalized.starts_with("../")
@@ -184,8 +187,8 @@ pub fn leads_above(normalized: &str) -> bool {
 
 /// Is `candidate` the directory `root` or inside it, by whole components and never by a prefix of the text:
 /// `os.path.commonpath([root, candidate]) == root`. `false` when one is absolute and the other is not. `..` is a name like any
-/// other here, so both should be real or normalised paths; and `root` is compared as text, so a `root` with a trailing, doubled
-/// or `.` part contains nothing.
+/// other here, so a decision about a file asks this of two REAL paths; `root` is compared as text, so a `root` with a trailing,
+/// doubled or `.` part contains nothing, and an EMPTY `root` contains every relative path, `../x` included.
 #[must_use]
 pub fn is_within(candidate: &str, root: &str) -> bool {
     if is_absolute(candidate) != is_absolute(root) {
@@ -205,7 +208,8 @@ pub fn common_ancestor(a: &str, b: &str) -> String {
 }
 
 /// What is left of `path` below the directory `root`, which the caller has already found it to be within: empty when the two
-/// are the same directory. A `path` that does not start with `root` is returned without its leading separators.
+/// are the same directory. It strips text and decides nothing: ask [`is_within`] first, because `/r-evil/x` below `/r` comes back as
+/// `-evil/x`, and a `path` that does not start with `root` comes back whole, without its leading separators.
 #[must_use]
 pub fn rest_below<'a>(path: &'a str, root: &str) -> &'a str {
     path.strip_prefix(trim_trailing_separators(root)).unwrap_or(path).trim_start_matches('/')
@@ -377,5 +381,16 @@ mod tests {
         assert_eq!(rest_below("/r", "/r"), "");
         assert_eq!(rest_below("/a", "/"), "a");
         assert_eq!(rest_below("//x/y", "/r"), "x/y");
+    }
+
+    #[test]
+    fn the_answers_the_comments_warn_about() {
+        assert!(!is_root(&normalize("//")) && is_root(&normalize("/.")) && is_root(&normalize("/a/..")));
+        assert_eq!(join_relative("/r", "../x"), "/r/../x");
+        assert_eq!(child_of("", "x"), "/x");
+        assert!(!leads_above("/etc") && !leads_above("a/../.."));
+        assert!(is_within("../x", "") && !is_within("/r-evil/x", "/r"));
+        assert_eq!(rest_below("/r-evil/x", "/r"), "-evil/x");
+        assert_eq!(rest_below("/other/x", "/r"), "other/x");
     }
 }

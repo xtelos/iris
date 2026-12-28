@@ -82,12 +82,10 @@ pub fn printable(s: &str, limit: Option<usize>) -> Printed {
 
 /// A file name as the Python holds it (`os.fsdecode`): valid UTF-8 as it is, each byte that is not part of a valid sequence as the
 /// stand-in for U+DC00 + byte.
-#[cfg(unix)]
 #[must_use]
 pub fn fsdecode(name: &OsStr) -> String {
-    use std::os::unix::ffi::OsStrExt;
     let mut out = String::new();
-    let mut rest = name.as_bytes();
+    let mut rest = name.as_encoded_bytes();
     loop {
         match std::str::from_utf8(rest) {
             Ok(s) => {
@@ -105,12 +103,6 @@ pub fn fsdecode(name: &OsStr) -> String {
             }
         }
     }
-}
-
-#[cfg(not(unix))]
-#[must_use]
-pub fn fsdecode(name: &OsStr) -> String {
-    name.to_string_lossy().into_owned()
 }
 
 /// Python's sort order for such strings: by code point, a lone surrogate as the surrogate it is.

@@ -12,8 +12,8 @@
 //! live take's `publish` (P8-46).
 
 use std::io::Write as _;
-use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 
+use iris_os::files;
 use iris_script::pyrepr;
 use iris_state::outpath::{self, Door};
 use iris_verdict::Value;
@@ -130,7 +130,7 @@ pub(crate) fn open_part(door: &Door, out_path: &str, outside_root: bool) -> Resu
     let mut last = None;
     for _ in 0..100 {
         let temp_path = format!("{directory}/.{base}.{}.part", random_name());
-        match std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&temp_path) {
+        match files::create_private_write_new(&temp_path) {
             Ok(file) => return Ok(Part { file, temp_path, final_path, escaped }),
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => last = Some((e, temp_path)),
             Err(e) => return Err(format!("{out_path}: {}", outpath::os_error_text(&e, Some(&temp_path)))),
@@ -634,7 +634,7 @@ const STILLS_COUNT_MAX: usize = iris_script::screenplay::STILLS_MAX;
 const STILL_PNG_BYTES_MAX: u64 = iris_script::screenplay::STILL_BYTES_MAX;
 
 fn same_file(a: &std::fs::Metadata, b: &std::fs::Metadata) -> bool {
-    a.dev() == b.dev() && a.ino() == b.ino()
+    files::same_file(a, b)
 }
 
 /// `_remove_stale_lost_ledger(kept)`: remove `<kept>.lost.json` when it is iris's own lost-film ledger, by shape. Never fails.
@@ -642,7 +642,7 @@ pub fn remove_stale_lost_ledger(kept: &str) -> bool {
     let ledger = format!("{kept}.lost.json");
     let run = || -> Option<bool> {
         let st = std::fs::symlink_metadata(&ledger).ok()?;
-        if !st.file_type().is_file() || st.nlink() > 1 || st.len() > LOST_LEDGER_MAX_BYTES {
+        if !st.file_type().is_file() || files::link_count(&st) > 1 || st.len() > LOST_LEDGER_MAX_BYTES {
             return Some(false);
         }
         let mut raw = Vec::new();
@@ -679,7 +679,7 @@ pub fn vtt_path(kept: &str) -> Option<String> {
 pub fn remove_stale_vtt(target: &str) -> bool {
     let run = || -> Option<bool> {
         let st = std::fs::symlink_metadata(target).ok()?;
-        if !st.file_type().is_file() || st.nlink() > 1 || st.len() > VTT_MAX_BYTES || st.len() < outpath::VTT_HEAD.len() as u64 {
+        if !st.file_type().is_file() || files::link_count(&st) > 1 || st.len() > VTT_MAX_BYTES || st.len() < outpath::VTT_HEAD.len() as u64 {
             return Some(false);
         }
         let mut head = vec![0u8; 64];
@@ -761,7 +761,7 @@ fn earlier_stills(kept: &str) -> Vec<(String, String)> {
     let sidecar = format!("{kept}.json");
     let read = || -> Option<Vec<(String, String)>> {
         let st = std::fs::symlink_metadata(&sidecar).ok()?;
-        if !st.file_type().is_file() || st.nlink() > 1 || st.len() > STILL_SIDECAR_MAX {
+        if !st.file_type().is_file() || files::link_count(&st) > 1 || st.len() > STILL_SIDECAR_MAX {
             return None;
         }
         let mut raw = Vec::new();
@@ -799,7 +799,7 @@ fn remove_stale_still(film_dir: &str, rel: &str, sha: &str) -> bool {
             return Some(false);
         }
         let st = std::fs::symlink_metadata(&target).ok()?;
-        if !st.file_type().is_file() || st.nlink() > 1 || st.len() > STILL_PNG_BYTES_MAX {
+        if !st.file_type().is_file() || files::link_count(&st) > 1 || st.len() > STILL_PNG_BYTES_MAX {
             return Some(false);
         }
         let mut ctx = digest::Context::new(&digest::SHA256);

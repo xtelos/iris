@@ -16,7 +16,7 @@ publish.workspace = true
 #   iris-state    `json::dumps_indent2` (the text of a tool result is `json.dumps(payload, indent=2)`)
 #   iris-ritual   `graduation::sha256_hex` (the digest of a cut url, and the schema hash of the pinned golden in the table test)
 #   iris-cdp      the cancellation flag of a call's thread (`deadline::cancel_scope`)
-#   iris-os       the wait on stdin and on a request to stop (`stop`)
+#   iris-os       the wait on stdin and on a request to stop (`stop`), and one file open (`files`)
 [dependencies]
 iris-cdp = { path = "../iris-cdp" }
 iris-os = { path = "../iris-os" }

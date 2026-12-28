@@ -6,8 +6,8 @@
 use std::ffi::CString;
 use std::fs::File;
 use std::io::Read;
-use std::os::unix::fs::MetadataExt;
 
+use iris_os::files;
 use iris_state::contain::normpath;
 use iris_verdict::pystr;
 use iris_verdict::Value;
@@ -90,18 +90,10 @@ fn readable(version: Option<&Value>) -> bool {
     }
 }
 
-fn strerror(n: i32) -> String {
-    // SAFETY: `strerror` returns a NUL-terminated string valid until the next call on this thread; copied at once.
-    unsafe {
-        let p = libc::strerror(n);
-        if p.is_null() { String::new() } else { std::ffi::CStr::from_ptr(p).to_string_lossy().into_owned() }
-    }
-}
-
 /// `str(OSError)` for a failure on `path`: `[Errno 2] No such file or directory: '/x'`.
 fn os_error(err: &std::io::Error, path: &str) -> String {
     let n = err.raw_os_error().unwrap_or(0);
-    format!("[Errno {n}] {}: {}", strerror(n), str_repr(path))
+    format!("[Errno {n}] {}: {}", files::strerror(n), str_repr(path))
 }
 
 /// The refusal text of `flow.load(path)` (a `ValueError`'s message), or the document.
@@ -115,7 +107,6 @@ pub fn load(path: &str) -> Result<Value, String> {
     if !meta.file_type().is_file() {
         return Err(wrap(format!("{path} is not a regular file")));
     }
-    let _ = meta.size();
     let file = File::open(path).map_err(|e| wrap(os_error(&e, path)))?;
     file.take(MAX_FLOW_BYTES as u64 + 1).read_to_end(&mut body).map_err(|e| wrap(os_error(&e, path)))?;
     if body.len() > MAX_FLOW_BYTES {

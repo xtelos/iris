@@ -7,9 +7,10 @@ license.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
-# The process calls (identity, pidfds, the spawn, the interrupt) are in the workspace sibling `iris-os`. `libc` (P8-18) is still
-# needed here by the slot pool: `openat` with `O_NOFOLLOW` against a directory descriptor (it opens relative to the directory it
-# checked, as the frozen Python does), `fstatat` and `flock`. Nothing else is added: no async runtime, no lock crate, no JSON crate.
+# The process calls (identity, pidfds, the spawn, the interrupt) and the slot pool's directory and lock calls are in the workspace
+# sibling `iris-os`. Nothing else is added: no async runtime, no lock crate, no JSON crate.
 [dependencies]
 iris-os = { path = "../iris-os" }
+
+[dev-dependencies]
 libc = "0.2"

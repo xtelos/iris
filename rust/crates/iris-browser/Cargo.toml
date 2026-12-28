@@ -20,14 +20,13 @@ publish.workspace = true
 #   containment rules (no traversal, no link, no device, size caps counted on bytes actually produced) are the point and a
 #   general extractor's `extract_all` is not the thing to trust with them.
 #
-# `libc` is the one the workspace already has (the probe's process group and `waitid`).
 [dependencies]
-libc = "0.2"
 miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
 ring = { version = "0.17", default-features = false, features = ["std"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 rustls-native-certs = "0.8"
-# The system calls under the install and trust doors (no-follow opens, owner and mode facts) are in the workspace sibling `iris-os`.
+# The system calls under the install and trust doors (no-follow opens, owner and mode facts) and under the probe are in the workspace sibling
+# `iris-os`.
 iris-os = { path = "../iris-os" }
 iris-proc = { path = "../iris-proc" }
 iris-state = { path = "../iris-state" }

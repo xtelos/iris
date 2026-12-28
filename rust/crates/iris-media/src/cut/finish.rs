@@ -7,6 +7,7 @@
 
 use std::io::Write as _;
 
+use iris_os::files;
 use iris_state::outpath::{is_exists_refusal, Door};
 use iris_verdict::Value;
 
@@ -433,8 +434,7 @@ fn read_output(data: &[u8], tmp: &str) -> Result<Film, std::io::Error> {
     let work = iris_proc::profile::ProfileDir::create_prefixed(std::path::Path::new(tmp), "iris-cut-out-")?;
     let path = work.path().join("cut.mp4");
     {
-        use std::os::unix::fs::OpenOptionsExt as _;
-        let mut fh = std::fs::OpenOptions::new().write(true).create_new(true).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC).mode(0o600).open(&path)?;
+        let mut fh = files::create_private_new(&path)?;
         fh.write_all(data)?;
     }
     Ok(iris_ritual::mp4::read(&path.to_string_lossy()))
@@ -780,17 +780,13 @@ pub fn finish(req: &Request<'_>, fact: &Facts, door: &Door<'_>, mut gif: Option<
         return result("refused:out", Some(&err));
     }
     let film_at = door.out_target(req.out, req.outside_root).unwrap_or_else(|_| req.out.to_string());
-    let wrote_id = std::fs::symlink_metadata(&film_at).ok().map(|m| {
-        use std::os::unix::fs::MetadataExt as _;
-        (m.dev(), m.ino())
-    });
+    let wrote_id = std::fs::symlink_metadata(&film_at).ok().map(|m| files::file_identity(&m));
     let side_out = format!("{}.json", req.out);
     let body = format!("{}\n", iris_state::json::dumps_indent2(&sidecar_doc));
     if let Some(err) = door.write_out_atomic(&side_out, body.as_bytes(), req.outside_root, &[], true) {
         let mut removed = false;
         if let Ok(now) = std::fs::symlink_metadata(&film_at) {
-            use std::os::unix::fs::MetadataExt as _;
-            if wrote_id.is_some_and(|id| id == (now.dev(), now.ino())) && std::fs::remove_file(&film_at).is_ok() {
+            if wrote_id.is_some_and(|id| id == files::file_identity(&now)) && std::fs::remove_file(&film_at).is_ok() {
                 removed = true;
             }
         }

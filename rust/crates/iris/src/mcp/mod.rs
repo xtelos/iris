@@ -16,7 +16,6 @@ pub mod shared;
 
 use std::ffi::{OsStr, OsString};
 use std::io::{Read, Write};
-use std::os::fd::AsRawFd;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
@@ -459,7 +458,7 @@ pub fn intercept(args: &[OsString], table: &Table, impl_log: Option<&OsStr>, pyt
     let backend = FrontBackend::new(table.clone(), python);
     let options = Options { impl_log: impl_log.map(OsStr::to_os_string), install_signals: true, die_by_sigint: true, ..Options::default() };
     let stdin = std::io::stdin();
-    Some(iris_mcp::serve(&backend, stdin.as_raw_fd(), Box::new(std::io::stdout()), &options))
+    Some(iris_mcp::serve(&backend, iris_os::stop::input_of(&stdin), Box::new(std::io::stdout()), &options))
 }
 
 #[cfg(test)]

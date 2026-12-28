@@ -1078,7 +1078,7 @@ impl<'a> Host<'a> {
             let mut no_modes = None;
             if let Ok(dir) = &made {
                 // BEFORE Chrome is told to write there: a filesystem with no permission bits cannot make the saved file private or non-executable, so the opt-in is refused by name
-                no_modes = downloads_fs::downloads_modes_refusal(dir, "/proc/self/mountinfo");
+                no_modes = downloads_fs::downloads_modes_refusal(dir, iris_os::files::MOUNT_TABLE);
                 if no_modes.is_none() && !live.browser.allow_downloads(&artifact_dir, dir, cap_mb * iris_cdp::downloads::MIB, None, None, Deadline::after(ATTACH_BUDGET)) {
                     dl_why = Some("Chrome would not accept Browser.setDownloadBehavior allowAndName".to_string());
                 }
@@ -1317,8 +1317,7 @@ impl<'a> Host<'a> {
         let root = contain::dirname(artifact_dir);
         let door = iris_state::outpath::Door::new(self.world.env);
         if door.ensure_private_root(&root).is_none() {
-            use std::os::unix::fs::DirBuilderExt;
-            let _ = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(artifact_dir);
+            let _ = iris_os::files::dir_builder(0o700).recursive(true).create(artifact_dir);
         }
     }
 

@@ -13,14 +13,14 @@ publish.workspace = true
 # numerics, `iris-script` for the Python `repr` and `json` the sidecar is written with, `iris-ritual` for the pure modules the
 # frozen `cut.py` imports (`direction`, `timeline_schema`, `vtt`, `mp4`).
 #
-# Stage 2 (the front door) adds `iris-state` (the out-path door and the test clock: the cut's output is judged by the same door every verb's is), `libc` (an `O_NOFOLLOW` open and a
-# `fcntl`, the two things `std` cannot say) and `ring` (a streaming SHA-256 of a take that may be 256 MiB). Both crates are already in Cargo.lock through `iris-ritual`: no crate enters
+# Stage 2 (the front door) adds `iris-state` (the out-path door and the test clock: the cut's output is judged by the same door every verb's is), `iris-os` (the
+# `O_NOFOLLOW` opens and the `fcntl`) and `ring` (a streaming SHA-256 of a take that may be 256 MiB). Both crates are already in Cargo.lock through `iris-ritual`: no crate enters
 # the trust boundary and no codec, muxer or image crate is named (I-9).
 #
 # Stage 3 (the Chrome pass) adds `iris-cdp` (the pipe transport: the cut's scratch browser is a `Browser::launch`, no debugging port) and `iris-proc` (the `iris-cut-` profile directory and its slot);
 # both are workspace siblings that `iris-ritual` already depends on, so Cargo.lock does not change.
 #
-# P8-48 stage 1 (the `ffmpeg` adapter, `src/ffmpeg/`) adds NO dependency: `iris-proc` for the supervised tool child, `iris-state` for `access` and the temporary directory, `iris-verdict` for the escape and `Value`, `libc` for
+# P8-48 stage 1 (the `ffmpeg` adapter, `src/ffmpeg/`) adds NO dependency: `iris-proc` for the supervised tool child, `iris-state` for the temporary directory, `iris-verdict` for the escape and `Value`, `iris-os` for `access` and
 # `O_NOFOLLOW`. The `unsafe` it needs is all in `iris-os` and `iris-proc`; `src/ffmpeg/` has none.
 [dependencies]
 iris-cdp = { path = "../iris-cdp" }
@@ -30,5 +30,9 @@ iris-script = { path = "../iris-script" }
 iris-session = { path = "../iris-session" }
 iris-state = { path = "../iris-state" }
 iris-verdict = { path = "../iris-verdict" }
-libc = "0.2"
+# The system calls under the take, the audio and the ffmpeg adapter's files are in the workspace sibling `iris-os`.
+iris-os = { path = "../iris-os" }
 ring = { version = "0.17", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+libc = "0.2"

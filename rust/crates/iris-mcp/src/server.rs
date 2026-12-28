@@ -143,13 +143,7 @@ enum Outcome {
 impl Shared<'_> {
     fn stamp(&self, who: Who) {
         let Some(path) = self.opts.impl_log.as_ref().filter(|p| !p.is_empty()) else { return };
-        let mut options = std::fs::OpenOptions::new();
-        options.append(true).create(true);
-        {
-            use std::os::unix::fs::OpenOptionsExt;
-            options.mode(0o600);
-        }
-        if let Ok(mut file) = options.open(path) {
+        if let Ok(mut file) = iris_os::files::open_append_private(path) {
             let _ = file.write_all(format!("{}\n", who.word()).as_bytes());
         }
     }

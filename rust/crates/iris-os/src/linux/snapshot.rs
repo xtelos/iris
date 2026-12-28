@@ -145,6 +145,43 @@ pub fn boot_id_in(proc_root: &str) -> Option<String> {
     fs::read_to_string(format!("{proc_root}/sys/kernel/random/boot_id")).ok().map(|s| s.trim().to_string())
 }
 
+/// Seconds since this boot, `None` when unreadable.
+#[must_use]
+pub fn uptime_seconds() -> Option<f64> {
+    fs::read_to_string(format!("{PROC_ROOT}/uptime")).ok()?.split_whitespace().next()?.parse().ok()
+}
+
+/// The proportional resident set of `pid` in KiB, from `smaps_rollup`.
+#[must_use]
+pub fn pss_kib(pid: u32) -> Option<u64> {
+    let text = fs::read_to_string(format!("{PROC_ROOT}/{pid}/smaps_rollup")).ok()?;
+    text.lines().find_map(|l| l.strip_prefix("Pss:")).and_then(|r| r.split_whitespace().next()).and_then(|n| n.parse().ok())
+}
+
+/// The clock ticks `pid` has run for, user and system together (fields 14 and 15 of `stat`).
+#[must_use]
+pub fn cpu_ticks(pid: u32) -> Option<u64> {
+    let stat = stat_text(PROC_ROOT, pid)?;
+    let after = stat.rfind(')').map(|i| &stat[i + 2..])?;
+    let f: Vec<&str> = after.split_whitespace().collect();
+    let (user, system) = (f.get(11)?.parse::<u64>().ok()?, f.get(12)?.parse::<u64>().ok()?);
+    Some(user + system)
+}
+
+/// The children of `pid`, as each of its threads lists them.
+#[must_use]
+pub fn children_of(pid: u32) -> Vec<u32> {
+    let mut found = Vec::new();
+    if let Ok(tasks) = fs::read_dir(format!("{PROC_ROOT}/{pid}/task")) {
+        for t in tasks.flatten() {
+            if let Ok(c) = fs::read_to_string(t.path().join("children")) {
+                found.extend(c.split_whitespace().filter_map(|x| x.parse::<u32>().ok()));
+            }
+        }
+    }
+    found
+}
+
 /// `(state, pgrp, starttime)` of a stat line.
 #[must_use]
 pub fn parse_stat(stat: &str) -> Option<(char, u32, u64)> {

@@ -19,13 +19,11 @@
 //!   gone takes only names shaped exactly like Chrome's temp file (`discard_download`, 1627; `discard_unadopted`, 1651);
 //! * a filesystem that keeps no permission bits is refused at open (`downloads_modes_refusal`, 1454).
 
-use std::ffi::CString;
 use std::fs;
 use std::io;
-use std::os::fd::{FromRawFd, OwnedFd};
-use std::os::unix::fs::{DirBuilderExt, FileTypeExt, MetadataExt, PermissionsExt};
 
 use iris_cdp::downloads::guid_ok;
+use iris_os::files::{self, Entry, EntryKind, HeldDir};
 use iris_state::outpath::{inside, os_error_text, realpath, Door};
 use ring::digest;
 
@@ -82,8 +80,8 @@ pub fn owned_session_dir(door: &Door, artifact_dir: &str) -> Option<String> {
     if is_lnk(&st) || !st.is_dir() {
         return Some(format!("{artifact_dir} is not a plain directory (a symbolic link is never followed)"));
     }
-    if st.uid() != door.euid() {
-        return Some(format!("{artifact_dir} is owned by uid {}, not by this user", st.uid()));
+    if files::owner_uid(&st) != door.euid() {
+        return Some(format!("{artifact_dir} is owned by uid {}, not by this user", files::owner_uid(&st)));
     }
     let real = realpath(artifact_dir).unwrap_or_else(|_| artifact_dir.to_string());
     let roots = [door.artifact_root().ok(), Some(door.artifacts_root())];
@@ -114,7 +112,7 @@ pub fn ensure_downloads_dir(door: &Door, artifact_dir: &str) -> Result<String, S
     }
     let judged = judged.target.unwrap_or(target.clone());
     let prepare = || -> io::Result<Result<(), String>> {
-        match fs::DirBuilder::new().mode(0o700).create(&judged) {
+        match files::dir_builder(0o700).create(&judged) {
             Ok(()) => {}
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
             Err(e) => return Err(e),
@@ -123,11 +121,11 @@ pub fn ensure_downloads_dir(door: &Door, artifact_dir: &str) -> Result<String, S
         if is_lnk(&st) || !st.is_dir() {
             return Ok(Err(format!("{judged} is not a plain directory, and iris will not download into a symbolic link")));
         }
-        if st.uid() != door.euid() {
-            return Ok(Err(format!("{judged} is owned by uid {}, not by this user", st.uid())));
+        if files::owner_uid(&st) != door.euid() {
+            return Ok(Err(format!("{judged} is owned by uid {}, not by this user", files::owner_uid(&st))));
         }
-        if st.mode() & 0o077 != 0 {
-            fs::set_permissions(&judged, fs::Permissions::from_mode(0o700))?;
+        if files::permission_bits(&st) & 0o077 != 0 {
+            files::set_permission_bits(&judged, 0o700)?;
         }
         let want = format!("{}/{DOWNLOADS_DIRNAME}", realpath(artifact_dir).unwrap_or_else(|_| artifact_dir.to_string()).trim_end_matches('/'));
         if realpath(&judged).unwrap_or_else(|_| judged.clone()) != want {
@@ -185,10 +183,10 @@ pub fn downloads_modes_refusal(directory: &str, mountinfo: &str) -> Option<Strin
         let _ = io::Read::read_exact(&mut f, &mut rnd);
     }
     let probe = format!("{directory}/.iris-mode-probe-{}-{}", std::process::id(), rnd.iter().map(|b| format!("{b:02x}")).collect::<String>());
-    if let Err(e) = fs::DirBuilder::new().mode(0o700).create(&probe) {
+    if let Err(e) = files::dir_builder(0o700).create(&probe) {
         return Some(format!("could not test whether {directory} keeps permission bits ({})", os_error_text(&e, Some(&probe))));
     }
-    let got = fs::set_permissions(&probe, fs::Permissions::from_mode(0o750)).and_then(|()| fs::symlink_metadata(&probe)).map(|m| m.mode() & 0o7777);
+    let got = files::set_permission_bits(&probe, 0o750).and_then(|()| fs::symlink_metadata(&probe)).map(|m| files::permission_bits(&m));
     let _ = fs::remove_dir(&probe);
     match got {
         Err(e) => Some(format!("could not test whether {directory} keeps permission bits ({})", os_error_text(&e, Some(&probe)))),
@@ -197,72 +195,21 @@ pub fn downloads_modes_refusal(directory: &str, mountinfo: &str) -> Option<Strin
     }
 }
 
-fn cstr(s: &str) -> io::Result<CString> {
-    CString::new(s).map_err(|_| io::Error::from_raw_os_error(libc::EINVAL))
-}
-
-fn open_dir_nofollow(path: &str) -> io::Result<OwnedFd> {
-    let c = cstr(path)?;
-    // SAFETY: `c` is a valid NUL-terminated path for the length of the call; the descriptor it returns is owned by the `OwnedFd` below.
-    let fd = unsafe { libc::open(c.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
-    if fd < 0 {
-        return Err(io::Error::last_os_error());
-    }
-    // SAFETY: `fd` was just returned by `open` and nothing else owns it.
-    Ok(unsafe { OwnedFd::from_raw_fd(fd) })
-}
-
-fn openat(dir: &OwnedFd, name: &str, flags: i32) -> io::Result<OwnedFd> {
-    use std::os::fd::AsRawFd;
-    let c = cstr(name)?;
-    // SAFETY: `dir` is an open descriptor, `c` a valid NUL-terminated name.
-    let fd = unsafe { libc::openat(dir.as_raw_fd(), c.as_ptr(), flags) };
-    if fd < 0 {
-        return Err(io::Error::last_os_error());
-    }
-    // SAFETY: `fd` was just returned by `openat` and nothing else owns it.
-    Ok(unsafe { OwnedFd::from_raw_fd(fd) })
-}
-
-fn fstat(fd: &OwnedFd) -> io::Result<libc::stat> {
-    use std::os::fd::AsRawFd;
-    // SAFETY: an all-zero `stat` is a valid out-parameter and `fd` is open.
-    let mut st: libc::stat = unsafe { std::mem::zeroed() };
-    // SAFETY: `st` is a valid out-parameter for the length of the call.
-    if unsafe { libc::fstat(fd.as_raw_fd(), &raw mut st) } != 0 {
-        return Err(io::Error::last_os_error());
-    }
-    Ok(st)
-}
-
-fn fstatat_nofollow(dir: &OwnedFd, name: &str) -> io::Result<libc::stat> {
-    use std::os::fd::AsRawFd;
-    let c = cstr(name)?;
-    // SAFETY: an all-zero `stat` is a valid out-parameter.
-    let mut st: libc::stat = unsafe { std::mem::zeroed() };
-    // SAFETY: `dir` is open, `c` is NUL-terminated, `st` is a valid out-parameter.
-    if unsafe { libc::fstatat(dir.as_raw_fd(), c.as_ptr(), &raw mut st, libc::AT_SYMLINK_NOFOLLOW) } != 0 {
-        return Err(io::Error::last_os_error());
-    }
-    Ok(st)
-}
-
 fn hard_link_refusal(target: &str, nlink: u64) -> String {
     format!("{target} has {nlink} hard links, so iris will not write through it: a link planted beside an artifact would carry the write to a file somewhere else. Remove the extra link or choose another name")
 }
 
 /// `_open_downloads_dir(artifact_dir)`: `(directory fd, path)` of the downloads directory, opened `O_NOFOLLOW` and checked; or `Err(why)`.
-fn open_downloads_dir(door: &Door, artifact_dir: &str) -> Result<(OwnedFd, String), String> {
-    use std::os::fd::AsRawFd;
+fn open_downloads_dir(door: &Door, artifact_dir: &str) -> Result<(HeldDir, String), String> {
     let dl = ensure_downloads_dir(door, artifact_dir)?;
-    let dfd = open_dir_nofollow(&dl).map_err(|e| format!("could not open the downloads directory {dl} ({})", os_error_text(&e, Some(&dl))))?;
+    let dfd = HeldDir::open(&dl).map_err(|e| format!("could not open the downloads directory {dl} ({})", os_error_text(&e, Some(&dl))))?;
     let check = || -> Result<(), String> {
-        let real_fd = realpath(&format!("/proc/self/fd/{}", dfd.as_raw_fd())).map_err(|e| e.clone())?;
+        let real_fd = realpath(&dfd.path()).map_err(|e| e.clone())?;
         if real_fd != realpath(&dl).unwrap_or_else(|_| dl.clone()) {
             return Err("it was swapped while it was being opened".to_string());
         }
-        let st = fstat(&dfd).map_err(|e| e.to_string())?;
-        if st.st_uid != door.euid() {
+        let st = dfd.facts().map_err(|e| e.to_string())?;
+        if st.uid != door.euid() {
             return Err("it is not owned by this user".to_string());
         }
         Ok(())
@@ -286,34 +233,32 @@ fn open_downloads_dir(door: &Door, artifact_dir: &str) -> Result<(OwnedFd, Strin
 /// The sentence that refuses.
 pub fn adopt_download(door: &Door, artifact_dir: &str, guid: &str, names: &mut dyn Iterator<Item = String>, max_bytes: i64) -> Result<Adopted, String> {
     use std::io::Read;
-    use std::os::fd::AsRawFd;
     if !guid_ok(guid) {
         return Err("that is not the name Chrome gives a download, so iris did not look for it".to_string());
     }
     let (dfd, dl) = open_downloads_dir(door, artifact_dir)?;
     let where_ = format!("{dl}/{guid}");
-    let src = openat(&dfd, guid, libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC).map_err(|e| format!("could not open the downloaded file {where_} ({})", os_error_text(&e, Some(guid))))?;
+    let src = dfd.open_read(guid).map_err(|e| format!("could not open the downloaded file {where_} ({})", os_error_text(&e, Some(guid))))?;
     let kept = |e: io::Error| format!("could not keep the download ({})", os_error_text(&e, None));
-    let st = fstat(&src).map_err(kept)?;
-    if st.st_mode & libc::S_IFMT != libc::S_IFREG {
+    let st = files::open_file_facts(&src).map_err(kept)?;
+    if st.kind != EntryKind::Regular {
         return Err(format!("{where_} is not a regular file, so iris did not keep it"));
     }
-    if st.st_uid != door.euid() {
-        return Err(format!("{where_} is owned by uid {}, not by this user, so iris did not keep it", st.st_uid));
+    if st.uid != door.euid() {
+        return Err(format!("{where_} is owned by uid {}, not by this user, so iris did not keep it", st.uid));
     }
-    if st.st_nlink != 1 {
-        return Err(hard_link_refusal(&where_, st.st_nlink));
+    if st.links != 1 {
+        return Err(hard_link_refusal(&where_, st.links));
     }
     let cap = u64::try_from(max_bytes).unwrap_or(0);
-    if u64::try_from(st.st_size).unwrap_or(u64::MAX) > cap {
+    if u64::try_from(st.size).unwrap_or(u64::MAX) > cap {
         return Err(format!("the downloaded file is larger than the cap of {max_bytes} bytes"));
     }
     let mut ctx = digest::Context::new(&digest::SHA256);
     let mut count: u64 = 0;
     {
         // read through the descriptor, never the name: a `File` over a duplicate of it
-        let dup = src.try_clone().map_err(kept)?;
-        let mut file = fs::File::from(dup);
+        let mut file = src.try_clone().map_err(kept)?;
         let mut chunk = vec![0_u8; 1 << 20];
         loop {
             let n = match file.read(&mut chunk) {
@@ -329,7 +274,7 @@ pub fn adopt_download(door: &Door, artifact_dir: &str, guid: &str, names: &mut d
             ctx.update(&chunk[..n]);
         }
     }
-    if i64::try_from(count).ok() != Some(fstat(&src).map_err(kept)?.st_size) {
+    if i64::try_from(count).ok() != Some(files::open_file_facts(&src).map_err(kept)?.size) {
         return Err("the downloaded file changed while iris read it, so iris did not keep it".to_string());
     }
     let mut chosen: Option<String> = None;
@@ -337,32 +282,30 @@ pub fn adopt_download(door: &Door, artifact_dir: &str, guid: &str, names: &mut d
         if let Some(why) = download_name_refusal(&name) {
             return Err(why);
         }
-        let (g, n) = (cstr(guid).map_err(kept)?, cstr(&name).map_err(kept)?);
-        // SAFETY: `dfd` is open and both names are valid NUL-terminated strings; flags 0 never follows a link at the source.
-        let linked = unsafe { libc::linkat(dfd.as_raw_fd(), g.as_ptr(), dfd.as_raw_fd(), n.as_ptr(), 0) };
-        if linked == 0 {
-            chosen = Some(name);
-            // SAFETY: as above.
-            let un = unsafe { libc::unlinkat(dfd.as_raw_fd(), g.as_ptr(), 0) };
-            if un != 0 && io::Error::last_os_error().raw_os_error() != Some(libc::ENOENT) {
-                // the Python's `os.unlink` raises here and the outer except names it
-                return Err(kept(io::Error::last_os_error()));
+        // no link at the source is followed, and nothing at the new name is replaced
+        let err = match dfd.link(guid, &name) {
+            Ok(()) => {
+                chosen = Some(name);
+                if let Err(e) = dfd.unlink(guid) {
+                    if e.kind() != io::ErrorKind::NotFound {
+                        // the Python's `os.unlink` raises here and the outer except names it
+                        return Err(kept(e));
+                    }
+                }
+                break;
             }
-            break;
-        }
-        let err = io::Error::last_os_error();
-        if err.raw_os_error() == Some(libc::EEXIST) {
+            Err(e) => e,
+        };
+        if err.kind() == io::ErrorKind::AlreadyExists {
             continue;
         }
         // No hard links here (some network and FAT mounts): rename onto a name that is free.
-        match fstatat_nofollow(&dfd, &name) {
+        match dfd.entry(&name) {
             Ok(_) => continue,
-            Err(e) if e.raw_os_error() == Some(libc::ENOENT) => {}
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {}
             Err(e) => return Err(kept(e)),
         }
-        // SAFETY: as above.
-        if unsafe { libc::renameat(dfd.as_raw_fd(), g.as_ptr(), dfd.as_raw_fd(), n.as_ptr()) } != 0 {
-            let e = io::Error::last_os_error();
+        if let Err(e) = dfd.rename(guid, &name) {
             return Err(format!("could not move the download to {dl}/{name} ({} '{guid}' -> '{name}')", os_error_text(&e, None)));
         }
         chosen = Some(name);
@@ -371,21 +314,15 @@ pub fn adopt_download(door: &Door, artifact_dir: &str, guid: &str, names: &mut d
     let Some(chosen) = chosen else {
         return Err("every candidate name for the download was taken, so iris kept it under its GUID name".to_string());
     };
-    let placed = fstatat_nofollow(&dfd, &chosen).map_err(kept)?;
-    let held = fstat(&src).map_err(kept)?;
-    if placed.st_ino != held.st_ino || placed.st_dev != held.st_dev {
-        if let Ok(n) = cstr(&chosen) {
-            // SAFETY: `dfd` is open and `n` is NUL-terminated.
-            unsafe { libc::unlinkat(dfd.as_raw_fd(), n.as_ptr(), 0) };
-        }
+    let placed = dfd.entry(&chosen).map_err(kept)?;
+    let held: Entry = files::open_file_facts(&src).map_err(kept)?;
+    if placed.identity != held.identity {
+        let _ = dfd.remove_file(&chosen);
         return Err(format!("{dl}/{chosen} is not the file that was downloaded, so iris removed it"));
     }
-    // SAFETY: `src` is open.
-    if unsafe { libc::fchmod(src.as_raw_fd(), 0o600) } != 0 {
-        return Err(kept(io::Error::last_os_error()));
-    }
-    let after = fstat(&src).map_err(kept)?;
-    if after.st_nlink != 1 {
+    files::set_open_permission_bits(&src, 0o600).map_err(kept)?;
+    let after = files::open_file_facts(&src).map_err(kept)?;
+    if after.links != 1 {
         return Err(format!("{dl}/{chosen} has more than one link, so iris will not report it as kept"));
     }
     let hex: String = ctx.finish().as_ref().iter().map(|b| format!("{b:02x}")).collect();
@@ -393,26 +330,19 @@ pub fn adopt_download(door: &Door, artifact_dir: &str, guid: &str, names: &mut d
 }
 
 /// `_plain_downloads_dir_fd(artifact_dir)`: a directory fd for `<artifact_dir>/downloads` if it is a real directory there, else `None`. Read only.
-fn plain_downloads_dir_fd(artifact_dir: &str) -> Option<OwnedFd> {
-    openat(&artifact_dir_fd(artifact_dir)?, DOWNLOADS_DIRNAME, libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC).ok()
+fn plain_downloads_dir_fd(artifact_dir: &str) -> Option<HeldDir> {
+    artifact_dir_fd(artifact_dir)?.open_dir(DOWNLOADS_DIRNAME).ok()
 }
 
 /// A descriptor for the artifact directory itself, opened `O_NOFOLLOW | O_DIRECTORY`, or `None` when it is not a plain directory THERE (a link, a file, missing, not absolute). The reaper acts on
 /// what a RECORD names, and a record is a user-writable file: a path that ends in a link was followed by `<artifact_dir>/downloads`, so the link's target lost its own partials (audit
 /// 2026-12-07, finding 3; `iris_state::partials` is the same door for the reaper). A trailing slash is dropped first: it makes the kernel follow a link on the last component too.
-fn artifact_dir_fd(artifact_dir: &str) -> Option<OwnedFd> {
+fn artifact_dir_fd(artifact_dir: &str) -> Option<HeldDir> {
     if !artifact_dir.starts_with('/') {
         return None;
     }
     let trimmed = artifact_dir.trim_end_matches('/');
-    open_dir_nofollow(if trimmed.is_empty() { "/" } else { trimmed }).ok()
-}
-
-fn unlinkat(dir: &OwnedFd, name: &str) -> bool {
-    use std::os::fd::AsRawFd;
-    let Ok(c) = cstr(name) else { return false };
-    // SAFETY: `dir` is open and `c` is NUL-terminated.
-    unsafe { libc::unlinkat(dir.as_raw_fd(), c.as_ptr(), 0) == 0 }
+    HeldDir::open(if trimmed.is_empty() { "/" } else { trimmed }).ok()
 }
 
 /// `discard_download(artifact_dir, guid)`: remove `<guid>` and `<guid>.crdownload` from the downloads directory. How many were removed. By name relative to the directory
@@ -423,7 +353,7 @@ pub fn discard_download(artifact_dir: &str, guid: &str) -> usize {
         return 0;
     }
     let Some(dfd) = plain_downloads_dir_fd(artifact_dir) else { return 0 };
-    [guid.to_string(), format!("{guid}{TEMP_SUFFIX}")].iter().filter(|n| unlinkat(&dfd, n)).count()
+    [guid.to_string(), format!("{guid}{TEMP_SUFFIX}")].iter().filter(|n| dfd.remove_file(n)).count()
 }
 
 /// `discard_unadopted(artifact_dir, guids)`: remove what Chrome was writing and iris never named. How many files. `guids` (the GUIDs the session's tracker was told about and has not
@@ -436,18 +366,16 @@ pub fn discard_unadopted(artifact_dir: &str, guids: Option<&[String]>) -> usize 
     }
     let Some(dfd) = plain_downloads_dir_fd(artifact_dir) else { return 0 };
     // listed through the descriptor, so the names are those of the directory that was opened and not of whatever the path means a moment later
-    let Ok(rd) = fs::read_dir(format!("/proc/self/fd/{}", std::os::fd::AsRawFd::as_raw_fd(&dfd))) else { return 0 };
-    rd.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| is_chrome_temp_name(n)).filter(|n| unlinkat(&dfd, n)).count()
+    let Ok(rd) = dfd.read_dir() else { return 0 };
+    rd.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| is_chrome_temp_name(n)).filter(|n| dfd.remove_file(n)).count()
 }
 
 /// `remove_empty_downloads_dir(artifact_dir)`: `rmdir` the downloads directory when it holds nothing (the kernel enforces "nothing").
 #[must_use]
 pub fn remove_empty_downloads_dir(artifact_dir: &str) -> bool {
-    use std::os::fd::AsRawFd;
     let Some(afd) = artifact_dir_fd(artifact_dir) else { return false };
-    let Ok(c) = cstr(DOWNLOADS_DIRNAME) else { return false };
-    // SAFETY: `afd` is open and `c` is NUL-terminated. Relative to the artifact directory's own descriptor, so a link there removes nothing (and `rmdir` of a link is refused anyway).
-    unsafe { libc::unlinkat(afd.as_raw_fd(), c.as_ptr(), libc::AT_REMOVEDIR) == 0 }
+    // Relative to the artifact directory's own descriptor, so a link there removes nothing (and `rmdir` of a link is refused anyway).
+    afd.remove_empty_dir(DOWNLOADS_DIRNAME)
 }
 
 /// `rel_to_root(path)`: `path` relative to the artifact root when it is inside it, else `None`.
@@ -468,6 +396,6 @@ pub fn rel_to_root(door: &Door, path: &str) -> Option<String> {
 pub fn is_special(path: &str) -> bool {
     fs::symlink_metadata(path).is_ok_and(|m| {
         let t = m.file_type();
-        t.is_fifo() || t.is_socket() || t.is_block_device() || t.is_char_device()
+        files::is_pipe_socket_or_block_device(t) || files::is_character_device(t)
     })
 }

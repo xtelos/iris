@@ -41,4 +41,8 @@ iris-script = { path = "../iris-script" }
 iris-session = { path = "../iris-session" }
 iris-state = { path = "../iris-state" }
 iris-verdict = { path = "../iris-verdict" }
+# The system calls of the front (the stamp, the trust walk over the Python's tree, the doctor's process costs) are in `iris-os`.
+iris-os = { path = "../iris-os" }
+
+[dev-dependencies]
 libc = "0.2"

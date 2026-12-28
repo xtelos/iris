@@ -39,6 +39,7 @@ fn there_is_one_reader_of_the_pipe_and_one_thread_that_runs_it() {
     let src = sources();
     assert_eq!(holders(&src, "read_within("), [("actor.rs", 1)], "the read of the pipe is the reader's alone");
     assert_eq!(holders(&src, "libc::"), [], "a system call of this crate's belongs in iris-os");
+    assert_eq!(holders(&src, "read_available("), [], "the read of a child's output is not a second way into the pipe");
     assert_eq!(holders(&os_sources()[..1], "libc::read("), [("iris-os/pipe.rs", 1)], "the pipe has one read");
     let planted = [("tabs.rs".to_string(), "let n = pipe.read_within(&mut chunk, wait);".to_string()), ("watch.rs".to_string(), "unsafe { libc::read(fd, p, 1) };".to_string())];
     assert_eq!(holders(&planted, "read_within("), [("tabs.rs", 1)], "a second reader is seen");

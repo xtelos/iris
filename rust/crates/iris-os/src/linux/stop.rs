@@ -12,6 +12,12 @@ use std::sync::atomic::{AtomicI32, Ordering};
 /// What the server reads its requests from.
 pub type Input = RawFd;
 
+/// This process's stdin as the server's [`Input`].
+#[must_use]
+pub fn input_of(stdin: &std::io::Stdin) -> Input {
+    std::os::fd::AsRawFd::as_raw_fd(stdin)
+}
+
 pub const SIGINT: i32 = libc::SIGINT;
 pub const SIGTERM: i32 = libc::SIGTERM;
 pub const SIGHUP: i32 = libc::SIGHUP;

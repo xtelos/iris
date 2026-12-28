@@ -15,9 +15,10 @@
 
 use std::fs;
 use std::io::{self, Read};
-use std::os::unix::fs::{DirBuilderExt, FileTypeExt, MetadataExt};
 use std::path::{Path, PathBuf};
 use std::process::Command;
+
+use iris_os::files;
 
 use crate::snapshot;
 use crate::supervise::{Identity, SpawnError, Spec, Supervised, Supervisor};
@@ -56,7 +57,7 @@ pub struct ProfileDir {
 
 /// Remove `path` if it is still a real directory this user owns: the exact path a [`ProfileDir`] made, and never a symlink, a FIFO or somebody else's.
 fn remove_ours(path: &Path) {
-    let ours = fs::symlink_metadata(path).is_ok_and(|m| m.is_dir() && !m.file_type().is_symlink() && !m.file_type().is_fifo() && Some(m.uid()) == snapshot::own_uid());
+    let ours = fs::symlink_metadata(path).is_ok_and(|m| m.is_dir() && !m.file_type().is_symlink() && !files::is_fifo(m.file_type()) && Some(files::owner_uid(&m)) == snapshot::own_uid());
     if ours {
         let _ = fs::remove_dir_all(path);
     }
@@ -77,7 +78,7 @@ impl ProfileDir {
         let start = snapshot::read(me).map(|s| s.starttime).ok_or_else(|| io::Error::other("this process's start time cannot be read"))?;
         for _ in 0..16 {
             let path = tmp.join(format!("{prefix}p{me}t{start}-{}", random_hex()?));
-            match fs::DirBuilder::new().mode(0o700).create(&path) {
+            match files::dir_builder(0o700).create(&path) {
                 Ok(()) => {
                     // on an interrupt the browser's group is already gone (its job is registered later, so it runs first); a late write by a dying process
                     // can still leave one entry behind the first pass, so the removal is tried a few times
@@ -191,6 +192,7 @@ impl Launch {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::os::unix::fs::MetadataExt as _;
 
     #[test]
     fn a_name_says_who_made_it_and_only_this_shape_does() {

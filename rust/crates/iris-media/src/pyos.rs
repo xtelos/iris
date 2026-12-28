@@ -1,25 +1,27 @@
 //! What CPython says about an `OSError`, as far as the frozen `cut.py` and `audio_in.py` print it: the exception CLASS a failed `os.lstat` / `os.open` raises (`FileNotFoundError`,
 //! `PermissionError`, ... else `OSError`), and `os.path.abspath`. A refusal carries the class name and never the message (a message holds a path and an errno text the caller did not need).
 
+use iris_os::errno::{self, Errno};
+
 /// The class CPython raises for `errno` (`Objects/exceptions.c`, `errnomap`): the subclasses of `OSError` it picks by errno, else `OSError` itself.
 #[must_use]
-pub fn class_of(errno: i32) -> &'static str {
-    match errno {
-        libc::EAGAIN | libc::EALREADY | libc::EINPROGRESS => "BlockingIOError",
-        libc::ECHILD => "ChildProcessError",
-        libc::EPIPE | libc::ESHUTDOWN => "BrokenPipeError",
-        libc::ECONNABORTED => "ConnectionAbortedError",
-        libc::ECONNREFUSED => "ConnectionRefusedError",
-        libc::ECONNRESET => "ConnectionResetError",
-        libc::EEXIST => "FileExistsError",
-        libc::ENOENT => "FileNotFoundError",
-        libc::EISDIR => "IsADirectoryError",
-        libc::ENOTDIR => "NotADirectoryError",
-        libc::EINTR => "InterruptedError",
-        libc::EACCES | libc::EPERM => "PermissionError",
-        libc::ESRCH => "ProcessLookupError",
-        libc::ETIMEDOUT => "TimeoutError",
-        _ => "OSError",
+pub fn class_of(n: i32) -> &'static str {
+    match errno::classify(n) {
+        Some(Errno::Again | Errno::Already | Errno::InProgress) => "BlockingIOError",
+        Some(Errno::NoChild) => "ChildProcessError",
+        Some(Errno::BrokenPipe | Errno::Shutdown) => "BrokenPipeError",
+        Some(Errno::ConnectionAborted) => "ConnectionAbortedError",
+        Some(Errno::ConnectionRefused) => "ConnectionRefusedError",
+        Some(Errno::ConnectionReset) => "ConnectionResetError",
+        Some(Errno::Exists) => "FileExistsError",
+        Some(Errno::NoEntry) => "FileNotFoundError",
+        Some(Errno::IsDirectory) => "IsADirectoryError",
+        Some(Errno::NotDirectory) => "NotADirectoryError",
+        Some(Errno::Interrupted) => "InterruptedError",
+        Some(Errno::AccessDenied | Errno::NotPermitted) => "PermissionError",
+        Some(Errno::NoProcess) => "ProcessLookupError",
+        Some(Errno::TimedOut) => "TimeoutError",
+        Some(Errno::Loop) | None => "OSError",
     }
 }
 

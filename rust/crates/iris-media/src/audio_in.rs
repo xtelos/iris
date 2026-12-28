@@ -11,9 +11,8 @@
 //! fact and every refusal exactly.
 
 use std::io::Read as _;
-use std::os::fd::AsRawFd as _;
-use std::os::unix::fs::{MetadataExt as _, OpenOptionsExt as _};
 
+use iris_os::files;
 use iris_ritual::mp4;
 use iris_verdict::{text, Value};
 
@@ -128,7 +127,7 @@ pub fn read_file(raw: &str) -> Result<(String, Vec<u8>, String), AudioError> {
         )
         .into());
     }
-    let opened = std::fs::OpenOptions::new().read(true).custom_flags(libc::O_NONBLOCK | libc::O_NOFOLLOW | libc::O_CLOEXEC).open(&absolute);
+    let opened = files::open_read_no_follow(&absolute);
     let mut file = match opened {
         Ok(f) => f,
         Err(e) => return Err(with_error(format!("the audio {shown} could not be opened"), pyos::class_of_error(&e)).into()),
@@ -137,18 +136,11 @@ pub fn read_file(raw: &str) -> Result<(String, Vec<u8>, String), AudioError> {
         Ok(m) => m,
         Err(e) => return Err(with_error(format!("the audio {shown} could not be read"), pyos::class_of_error(&e)).into()),
     };
-    if !st.file_type().is_file() || (st.dev(), st.ino()) != (lst.dev(), lst.ino()) {
+    if !st.file_type().is_file() || !files::same_file(&st, &lst) {
         return Err(plain(format!("the audio {shown} changed while it was being checked, so iris did not read it")).into());
     }
     // `os.set_blocking(fd, True)`
-    // SAFETY: `fd` is the descriptor `file` owns for the length of both calls.
-    let blocking = unsafe {
-        let fd = file.as_raw_fd();
-        let flags = libc::fcntl(fd, libc::F_GETFL);
-        if flags < 0 { -1 } else { libc::fcntl(fd, libc::F_SETFL, flags & !libc::O_NONBLOCK) }
-    };
-    if blocking < 0 {
-        let e = std::io::Error::last_os_error();
+    if let Err(e) = files::try_set_blocking(&file) {
         return Err(with_error(format!("the audio {shown} could not be read"), pyos::class_of_error(&e)).into());
     }
     let mut ctx = ring::digest::Context::new(&ring::digest::SHA256);

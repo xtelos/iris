@@ -30,15 +30,13 @@
 use std::collections::BTreeSet;
 use std::ffi::OsStr;
 use std::fs;
-use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
+use iris_os::files;
 use iris_proc::profile::ProfileDir;
 use iris_state::dirs::{self, Env};
 use iris_state::testclock;
-use iris_state::writability::access;
 use iris_verdict::{pystr, Value};
 
 use super::argv::Demuxer;
@@ -76,7 +74,7 @@ impl Located {
 /// An OS string as text for a sentence: valid UTF-8 as it is, each byte that is not as `\xNN`. Never lossy to a character that was not there.
 fn spell(s: &OsStr) -> String {
     let mut out = String::new();
-    for chunk in s.as_bytes().utf8_chunks() {
+    for chunk in s.as_encoded_bytes().utf8_chunks() {
         out.push_str(chunk.valid());
         for b in chunk.invalid() {
             out.push_str(&format!("\\x{b:02x}"));
@@ -86,7 +84,7 @@ fn spell(s: &OsStr) -> String {
 }
 
 fn world_writable(path: &Path) -> bool {
-    fs::metadata(path).is_ok_and(|m| m.mode() & 0o002 != 0)
+    fs::metadata(path).is_ok_and(|m| files::is_world_writable(&m))
 }
 
 /// The first directory among `start` and every directory above it (up to `/`, but not at or above `ceiling`) that anyone can write, sticky or not. Each is read with `stat`, so a link in the
@@ -199,7 +197,7 @@ enum Unsafe {
 }
 
 fn judge_chain(dir: &Path, real_meta: &fs::Metadata, through: &[PathBuf], ceiling: Option<&Path>) -> Option<Unsafe> {
-    if world_writable(dir) || real_meta.mode() & 0o002 != 0 {
+    if world_writable(dir) || files::is_world_writable(&real_meta) {
         return Some(Unsafe::Own);
     }
     through.iter().find_map(|d| first_open_directory(d, ceiling)).map(Unsafe::Chain)
@@ -230,7 +228,7 @@ fn locate_core(override_: Option<&OsStr>, path_var: Option<&OsStr>, ceiling: Opt
     // The candidate is resolved ONCE and what was judged is what is carried on: `(source, the real path, its stat)`. An override is resolved here too; the PATH search resolves each entry's file as
     // it goes, judges the whole chain, and stops at the first that passes.
     let (source, candidate): (&'static str, PathBuf) = if let Some(o) = override_ {
-        if !o.as_bytes().starts_with(b"/") {
+        if !o.as_encoded_bytes().starts_with(b"/") {
             return Located::none(
                 "env",
                 format!(
@@ -249,11 +247,11 @@ fn locate_core(override_: Option<&OsStr>, path_var: Option<&OsStr>, ceiling: Opt
         let mut chain_dirs: Vec<String> = Vec::new();
         let mut stuck_dirs: Vec<String> = Vec::new();
         let mut found: Option<(PathBuf, PathBuf, fs::Metadata)> = None;
-        for dir in path_var.unwrap_or_default().as_bytes().split(|b| *b == b':') {
+        for dir in path_var.unwrap_or_default().as_encoded_bytes().split(|b| *b == b':') {
             if dir.is_empty() || dir[0] != b'/' {
                 continue;
             }
-            let dir = Path::new(OsStr::from_bytes(dir));
+            let dir = Path::new(files::name_from_bytes(dir));
             let probe = dir.join("ffmpeg");
             let Walked { real, through } = match walk_links(&probe) {
                 Ok(w) => w,
@@ -264,7 +262,7 @@ fn locate_core(override_: Option<&OsStr>, path_var: Option<&OsStr>, ceiling: Opt
                 }
             };
             let Ok(meta) = fs::metadata(&real) else { continue };
-            if !(meta.is_file() && access(&real, libc::X_OK)) {
+            if !(meta.is_file() && files::may_execute(&real)) {
                 continue;
             }
             match judge_chain(dir, &meta, &through, ceiling) {
@@ -323,11 +321,13 @@ fn finish(real: PathBuf, meta: &fs::Metadata, source: &'static str) -> Located {
     let Some(real_text) = real.to_str() else {
         return Located::none(source, format!("{} is not valid UTF-8, so iris did not use it", printable(&spell(real.as_os_str()), 200)));
     };
-    if !meta.is_file() || !access(&real, libc::X_OK) {
+    if !meta.is_file() || !files::may_execute(&real) {
         return Located::none(source, format!("{} is not an executable file", printable(real_text, 200)));
     }
-    let mtime_ns = meta.mtime().saturating_mul(1_000_000_000).saturating_add(meta.mtime_nsec());
-    Located { path: Some(real_text.to_string()), source, identity: Some(Identity { dev: meta.dev(), ino: meta.ino(), size: meta.size(), mtime_ns }), reason: None }
+    let stamp = files::change_stamp(meta);
+    let mtime_ns = stamp.mtime.saturating_mul(1_000_000_000).saturating_add(stamp.mtime_nsec);
+    let (dev, ino) = files::file_identity(meta);
+    Located { path: Some(real_text.to_string()), source, identity: Some(Identity { dev, ino, size: stamp.size, mtime_ns }), reason: None }
 }
 
 // ---------------------------------------------------------------------------

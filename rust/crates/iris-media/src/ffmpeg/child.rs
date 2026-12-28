@@ -19,15 +19,14 @@
 //! STATED, NOT SOLVED (the Python's, unchanged): ffmpeg is not sandboxed; a child that calls `setsid` escapes the group; the cap is per file; the memory limit counts private writable memory and not the file-backed pages of a mapped media file.
 
 use std::ffi::OsString;
-use std::fs::{self, File, OpenOptions};
+use std::fs::{self, File};
 use std::io::Read;
-use std::os::unix::fs::OpenOptionsExt;
-use std::os::unix::process::ExitStatusExt;
 use std::path::Path;
 use std::process::{ExitStatus, Stdio};
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
+use iris_os::files;
 use iris_proc::supervise::{Limits, Spec, SpawnError, Supervisor};
 
 use super::Bounds;
@@ -102,7 +101,7 @@ impl Run {
 /// The Python's `returncode` of a status: the exit code, or `-N` after signal `N`.
 #[must_use]
 pub fn returncode(status: ExitStatus) -> i32 {
-    status.code().or_else(|| status.signal().map(|s| -s)).unwrap_or(0)
+    status.code().or_else(|| iris_os::sys::terminating_signal(status).map(|s| -s)).unwrap_or(0)
 }
 
 /// `_size`: a log's size, 0 for one that is not there.
@@ -112,7 +111,7 @@ fn size(path: &Path) -> u64 {
 
 /// `_slurp`: up to `cap` bytes of a log, through a no-follow descriptor, empty on any error.
 fn slurp(path: &Path, cap: u64) -> Vec<u8> {
-    let Ok(file) = OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW).open(path) else { return Vec::new() };
+    let Ok(file) = files::open_read_no_follow_waiting(path) else { return Vec::new() };
     let mut out = Vec::new();
     let _ = file.take(cap).read_to_end(&mut out);
     out
@@ -135,7 +134,7 @@ pub fn run(bounds: &Bounds, argv: &[String], work: &Path, timeout_s: f64, stdout
     let n = COUNTER.fetch_add(1, Ordering::Relaxed) + 1;
     let out_path = work.join(format!("stdout.{n}.log"));
     let err_path = work.join(format!("stderr.{n}.log"));
-    let make = |path: &Path| OpenOptions::new().write(true).create_new(true).mode(0o600).open(path);
+    let make = |path: &Path| files::create_private_write_new(path);
     let (out_file, err_file): (File, File) = match (make(&out_path), make(&err_path)) {
         (Ok(o), Ok(e)) => (o, e),
         (Err(e), _) | (_, Err(e)) => return Run::failed(format!("could not prepare a log file: {}", pyos::class_of_error(&e)), e.raw_os_error()),
@@ -220,6 +219,7 @@ pub fn reason_of(bounds: &Bounds, stderr: &[u8]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::os::unix::process::ExitStatusExt;
 
     #[test]
     fn a_status_is_the_exit_code_or_minus_the_signal() {

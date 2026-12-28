@@ -421,8 +421,7 @@ pub fn own_held() -> usize {
 // ---------------------------------------------------------------------------------------------------------------------
 
 fn exit_code(status: ExitStatus) -> i64 {
-    use std::os::unix::process::ExitStatusExt;
-    match (status.code(), status.signal()) {
+    match (status.code(), iris_os::sys::terminating_signal(status)) {
         (Some(c), _) => i64::from(c),
         (None, Some(sig)) => -i64::from(sig),
         _ => -1,

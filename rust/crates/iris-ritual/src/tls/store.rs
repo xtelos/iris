@@ -13,6 +13,9 @@
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
+use iris_os::errno::{self, Errno};
+use iris_os::files;
+
 use super::x509::{self, Cert};
 
 /// The most a trust file may be (a certificate bundle is a few hundred KB; this is the size at which something is not one).
@@ -22,9 +25,8 @@ const MAX_STORE_FILE: u64 = 32 * 1024 * 1024;
 /// the read or never end it), and never more than [`MAX_STORE_FILE`] bytes. What is refused reads as a file that cannot be read, which a store ignores: iris trusts
 /// nothing from it, where OpenSSL would block on the FIFO (security audit 12).
 fn read_bounded(path: &Path) -> Option<Vec<u8>> {
-    use std::os::unix::fs::OpenOptionsExt;
     // O_NONBLOCK so that the open of a FIFO with no writer cannot wait either; the metadata of the OPEN descriptor is what is judged, not the path's
-    let file = std::fs::OpenOptions::new().read(true).custom_flags(libc::O_NONBLOCK).open(path).ok()?;
+    let file = files::open_read_nonblocking(path).ok()?;
     let meta = file.metadata().ok()?;
     if !meta.is_file() || meta.len() > MAX_STORE_FILE {
         return None;
@@ -67,7 +69,7 @@ fn os_type(e: &std::io::Error) -> &'static str {
     match e.kind() {
         std::io::ErrorKind::NotFound => "FileNotFoundError",
         std::io::ErrorKind::PermissionDenied => "PermissionError",
-        _ if e.raw_os_error() == Some(libc::EISDIR) => "IsADirectoryError",
+        _ if e.raw_os_error().and_then(errno::classify) == Some(Errno::IsDirectory) => "IsADirectoryError",
         _ => "OSError",
     }
 }

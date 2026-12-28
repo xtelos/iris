@@ -4,7 +4,6 @@
 //! it changes nothing the caller sees (the harness, which always sets it, reads a missing line as a failure).
 
 use std::ffi::OsStr;
-use std::fs::OpenOptions;
 use std::io::Write;
 
 /// Who answered.
@@ -27,14 +26,7 @@ impl Who {
 /// Append `rust\n` or `python\n` to the log, in one write, when `log` names a file.
 pub fn record(log: Option<&OsStr>, who: Who) {
     let Some(path) = log.filter(|p| !p.is_empty()) else { return };
-    let mut options = OpenOptions::new();
-    options.append(true).create(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.mode(0o600);
-    }
-    if let Ok(mut file) = options.open(path) {
+    if let Ok(mut file) = iris_os::files::open_append_private(path) {
         let _ = file.write_all(format!("{}\n", who.word()).as_bytes());
     }
 }

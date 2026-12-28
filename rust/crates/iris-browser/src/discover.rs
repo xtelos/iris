@@ -161,17 +161,10 @@ fn playwright_shell(env: &dyn Env) -> Option<(PathBuf, std::ffi::OsString)> {
     hits.pop().map(|(_, dir, path)| (dir, path))
 }
 
-/// The build Playwright keeps, judged before it may be run: the directories on the way to it as they are written, then the whole build
-/// directory with its links resolved (and every directory above the resolved one). What runs is the resolved path, so the path that was
+/// The build Playwright keeps, judged before it may be run (`trust::judged_tree`). What runs is the resolved path, so the path that was
 /// judged is the path that is executed.
 fn playwright_build(dir: &Path, candidate: std::ffi::OsString) -> Discovery {
-    let judged = match std::fs::canonicalize(dir) {
-        Ok(real) => match crate::trust::ancestors_problem(dir, true).or_else(|| crate::trust::tree_problem(&real)) {
-            None => Ok(real.join("chrome-headless-shell-linux64").join("chrome-headless-shell")),
-            Some(why) => Err(why),
-        },
-        Err(e) => Err(format!("{} cannot be resolved ({e})", dir.display())),
-    };
+    let judged = crate::trust::judged_tree(dir, true).map(|real| real.join("chrome-headless-shell-linux64").join("chrome-headless-shell"));
     match judged {
         Ok(exec) => Discovery::Found { path: lossy_os(&candidate), exec: exec.into_os_string(), source: Source::PlaywrightCache },
         Err(why) => Discovery::InstalledRefused {

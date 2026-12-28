@@ -94,7 +94,7 @@ pub fn final_dir(root: &Path, version: &str, build: &Build) -> PathBuf {
 }
 
 /// The installed binary of `build`, when a complete install of exactly this build is there AND the tree can be trusted
-/// (`trust::tree_problem`: owned by this user or root, nothing another user can write, no link): the directory is a real directory, its receipt
+/// (`trust::judged_tree`: owned by this user or root, nothing another user can write, no link inside it; the path returned is the resolved one): the directory is a real directory, its receipt
 /// is byte-for-byte the one this build writes (with the binary hash it records, equal to the pin's when the pin has one), and the binary
 /// is a plain executable file. Hashes nothing (a diagnostic stays cheap); a half-extracted tree cannot pass because the tree only ever
 /// appears by rename. Used for discovery only in `discover::Mode::Installed`: see `discover.rs`; [`installed_for_use`] adds the hash check.
@@ -111,9 +111,8 @@ pub fn installed_binary_with(root: &Path, version: &str, build: &Build, honour_s
     if !fs::symlink_metadata(&dir).ok()?.file_type().is_dir() {
         return None;
     }
-    if crate::trust::tree_problem_with(&dir, honour_shield).is_some() {
-        return None;
-    }
+    // from here on the resolved path: what was judged is what is read and run
+    let dir = crate::trust::judged_tree(&dir, honour_shield).ok()?;
     let receipt = dir.join(RECEIPT);
     if !fs::symlink_metadata(&receipt).ok()?.file_type().is_file() {
         return None;
@@ -161,7 +160,7 @@ pub fn installed_for_use_with(root: &Path, version: &str, build: &Build, honour_
         ));
     };
     let mut text = String::new();
-    let recorded = File::open(dir.join(RECEIPT))
+    let recorded = File::open(binary.with_file_name(RECEIPT))
         .ok()
         .and_then(|f| f.take(4096).read_to_string(&mut text).ok())
         .and_then(|_| recorded_binary_hash(&text).map(str::to_string));

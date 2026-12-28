@@ -10,6 +10,9 @@
 //! for others, and none for its group unless that group is the private one) SHIELDS everything below it; and nothing inside the tree is a
 //! symbolic link (the installer never makes one).
 //!
+//! A link above a tree is followed, and the directory it leads to is judged again where it really is, from `/`: a shield above a link says
+//! nothing about the other ways to its target ([`judged_tree`], [`ancestors_problem`]).
+//!
 //! This judges the tree as it is NOW. It does not hash the binary: `install::installed_for_use` does, at the moment a native verb is about
 //! to run it (P8-27), against the SHA-256 the receipt records.
 
@@ -136,6 +139,37 @@ pub fn ancestors_problem(path: &Path, honour_shield: bool) -> Option<String> {
 /// [`ancestors_problem`] with the account question injected.
 #[must_use]
 pub fn ancestors_problem_judging(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<String> {
+    if let Some(why) = chain_problem(path, honour_shield, private) {
+        return Some(why);
+    }
+    let deepest = path.ancestors().find(|a| fs::metadata(a).is_ok())?;
+    match fs::canonicalize(deepest) {
+        Ok(real) if real != deepest => chain_problem(&real, honour_shield, private),
+        Ok(_) => None,
+        Err(e) => Some(format!("{} cannot be resolved ({e})", deepest.display())),
+    }
+}
+
+/// The tree at `dir`, judged both as it is written and where it really is, as the path to use it by: the directories on the way as `dir`
+/// names them, then the resolved tree and every directory above it. A caller runs what is under the returned path and not under `dir`,
+/// so what was judged is what is run.
+///
+/// # Errors
+/// The first reason it cannot be trusted.
+pub fn judged_tree(dir: &Path, honour_shield: bool) -> Result<PathBuf, String> {
+    let private = private_group_of_this_user();
+    if let Some(why) = ancestors_problem_judging(dir, honour_shield, &private) {
+        return Err(why);
+    }
+    let real = fs::canonicalize(dir).map_err(|e| format!("{} cannot be resolved ({e})", dir.display()))?;
+    match tree_problem_judging(&real, honour_shield, &private) {
+        Some(why) => Err(why),
+        None => Ok(real),
+    }
+}
+
+/// One walk from `/` down the directories of `path` that exist.
+fn chain_problem(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<String> {
     let uid = effective_uid();
     let mut chain: Vec<PathBuf> = path.ancestors().map(Path::to_path_buf).collect();
     chain.reverse();

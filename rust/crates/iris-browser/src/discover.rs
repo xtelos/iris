@@ -139,7 +139,7 @@ fn py_sort_key(bytes: &[u8]) -> Vec<u32> {
 ///   candidate and sorts where its surrogates put it.
 fn playwright_shell(env: &dyn Env) -> Option<std::ffi::OsString> {
     let base = dirs::home(env).unwrap_or_else(|_| "~".to_string());
-    let cache = PathBuf::from(format!("{base}/.cache/ms-playwright"));
+    let cache = PathBuf::from(iris_os::path::separated(&base, ".cache/ms-playwright"));
     let mut hits: Vec<(Vec<u32>, std::ffi::OsString)> = Vec::new();
     for entry in std::fs::read_dir(&cache).ok()?.flatten() {
         let name = entry.file_name();

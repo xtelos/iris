@@ -168,7 +168,7 @@ pub fn compare_environment(recorded: Option<&Value>, current: &Value) -> Vec<Val
 #[must_use]
 pub fn paths_for(directory: &str, name: &str) -> (String, String) {
     let safe: String = name.chars().map(|c| if pystr::is_alnum(c) || matches!(c, '-' | '_' | '.') { c } else { '_' }).collect();
-    let join = |leaf: String| if directory.ends_with('/') { format!("{directory}{leaf}") } else { format!("{directory}/{leaf}") };
+    let join = |leaf: String| iris_os::path::child_of(directory, &leaf);
     (join(format!("{safe}.png")), join(format!("{safe}.json")))
 }
 

@@ -13,6 +13,7 @@
 
 use std::io::Write as _;
 
+use iris_os::path;
 use iris_os::files;
 use iris_script::pyrepr;
 use iris_state::outpath::{self, Door};
@@ -129,7 +130,7 @@ pub(crate) fn open_part(door: &Door, out_path: &str, outside_root: bool) -> Resu
     let base = std::path::Path::new(&final_path).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let mut last = None;
     for _ in 0..100 {
-        let temp_path = format!("{directory}/.{base}.{}.part", random_name());
+        let temp_path = path::separated(&directory, &format!(".{base}.{}.part", random_name()));
         match files::create_private_write_new(&temp_path) {
             Ok(file) => return Ok(Part { file, temp_path, final_path, escaped }),
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => last = Some((e, temp_path)),
@@ -666,12 +667,7 @@ pub fn remove_stale_lost_ledger(kept: &str) -> bool {
 /// `_vtt_path(kept)`: `<kept without its extension>.vtt`, or `None` where that would be the film's own name.
 #[must_use]
 pub fn vtt_path(kept: &str) -> Option<String> {
-    let name_at = kept.rfind('/').map_or(0, |i| i + 1);
-    let stem_end = match kept[name_at..].rfind('.') {
-        Some(0) | None => kept.len(),
-        Some(i) => name_at + i,
-    };
-    let target = format!("{}.vtt", &kept[..stem_end]);
+    let target = format!("{}.vtt", path::strip_extension(kept));
     (target != kept).then_some(target)
 }
 
@@ -768,7 +764,7 @@ fn earlier_stills(kept: &str) -> Vec<(String, String)> {
         std::io::Read::read_to_end(&mut std::io::Read::take(std::fs::File::open(&sidecar).ok()?, STILL_SIDECAR_MAX + 1), &mut raw).ok()?;
         let doc = iris_state::json::loads_probe(&raw).ok()?;
         let Some(Value::List(rows)) = doc.get("timeline").and_then(|t| t.get("steps")) else { return None };
-        let base = kept.rsplit('/').next().unwrap_or(kept);
+        let base = path::file_name(kept);
         let prefix = format!("{}/", stills_dir_name(base));
         let mut found: Vec<(String, String)> = Vec::new();
         for row in rows {
@@ -792,7 +788,7 @@ fn earlier_stills(kept: &str) -> Vec<(String, String)> {
 
 /// `_remove_stale_still(film_dir, rel, sha)`: remove the earlier take's still at `film_dir/rel` when it is STILL that file. Never fails.
 fn remove_stale_still(film_dir: &str, rel: &str, sha: &str) -> bool {
-    let target = if film_dir.is_empty() { rel.to_string() } else { format!("{film_dir}/{rel}") };
+    let target = if film_dir.is_empty() { rel.to_string() } else { path::separated(film_dir, rel) };
     let run = || -> Option<bool> {
         let parent = std::path::Path::new(&target).parent()?;
         if !std::fs::symlink_metadata(parent).ok()?.file_type().is_dir() {
@@ -846,8 +842,8 @@ pub fn store_stills(door: &Door, kept: Option<&str>, timeline: &mut Value, shots
     let mut wrote_bytes: i64 = 0;
     let mut reason: Option<String> = refuse.map(str::to_string);
     let film_dir = kept.and_then(|k| std::path::Path::new(k).parent().map(|p| p.to_string_lossy().into_owned())).unwrap_or_default();
-    let base = kept.map(|k| k.rsplit('/').next().unwrap_or(k).to_string());
-    let stills_dir: Option<String> = base.as_deref().map(|b| if film_dir.is_empty() { stills_dir_name(b) } else { format!("{film_dir}/{}", stills_dir_name(b)) });
+    let base = kept.map(|k| path::file_name(k).to_string());
+    let stills_dir: Option<String> = base.as_deref().map(|b| if film_dir.is_empty() { stills_dir_name(b) } else { path::separated(&film_dir, &stills_dir_name(b)) });
     if let Value::Dict(items) = timeline {
         if let Some((_, Value::List(rows))) = items.iter_mut().find(|(k, _)| k == "steps") {
             for &i in &asked_at {
@@ -866,7 +862,7 @@ pub fn store_stills(door: &Door, kept: Option<&str>, timeline: &mut Value, shots
                 if why.is_none() {
                     let png = png.as_deref().unwrap_or(&[]);
                     rel = format!("{}/{}", stills_dir_name(base.as_deref().unwrap_or("")), crate::stills::file_name(n, row.get("id").and_then(Value::as_str)));
-                    let target = if film_dir.is_empty() { rel.clone() } else { format!("{}/{rel}", film_dir.trim_end_matches('/')) };
+                    let target = if film_dir.is_empty() { rel.clone() } else { path::separated(path::trim_trailing_separators(&film_dir), &rel) };
                     why = iris_state::outpath::overwrite_refusal(&target, png).or_else(|| door.write_out_atomic(&target, png, outside_root, &[], false));
                 }
                 if let Some(why) = why {

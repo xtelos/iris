@@ -50,7 +50,7 @@ pub fn decide(parsed: &Parsed, discovery: Mode) -> Answer {
         Err(e) => return crate::route::no_config_location(&e),
     };
     // `run_verb`'s `resolve_once`: a remote-host url is resolved from `sandboxes.json` before anything else. A url that does not resolve is refused here; one that does is the run's pin (D-14)
-    let pin = match crate::sandbox_run::resolve_once(None, Some(url), &format!("{config}/sandboxes.json")) {
+    let pin = match crate::sandbox_run::resolve_once(None, Some(url), &iris_os::path::separated(&config, "sandboxes.json")) {
         Ok(pin) => pin,
         Err(message) => {
             crate::verbs::reap();
@@ -264,7 +264,7 @@ fn worst_row(rows: &[Row]) -> Option<&Row> {
 pub fn answer(parsed: &Parsed, discovery: Mode, config: &str, url: &str, pin: Option<Sandbox>) -> Answer {
     let as_json = parsed.flags.contains(&"--json");
     let env = ProcessEnv;
-    let directory = format!("{config}/profiles");
+    let directory = iris_os::path::separated(config, "profiles");
     let world = crate::observe_cli::world_of(&env, discovery);
     // P6-11: the start url is a caller-supplied target. Links the crawl finds are not: it follows only same-origin links, rebuilt on the start url's own scheme and host
     let allowed = policy::allowed_for(&parsed.all("--allow-scheme"), world.scheme_env.as_deref());
@@ -287,7 +287,7 @@ pub fn answer(parsed: &Parsed, discovery: Mode, config: &str, url: &str, pin: Op
         Err(why) => return refuse("unverified", url, &why, as_json),
     };
     // the preflight of a pinned run dials the sandbox's own loopback address and trusts only its `ca_file`: the plain probe would dial the real remote host's name
-    let pf = iris_ritual::sandbox::preflight(url, iris_ritual::preflight::TIMEOUT, pin.as_ref(), &format!("{config}/sandboxes.json"));
+    let pf = iris_ritual::sandbox::preflight(url, iris_ritual::preflight::TIMEOUT, pin.as_ref(), &iris_os::path::separated(config, "sandboxes.json"));
     let (ok, why) = match &pf {
         Ok(p) => (p.ok, p.reason.clone()),
         Err(e) => (false, Some(e.0.clone())),

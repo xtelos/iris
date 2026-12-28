@@ -283,7 +283,7 @@ pub fn sandbox_refusal(message: &str) -> Value {
 /// run (`require_origin`: the URL must be EXACTLY that sandbox's origin). `None` for a URL that is not on the remote host or is the shipped origin; a remote-host URL no
 /// valid entry claims is the refusal, never a dial of the real host.
 fn pin_of_url(url: &str, env: &dyn Env, platform: Platform) -> Result<Option<Sandbox>, String> {
-    let file = dirs::config_dir(platform, env).map(|c| format!("{c}/sandboxes.json")).unwrap_or_default();
+    let file = dirs::config_dir(platform, env).map(|c| iris_os::path::separated(&c, "sandboxes.json")).unwrap_or_default();
     let Some(sbx) = sandbox::for_url(url, None, &file).map_err(|e| e.0)? else { return Ok(None) };
     sandbox::require_origin(&sbx, url).map_err(|e| e.0)?;
     Ok(Some(sbx))
@@ -910,12 +910,12 @@ fn run_browser_inner(req: &Request, world: &World<'_>, hooks: &Hooks<'_>, prepar
 
     // 6. THE PREFLIGHT, asked first by `_run_browser` and again by `_verify` when it said no (a target that came up in between is said so).
     let config = dirs::config_dir(world.platform, world.env).unwrap_or_default();
-    let sandboxes_file = format!("{config}/sandboxes.json");
+    let sandboxes_file = iris_os::path::separated(&config, "sandboxes.json");
     let first = match sandbox::preflight(url, preflight::TIMEOUT, pin, &sandboxes_file) {
         Ok(p) => p,
         Err(e) => return raised(&format!("ValueError: {}", e.0), call_hosts),
     };
-    let profiles_dir = format!("{config}/profiles");
+    let profiles_dir = iris_os::path::separated(&config, "profiles");
     let table = localprofiles::read(&profiles_dir);
     let entries: Vec<Served> = plan::entries_for(&table, req.named_profile.as_deref());
     let local_hosts = plan::local_allow_hosts_for_url(url, &entries);
@@ -1332,7 +1332,7 @@ pub fn open_for_session(req: &Request, world: &World<'_>, window: Option<(i64, i
         _ => return Err(fail("refused:no-browser", "chrome-headless-shell not installed; run: iris browser install".to_string())),
     };
     let config = dirs::config_dir(world.platform, world.env).unwrap_or_default();
-    let sandboxes_file = format!("{config}/sandboxes.json");
+    let sandboxes_file = iris_os::path::separated(&config, "sandboxes.json");
     let pf = match sandbox::preflight(url, preflight::TIMEOUT, None, &sandboxes_file) {
         Ok(p) => p,
         Err(e) => return Err(fail("open-failed", format!("browser failed while opening the session: ValueError: {}", e.0))),
@@ -1340,7 +1340,7 @@ pub fn open_for_session(req: &Request, world: &World<'_>, window: Option<(i64, i
     if !pf.ok {
         return Err(fail("unreachable", pf.reason.unwrap_or_else(|| "target did not answer".to_string())));
     }
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
     let entries: Vec<Served> = plan::entries_for(&table, None);
     let local_hosts = plan::local_allow_hosts_for_url(url, &entries);
     let plan = sandbox::plan_run(url, blackhole, &[], req.allow_internal_hosts, &entries, None, &sandboxes_file).map_err(|what| fail("open-failed", format!("browser failed while opening the session: {what}")))?;

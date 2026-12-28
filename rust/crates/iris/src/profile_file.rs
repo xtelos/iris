@@ -111,7 +111,7 @@ pub fn check_write(doc: &Value, force: bool, directory: &str) -> Option<Value> {
             ]));
         }
     };
-    let path = format!("{directory}/{}.json", prof.name);
+    let path = iris_os::path::separated(directory, &format!("{}.json", prof.name));
     let shown_path = shown(&path);
     let shadows = is_shipped(&prof.name);
     if shadows && !force {
@@ -144,7 +144,7 @@ pub fn write(doc: &Value, force: bool, directory: &str, door: &Door<'_>) -> Valu
     }
     let Ok(prof) = localprofiles::parse(doc, None) else { return check_write(doc, force, directory).unwrap_or(Value::Null) };
     let name = prof.name.clone();
-    let path = format!("{directory}/{name}.json");
+    let path = iris_os::path::separated(directory, &format!("{name}.json"));
     let shadows = is_shipped(&name);
     let shown_path = shown(&path);
     if let Err((e, filename)) = makedirs(directory, 0o700, true) {

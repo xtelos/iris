@@ -176,14 +176,14 @@ pub fn decide(parsed: &Parsed, discovery: Mode) -> Answer {
         Err(e) => return crate::route::no_config_location(&e),
     };
     let (repo, url, route) = (parsed.value("--repo").filter(|r| !r.is_empty()), parsed.value("--url"), parsed.value("--route"));
-    let pin = match crate::sandbox_run::resolve_once(repo, url, &format!("{config}/sandboxes.json")) {
+    let pin = match crate::sandbox_run::resolve_once(repo, url, &iris_os::path::separated(&config, "sandboxes.json")) {
         Ok(pin) => pin,
         Err(message) => {
             crate::verbs::reap();
             return crate::serve::sandbox_refusal(&message, as_json);
         }
     };
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
     if flag(parsed, "--keep-tabs") {
         // P7-29. The compositor and the take assume ONE page: a second tab would be a page the film does not show and the ledger does not cover. Named, before anything is opened
         return refusal(
@@ -217,7 +217,7 @@ pub fn decide(parsed: &Parsed, discovery: Mode) -> Answer {
             // NAMING BOTH IS ASKING FOR TWO DIFFERENT THINGS: `--repo` resolves a route, a host and a login; `--url` is a bare address with none of those
             return refusal(recorder::result("refused:screenplay", "--repo and --url name two different things to film; pass one", screenplay()), Some(repo), &table, as_json);
         }
-        match lookup(repo, &table, &format!("{config}/sandboxes.json")) {
+        match lookup(repo, &table, &iris_os::path::separated(&config, "sandboxes.json")) {
             Lookup::Unknown | Lookup::SandboxRefused(_) => {
                 return refusal(recorder::result("refused:screenplay", &crate::verbs::unknown_reason(repo, &table), screenplay()), Some(repo), &table, as_json);
             }
@@ -345,7 +345,7 @@ fn rehearsal(discovery: Mode, config: &str, plan: &recorder::Plan, ctx: &Run<'_>
     // THE TARGET IS PREFLIGHTED, because `unreachable` was a documented state nothing could produce: pointed at a dead port, iris filmed chrome's own ERR_CONNECTION_REFUSED page
     if plan.target != "about:blank" {
         // a sandbox's origin is dialled at the loopback address it is pinned to, trusting only its own certificate file, and the real remote host is never dialled (`preflight.check` of a run that resolved one)
-        let pf = iris_ritual::sandbox::preflight(&plan.target, iris_ritual::preflight::TIMEOUT, ctx.pin.as_ref(), &format!("{config}/sandboxes.json"));
+        let pf = iris_ritual::sandbox::preflight(&plan.target, iris_ritual::preflight::TIMEOUT, ctx.pin.as_ref(), &iris_os::path::separated(config, "sandboxes.json"));
         let (ok, why, host, port) = match &pf {
             Ok(p) => (p.ok, p.reason.clone(), p.host.clone(), p.port),
             Err(e) => (false, Some(e.0.clone()), None, None),
@@ -364,8 +364,8 @@ fn rehearsal(discovery: Mode, config: &str, plan: &recorder::Plan, ctx: &Run<'_>
         }
     };
     // `--allow-all-hosts` DEFAULTS ON FOR A RECORDING, the opposite of `shoot`, and it is the same switch `_run_browser` uses so the two cannot drift
-    let sandboxes = format!("{config}/sandboxes.json");
-    let entries = iris_ritual::plan::entries_for(&localprofiles::read(&format!("{config}/profiles")), None);
+    let sandboxes = iris_os::path::separated(config, "sandboxes.json");
+    let entries = iris_ritual::plan::entries_for(&localprofiles::read(&iris_os::path::separated(config, "profiles")), None);
     let run = match iris_ritual::sandbox::plan_run(&plan.target, !plan.allow_all_hosts, &plan.allow_hosts, plan.allow_internal_opt_in, &entries, ctx.pin.as_ref(), &sandboxes) {
         Ok(p) => p,
         // D-14: a pinned run keeps the blackhole on, so the take's DEFAULT (`--allow-all-hosts`) is refused for a sandbox. A named refusal, never "the browser went away"

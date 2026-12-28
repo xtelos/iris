@@ -24,6 +24,7 @@ use std::process::{Command, ExitStatus, Stdio};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
+use iris_os::path;
 use iris_proc::supervise::{Spec, Supervisor};
 use iris_script::sandboxes::{self, Resolved};
 use iris_session::shipped;
@@ -362,7 +363,7 @@ fn owns_listener(entry: &Value, port: i64) -> bool {
 #[must_use]
 pub fn find_repo(env: &dyn Env, name: &str) -> Option<String> {
     let home = dirs::home(env).ok()?;
-    let direct = format!("{home}/{name}");
+    let direct = path::separated(&home, name);
     if Path::new(&direct).is_dir() {
         return Some(direct);
     }
@@ -372,7 +373,7 @@ pub fn find_repo(env: &dyn Env, name: &str) -> Option<String> {
         if dir.starts_with('.') {
             continue;
         }
-        let candidate = format!("{home}/{dir}/{name}");
+        let candidate = path::separated(&path::separated(&home, &dir), name);
         if std::fs::symlink_metadata(&candidate).is_ok() {
             hits.push(candidate);
         }
@@ -862,7 +863,7 @@ fn resolved(env: &dyn Env, repo: &str) -> Resolution {
     // A configuration directory that cannot be named leaves no table to ask, and that is not an empty table: every name is unread (`unreadable`)
     let config = dirs::config_dir(Platform::current(), env);
     let config_error = config.as_ref().err().copied();
-    let table = config.ok().map(|config| (iris_session::localprofiles::read(&format!("{config}/profiles")), config));
+    let table = config.ok().map(|config| (iris_session::localprofiles::read(&path::separated(&config, "profiles")), config));
     let says_remote = |name: &str| {
         table.as_ref().is_some_and(|(t, _)| {
             t.powered.iter().any(|row| row.name == name && row.remote && row.refused.is_some()) || t.remote_standing(name) == Some(iris_session::localprofiles::Standing::Remote)
@@ -884,7 +885,7 @@ fn resolved(env: &dyn Env, repo: &str) -> Resolution {
         }
     };
     if let Some((base, _)) = repo.split_once('@') {
-        let target = table.as_ref().and_then(|(_, config)| match sandboxes::resolve(repo, &format!("{config}/sandboxes.json")) {
+        let target = table.as_ref().and_then(|(_, config)| match sandboxes::resolve(repo, &path::separated(config, "sandboxes.json")) {
             Ok(Resolved::Found(sbx)) => Some((sbx.port, sbx.base_host.clone())),
             _ => None,
         });

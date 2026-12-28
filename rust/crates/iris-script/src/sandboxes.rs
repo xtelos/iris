@@ -209,7 +209,7 @@ fn check(name: &str, entry: &Value, base: &Base) -> R<Sandbox> {
         ));
     }
     let ca = entry.get("ca_file").cloned().unwrap_or(Value::Null);
-    let ca_ok = matches!(&ca, Value::Str(p) if p.starts_with('/') && Path::new(p).is_file());
+    let ca_ok = matches!(&ca, Value::Str(p) if iris_os::path::is_absolute(p) && Path::new(p).is_file());
     if !ca_ok {
         let shown = match &ca {
             Value::Str(p) => qp(p),

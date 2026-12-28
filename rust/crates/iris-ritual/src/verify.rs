@@ -1178,7 +1178,7 @@ pub fn verify_page(ctx: &Ctx<'_>, gate_dir: &std::path::Path, b: &Browser, page:
 /// The `ValueError` the Python's `urlparse` raises for a target it cannot parse.
 pub fn page_preflight(ctx: &Ctx<'_>, url: &str) -> Result<(preflight::Preflight, bool), crate::pyurl::ValueError> {
     let config = iris_state::dirs::config_dir(iris_state::dirs::Platform::current(), ctx.env).unwrap_or_default();
-    let file = format!("{config}/sandboxes.json");
+    let file = iris_os::path::separated(&config, "sandboxes.json");
     let claimed = matches!(sandbox::for_url(&iris_session::chromeurl::unwrapped(url), None, &file), Ok(Some(_)));
     sandbox::preflight(url, preflight::TIMEOUT, None, &file).map(|pf| (pf, claimed))
 }

@@ -22,11 +22,11 @@
        800
       ]
      },
-     "recorded_at": 1798473522.289504,
+     "recorded_at": 1798481954.569055,
      "skipped": [],
      "steps": [
       {
-       "at": 1798473522.0504024,
+       "at": 1798481954.4104898,
        "fast": false,
        "kind": "act",
        "locator": {
@@ -87,7 +87,7 @@
      "artifact_dir": "$TMP/artifacts/${session#1}",
      "blackhole": true,
      "busy": null,
-     "deadline": 1798473636.8028736,
+     "deadline": 1798482073.4587984,
      "device": null,
      "dialog_open": null,
      "downloads": {
@@ -101,7 +101,7 @@
      "moved": null,
      "open_sessions": null,
      "owner": null,
-     "pid": 502194,
+     "pid": 107852,
      "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
      "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
      "session": "${session#1}",
@@ -169,7 +169,7 @@
       },
       "state": "actionable",
       "top": null,
-      "waited": 0.03
+      "waited": 0.02
      },
      "arm": null,
      "artifact": null,
@@ -301,7 +301,7 @@
      "environment": [],
      "failed_step": null,
      "header": null,
-     "reason": "iris did not write the flow: $TMP/config/iris/flows/sign-in.json carries a sign-in placeholder, so it is a sign-in flow and iris will not replace it: save under another name",
+     "reason": "iris did not write the flow: $TMP/config/iris/flows/sign-in.json carries a sign-in placeholder, so iris will not replace it (a flow that carries one is a sign-in flow): save under another name",
      "state": "refused:out",
      "steps": [],
      "verdict": null
@@ -434,6 +434,6 @@
   "impl": "rust-reviewed",
   "iris_tree_sha256": null,
   "iris_version": null,
-  "reviewed_by": "implementer agent: read each answer against the refusal wording and the saved file"
+  "reviewed_by": "coordinator agent: only the two reworded sentences differ from the golden this branch first recorded, read against flow.rs"
  }
 }

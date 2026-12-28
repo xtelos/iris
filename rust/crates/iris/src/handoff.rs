@@ -58,10 +58,12 @@ fn untrusted(path: &Path, uid: u32, directory: bool, shielded: bool, private: &d
     if owner != uid && owner != 0 {
         return (Some(format!("{} is owned by uid {owner}, not by this user (uid {uid}) or root", path.display())), shielded);
     }
-    if let Some(why) = (!shielded).then(|| trust::write_problem(path, &meta, private)).flatten() {
+    // the list is asked of what `metadata` judged: the far end of a link, not the link
+    let has_acl = |p: &Path| files::has_access_acl(&std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf()));
+    if let Some(why) = (!shielded).then(|| trust::write_problem(path, &meta, private, &has_acl)).flatten() {
         return (Some(why), shielded);
     }
-    (None, shielded || (directory && trust::shields(&meta, private)))
+    (None, shielded || (directory && trust::shields(path, &meta, private, &has_acl)))
 }
 
 /// The first reason the install tree rooted at `dir` (holding `bin/iris` and `iris/cli.py`) cannot be trusted, or `None`. Directories

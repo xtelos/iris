@@ -6,7 +6,8 @@
 //! every directory from `/` down to it, and every file and directory in it, belongs to this user or to root; no file is
 //! world-writable; no directory is world-writable without the sticky bit (a sticky one lets nobody replace what is not theirs, which is
 //! what `/tmp` is); the same holds for a group's write permission unless the group is this user's own private group, or root's
-//! (`iris_os::account::is_private_group`: what cannot be looked up is shared); a directory that nobody else can pass (no search permission
+//! (`iris_os::account::is_private_group`: what cannot be looked up is shared), and a path with a POSIX access list is shared whatever the
+//! group, because its group bits are only the list's mask; a directory that nobody else can pass (no search permission
 //! for others, and none for its group unless that group is the private one) SHIELDS everything below it; and nothing inside the tree is a
 //! symbolic link (the installer never makes one).
 //!
@@ -52,14 +53,18 @@ pub fn private_group_of_this_user() -> impl Fn(u32) -> bool {
 }
 
 /// Why the write bits of `path` let somebody else write it, or `None`. A sticky directory is allowed: nobody replaces what is not theirs.
+/// `has_acl` answers whether the path carries an access list (`iris_os::files::has_access_acl`), and is asked only where it matters.
 #[must_use]
-pub fn write_problem(path: &Path, meta: &fs::Metadata, private: &dyn Fn(u32) -> bool) -> Option<String> {
+pub fn write_problem(path: &Path, meta: &fs::Metadata, private: &dyn Fn(u32) -> bool, has_acl: &dyn Fn(&Path) -> bool) -> Option<String> {
     if meta.is_dir() && files::is_sticky(meta) {
         return None;
     }
     let unsticky = if meta.is_dir() { " and not sticky" } else { "" };
     if files::is_world_writable(meta) {
         return Some(format!("{} is writable by everyone{unsticky}", path.display()));
+    }
+    if files::is_group_writable(meta) && has_acl(path) {
+        return Some(format!("{} carries an access list and is writable through its group bits{unsticky}, which are only the list's mask and so count as shared", path.display()));
     }
     if files::is_group_writable(meta) && !private(files::group_gid(meta)) {
         return Some(format!(
@@ -73,8 +78,8 @@ pub fn write_problem(path: &Path, meta: &fs::Metadata, private: &dyn Fn(u32) -> 
 
 /// Does this directory keep everybody else out of what is below it?
 #[must_use]
-pub fn shields(meta: &fs::Metadata, private: &dyn Fn(u32) -> bool) -> bool {
-    !files::is_searchable_by_others(meta) && (!files::is_searchable_by_group(meta) || private(files::group_gid(meta)))
+pub fn shields(path: &Path, meta: &fs::Metadata, private: &dyn Fn(u32) -> bool, has_acl: &dyn Fn(&Path) -> bool) -> bool {
+    !files::is_searchable_by_others(meta) && (!files::is_searchable_by_group(meta) || (private(files::group_gid(meta)) && !has_acl(path)))
 }
 
 /// The first reason `dir` (and everything in it) cannot be trusted, or `None`.
@@ -93,10 +98,16 @@ pub fn tree_problem_with(dir: &Path, honour_shield: bool) -> Option<String> {
 /// [`tree_problem_with`] with the account question injected.
 #[must_use]
 pub fn tree_problem_judging(dir: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<String> {
-    tree_fault(dir, honour_shield, private).map(|p| p.why)
+    tree_problem_facts(dir, honour_shield, private, &files::has_access_acl)
 }
 
-fn tree_fault(dir: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<Problem> {
+/// [`tree_problem_judging`] with the access-list fact injected too.
+#[must_use]
+pub fn tree_problem_facts(dir: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool, has_acl: &dyn Fn(&Path) -> bool) -> Option<String> {
+    tree_fault(dir, honour_shield, private, has_acl).map(|p| p.why)
+}
+
+fn tree_fault(dir: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool, has_acl: &dyn Fn(&Path) -> bool) -> Option<Problem> {
     let uid = effective_uid();
     let judge = |path: &Path, meta: &fs::Metadata, shielded: bool| -> Option<Problem> {
         if files::owner_uid(meta) != uid && files::owner_uid(meta) != 0 {
@@ -105,7 +116,7 @@ fn tree_fault(dir: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) ->
         if shielded {
             return None;
         }
-        write_problem(path, meta, private).map(|why| Problem { path: path.to_path_buf(), why, write_bit: true })
+        write_problem(path, meta, private, has_acl).map(|why| Problem { path: path.to_path_buf(), why, write_bit: true })
     };
     // from `/` downward, so a shielding directory is known before what is under it is judged
     let mut chain: Vec<PathBuf> = dir.ancestors().map(Path::to_path_buf).collect();
@@ -122,7 +133,7 @@ fn tree_fault(dir: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) ->
         if let Some(p) = judge(d, &meta, shielded) {
             return Some(p);
         }
-        shielded = honour_shield && (shielded || shields(&meta, private));
+        shielded = honour_shield && (shielded || shields(d, &meta, private, has_acl));
     }
     fn walk(at: &Path, shielded: bool, judge: &dyn Fn(&Path, &fs::Metadata, bool) -> Option<Problem>) -> Option<Problem> {
         let entries = match fs::read_dir(at) {
@@ -161,16 +172,22 @@ pub fn ancestors_problem(path: &Path, honour_shield: bool) -> Option<String> {
 /// [`ancestors_problem`] with the account question injected.
 #[must_use]
 pub fn ancestors_problem_judging(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<String> {
-    ancestors_fault(path, honour_shield, private).map(|p| p.why)
+    ancestors_problem_facts(path, honour_shield, private, &files::has_access_acl)
 }
 
-pub(crate) fn ancestors_fault(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<Problem> {
-    if let Some(why) = chain_problem(path, honour_shield, private) {
+/// [`ancestors_problem_judging`] with the access-list fact injected too.
+#[must_use]
+pub fn ancestors_problem_facts(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool, has_acl: &dyn Fn(&Path) -> bool) -> Option<String> {
+    ancestors_fault(path, honour_shield, private, has_acl).map(|p| p.why)
+}
+
+pub(crate) fn ancestors_fault(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool, has_acl: &dyn Fn(&Path) -> bool) -> Option<Problem> {
+    if let Some(why) = chain_problem(path, honour_shield, private, has_acl) {
         return Some(why);
     }
     let deepest = path.ancestors().find(|a| fs::metadata(a).is_ok())?;
     match fs::canonicalize(deepest) {
-        Ok(real) if real != deepest => chain_problem(&real, honour_shield, private),
+        Ok(real) if real != deepest => chain_problem(&real, honour_shield, private, has_acl),
         Ok(_) => None,
         Err(e) => Some(Problem::other(deepest, format!("{} cannot be resolved ({e})", deepest.display()))),
     }
@@ -184,18 +201,18 @@ pub(crate) fn ancestors_fault(path: &Path, honour_shield: bool, private: &dyn Fn
 /// The first reason it cannot be trusted.
 pub fn judged_tree(dir: &Path, honour_shield: bool) -> Result<PathBuf, Problem> {
     let private = private_group_of_this_user();
-    if let Some(why) = ancestors_fault(dir, honour_shield, &private) {
+    if let Some(why) = ancestors_fault(dir, honour_shield, &private, &files::has_access_acl) {
         return Err(why);
     }
     let real = fs::canonicalize(dir).map_err(|e| Problem::other(dir, format!("{} cannot be resolved ({e})", dir.display())))?;
-    match tree_fault(&real, honour_shield, &private) {
+    match tree_fault(&real, honour_shield, &private, &files::has_access_acl) {
         Some(why) => Err(why),
         None => Ok(real),
     }
 }
 
 /// One walk from `/` down the directories of `path` that exist.
-fn chain_problem(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool) -> Option<Problem> {
+fn chain_problem(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool, has_acl: &dyn Fn(&Path) -> bool) -> Option<Problem> {
     let uid = effective_uid();
     let mut chain: Vec<PathBuf> = path.ancestors().map(Path::to_path_buf).collect();
     chain.reverse();
@@ -212,10 +229,10 @@ fn chain_problem(path: &Path, honour_shield: bool, private: &dyn Fn(u32) -> bool
         if files::owner_uid(&meta) != uid && files::owner_uid(&meta) != 0 {
             return Some(Problem::other(d, format!("{} is owned by uid {}, not by this user (uid {uid}) or root", d.display(), files::owner_uid(&meta))));
         }
-        if let Some(why) = (!shielded).then(|| write_problem(d, &meta, private)).flatten() {
+        if let Some(why) = (!shielded).then(|| write_problem(d, &meta, private, has_acl)).flatten() {
             return Some(Problem { path: d.clone(), why, write_bit: true });
         }
-        shielded = honour_shield && (shielded || shields(&meta, private));
+        shielded = honour_shield && (shielded || shields(d, &meta, private, has_acl));
     }
     None
 }

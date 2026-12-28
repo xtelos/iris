@@ -375,7 +375,7 @@ pub fn install_with(root: &Path, version: &str, build: &Build, fetch: &dyn Fetch
     }
     // THE TRUST RULE IS JUDGED BEFORE ANYTHING IS MADE OR WRITTEN. A tree under a directory the rule rejects would be installed and then never
     // accepted (`installed_binary` says no, and the next run loops on "exists and is not a complete install"), so it is refused up front.
-    if let Some(problem) = crate::trust::ancestors_fault(&final_dir(root, version, build), honour_shield, &crate::trust::private_group_of_this_user()) {
+    if let Some(problem) = crate::trust::ancestors_fault(&final_dir(root, version, build), honour_shield, &crate::trust::private_group_of_this_user(), &files::has_access_acl) {
         let first = if problem.write_bit { format!("{}, or ", crate::trust::TAKE_WRITE_AWAY) } else { String::new() };
         return failed(
             INSTALL_FAILED,

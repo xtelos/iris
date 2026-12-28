@@ -4,7 +4,7 @@ use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
-use iris_browser::trust::{ancestors_problem_judging, tree_problem_judging};
+use iris_browser::trust::{ancestors_problem_facts, ancestors_problem_judging, tree_problem_facts, tree_problem_judging};
 
 struct Dir(PathBuf);
 
@@ -91,4 +91,41 @@ fn a_directory_a_shared_group_can_pass_does_not_shield_what_is_under_it() {
     chmod(&d.leaf(), 0o755);
     chmod(&d.leaf().join("file"), 0o646);
     assert!(tree_problem_judging(&d.leaf(), true, &shared).is_some(), "a group member could write a world-writable file it can reach");
+}
+
+/// With an access list, the group bits are the list's mask and say nothing about who the group is. The fact is injected here
+/// (`iris-os` tests the real one); the second test below uses a real list where `setfacl` is installed.
+#[test]
+fn group_write_on_a_path_with_an_access_list_is_shared_even_for_a_private_group_and_it_does_not_shield() {
+    let d = Dir::new("acl");
+    let listed = |path: &'static str, root: &Path| {
+        let at = root.join(path);
+        move |p: &Path| p == at
+    };
+    chmod(&d.0.join("mid/leaf/file"), 0o664);
+    let why = tree_problem_facts(&d.leaf(), false, &private, &listed("mid/leaf/file", &d.0)).expect("accepted");
+    assert!(why.contains("access list") && why.contains(&d.0.join("mid/leaf/file").display().to_string()), "{why}");
+    assert_eq!(tree_problem_facts(&d.leaf(), false, &private, &|_| false), None, "control: no list");
+    chmod(&d.0.join("mid/leaf/file"), 0o644);
+    assert_eq!(tree_problem_facts(&d.leaf(), false, &private, &|_| true), None, "a list that grants no write through the mask");
+    chmod(&d.0.join("mid"), 0o775);
+    assert!(ancestors_problem_facts(&d.leaf(), false, &private, &listed("mid", &d.0)).is_some());
+    // a directory with a list that somebody can pass does not shield what is below it
+    chmod(&d.0.join("mid"), 0o710);
+    chmod(&d.leaf().join("file"), 0o666);
+    assert_eq!(tree_problem_facts(&d.leaf(), true, &private, &|_| false), None, "control: only the private group passes");
+    assert!(tree_problem_facts(&d.leaf(), true, &private, &listed("mid", &d.0)).is_some(), "shielded by a listed directory");
+}
+
+#[test]
+fn a_real_access_list_is_seen_where_setfacl_is_installed() {
+    let d = Dir::new("setfacl");
+    let file = d.leaf().join("file");
+    match std::process::Command::new("setfacl").args(["-m", "u:65534:rw"]).arg(&file).status() {
+        Ok(status) if status.success() => {
+            let why = tree_problem_judging(&d.leaf(), false, &private).expect("accepted");
+            assert!(why.contains("access list"), "{why}");
+        }
+        _ => println!("setfacl is not available here: the injected fact above and iris-os's own test are what ran"),
+    }
 }

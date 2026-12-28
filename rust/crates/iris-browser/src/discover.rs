@@ -7,7 +7,9 @@
 //!    as it is, is NOT hash-checked, and when the path cannot be seen discovery says so and stops: an override that points at
 //!    nothing is never quietly replaced by another browser.
 //! 2. Linux only, and only until Q-9 is decided: the `chrome-headless-shell` Playwright keeps in `~/.cache/ms-playwright`, where
-//!    the frozen Python has always looked (the last by string order).
+//!    the frozen Python has always looked (the last by string order). It has no receipt and iris holds no hash for it, so it is judged by
+//!    the layout-trust rule alone (`trust`): the build's whole directory and every directory above it. One that fails is
+//!    [`Discovery::InstalledRefused`], which names the path, and no other build is tried.
 //!
 //! THE BUILD `iris browser install` PUT DOWN IS A CANDIDATE ONLY IN [`Mode::Installed`] (P8-27). `paths.py` never looks in iris's data
 //! directory, so while ANY verb that runs a browser is still the frozen Python a doctor that counted the install would say `ready` about a
@@ -61,8 +63,9 @@ pub enum Discovery {
     OverrideMissing { value: String },
     /// No browser: nothing installed, no override.
     Absent,
-    /// [`Mode::Installed`] only: a browser IS installed and cannot be run (an incomplete or untrusted tree, or a binary that no longer
-    /// hashes to its receipt). Never replaced by another browser: the caller reports it and stops.
+    /// A browser IS there and iris will not run it: an installed build ([`Mode::Installed`]) whose tree is incomplete or untrusted or whose
+    /// binary no longer hashes to its receipt, or a build in Playwright's cache whose tree is untrusted. Never replaced by another
+    /// browser: the caller reports it and stops.
     InstalledRefused { reason: String },
 }
 
@@ -137,10 +140,12 @@ fn py_sort_key(bytes: &[u8]) -> Vec<u32> {
 ///   fails too, `~` left as it is (a directory of that name under the current directory, which is what the Python then globs);
 /// * a directory name is matched and ordered as the Python holds it (`str` with surrogateescape), so a name that is not UTF-8 is a
 ///   candidate and sorts where its surrogates put it.
-fn playwright_shell(env: &dyn Env) -> Option<std::ffi::OsString> {
+///
+/// Returns the build's directory and the binary in it.
+fn playwright_shell(env: &dyn Env) -> Option<(PathBuf, std::ffi::OsString)> {
     let base = dirs::home(env).unwrap_or_else(|_| "~".to_string());
     let cache = PathBuf::from(iris_os::path::separated(&base, ".cache/ms-playwright"));
-    let mut hits: Vec<(Vec<u32>, std::ffi::OsString)> = Vec::new();
+    let mut hits: Vec<(Vec<u32>, PathBuf, std::ffi::OsString)> = Vec::new();
     for entry in std::fs::read_dir(&cache).ok()?.flatten() {
         let name = entry.file_name();
         if !name.as_encoded_bytes().starts_with(b"chromium_headless_shell-") {
@@ -149,11 +154,33 @@ fn playwright_shell(env: &dyn Env) -> Option<std::ffi::OsString> {
         let candidate = cache.join(&name).join("chrome-headless-shell-linux64").join("chrome-headless-shell");
         // glob returns a path that exists (`lexists`)
         if std::fs::symlink_metadata(&candidate).is_ok() {
-            hits.push((py_sort_key(name.as_encoded_bytes()), candidate.into_os_string()));
+            hits.push((py_sort_key(name.as_encoded_bytes()), cache.join(&name), candidate.into_os_string()));
         }
     }
     hits.sort_by(|a, b| a.0.cmp(&b.0));
-    hits.pop().map(|(_, path)| path)
+    hits.pop().map(|(_, dir, path)| (dir, path))
+}
+
+/// The build Playwright keeps, judged before it may be run: the directories on the way to it as they are written, then the whole build
+/// directory with its links resolved (and every directory above the resolved one). What runs is the resolved path, so the path that was
+/// judged is the path that is executed.
+fn playwright_build(dir: &Path, candidate: std::ffi::OsString) -> Discovery {
+    let judged = match std::fs::canonicalize(dir) {
+        Ok(real) => match crate::trust::ancestors_problem(dir, true).or_else(|| crate::trust::tree_problem(&real)) {
+            None => Ok(real.join("chrome-headless-shell-linux64").join("chrome-headless-shell")),
+            Some(why) => Err(why),
+        },
+        Err(e) => Err(format!("{} cannot be resolved ({e})", dir.display())),
+    };
+    match judged {
+        Ok(exec) => Discovery::Found { path: lossy_os(&candidate), exec: exec.into_os_string(), source: Source::PlaywrightCache },
+        Err(why) => Discovery::InstalledRefused {
+            reason: format!(
+                "iris will not run the browser in Playwright's cache at {}: {why}. Take the write permission it names away (`chmod g-w,o-w` on that path), run `iris browser install`, or point IRIS_CHROME at a browser",
+                lossy_os(&candidate)
+            ),
+        },
+    }
 }
 
 /// Which browser iris runs. `override_value` is `IRIS_CHROME` read by the caller as raw bytes (`None` when unset); an empty
@@ -183,8 +210,8 @@ pub fn discover_with(mode: Mode, override_value: Option<&OsStr>, env: &dyn Env, 
         }
     }
     if target.os == Os::Linux {
-        if let Some(exec) = playwright_shell(env) {
-            return Discovery::Found { path: lossy_os(&exec), exec, source: Source::PlaywrightCache };
+        if let Some((dir, candidate)) = playwright_shell(env) {
+            return playwright_build(&dir, candidate);
         }
     }
     Discovery::Absent

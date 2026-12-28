@@ -14,7 +14,7 @@ the real browser's exchange for one case (`conformance/standin/transcripts/<name
 request is answered by what the real browser answered to the SAME question: matched on method AND parameters (a
 `Runtime.evaluate` on the expression's hash), the answers of one question in recorded order, the last answer repeating when
 a poll outlasts the recording. A question the recording never asked, or asked with other parameters, is answered with a CDP
-error naming it and is UNSCRIPTED: each one is written to the log the moment it happens (appended, flushed, fsynced, one
+error naming it and is UNSCRIPTED: each one is written to the log the moment it happens (appended, flushed, one
 line each), so the count survives however the stand-in ends (iris closes the pipe and SIGTERMs it at once; SIGTERM is
 handled by reading what is left on the pipe first). The transcript is checked BEFORE any fault: a fault is applied only to a request that is the recorded question it names, so a
 faulted method asked with other parameters is unscripted too. The stand-in never invents a success and never answers a different
@@ -462,15 +462,12 @@ class Replay:
 
 
 def _log_line(fh, **kw):
-    """One log line, appended, flushed and fsynced: the harness reads the log after the run, and a stand-in killed a moment later
-    must already have said everything it had to say."""
+    """One log line, appended and flushed: the harness reads the log after the run, and a stand-in killed a moment later must already
+    have said everything it had to say. The flush is enough for that, because the kernel keeps what was written when the process is
+    killed. No fsync: it only guards against the machine going down, and on a busy disk it held every answer back for seconds."""
     if fh:
         fh.write(json.dumps(kw, sort_keys=True) + "\n")
         fh.flush()
-        try:
-            os.fsync(fh.fileno())
-        except OSError:
-            pass
 
 
 #: `armed` is True only inside `serve`'s `try`, so the handler never raises where no `finally` would catch it; a SIGTERM that lands

@@ -13,10 +13,10 @@
 //! path: a failure, a browser killed from outside, or an interrupt. `reaped` is read after the browser is gone.
 
 use std::io::Read as _;
-use std::os::unix::fs::OpenOptionsExt as _;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
+use iris_os::files;
 use iris_cdp::{codec, Browser, CdpError, Deadline, DialogPolicy, LaunchOptions};
 use iris_proc::profile::ProfileDir;
 use iris_proc::slots::Slot;
@@ -369,7 +369,7 @@ fn hex(bytes: &[u8]) -> String {
 pub fn push_take(scratch: &ScratchTarget<'_>, take_path: &str, expected_sha: &str, expected_bytes: u64) -> Result<(), PassError> {
     let mut ctx = ring::digest::Context::new(&ring::digest::SHA256);
     let mut seen: u64 = 0;
-    let mut file = std::fs::OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC).open(take_path).map_err(|e| io_class(&e, Some(take_path)))?;
+    let mut file = files::open_read_no_follow_waiting(take_path).map_err(|e| io_class(&e, Some(take_path)))?;
     let size = file.metadata().map_err(|e| io_class(&e, None))?.len();
     if size != expected_bytes {
         return Err(PassError::failed("refused:take-mismatch", "the take changed size after it was checked"));

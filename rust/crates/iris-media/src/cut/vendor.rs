@@ -14,9 +14,9 @@
 //! [`load_pinned`] (a directory) stays for the conformance build, which points a case at a tree it edited, and for the tests.
 
 use std::io::Read as _;
-use std::os::unix::fs::OpenOptionsExt as _;
 use std::path::Path;
 
+use iris_os::files;
 use iris_verdict::Value;
 
 use super::CutRefused;
@@ -118,7 +118,7 @@ pub fn load_gifenc(vendor_dir: &Path) -> Result<Loaded, CutRefused> {
 pub fn load_pinned(vendor_dir: &Path, pin: &Pin) -> Result<Loaded, CutRefused> {
     let path = vendor_dir.join(pin.manifest_path);
     let manifest = vendor_dir.join("MANIFEST.json");
-    let opened = std::fs::OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC).open(&path);
+    let opened = files::open_read_no_follow_waiting(&path);
     let mut file = match opened {
         Ok(f) => f,
         Err(e) => return Err(refuse(&format!("it could not be opened: {}", pyos::class_of_error(&e)))),

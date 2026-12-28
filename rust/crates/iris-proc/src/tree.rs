@@ -51,7 +51,7 @@ impl Escaped {
 /// the leader is alive: once it has exited its children are children of init and the link is gone.
 #[must_use]
 pub fn escaped_from(leader: u32, leader_group: u32) -> Vec<Escaped> {
-    escaped_in("/proc", leader, leader_group)
+    escaped_in(snapshot::PROC_ROOT, leader, leader_group)
 }
 
 /// [`escaped_from`] over a `/proc` root (a test's own tree), for THIS process as the one that sweeps.

@@ -11,9 +11,9 @@
 //! refusal and never a hand-over (P8-48c stage 4, D-21b): the Python carries the bytes, so the refusal is stricter than it and is listed as an intended difference.
 
 use std::io::Read as _;
-use std::os::unix::fs::OpenOptionsExt as _;
 use std::path::Path;
 
+use iris_os::files;
 use iris_proc::profile::ProfileDir;
 use iris_state::dirs::{self, Env, TempDirError};
 use iris_state::outpath::Door;
@@ -191,7 +191,7 @@ fn judge_take(raw: &str) -> Result<(String, u64), Stop> {
         return Err(bad(format!("the take is {} bytes; iris cuts a take of 1 byte to {MAX_TAKE_BYTES}", st.len())));
     }
     let mut head = [0u8; 12];
-    let got = std::fs::OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC).open(&absolute).and_then(|mut f| {
+    let got = files::open_read_no_follow_waiting(&absolute).and_then(|mut f| {
         let mut n = 0;
         // `os.read(fd, 12)` is one read; a regular file gives all it has (at most 12) in it
         loop {

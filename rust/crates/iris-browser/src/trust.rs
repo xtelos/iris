@@ -5,7 +5,7 @@
 //! `XDG_DATA_HOME`, a world-writable parent) can lay down the pin's public receipt text and any executable. So a tree is trusted only when
 //! every directory from `/` down to it, and every file and directory in it, belongs to this user or to root; no file is
 //! world-writable; no directory is world-writable without the sticky bit (a sticky one lets nobody replace what is not theirs, which is
-//! what `/tmp` is); the same holds for a group's write permission unless the group is this user's own private group
+//! what `/tmp` is); the same holds for a group's write permission unless the group is this user's own private group, or root's
 //! (`iris_os::account::is_private_group`: what cannot be looked up is shared); a directory that nobody else can pass (no search permission
 //! for others, and none for its group unless that group is the private one) SHIELDS everything below it; and nothing inside the tree is a
 //! symbolic link (the installer never makes one).
@@ -21,12 +21,13 @@ use std::path::{Path, PathBuf};
 use iris_os::account::{effective_uid, is_private_group};
 use iris_os::files;
 
-/// "Is this gid the private group of the user iris runs as?", asked of the account files once per gid.
+/// "Is this gid a group with nobody in it but the user iris runs as, or nobody but root?", asked of the account files once per gid.
+/// Root's own group counts because root's ownership does: a system directory that is `root:root` and group-writable lets nobody new in.
 #[must_use]
 pub fn private_group_of_this_user() -> impl Fn(u32) -> bool {
     let uid = effective_uid();
     let known: RefCell<HashMap<u32, bool>> = RefCell::default();
-    move |gid| *known.borrow_mut().entry(gid).or_insert_with(|| is_private_group(uid, gid))
+    move |gid| *known.borrow_mut().entry(gid).or_insert_with(|| is_private_group(uid, gid) || is_private_group(0, gid))
 }
 
 /// Why the write bits of `path` let somebody else write it, or `None`. A sticky directory is allowed: nobody replaces what is not theirs.
@@ -41,7 +42,7 @@ pub fn write_problem(path: &Path, meta: &fs::Metadata, private: &dyn Fn(u32) -> 
     }
     if files::is_group_writable(meta) && !private(files::group_gid(meta)) {
         return Some(format!(
-            "{} is writable by its group (gid {}){unsticky}, which is not your private group or could not be looked up",
+            "{} is writable by its group (gid {}){unsticky}, which has other members or could not be looked up",
             path.display(),
             files::group_gid(meta)
         ));

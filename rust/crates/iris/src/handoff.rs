@@ -12,7 +12,7 @@
 //! `bin/iris`, the `iris/cli.py` beside it and every directory from there up to `/` belong to this user or to root, no file there is
 //! world-writable, and no directory is world-writable without the sticky bit (a sticky one lets nobody replace what is not theirs, which
 //! is what `/tmp` is; a directory nobody else can pass shields everything below it). Group write is the same question as world write
-//! unless the group is this user's own private group (`iris_browser::trust`, whose rule this is); a checkout on a world-writable mount,
+//! unless the group is this user's own private group, or root's (`iris_browser::trust`, whose rule this is); a checkout on a world-writable mount,
 //! such as a Windows drive under WSL, is refused by name and the human moves it. A conformance build also honours `IRIS_FRONT_PYTHON` (a path to a
 //! `bin/iris`), so the harness can point a binary built anywhere (and a copy of the install tree a case edits) at its Python.
 

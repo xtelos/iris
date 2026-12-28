@@ -93,6 +93,7 @@ mod tests {
         // listing myself, or an alias of my own uid, adds nobody
         let passwd = [PASSWD, b"also-me:x:1000:1000::/home/me:/bin/sh\n"].concat();
         assert!(private_group_in(&passwd, b"me:x:1000:me,also-me\n", 1000, 1000));
+        assert!(private_group_in(PASSWD, GROUP, 0, 0), "root's own group holds root alone");
     }
 
     #[test]
@@ -103,6 +104,7 @@ mod tests {
         assert!(!private_group_in(PASSWD, b"me:x:1000:\nme2:x:1000:you\n", 1000, 1000), "a member on a second line of the same gid");
         assert!(!private_group_in(PASSWD, GROUP, 1000, 100), "a group that is not my primary one");
         assert!(!private_group_in(PASSWD, GROUP, 1000, 1001), "somebody else's own group");
+        assert!(!private_group_in(PASSWD, b"root:x:0:you\n", 0, 0), "root's group with a member who is not root");
     }
 
     #[test]

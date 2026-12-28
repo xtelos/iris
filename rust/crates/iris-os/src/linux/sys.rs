@@ -13,7 +13,7 @@
 //! needs it. The `pre_exec` closures of `spawn.rs` and the signal handlers can call nothing that allocates.
 
 use std::io;
-use std::os::fd::{AsRawFd, BorrowedFd, FromRawFd, OwnedFd, RawFd};
+use std::os::fd::{AsFd, AsRawFd, BorrowedFd, FromRawFd, OwnedFd, RawFd};
 use std::time::Duration;
 
 /// A signal iris may send. There is no zero.
@@ -432,8 +432,8 @@ pub fn child_has_exited_unreaped(pid: u32) -> Option<bool> {
 
 /// Read what is already in a pipe without ever blocking on it, at most `cap` bytes. Nothing for no pipe.
 #[must_use]
-pub fn read_available(pipe: Option<&impl AsRawFd>, cap: usize) -> Vec<u8> {
-    let Some(fd) = pipe.map(AsRawFd::as_raw_fd) else { return Vec::new() };
+pub fn read_available(pipe: Option<&impl AsFd>, cap: usize) -> Vec<u8> {
+    let Some(fd) = pipe.map(|p| p.as_fd().as_raw_fd()) else { return Vec::new() };
     let mut out = Vec::new();
     let mut buf = [0u8; 65536];
     while out.len() < cap {

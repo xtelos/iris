@@ -176,7 +176,8 @@ pub fn mode_bits(meta: &Metadata) -> u32 {
     meta.mode()
 }
 
-/// What moves when somebody writes, replaces or relinks a file: two readings that differ are of a file that changed between them.
+/// What moves when somebody writes or relinks a file: two readings of ONE file that differ say it changed between them. It does not
+/// say which file was read, so a caller that looks by path compares [`file_identity`] too.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ChangeStamp {
     pub size: u64,
@@ -309,7 +310,8 @@ pub fn may_write(path: impl AsRef<Path>) -> bool {
     access(path, libc::W_OK)
 }
 
-/// May this user execute the file at `path`?
+/// Does the kernel let this process's REAL user execute what is at `path`? True for a directory that user may pass through, so a
+/// caller that wants a program asks for a regular file first.
 #[must_use]
 pub fn may_execute(path: impl AsRef<Path>) -> bool {
     access(path, libc::X_OK)

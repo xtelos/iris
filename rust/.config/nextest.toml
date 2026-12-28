@@ -13,6 +13,8 @@
 #            is here and not in `quiet`: it asserts hashes, key sets and that nothing is left behind, never a clock figure (its SIGINT runs saw the
 #            temp in 12 of 12 here), and those twelve runs are spread over three tests.
 #   quiet    the real-time tests (a settle window, a ramp, a take, a pass that is timed), ONE at a time with nothing else running.
+#            Three of them need no browser and are here by name: a write under a full pipe, a handshake cut within 0.35 s of its deadline and an
+#            interrupt that has to land while a film is written were each red in `free` on a busy box.
 #   smoke    a subset of `browser` that the fast gate runs: the quick binaries, one per area.
 #
 # A test that is not safe to run beside another one goes in the `ports` test group below, or in `quiet`: never into a looser assertion.
@@ -124,6 +126,8 @@ default-filter = '''
       | binary_id(=iris::verify_after_network)
       | binary_id(=iris::verify_server_native)
       | (binary_id(=iris-cdp::writer) & test(=a_second_caller_returns_inside_its_own_deadline_while_the_pipe_is_full))
+      | (binary_id(=iris::media_native) & test(=ctrl_c_while_a_large_film_is_written_leaves_no_temp_file))
+      | (binary_id(=iris-ritual::preflight_deadline) & test(=a_handshake_that_stalls_late_is_cut_at_the_deadline_not_a_full_timeout_after_the_stall))
   )
 '''
 
@@ -264,6 +268,8 @@ default-filter = '''
       | binary_id(=iris-media::cut_pass_real)
       | (binary_id(=iris-cdp::real_navigation) & test(=t01_a_load_that_never_fires_is_a_bounded_named_wait_and_the_screenshot_is_taken_over_cdp))
       | (binary_id(=iris-cdp::writer) & test(=a_second_caller_returns_inside_its_own_deadline_while_the_pipe_is_full))
+      | (binary_id(=iris::media_native) & test(=ctrl_c_while_a_large_film_is_written_leaves_no_temp_file))
+      | (binary_id(=iris-ritual::preflight_deadline) & test(=a_handshake_that_stalls_late_is_cut_at_the_deadline_not_a_full_timeout_after_the_stall))
 '''
 
 [profile.quiet.junit]

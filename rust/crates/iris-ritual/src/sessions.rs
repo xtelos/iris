@@ -768,15 +768,11 @@ impl<'a> Host<'a> {
         // THE UPLOAD ROOT, judged FIRST like the host list (`session.open_session`): the root is the human's and hard, and a bad one is refused before anything is spawned
         let mut upload_cfg: Option<UploadConfig> = None;
         if let Some(raw) = &req.allow_uploads {
-            if let Some(roots) = &req.upload_roots {
-                if !uploads::root_allowed(raw, roots) {
-                    return finish(uploads::NOT_ALLOWED, None, Some(url), &uploads::not_allowed_reason(), vec![]);
-                }
-            }
             let checkout = self.checkout.clone();
             let judge = uploads::Judge::new(self.world.env, self.world.platform, checkout);
-            match judge.check_root(raw, None, None, None) {
-                Err(why) => return finish(uploads::BAD_ROOT, None, Some(url), &why, vec![]),
+            match uploads::session_root(&judge, raw, req.upload_roots.as_deref(), &mut || {}) {
+                Err(uploads::RootRefusal::NotAllowed) => return finish(uploads::NOT_ALLOWED, None, Some(url), &uploads::not_allowed_reason(), vec![]),
+                Err(uploads::RootRefusal::Bad(why)) => return finish(uploads::BAD_ROOT, None, Some(url), &why, vec![]),
                 Ok(root) => {
                     let (mb, note) = uploads::cap_mb(req.max_upload_mb.map(Value::Float).as_ref());
                     upload_cfg = Some(UploadConfig { root, max_mb: mb, max_bytes: mb * uploads::MIB, note });

@@ -1146,6 +1146,34 @@ pub fn root_allowed(raw: &str, roots: &[String]) -> bool {
     roots.iter().any(|root| pathtext::is_within(&real, root))
 }
 
+/// Why [`session_root`] gave no root.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum RootRefusal {
+    /// The human's list does not hold it ([`not_allowed_reason`]).
+    NotAllowed,
+    /// [`Judge::check_root`]'s own sentence.
+    Bad(String),
+}
+
+/// The upload root a session is given for `raw`. `roots` is the human's list when one applies (over MCP), `None` otherwise. A name the list
+/// does not hold is refused before anything else is said about it. `between` runs after that first look and before the path is judged whole;
+/// production passes a closure that does nothing.
+///
+/// # Errors
+/// [`RootRefusal`].
+pub fn session_root(judge: &Judge<'_>, raw: &str, roots: Option<&[String]>, between: &mut dyn FnMut()) -> Result<String, RootRefusal> {
+    if roots.is_some_and(|r| !root_allowed(raw, r)) {
+        return Err(RootRefusal::NotAllowed);
+    }
+    between();
+    let root = judge.check_root(raw, None, None, None).map_err(RootRefusal::Bad)?;
+    // `check_root` resolves the path again: what it found, which is what the session keeps, is held against the list too
+    if roots.is_some_and(|r| !r.iter().any(|listed| pathtext::is_within(&root, listed))) {
+        return Err(RootRefusal::NotAllowed);
+    }
+    Ok(root)
+}
+
 /// `not_allowed_reason()`.
 #[must_use]
 pub fn not_allowed_reason() -> String {

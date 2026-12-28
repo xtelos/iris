@@ -76,7 +76,7 @@ Each is off by default, is chosen when the session opens, and cannot be switched
 
 ### Uploads
 
-`--allow-uploads DIR` turns `iris upload` on for files inside that one directory (an absolute path at least three levels deep, never `/`, `/tmp`, a home directory, a credential or a system location). The page is handed a private copy, never your file, and a file put in an input is read by the page, which may be remote, so iris cannot see where it goes. A path that names a known credential location (`.ssh`, `.aws`, `.gnupg` and similar) is refused, but that is a name list and defence in depth. The directory you pass is the real control, so keep secrets out of it. Over MCP the directory must lie inside a root a human listed in `IRIS_UPLOAD_ROOTS` in the server's environment. `iris flow save` refuses an upload step.
+`--allow-uploads DIR` turns `iris upload` on for files inside that one directory (an absolute path at least three levels deep, never `/`, `/tmp`, a home directory, a credential or a system location). The page is handed a private copy, never your file, and a file put in an input is read by the page, which may be remote, so iris cannot see where it goes. A path that names a known credential location (`.ssh`, `.aws`, `.gnupg` and similar) is refused, but that is a name list and defence in depth. The directory you pass is the real control, so keep secrets out of it. Over MCP the directory must lie inside a root a human listed in `IRIS_UPLOAD_ROOTS` in the server's environment, and it is the resolved directory the session keeps that must, so a link swapped in while the session opens is refused. `iris flow save` refuses an upload step.
 
 ## Flows
 

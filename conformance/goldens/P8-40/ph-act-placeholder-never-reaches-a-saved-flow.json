@@ -1,0 +1,457 @@
+{
+ "case_sha256": "5c246309d5feb6c662a449e090a70e76ff80200adefec4118fc2e9cf8001a40f",
+ "format": 1,
+ "id": "ph-act-placeholder-never-reaches-a-saved-flow",
+ "observed": {
+  "exit": 0,
+  "files": {
+   "flow": {
+    "json": {
+     "format": 3,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.0.1",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "recorded_at": 1798473498.123983,
+     "skipped": [
+      {
+       "n": 3,
+       "state": "refused:credential-step",
+       "verb": "text",
+       "why": "this step's recorded text holds a sign-in placeholder, so it is not written: iris writes a sign-in placeholder into no flow, because a sign-in fills a real credential in wherever one stands. The step is NOT in this flow, so a replay does less than the session did."
+      }
+     ],
+     "steps": [
+      {
+       "at": 1798473498.0069776,
+       "fast": false,
+       "kind": "act",
+       "locator": {
+        "name": "Save",
+        "nth": 0,
+        "role": "button"
+       },
+       "value": null,
+       "verb": "click"
+      }
+     ]
+    },
+    "present": true,
+    "size_ok": true
+   }
+  },
+  "messages": [
+   {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "iris",
+      "version": "0.0.1"
+     }
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": {},
+     "allow_hosts": [],
+     "arm": null,
+     "artifact_dir": "$TMP/artifacts/${session#1}",
+     "blackhole": true,
+     "busy": null,
+     "deadline": 1798473616.5754442,
+     "device": null,
+     "dialog_open": null,
+     "downloads": {
+      "allowed": false
+     },
+     "holder": null,
+     "isolation": "default",
+     "keep_tabs": false,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": 497958,
+     "reason": "opened a session on http://127.0.0.1:$FIXTURE_PORT/index.html; idle TTL 120s",
+     "resolver_rule": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "opened",
+     "uploads": {
+      "allowed": false
+     },
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": null,
+     "arm": "refused:credential-step",
+     "artifact": null,
+     "console_errors": [],
+     "detail": null,
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": null,
+     "dom_before": null,
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": null,
+     "near": null,
+     "opened_pages": null,
+     "opened_pages_total": null,
+     "reason": "`value` carries the sign-in placeholder {{pass}}, and an act never carries a credential: a login belongs to a profile's `login` flow, run by `iris verify`. Nothing was sent.",
+     "ref": null,
+     "ref_generation": null,
+     "refs_added": null,
+     "refs_added_total": null,
+     "refs_reason": null,
+     "refs_removed": null,
+     "refs_removed_total": null,
+     "resolved": null,
+     "sensitive": false,
+     "state": "refused:credential-step",
+     "target": null,
+     "url_after": null,
+     "url_before": null,
+     "url_changed": false,
+     "verb": "type"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actionable": {
+      "arm": null,
+      "checked": {
+       "attached": true,
+       "box": [
+        233,
+        8,
+        48,
+        21
+       ],
+       "credential_field": false,
+       "enabled": true,
+       "hit": true,
+       "in_viewport": true,
+       "native_disabled": true,
+       "point": [
+        257,
+        18.5
+       ],
+       "point_is_centre": true,
+       "points_tried": 1,
+       "stable": true,
+       "top": "button#go",
+       "visible": true
+      },
+      "failed": null,
+      "point": [
+       257,
+       18.5
+      ],
+      "reason": "button \"Save\" is attached, visible, stable, enabled and hit-testable",
+      "ref": {
+       "backend_node_id": 10,
+       "frame": null,
+       "generation": 0,
+       "name": "Save",
+       "name_chars": 4,
+       "offtree": null,
+       "pixel": null,
+       "ref": "e1",
+       "role": "button"
+      },
+      "state": "actionable",
+      "top": null,
+      "waited": 0.03
+     },
+     "arm": null,
+     "artifact": null,
+     "console_errors": [],
+     "detail": {
+      "clicks": 1,
+      "point": [
+       257.0,
+       18.5
+      ],
+      "receipt": {
+       "events": [
+        {
+         "by": "button#go",
+         "hit": true,
+         "type": "pointerdown"
+        },
+        {
+         "by": "button#go",
+         "hit": true,
+         "type": "mousedown"
+        },
+        {
+         "by": "button#go",
+         "hit": true,
+         "type": "mouseup"
+        }
+       ],
+       "judged": [
+        "pointerdown"
+       ],
+       "on_target": true,
+       "pressed": [
+        "pointerdown",
+        "mousedown",
+        "mouseup"
+       ],
+       "received_by": "button#go"
+      },
+      "received_by": "button#go"
+     },
+     "dialog_open": null,
+     "dialogs": null,
+     "dom_after": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Placeholders",
+      8,
+      14
+     ],
+     "dom_before": [
+      "http://127.0.0.1:$FIXTURE_PORT/index.html",
+      "Placeholders",
+      8,
+      14
+     ],
+     "dom_changed": false,
+     "download": null,
+     "dropped_events": 0,
+     "drove_offtree": null,
+     "drove_pixel": null,
+     "effect": null,
+     "glide_adjusted": [],
+     "glide_seconds": null,
+     "humanize": false,
+     "locator": {
+      "name": "Save",
+      "nth": 0,
+      "role": "button"
+     },
+     "near": [],
+     "opened_pages": [],
+     "opened_pages_total": 0,
+     "reason": "click on button \"Save\"",
+     "ref": {
+      "backend_node_id": 10,
+      "frame": null,
+      "generation": 0,
+      "name": "Save",
+      "name_chars": 4,
+      "offtree": null,
+      "pixel": null,
+      "ref": "e1",
+      "role": "button"
+     },
+     "ref_generation": {
+      "after": 0,
+      "before": 0,
+      "changed": false
+     },
+     "refs_added": [],
+     "refs_added_total": 0,
+     "refs_reason": null,
+     "refs_removed": [],
+     "refs_removed_total": 0,
+     "resolved": {
+      "matches": 1,
+      "name": "Save",
+      "name_mode": "exact",
+      "nth": 0,
+      "ref": "e1",
+      "role": "button"
+     },
+     "sensitive": false,
+     "session_steps": 2,
+     "session_verdict": "acted",
+     "session_worst_step": 2,
+     "state": "acted",
+     "target": "button \"Save\"",
+     "url_after": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_before": "http://127.0.0.1:$FIXTURE_PORT/index.html",
+     "url_changed": false,
+     "verb": "click"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "actual": 16,
+     "arm": "fail:assert",
+     "check": "text",
+     "expected": "{{user}}",
+     "locator": null,
+     "near": [],
+     "polls": 1,
+     "reason": "the page's visible text (16 chars) does not contain '{{user}}'",
+     "sensitive": false,
+     "session_verdict": "fail:assert",
+     "session_worst_step": 3,
+     "state": "fail:assert",
+     "waited": 0.03
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "arm": null,
+     "header": {
+      "browser_build": "$REAL_CHROME",
+      "device": null,
+      "dpr": 1,
+      "iris_version": "0.0.1",
+      "network_policy": "target",
+      "profile": null,
+      "route": null,
+      "swiftshader": null,
+      "viewport": [
+       1280,
+       800
+      ]
+     },
+     "path": "$TMP/config/iris/flows/clean.json",
+     "reason": "wrote 1 step(s) to $TMP/config/iris/flows/clean.json; 1 step(s) could not be written (1 of them carried a credential and were refused on purpose; see `skipped`)",
+     "skipped": [
+      {
+       "arm": "refused:credential-step",
+       "n": 3,
+       "state": "refused:credential-step",
+       "verb": "text",
+       "why": "this step's recorded text holds a sign-in placeholder, so it is not written: iris writes a sign-in placeholder into no flow, because a sign-in fills a real credential in wherever one stands. The step is NOT in this flow, so a replay does less than the session did."
+      }
+     ],
+     "state": "saved",
+     "steps": 1
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "payload": {
+     "allow_host_sources": null,
+     "allow_hosts": null,
+     "arm": null,
+     "artifact_dir": null,
+     "blackhole": null,
+     "busy": null,
+     "deadline": null,
+     "device": null,
+     "dialog_open": null,
+     "downloads": null,
+     "holder": "iris mcp pid $MCP_PID",
+     "isolation": null,
+     "keep_tabs": null,
+     "live_take": null,
+     "login": null,
+     "moved": null,
+     "open_sessions": null,
+     "owner": null,
+     "pid": null,
+     "reason": "closed the session this process opened",
+     "resolver_rule": null,
+     "session": "${session#1}",
+     "slots_unavailable": null,
+     "state": "closed",
+     "uploads": null,
+     "url": "http://127.0.0.1:$FIXTURE_PORT/index.html"
+    },
+    "result": {
+     "content": [
+      {
+       "text": "<json: compared as payload>",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  ],
+  "stderr": "",
+  "unsolicited": []
+ },
+ "owner": "P8-40",
+ "recorded_with": {
+  "browser_build": "Google Chrome for Testing 151.0.7922.34",
+  "frozen_commit": null,
+  "impl": "rust-reviewed",
+  "iris_tree_sha256": null,
+  "iris_version": null,
+  "reviewed_by": "implementer agent: read each answer against the refusal wording and the saved file"
+ }
+}

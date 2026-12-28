@@ -1,0 +1,27 @@
+{
+ "argv": [
+  "act",
+  "--session",
+  "s404",
+  "--verb",
+  "type",
+  "--role",
+  "textbox",
+  "--name",
+  "Password",
+  "--value",
+  "{{pass}}",
+  "--json"
+ ],
+ "env": {
+  "IRIS_CHROME": "/nonexistent"
+ },
+ "face": "cli",
+ "id": "ph-act-placeholder-refused-from-the-cli",
+ "note": "a single act whose value holds a sign-in placeholder is `refused:credential-step` before any session is looked for, exit 1",
+ "owner": "P8-36",
+ "parse": {
+  "stdout": "json"
+ },
+ "tag": "act-verbs"
+}

@@ -210,7 +210,7 @@ const WHY_PROMPT: &str = "this step answered a prompt with text, and iris never 
 const WHY_KNOWN: &str = "this step's recorded text (a value, an expectation, a name or an address) holds a value this session typed into a password field, so it is not written: iris never writes a credential into a flow. The step is NOT in this flow, so a replay does less than the session did.";
 
 /// Why a step holding a sign-in placeholder is not written.
-const WHY_PLACEHOLDER: &str = "this step's recorded text holds a sign-in placeholder, so it is not written: iris writes a sign-in placeholder into no flow, because a sign-in fills a real credential in wherever one stands. The step is NOT in this flow, so a replay does less than the session did.";
+const WHY_PLACEHOLDER: &str = "this step's recorded text holds a sign-in placeholder, so it is not written: iris writes a sign-in placeholder into no step of a flow, because a sign-in fills a real credential in wherever one stands. The step is NOT in this flow, so a replay does less than the session did.";
 
 /// The fields of a step that a flow copies as text (`to` is a drag's destination).
 const COPIED_TEXT: [&str; 5] = ["value", "expected", "url", "text", "to"];
@@ -482,7 +482,7 @@ pub fn save(door: &Door<'_>, steps: &[Value], path: &str, outside_root: bool, fl
     let target = target.unwrap_or_default();
     match script_flow::carries_placeholder(&target) {
         Ok(false) => {}
-        Ok(true) => return Err(SaveError(format!("{target} carries a sign-in placeholder, so it is a sign-in flow and iris will not replace it: save under another name"))),
+        Ok(true) => return Err(SaveError(format!("{target} carries a sign-in placeholder, so iris will not replace it (a flow that carries one is a sign-in flow): save under another name"))),
         Err(why) => return Err(SaveError(format!("{target} exists and could not be checked for a sign-in placeholder ({why}), so iris will not replace it: save under another name"))),
     }
     if let Some(err) = door.write_out(path, body.as_bytes(), outside_root, flows_dirs) {

@@ -83,6 +83,7 @@ dependencies = [
 name = "iris-browser"
 version = "0.0.1"
 dependencies = [
+ "iris-os",
  "iris-proc",
  "iris-state",
  "iris-verdict",
@@ -186,6 +187,7 @@ dependencies = [
 name = "iris-session"
 version = "0.0.1"
 dependencies = [
+ "iris-os",
  "iris-state",
  "iris-verdict",
  "libc",
@@ -195,6 +197,7 @@ dependencies = [
 name = "iris-state"
 version = "0.0.1"
 dependencies = [
+ "iris-os",
  "iris-proc",
  "iris-verdict",
  "libc",

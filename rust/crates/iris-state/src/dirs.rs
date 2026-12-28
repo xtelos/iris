@@ -90,18 +90,10 @@ fn expanduser_home(env: &dyn Env) -> Result<String, DirsError> {
     passwd_home().ok_or(DirsError::NoHome)
 }
 
-/// The home directory of the current uid in `/etc/passwd`.
-#[cfg(unix)]
+/// The home directory of the current uid in the password database.
 #[must_use]
 pub fn passwd_home() -> Option<String> {
-    use std::os::unix::fs::MetadataExt;
-    // the owner of /proc/self is the process's uid (no libc call, so no `unsafe` and no crate)
-    let own = std::fs::metadata("/proc/self").ok()?.uid();
-    let text = std::fs::read_to_string("/etc/passwd").ok()?;
-    text.lines().find_map(|line| {
-        let f: Vec<&str> = line.split(':').collect();
-        (f.len() >= 6 && f[2].parse::<u32>().ok() == Some(own)).then(|| f[5].to_string())
-    })
+    iris_os::account::passwd_home()
 }
 
 fn nonempty(env: &dyn Env, name: &'static str) -> Result<Option<String>, DirsError> {
@@ -252,12 +244,11 @@ impl RandomNames {
 /// error, or 100 collisions, moves on to the next candidate. `next_name` supplies the names (a test supplies colliding ones).
 pub fn pick_temp_dir(candidates: &[String], next_name: &mut dyn FnMut() -> Result<String, TempDirError>) -> Result<String, TempDirError> {
     use std::io::Write;
-    use std::os::unix::fs::OpenOptionsExt;
     for dir in candidates {
         let dir = if dir == "." { ".".to_string() } else { absolute(dir) };
         for _ in 0..100 {
             let probe = PathBuf::from(&dir).join(next_name()?);
-            match std::fs::OpenOptions::new().read(true).write(true).create_new(true).mode(0o600).open(&probe) {
+            match iris_os::files::create_private_read_write(&probe) {
                 Ok(mut f) => {
                     let wrote = f.write_all(b"blat").is_ok();
                     drop(f);

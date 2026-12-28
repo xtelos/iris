@@ -29,10 +29,9 @@
 use std::collections::HashMap;
 use std::fs;
 use std::io::{self, Write};
-use std::os::fd::AsRawFd;
-use std::os::unix::fs::{DirBuilderExt, FileTypeExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::sync::{Arc, Mutex};
 
+use iris_os::files;
 use iris_verdict::{pystr, Value};
 
 use crate::contain::{basename, dirname, normpath};
@@ -349,7 +348,7 @@ pub fn overwrite_refusal(target: &str, sample: &[u8]) -> Option<String> {
         return None;
     }
     let read = || -> io::Result<Vec<u8>> {
-        let mut file = fs::OpenOptions::new().read(true).custom_flags(libc::O_NONBLOCK | libc::O_NOFOLLOW).open(target)?;
+        let mut file = files::open_read_no_follow(target)?;
         let mut head = vec![0u8; 64];
         let n = io::Read::read(&mut file, &mut head)?;
         head.truncate(n);
@@ -455,8 +454,8 @@ impl<'e> Door<'e> {
     /// `os.geteuid()`.
     #[must_use]
     pub fn euid(&self) -> u32 {
-        // the owner of /proc/self is the process's uid (no libc call, as `dirs::passwd_home` reads it)
-        fs::metadata("/proc/self").map_or(u32::MAX, |m| m.uid())
+        // the uid that goes with a process's start time (the owner of the process's own table entry), as `dirs::passwd_home` reads it
+        iris_proc::snapshot::own_uid().unwrap_or(u32::MAX)
     }
 
     /// `session.state_path()`: `IRIS_SESSIONS`, else `$XDG_STATE_HOME` or `~/.local/state`, then `iris/sessions.json`.
@@ -733,7 +732,7 @@ impl<'e> Door<'e> {
             }
         }
         match fs::symlink_metadata(&target) {
-            Ok(st) if st.file_type().is_file() && st.nlink() > 1 => Some(hard_link_refusal(&target, st.nlink())),
+            Ok(st) if st.file_type().is_file() && files::link_count(&st) > 1 => Some(hard_link_refusal(&target, files::link_count(&st))),
             _ => None,
         }
     }
@@ -755,10 +754,10 @@ impl<'e> Door<'e> {
     }
 
     fn root_ownership_refusal(&self, root_real: &str, st: &fs::Metadata) -> Option<String> {
-        (st.uid() != self.euid()).then(|| {
+        (files::owner_uid(st) != self.euid()).then(|| {
             format!(
                 "the artifact root {root_real} is owned by uid {}, not by this user (uid {}), so iris will not write in it: another user could swap what is inside. Point IRIS_ARTIFACT_ROOT at a directory you own",
-                st.uid(),
+                files::owner_uid(st),
                 self.euid()
             )
         })
@@ -782,9 +781,9 @@ impl<'e> Door<'e> {
             if let Some(why) = self.root_ownership_refusal(root_real, &st) {
                 return Ok(Some(why));
             }
-            if st.mode() & 0o077 != 0 {
-                fs::set_permissions(root_real, fs::Permissions::from_mode(0o700)).map_err(|e| os_error_text(&e, Some(root_real)))?;
-                post_note(root_real, format!("made the artifact root {root_real} private (it was mode {:04o}, now 0700): nothing but its owner may write in it", st.mode() & 0o7777));
+            if files::permission_bits(&st) & 0o077 != 0 {
+                files::set_permission_bits(root_real, 0o700).map_err(|e| os_error_text(&e, Some(root_real)))?;
+                post_note(root_real, format!("made the artifact root {root_real} private (it was mode {:04o}, now 0700): nothing but its owner may write in it", files::permission_bits(&st)));
             }
             Ok(None)
         };
@@ -849,7 +848,7 @@ impl<'e> Door<'e> {
             return;
         }
         if let (Ok(a), Ok(b)) = (fs::symlink_metadata(target), file.metadata()) {
-            if a.dev() == b.dev() && a.ino() == b.ino() {
+            if files::same_file(&a, &b) {
                 let _ = fs::remove_file(target);
             }
         }
@@ -883,12 +882,7 @@ impl<'e> Door<'e> {
         for attempt in 0..2 {
             // Attempt 0 creates exclusively; if something is already there, attempt 1 opens THAT file (no O_CREAT, no O_TRUNC: the truncate waits
             // for the checks below).
-            let mut options = fs::OpenOptions::new();
-            options.write(true).custom_flags(libc::O_NONBLOCK | libc::O_NOFOLLOW).mode(0o600);
-            if attempt == 0 {
-                options.create_new(true);
-            }
-            match options.open(&target) {
+            match files::open_overwrite(&target, attempt == 0) {
                 Ok(f) => {
                     opened = Some((f, attempt == 0));
                     break;
@@ -905,15 +899,15 @@ impl<'e> Door<'e> {
             Err(e) => return Some(could_not(&e, None)),
         };
         let ft = st.file_type();
-        if ft.is_fifo() || ft.is_socket() || ft.is_block_device() {
+        if files::is_pipe_socket_or_block_device(ft) {
             return Some(format!("could not write {target} (not a regular file)"));
         }
-        if ft.is_file() && st.nlink() > 1 {
-            return Some(hard_link_refusal(&target, st.nlink()));
+        if ft.is_file() && files::link_count(&st) > 1 {
+            return Some(hard_link_refusal(&target, files::link_count(&st)));
         }
         let mut roots = vec![self.artifact_root().unwrap_or_default()];
         roots.extend(extra_roots.iter().cloned());
-        let opened_path = match realpath(&format!("/proc/self/fd/{}", file.as_raw_fd())) {
+        let opened_path = match realpath(&files::path_of_open_file(&file)) {
             Ok(p) => p,
             Err(why) => {
                 Self::discard(&target, &file, created);
@@ -937,7 +931,7 @@ impl<'e> Door<'e> {
                 return Some(could_not(&e, None));
             }
         }
-        clear_nonblocking(&file);
+        files::set_blocking(&file);
         if let Err(e) = file.write_all(data).and_then(|()| file.flush()) {
             return Some(could_not(&e, None));
         }
@@ -990,9 +984,12 @@ impl<'e> Door<'e> {
                 drop(noted);
                 iris_proc::interrupt::park_forever();
             }
-            match fs::OpenOptions::new().write(true).create_new(true).custom_flags(libc::O_NONBLOCK | libc::O_NOFOLLOW | libc::O_CLOEXEC).mode(0o600).open(&temp) {
+            match files::create_private_temp(&temp) {
                 Ok(f) => {
-                    *noted = f.metadata().ok().map(|m| TempIdentity { path: temp.clone(), dev: m.dev(), ino: m.ino() });
+                    *noted = f.metadata().ok().map(|m| {
+                        let (dev, ino) = files::file_identity(&m);
+                        TempIdentity { path: temp.clone(), dev, ino }
+                    });
                     opened = Some((f, temp));
                     break;
                 }
@@ -1011,15 +1008,15 @@ impl<'e> Door<'e> {
                 Err(e) => return Some(could_not(&e)),
             };
             let ft = st.file_type();
-            if ft.is_fifo() || ft.is_socket() || ft.is_block_device() {
+            if files::is_pipe_socket_or_block_device(ft) {
                 return Some(format!("could not write {target} (not a regular file)"));
             }
-            if ft.is_file() && st.nlink() > 1 {
-                return Some(hard_link_refusal(&target, st.nlink()));
+            if ft.is_file() && files::link_count(&st) > 1 {
+                return Some(hard_link_refusal(&target, files::link_count(&st)));
             }
             let mut roots = vec![self.artifact_root().unwrap_or_default()];
             roots.extend(extra_roots.iter().cloned());
-            let opened_path = match realpath(&format!("/proc/self/fd/{}", file.as_raw_fd())) {
+            let opened_path = match realpath(&files::path_of_open_file(&file)) {
                 Ok(p) => p,
                 Err(why) => return Some(format!("{target} could not be resolved when it was opened ({why}), so iris wrote nothing to it")),
             };
@@ -1038,7 +1035,7 @@ impl<'e> Door<'e> {
                     return Some(could_not(&e));
                 }
             }
-            clear_nonblocking(&file);
+            files::set_blocking(&file);
             if let Err(e) = file.write_all(data).and_then(|()| file.flush()).and_then(|()| file.sync_all()) {
                 return Some(could_not(&e));
             }
@@ -1076,7 +1073,7 @@ struct TempIdentity {
 fn remove_recorded_temp(slot: &Mutex<Option<TempIdentity>>) {
     let Some(temp) = slot.lock().unwrap_or_else(std::sync::PoisonError::into_inner).take() else { return };
     if let Ok(now) = fs::symlink_metadata(&temp.path) {
-        if now.file_type().is_file() && (now.dev(), now.ino()) == (temp.dev, temp.ino) {
+        if now.file_type().is_file() && files::file_identity(&now) == (temp.dev, temp.ino) {
             let _ = fs::remove_file(&temp.path);
         }
     }
@@ -1113,7 +1110,7 @@ fn atomic_refusal(target: &str) -> Option<String> {
     if !st.file_type().is_file() {
         return Some(format!("could not write {target} (not a regular file)"));
     }
-    (st.nlink() > 1).then(|| hard_link_refusal(target, st.nlink()))
+    (files::link_count(&st) > 1).then(|| hard_link_refusal(target, files::link_count(&st)))
 }
 
 /// `paths._publish_no_replace(temp, target)`: move the finished `temp` to `target` only if nothing is there. `link(2)` fails with EEXIST when the name is taken, which is the one atomic
@@ -1133,7 +1130,7 @@ fn publish_no_replace(temp: &str, target: &str) -> Option<String> {
             if fs::symlink_metadata(temp).is_err() {
                 return Some(format!("could not write {target} ({})", os_error_text_pair(&e, temp, target)));
             }
-            match fs::OpenOptions::new().write(true).create_new(true).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC).mode(0o600).open(target) {
+            match files::create_private_new(target) {
                 Ok(_) => {}
                 Err(e) if e.kind() == io::ErrorKind::AlreadyExists => return Some(format!("{target} {NO_REPLACE_WORDS}")),
                 Err(e) => return Some(format!("could not write {target} ({})", os_error_text(&e, Some(target)))),
@@ -1149,21 +1146,7 @@ fn publish_no_replace(temp: &str, target: &str) -> Option<String> {
 
 /// `paths._fsync_dir`: make the rename itself durable. Best effort: the file's data is already synced.
 fn fsync_dir(directory: &str) {
-    if let Ok(d) = fs::File::open(if directory.is_empty() { "." } else { directory }) {
-        let _ = d.sync_all();
-    }
-}
-
-/// `os.set_blocking(fd, True)`: the open was `O_NONBLOCK` so a FIFO could not hang it; a regular file or a character device is written blocking.
-fn clear_nonblocking(file: &fs::File) {
-    let fd = file.as_raw_fd();
-    // SAFETY: `fd` is the descriptor `file` owns for the length of this call, and `fcntl` with `F_GETFL`/`F_SETFL` touches no memory.
-    unsafe {
-        let flags = libc::fcntl(fd, libc::F_GETFL);
-        if flags >= 0 {
-            libc::fcntl(fd, libc::F_SETFL, flags & !libc::O_NONBLOCK);
-        }
-    }
+    files::sync_dir(if directory.is_empty() { "." } else { directory });
 }
 
 /// `os.makedirs(path, mode, exist_ok)` as CPython 3.10 does it: the leaf gets `mode`, a missing parent gets the default; `Err` carries the
@@ -1184,7 +1167,7 @@ pub fn makedirs(path: &str, mode: u32, exist_ok: bool) -> Result<(), (io::Error,
             return Ok(());
         }
     }
-    match fs::DirBuilder::new().mode(mode).create(path) {
+    match files::dir_builder(mode).create(path) {
         Ok(()) => Ok(()),
         Err(e) => {
             if !exist_ok || !fs::metadata(path).is_ok_and(|m| m.is_dir()) {
@@ -1198,6 +1181,7 @@ pub fn makedirs(path: &str, mode: u32, exist_ok: bool) -> Result<(), (io::Error,
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::os::unix::fs::MetadataExt;
 
     fn env(pairs: &[(&str, &str)]) -> HashMap<String, String> {
         pairs.iter().map(|(k, v)| ((*k).to_string(), (*v).to_string())).collect()

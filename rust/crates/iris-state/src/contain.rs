@@ -248,9 +248,8 @@ pub fn is_real_dir_owned_by_us(dir: &ContainedProfileDir) -> bool {
 /// The predicate behind [`is_real_dir_owned_by_us`], with the uid given, so a test can ask it about a uid that is not
 /// this process's (a test cannot make a directory another uid owns without root).
 fn is_real_dir_owned_by(dir: &ContainedProfileDir, uid: u32) -> bool {
-    use std::os::unix::fs::MetadataExt;
     match fs::symlink_metadata(Path::new(&dir.path)) {
-        Ok(m) => m.is_dir() && m.uid() == uid,
+        Ok(m) => m.is_dir() && iris_os::files::owner_uid(&m) == uid,
         Err(_) => false,
     }
 }

@@ -10,7 +10,7 @@
 //! The reads sit behind [`Procs`] so a decision (a record's confirmation, a teardown) is a pure function of what the trait
 //! answers, and a test can put any process, boot or group in front of the Rust without starting one.
 
-use std::fs;
+use iris_proc::snapshot;
 
 /// The largest pid the C `pid_t` holds. A record naming a pid outside `1..=PID_MAX` cannot name a process, and is never read
 /// further: `kill(-1, 0)` is a broadcast and `kill(0, ..)` a group, which is why the Python checks the range first.
@@ -70,23 +70,7 @@ pub trait Procs {
     fn boot_id(&self) -> Option<String>;
 }
 
-/// The fields after the parenthesised `comm`, which may itself hold spaces and parentheses: anchor on the LAST `)`.
-fn stat_fields(stat: &str) -> Option<Vec<&str>> {
-    let after = &stat[stat.rfind(')')? + 1..];
-    Some(after.split_whitespace().collect())
-}
-
-/// `procs._starttime_from_stat`: field 22, which is index 19 after the comm.
-#[must_use]
-pub fn starttime_from_stat(stat: &str) -> Option<u64> {
-    stat_fields(stat)?.get(19)?.parse().ok()
-}
-
-/// `(state letter, pgrp)` from a stat line: fields 3 and 5, indices 0 and 2 after the comm.
-fn state_and_group(stat: &str) -> Option<(char, u32)> {
-    let f = stat_fields(stat)?;
-    Some((f.first()?.chars().next()?, f.get(2)?.parse().ok()?))
-}
+pub use iris_proc::snapshot::starttime_from_stat;
 
 /// The uid this process runs as, `None` when it cannot be read. Asked of the same module the start time comes from, so a
 /// platform supplies both or neither: the orphan sweep needs the two together.
@@ -103,70 +87,50 @@ pub struct LinuxProc {
 
 impl Default for LinuxProc {
     fn default() -> Self {
-        LinuxProc { root: "/proc".to_string() }
-    }
-}
-
-impl LinuxProc {
-    fn stat(&self, pid: u32) -> Option<String> {
-        fs::read_to_string(format!("{}/{pid}/stat", self.root)).ok()
+        LinuxProc { root: snapshot::PROC_ROOT.to_string() }
     }
 }
 
 impl Procs for LinuxProc {
     fn observe(&self, pid: u32) -> Option<Observed> {
-        let s = iris_proc::snapshot::read_in(&self.root, pid)?;
+        let s = snapshot::read_in(&self.root, pid)?;
         Some(Observed { running: s.is_running(), exe: s.exe, starttime: Some(s.starttime), pgid: Some(s.pgid), cmdline: s.cmdline })
     }
 
     fn running_start(&self, pid: u32) -> Option<u64> {
-        iris_proc::snapshot::running_start_in(&self.root, pid)
+        snapshot::running_start_in(&self.root, pid)
     }
 
     fn exe_of(&self, pid: u32) -> Option<String> {
-        fs::read_link(format!("{}/{pid}/exe", self.root)).ok()?.into_os_string().into_string().ok()
+        snapshot::exe_in(&self.root, pid)
     }
 
     fn starttime_of(&self, pid: u32) -> Option<u64> {
-        starttime_from_stat(&self.stat(pid)?)
+        snapshot::starttime_in(&self.root, pid)
     }
 
     fn is_alive(&self, pid: u32) -> bool {
-        match self.stat(pid) {
-            None => false,
-            Some(stat) => state_and_group(&stat).is_none_or(|(state, _)| state != 'Z'),
-        }
+        snapshot::is_alive_in(&self.root, pid)
     }
 
     fn getpgid(&self, pid: u32) -> Option<u32> {
-        state_and_group(&self.stat(pid)?).map(|(_, g)| g)
+        snapshot::pgid_in(&self.root, pid)
     }
 
     fn group_alive(&self, pgid: u32) -> bool {
-        let Ok(entries) = fs::read_dir(&self.root) else {
-            // cannot inspect: do not pretend the group is gone (`procs._group_has_live_member`)
-            return true;
-        };
-        for entry in entries.flatten() {
-            let name = entry.file_name();
-            let Some(pid) = name.to_str().and_then(|n| n.parse::<u32>().ok()) else { continue };
-            if let Some((state, group)) = self.stat(pid).as_deref().and_then(state_and_group) {
-                if group == pgid && state != 'Z' {
-                    return true;
-                }
-            }
-        }
-        false
+        snapshot::group_alive_in(&self.root, pgid)
     }
 
     fn boot_id(&self) -> Option<String> {
-        fs::read_to_string(format!("{}/sys/kernel/random/boot_id", self.root)).ok().map(|s| s.trim().to_string())
+        snapshot::boot_id_in(&self.root)
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use iris_proc::snapshot::state_and_group;
+    use std::fs;
 
     #[test]
     fn the_stat_line_is_read_from_the_last_paren() {

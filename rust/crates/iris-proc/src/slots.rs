@@ -23,11 +23,12 @@
 use std::collections::BTreeMap;
 use std::fs::{self, File};
 use std::io;
-use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
-use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::{DirBuilderExt, MetadataExt};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
+
+use iris_os::account::effective_uid;
+use iris_os::files::{self, Denial, EntryKind, HeldDir};
+use iris_os::flock::{self, FileKey};
 
 pub const SLOTS_ENV: &str = "IRIS_BROWSER_SLOTS";
 pub const WAIT_ENV: &str = "IRIS_BROWSER_SLOT_WAIT";
@@ -57,9 +58,7 @@ impl Env for ProcessEnv {
 /// `slots.default_slots`: `max(2, cpu_count // 4)`, with the CPU count `os.cpu_count()` reports (all online CPUs).
 #[must_use]
 pub fn default_slots() -> usize {
-    // SAFETY: `sysconf` takes an integer name and returns a number.
-    let cpus = unsafe { libc::sysconf(libc::_SC_NPROCESSORS_ONLN) };
-    usize::try_from(cpus).ok().filter(|n| *n >= 1).map_or(2, |n| (n / 4).max(2))
+    iris_os::sys::online_cpus().map_or(2, |n| (n / 4).max(2))
 }
 
 /// `slots.disabled`: the caller opted out with `IRIS_BROWSER_SLOTS=off` (any ASCII case, nothing around it).
@@ -142,7 +141,7 @@ impl std::error::Error for NoSlot {}
 /// One held slot: a descriptor on a slot file with the `flock` on it. Released by [`Slot::release`] or by being dropped.
 #[derive(Debug)]
 pub struct Slot {
-    fd: Option<OwnedFd>,
+    fd: Option<File>,
     index: usize,
     path: PathBuf,
 }
@@ -161,7 +160,7 @@ impl Slot {
     /// The raw descriptor number (at least 5), for a test that checks what a child inherits.
     #[must_use]
     pub fn raw_fd(&self) -> Option<i32> {
-        self.fd.as_ref().map(AsRawFd::as_raw_fd)
+        self.fd.as_ref().map(flock::handle_number)
     }
 
     /// Give the slot back (idempotent): the last descriptor on the description closes and the kernel drops the lock.
@@ -171,49 +170,21 @@ impl Slot {
 }
 
 fn last_os_error_text(e: &io::Error) -> String {
-    match e.raw_os_error() {
+    match files::denial(e) {
         // strerror text of the common ones, as the Python prints them
-        Some(libc::ENOENT) => "No such file or directory".to_string(),
-        Some(libc::EACCES) => "Permission denied".to_string(),
-        Some(libc::EROFS) => "Read-only file system".to_string(),
-        _ => e.to_string(),
+        Some(Denial::Missing) => "No such file or directory".to_string(),
+        Some(Denial::AccessDenied) => "Permission denied".to_string(),
+        Some(Denial::ReadOnly) => "Read-only file system".to_string(),
+        None => e.to_string(),
     }
-}
-
-/// `slots._high`: the descriptor moved to 5 or above (same open file description, so a lock stays), the original closed.
-fn high(fd: OwnedFd) -> io::Result<OwnedFd> {
-    if fd.as_raw_fd() >= 5 {
-        return Ok(fd);
-    }
-    // SAFETY: `fcntl(F_DUPFD_CLOEXEC, 5)` on a descriptor this function owns; it returns a new descriptor or -1.
-    let moved = unsafe { libc::fcntl(fd.as_raw_fd(), libc::F_DUPFD_CLOEXEC, 5) };
-    if moved < 0 {
-        return Err(io::Error::last_os_error());
-    }
-    // SAFETY: `moved` is a descriptor the kernel just made and nothing else owns.
-    Ok(unsafe { OwnedFd::from_raw_fd(moved) })
-}
-
-fn geteuid() -> u32 {
-    // SAFETY: `geteuid` takes nothing and cannot fail.
-    unsafe { libc::geteuid() }
 }
 
 /// `slots._open_dir`: `Ok(Some(fd))` for the slot directory opened without following a symlink and found safe, `Ok(None)` when it
 /// does not exist and `create` is false, `Err(why)` when it cannot be used. `create` is true only on the start path.
-fn open_dir(path: &Path, create: bool) -> Result<Option<OwnedFd>, String> {
-    let open = || -> io::Result<OwnedFd> {
-        let c = std::ffi::CString::new(path.as_os_str().as_bytes()).map_err(|_| io::Error::from_raw_os_error(libc::EINVAL))?;
-        // SAFETY: `c` is a NUL-terminated path that outlives the call.
-        let fd = unsafe { libc::open(c.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
-        if fd < 0 {
-            return Err(io::Error::last_os_error());
-        }
-        // SAFETY: a descriptor the kernel just made.
-        Ok(unsafe { OwnedFd::from_raw_fd(fd) })
-    };
-    let fd = match open() {
-        Ok(fd) => fd,
+fn open_dir(path: &Path, create: bool) -> Result<Option<HeldDir>, String> {
+    let open = || HeldDir::open(path);
+    let dir = match open() {
+        Ok(dir) => dir,
         Err(e) if e.kind() == io::ErrorKind::NotFound => {
             if !create {
                 return Ok(None);
@@ -221,7 +192,7 @@ fn open_dir(path: &Path, create: bool) -> Result<Option<OwnedFd>, String> {
             if let Some(parent) = path.parent() {
                 fs::create_dir_all(parent).map_err(|e| format!("{} cannot be created: {}", path.display(), last_os_error_text(&e)))?;
             }
-            match fs::DirBuilder::new().mode(0o700).create(path) {
+            match files::dir_builder(0o700).create(path) {
                 Ok(()) => {}
                 Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
                 Err(e) => return Err(format!("{} cannot be created: {}", path.display(), last_os_error_text(&e))),
@@ -230,107 +201,64 @@ fn open_dir(path: &Path, create: bool) -> Result<Option<OwnedFd>, String> {
         }
         Err(e) => return Err(open_failure(path, &e)),
     };
-    let fd = high(fd).map_err(|e| open_failure(path, &e))?;
-    // SAFETY: borrowing the raw descriptor as a `File` only to `fstat` it; `ManuallyDrop` keeps it from being closed twice.
-    let file = std::mem::ManuallyDrop::new(unsafe { File::from_raw_fd(fd.as_raw_fd()) });
-    let meta = file.metadata().map_err(|e| open_failure(path, &e))?;
-    if meta.uid() != geteuid() {
-        return Err(format!("{} is not owned by this user (uid {})", path.display(), meta.uid()));
+    let dir = dir.clear_of_child_descriptors().map_err(|e| open_failure(path, &e))?;
+    let meta = dir.metadata().map_err(|e| open_failure(path, &e))?;
+    if files::owner_uid(&meta) != effective_uid() {
+        return Err(format!("{} is not owned by this user (uid {})", path.display(), files::owner_uid(&meta)));
     }
-    if meta.mode() & 0o077 != 0 {
-        return Err(format!("{} grants access to its group or to others (mode {:o}), so another user could hold every slot; chmod 700 it", path.display(), meta.mode() & 0o777));
+    if files::permission_bits(&meta) & 0o077 != 0 {
+        return Err(format!("{} grants access to its group or to others (mode {:o}), so another user could hold every slot; chmod 700 it", path.display(), files::permission_bits(&meta) & 0o777));
     }
-    Ok(Some(fd))
+    Ok(Some(dir))
 }
 
 fn open_failure(path: &Path, e: &io::Error) -> String {
-    match e.raw_os_error() {
-        Some(libc::ELOOP | libc::ENOTDIR) => format!("{} is a symlink or not a directory, and iris will not follow it", path.display()),
-        _ => format!("{} cannot be opened: {}", path.display(), last_os_error_text(e)),
+    if files::is_link_or_not_directory(e) {
+        format!("{} is a symlink or not a directory, and iris will not follow it", path.display())
+    } else {
+        format!("{} cannot be opened: {}", path.display(), last_os_error_text(e))
     }
 }
 
-/// What `fstatat(NOFOLLOW)` says of a slot name BEFORE any open: `Ok(None)` absent, `Ok(Some(()))` a private plain file of ours,
+/// What a look at a slot name that follows no link says BEFORE any open: `Ok(None)` absent, `Ok(Some(()))` a private plain file of ours,
 /// `Err(why)` anything else.
-fn lstat_slot(dfd: &OwnedFd, name: &str) -> Result<Option<()>, String> {
-    let c = std::ffi::CString::new(name).map_err(|_| "bad name".to_string())?;
-    // SAFETY: `st` is zeroed memory of the right type and `c` a NUL-terminated name, both live across the call.
-    let mut st: libc::stat = unsafe { std::mem::zeroed() };
-    let r = unsafe { libc::fstatat(dfd.as_raw_fd(), c.as_ptr(), &raw mut st, libc::AT_SYMLINK_NOFOLLOW) };
-    if r < 0 {
-        let e = io::Error::last_os_error();
-        return if e.kind() == io::ErrorKind::NotFound { Ok(None) } else { Err(format!("cannot stat it: {}", last_os_error_text(&e))) };
+fn lstat_slot(dir: &HeldDir, name: &str) -> Result<Option<()>, String> {
+    if name.contains('\0') {
+        return Err("bad name".to_string());
     }
-    let kind = st.st_mode & libc::S_IFMT;
-    if kind != libc::S_IFREG {
-        let what = match kind {
-            libc::S_IFLNK => "a symlink",
-            libc::S_IFDIR => "a directory",
-            libc::S_IFIFO => "a FIFO",
+    let entry = match dir.entry(name) {
+        Ok(entry) => entry,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(format!("cannot stat it: {}", last_os_error_text(&e))),
+    };
+    if entry.kind != EntryKind::Regular {
+        let what = match entry.kind {
+            EntryKind::Symlink => "a symlink",
+            EntryKind::Directory => "a directory",
+            EntryKind::Fifo => "a FIFO",
             _ => "not a regular file",
         };
         return Err(format!("it is {what}"));
     }
-    if st.st_uid != geteuid() {
-        return Err(format!("it is owned by uid {}, not this user", st.st_uid));
+    if entry.uid != effective_uid() {
+        return Err(format!("it is owned by uid {}, not this user", entry.uid));
     }
-    if st.st_mode & 0o077 != 0 {
-        return Err(format!("it grants access to its group or to others (mode {:o}), so another user could hold the slot; chmod 600 it", st.st_mode & 0o777));
+    if entry.permission_bits & 0o077 != 0 {
+        return Err(format!("it grants access to its group or to others (mode {:o}), so another user could hold the slot; chmod 600 it", entry.permission_bits & 0o777));
     }
     Ok(Some(()))
 }
 
 /// `slots._open_slot`: a slot file opened (and created) safely, or why not.
-fn open_slot(dfd: &OwnedFd, name: &str) -> Result<OwnedFd, String> {
-    lstat_slot(dfd, name)?;
-    let c = std::ffi::CString::new(name).map_err(|_| "bad name".to_string())?;
-    // SAFETY: `c` is a NUL-terminated name and `dfd` a live directory descriptor.
-    let fd = unsafe { libc::openat(dfd.as_raw_fd(), c.as_ptr(), libc::O_RDWR | libc::O_CREAT | libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK, 0o600 as libc::c_uint) };
-    if fd < 0 {
-        return Err(format!("cannot open it: {}", last_os_error_text(&io::Error::last_os_error())));
-    }
-    // SAFETY: a descriptor the kernel just made.
-    let fd = high(unsafe { OwnedFd::from_raw_fd(fd) }).map_err(|e| format!("cannot open it: {}", last_os_error_text(&e)))?;
-    // SAFETY: borrowed as a `File` to `fstat`, never closed through it.
-    let file = std::mem::ManuallyDrop::new(unsafe { File::from_raw_fd(fd.as_raw_fd()) });
+fn open_slot(dir: &HeldDir, name: &str) -> Result<File, String> {
+    lstat_slot(dir, name)?;
+    let file = dir.open_lock_file(name).map_err(|e| format!("cannot open it: {}", last_os_error_text(&e)))?;
+    let file = flock::clear_of_child_descriptors(file).map_err(|e| format!("cannot open it: {}", last_os_error_text(&e)))?;
     match file.metadata() {
-        Ok(m) if m.is_file() && m.uid() == geteuid() && m.mode() & 0o077 == 0 => Ok(fd),
+        Ok(m) if m.is_file() && files::owner_uid(&m) == effective_uid() && files::permission_bits(&m) & 0o077 == 0 => Ok(file),
         Ok(_) => Err("it changed under us and is no longer a private plain file of this user".to_string()),
         Err(_) => Err("cannot stat it after opening".to_string()),
     }
-}
-
-fn try_flock(fd: &OwnedFd) -> io::Result<bool> {
-    // SAFETY: `flock` on a live descriptor with two flags.
-    if unsafe { libc::flock(fd.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0 {
-        return Ok(true);
-    }
-    let e = io::Error::last_os_error();
-    match e.raw_os_error() {
-        Some(libc::EWOULDBLOCK | libc::EINTR) => Ok(false),
-        _ => Err(e),
-    }
-}
-
-/// `/proc/locks` FLOCK rows as `(major, minor, inode, pid)`; empty when it cannot be read. A row starting `->` is a blocked
-/// waiter, and `LOCK_NB` never waits, so those are not holders.
-fn flock_table() -> Vec<(u64, u64, u64, u32)> {
-    let Ok(text) = fs::read_to_string("/proc/locks") else { return Vec::new() };
-    text.lines()
-        .filter_map(|line| {
-            let parts: Vec<&str> = line.split_whitespace().collect();
-            if parts.len() < 6 || parts[1] == "->" || parts[1] != "FLOCK" {
-                return None;
-            }
-            let mut dev = parts[5].split(':');
-            let (maj, mnr, ino) = (dev.next()?, dev.next()?, dev.next()?);
-            Some((u64::from_str_radix(maj, 16).ok()?, u64::from_str_radix(mnr, 16).ok()?, ino.parse().ok()?, parts[4].parse().ok()?))
-        })
-        .collect()
-}
-
-fn dev_parts(dev: u64) -> (u64, u64) {
-    (libc::major(dev).into(), libc::minor(dev).into())
 }
 
 /// `slots.acquire`: take one slot of the first `k`, waiting up to `wait`. Creates the directory (0700) and the files on first use.
@@ -342,7 +270,7 @@ pub fn acquire(dir: &Path, k: usize, wait: Duration) -> Result<Slot, NoSlot> {
         Ok(None) => return Err(unavailable(format!("{} cannot be opened", dir.display()))),
         Err(why) => return Err(unavailable(why)),
     };
-    let mut opened: BTreeMap<usize, OwnedFd> = BTreeMap::new();
+    let mut opened: BTreeMap<usize, File> = BTreeMap::new();
     let mut unusable: BTreeMap<usize, String> = BTreeMap::new();
     let start = Instant::now();
     let deadline = start + wait;
@@ -362,7 +290,7 @@ pub fn acquire(dir: &Path, k: usize, wait: Duration) -> Result<Slot, NoSlot> {
                     }
                 }
             }
-            let got = try_flock(&opened[&i]).map_err(|e| unavailable(format!("slot-{i}: cannot lock it: {}", last_os_error_text(&e))))?;
+            let got = flock::try_lock_exclusive(&opened[&i]).map_err(|e| unavailable(format!("slot-{i}: cannot lock it: {}", last_os_error_text(&e))))?;
             if got {
                 let fd = opened.remove(&i).expect("opened above");
                 return Ok(Slot { fd: Some(fd), index: i, path: dir.join(format!("slot-{i}")) });
@@ -385,20 +313,17 @@ pub fn acquire(dir: &Path, k: usize, wait: Duration) -> Result<Slot, NoSlot> {
 
 /// The holders of the slot files this call has open, one row per slot (the kernel's table can show a lock being handed over as two
 /// rows for the same file in one snapshot).
-fn holders_of(held: &BTreeMap<usize, OwnedFd>) -> Vec<Holder> {
-    let mut inodes = BTreeMap::new();
-    for (i, fd) in held {
-        // SAFETY: borrowed as a `File` to `fstat`, never closed through it.
-        let file = std::mem::ManuallyDrop::new(unsafe { File::from_raw_fd(fd.as_raw_fd()) });
+fn holders_of(held: &BTreeMap<usize, File>) -> Vec<Holder> {
+    let mut keys = BTreeMap::new();
+    for (i, file) in held {
         if let Ok(m) = file.metadata() {
-            let (maj, mnr) = dev_parts(m.dev());
-            inodes.insert((maj, mnr, m.ino()), *i);
+            keys.insert(FileKey::of(&m), *i);
         }
     }
     let mut seen = std::collections::BTreeSet::new();
     let mut out = Vec::new();
-    for (maj, mnr, ino, pid) in flock_table() {
-        if let Some(&slot) = inodes.get(&(maj, mnr, ino)) {
+    for (key, pid) in flock::holders() {
+        if let Some(&slot) = keys.get(&key) {
             if seen.insert(slot) && out.len() < HOLDERS_MAX {
                 out.push(Holder { slot, pid });
             }
@@ -433,7 +358,7 @@ pub enum State {
 }
 
 /// `slots.status`: nothing is created, no lock is taken (a probe that locked could make a concurrent start see a spurious `busy`)
-/// and it never panics. Only `lstat`s and reads `/proc/locks`.
+/// and it never panics. Only looks at names without following them and reads the table of held locks.
 #[must_use]
 pub fn status(dir: &Path, k: usize) -> Status {
     let out = |state| Status { slots: k, state, holders: Vec::new(), beyond_k: Vec::new(), unusable: BTreeMap::new() };
@@ -448,8 +373,8 @@ pub fn status(dir: &Path, k: usize) -> Status {
         Ok(None) => return out(State::NotCreated),
         Err(why) => return out(State::Unavailable(why)),
     };
-    let Ok(names) = fs::read_dir(format!("/proc/self/fd/{}", dfd.as_raw_fd())) else { return out(State::Unavailable(format!("{} cannot be listed", dir.display()))) };
-    let mut files = BTreeMap::new();
+    let Ok(names) = dfd.read_dir() else { return out(State::Unavailable(format!("{} cannot be listed", dir.display()))) };
+    let mut slot_keys = BTreeMap::new();
     let mut unusable = BTreeMap::new();
     for entry in names.flatten() {
         let name = entry.file_name();
@@ -457,12 +382,8 @@ pub fn status(dir: &Path, k: usize) -> Status {
         let Some(index) = name.strip_prefix("slot-").filter(|n| n.parse::<usize>().is_ok_and(|v| v.to_string() == *n && v < 100)).and_then(|n| n.parse::<usize>().ok()) else { continue };
         match lstat_slot(&dfd, name) {
             Ok(Some(())) => {
-                let c = std::ffi::CString::new(name).expect("no NUL in a name read from a directory");
-                // SAFETY: zeroed `stat` and a NUL-terminated name, live across the call.
-                let mut st: libc::stat = unsafe { std::mem::zeroed() };
-                if unsafe { libc::fstatat(dfd.as_raw_fd(), c.as_ptr(), &raw mut st, libc::AT_SYMLINK_NOFOLLOW) } == 0 {
-                    let (maj, mnr) = dev_parts(st.st_dev);
-                    files.insert((maj, mnr, st.st_ino), index);
+                if let Ok(entry) = dfd.entry(name) {
+                    slot_keys.insert(entry.key, index);
                 }
             }
             Ok(None) => {}
@@ -471,15 +392,15 @@ pub fn status(dir: &Path, k: usize) -> Status {
             }
         }
     }
-    if fs::File::open("/proc/locks").is_err() {
+    if !flock::holders_readable() {
         return out(State::Unreadable);
     }
     let mut seen = std::collections::BTreeSet::new();
     let mut status = out(State::Ok);
     status.unusable = unusable;
     let mut rows = 0;
-    for (maj, mnr, ino, pid) in flock_table() {
-        let Some(&slot) = files.get(&(maj, mnr, ino)) else { continue };
+    for (key, pid) in flock::holders() {
+        let Some(&slot) = slot_keys.get(&key) else { continue };
         if !seen.insert(slot) || rows >= HOLDERS_MAX {
             continue;
         }

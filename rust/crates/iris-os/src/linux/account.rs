@@ -8,6 +8,13 @@ pub fn effective_uid() -> u32 {
     unsafe { libc::geteuid() }
 }
 
+/// The real uid.
+#[must_use]
+pub fn real_uid() -> u32 {
+    // SAFETY: `getuid` takes no argument and cannot fail.
+    unsafe { libc::getuid() }
+}
+
 /// The home directory of the current uid in `/etc/passwd`.
 #[must_use]
 pub fn passwd_home() -> Option<String> {

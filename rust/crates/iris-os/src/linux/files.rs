@@ -19,11 +19,27 @@ fn c_string(bytes: &[u8]) -> io::Result<CString> {
     CString::new(bytes).map_err(|_| io::Error::from_raw_os_error(libc::EINVAL))
 }
 
+/// A path made of the bytes of another (a `PATH` entry, say): a name here is bytes, whether or not they are UTF-8.
+#[must_use]
+pub fn name_from_bytes(bytes: &[u8]) -> &std::ffi::OsStr {
+    std::os::unix::ffi::OsStrExt::from_bytes(bytes)
+}
+
 // ------------------------------------------------------------------------------------------------------------------ opening
 
 /// Open an existing file for reading: a link at the last component is not followed, and a FIFO does not block the call.
 pub fn open_read_no_follow(path: impl AsRef<Path>) -> io::Result<File> {
     OpenOptions::new().read(true).custom_flags(libc::O_NONBLOCK | libc::O_NOFOLLOW).open(path)
+}
+
+/// [`open_read_no_follow`] that WAITS on a FIFO with no writer: for a caller whose open has always had no `O_NONBLOCK`.
+pub fn open_read_no_follow_waiting(path: impl AsRef<Path>) -> io::Result<File> {
+    OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW).open(path)
+}
+
+/// Open for reading FOLLOWING links (a system certificate directory is a farm of them), without blocking on a FIFO.
+pub fn open_read_nonblocking(path: impl AsRef<Path>) -> io::Result<File> {
+    OpenOptions::new().read(true).custom_flags(libc::O_NONBLOCK).open(path)
 }
 
 /// Open a file for writing without truncating it and without following a link at the last component, without blocking on a FIFO.
@@ -48,6 +64,28 @@ pub fn create_private_new(path: impl AsRef<Path>) -> io::Result<File> {
     OpenOptions::new().write(true).create_new(true).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC).mode(0o600).open(path)
 }
 
+/// Make a new private file (owner alone) for writing, exclusively, with no flag but those: the exclusive creation is what refuses
+/// a link already there ([`create_private_new`] also says `O_NOFOLLOW`).
+pub fn create_private_write_new(path: impl AsRef<Path>) -> io::Result<File> {
+    OpenOptions::new().write(true).create_new(true).mode(0o600).open(path)
+}
+
+/// Open a file for appending, making it (owner alone) if it is missing. A link is followed.
+pub fn open_append_private(path: impl AsRef<Path>) -> io::Result<File> {
+    OpenOptions::new().append(true).create(true).mode(0o600).open(path)
+}
+
+/// Open the lock file at `path` for reading and writing, making it (owner alone) if it is missing, truncating nothing. A link is
+/// followed ([`HeldDir::open_lock_file`] is the one that refuses it).
+pub fn open_lock_file_following(path: impl AsRef<Path>) -> io::Result<File> {
+    OpenOptions::new().read(true).write(true).create(true).mode(0o600).open(path)
+}
+
+/// Make a symbolic link at `link` that points at `target`.
+pub fn symlink(target: impl AsRef<Path>, link: impl AsRef<Path>) -> io::Result<()> {
+    std::os::unix::fs::symlink(target, link)
+}
+
 /// Make a new private file (owner alone) for reading and writing, exclusively.
 pub fn create_private_read_write(path: impl AsRef<Path>) -> io::Result<File> {
     OpenOptions::new().read(true).write(true).create_new(true).mode(0o600).open(path)
@@ -66,14 +104,18 @@ pub fn open_or_create_no_follow(path: impl AsRef<Path>) -> io::Result<File> {
 
 /// Make the reads and writes of an open file wait again. Best effort: a descriptor whose flags cannot be read is left as it is.
 pub fn set_blocking(file: &File) {
+    let _ = try_set_blocking(file);
+}
+
+/// [`set_blocking`] for a caller that refuses a descriptor it could not change.
+pub fn try_set_blocking(file: &File) -> io::Result<()> {
     let fd = file.as_raw_fd();
     // SAFETY: `fd` is the descriptor `file` owns for the length of this call, and `fcntl` with `F_GETFL`/`F_SETFL` touches no memory.
-    unsafe {
+    let done = unsafe {
         let flags = libc::fcntl(fd, libc::F_GETFL);
-        if flags >= 0 {
-            libc::fcntl(fd, libc::F_SETFL, flags & !libc::O_NONBLOCK);
-        }
-    }
+        if flags < 0 { -1 } else { libc::fcntl(fd, libc::F_SETFL, flags & !libc::O_NONBLOCK) }
+    };
+    if done < 0 { Err(io::Error::last_os_error()) } else { Ok(()) }
 }
 
 /// A path that names the file this handle has open, whatever its name means a moment later. Resolving it (every link in it)
@@ -105,6 +147,15 @@ pub fn set_permission_bits(path: impl AsRef<Path>, mode: u32) -> io::Result<()> 
     fs::set_permissions(path, fs::Permissions::from_mode(mode))
 }
 
+/// Set the permission bits of an OPEN file, whatever its name means by now.
+pub fn set_open_permission_bits(file: &File, mode: u32) -> io::Result<()> {
+    // SAFETY: `file` is open for the length of the call, which touches no memory.
+    if unsafe { libc::fchmod(file.as_raw_fd(), mode) } != 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(())
+}
+
 // ------------------------------------------------------------------------------------------------------------------ facts
 
 /// The uid that owns the file.
@@ -117,6 +168,29 @@ pub fn owner_uid(meta: &Metadata) -> u32 {
 #[must_use]
 pub fn permission_bits(meta: &Metadata) -> u32 {
     meta.mode() & 0o7777
+}
+
+/// The whole mode word: the kind of file and its permission bits (`st_mode`).
+#[must_use]
+pub fn mode_bits(meta: &Metadata) -> u32 {
+    meta.mode()
+}
+
+/// What moves when somebody writes, replaces or relinks a file: two readings that differ are of a file that changed between them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ChangeStamp {
+    pub size: u64,
+    pub mtime: i64,
+    pub mtime_nsec: i64,
+    pub ctime: i64,
+    pub ctime_nsec: i64,
+    pub links: u64,
+}
+
+/// The [`ChangeStamp`] of this reading.
+#[must_use]
+pub fn change_stamp(meta: &Metadata) -> ChangeStamp {
+    ChangeStamp { size: meta.size(), mtime: meta.mtime(), mtime_nsec: meta.mtime_nsec(), ctime: meta.ctime(), ctime_nsec: meta.ctime_nsec(), links: meta.nlink() }
 }
 
 /// May everybody write it?
@@ -165,6 +239,18 @@ pub fn same_file(a: &Metadata, b: &Metadata) -> bool {
 #[must_use]
 pub fn is_pipe_socket_or_block_device(kind: FileType) -> bool {
     kind.is_fifo() || kind.is_socket() || kind.is_block_device()
+}
+
+/// A FIFO.
+#[must_use]
+pub fn is_fifo(kind: FileType) -> bool {
+    kind.is_fifo()
+}
+
+/// A character device (a terminal, `/dev/null`).
+#[must_use]
+pub fn is_character_device(kind: FileType) -> bool {
+    kind.is_char_device()
 }
 
 // ------------------------------------------------------------------------------------------------------------------ errors
@@ -223,6 +309,12 @@ pub fn may_write(path: impl AsRef<Path>) -> bool {
     access(path, libc::W_OK)
 }
 
+/// May this user execute the file at `path`?
+#[must_use]
+pub fn may_execute(path: impl AsRef<Path>) -> bool {
+    access(path, libc::X_OK)
+}
+
 /// May this user make entries in the directory at `path`?
 #[must_use]
 pub fn may_create_in(path: impl AsRef<Path>) -> bool {
@@ -235,6 +327,8 @@ pub struct Volume {
     pub read_only: bool,
     /// No block left for an ordinary user.
     pub full: bool,
+    /// The bytes an ordinary user can still write.
+    pub available_bytes: u64,
 }
 
 /// Why a volume could not be asked.
@@ -254,8 +348,13 @@ pub fn volume(path: &str) -> Result<Volume, VolumeError> {
     if unsafe { libc::statvfs(c.as_ptr(), &raw mut st) } != 0 {
         return Err(VolumeError::Os(io::Error::last_os_error().raw_os_error().unwrap_or(0)));
     }
-    Ok(Volume { read_only: st.f_flag & libc::ST_RDONLY != 0, full: st.f_bavail == 0 })
+    #[allow(clippy::useless_conversion)]
+    let available_bytes = u64::from(st.f_bavail).saturating_mul(u64::from(st.f_frsize));
+    Ok(Volume { read_only: st.f_flag & libc::ST_RDONLY != 0, full: st.f_bavail == 0, available_bytes })
 }
+
+/// The kernel's table of this process's mounts, one line each. The caller reads and parses it.
+pub const MOUNT_TABLE: &str = "/proc/self/mountinfo";
 
 // ------------------------------------------------------------------------------------------------------------------ a held directory
 
@@ -284,6 +383,45 @@ pub struct Entry {
     pub permission_bits: u32,
     /// Which file it is, for the table of held locks.
     pub key: FileKey,
+    /// `st_mode`: the kind and the permission bits.
+    pub mode: u32,
+    /// How many names the file has.
+    pub links: u64,
+    pub size: i64,
+    /// The device and the inode, as [`file_identity`] gives them.
+    pub identity: (u64, u64),
+}
+
+#[allow(clippy::unnecessary_cast, clippy::useless_conversion)]
+fn entry_of(st: &libc::stat) -> Entry {
+    let kind = match st.st_mode & libc::S_IFMT {
+        libc::S_IFREG => EntryKind::Regular,
+        libc::S_IFDIR => EntryKind::Directory,
+        libc::S_IFLNK => EntryKind::Symlink,
+        libc::S_IFIFO => EntryKind::Fifo,
+        _ => EntryKind::Other,
+    };
+    Entry {
+        kind,
+        uid: st.st_uid,
+        permission_bits: st.st_mode & 0o7777,
+        key: FileKey::new(st.st_dev, st.st_ino),
+        mode: st.st_mode as u32,
+        links: st.st_nlink as u64,
+        size: st.st_size as i64,
+        identity: (st.st_dev as u64, st.st_ino as u64),
+    }
+}
+
+/// `fstat` of an open file.
+pub fn open_file_facts(file: &File) -> io::Result<Entry> {
+    // SAFETY: an all-zero `stat` is a valid value for the call to fill in.
+    let mut st: libc::stat = unsafe { std::mem::zeroed() };
+    // SAFETY: `file` is open and `st` is a writable `stat`.
+    if unsafe { libc::fstat(file.as_raw_fd(), &raw mut st) } != 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(entry_of(&st))
 }
 
 /// The name of one entry of a held directory, never a path that leads out of it or back to it.
@@ -310,6 +448,71 @@ impl HeldDir {
         // SAFETY: `c` is a valid NUL-terminated path for the length of the call.
         let fd = unsafe { libc::open(c.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
         owned(fd).map(HeldDir)
+    }
+
+    /// `/`, held only to be walked from (`O_PATH`): a walk needs search permission on a directory, not read permission.
+    pub fn open_search_root() -> io::Result<HeldDir> {
+        let c = c_string(b"/")?;
+        // SAFETY: `c` is a valid NUL-terminated path for the length of the call.
+        let fd = unsafe { libc::open(c.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_CLOEXEC) };
+        owned(fd).map(HeldDir)
+    }
+
+    /// [`HeldDir::open_dir`] for a walk (`O_PATH`): search permission is enough, and a link there is still an error.
+    pub fn open_dir_for_search(&self, name: &str) -> io::Result<HeldDir> {
+        let c = entry_name(name)?;
+        // SAFETY: `self.0` is an open descriptor and `c` a valid NUL-terminated name for the length of the call.
+        let fd = unsafe { libc::openat(self.0.as_raw_fd(), c.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
+        owned(fd).map(HeldDir)
+    }
+
+    /// Open the file `name` for reading: a link there is an error and is not followed, and a FIFO does not block the call.
+    pub fn open_read(&self, name: &str) -> io::Result<File> {
+        let c = entry_name(name)?;
+        // SAFETY: `self.0` is an open descriptor and `c` a valid NUL-terminated name for the length of the call.
+        let fd = unsafe { libc::openat(self.0.as_raw_fd(), c.as_ptr(), libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC) };
+        owned(fd)
+    }
+
+    /// `fstat` of the directory that is held.
+    pub fn facts(&self) -> io::Result<Entry> {
+        open_file_facts(&self.0)
+    }
+
+    /// A path that names the held directory itself, whatever its name means now ([`path_of_open_file`]).
+    #[must_use]
+    pub fn path(&self) -> String {
+        path_of_open_file(&self.0)
+    }
+
+    /// Give the file `from` the second name `to`, replacing nothing (`to` taken is `AlreadyExists`); a link at `from` is not followed.
+    pub fn link(&self, from: &str, to: &str) -> io::Result<()> {
+        let (a, b) = (entry_name(from)?, entry_name(to)?);
+        // SAFETY: `self.0` is open and both names are NUL-terminated.
+        if unsafe { libc::linkat(self.0.as_raw_fd(), a.as_ptr(), self.0.as_raw_fd(), b.as_ptr(), 0) } != 0 {
+            return Err(io::Error::last_os_error());
+        }
+        Ok(())
+    }
+
+    /// Rename `from` to `to`, both entries of this directory. What is at `to` is replaced.
+    pub fn rename(&self, from: &str, to: &str) -> io::Result<()> {
+        let (a, b) = (entry_name(from)?, entry_name(to)?);
+        // SAFETY: `self.0` is open and both names are NUL-terminated.
+        if unsafe { libc::renameat(self.0.as_raw_fd(), a.as_ptr(), self.0.as_raw_fd(), b.as_ptr()) } != 0 {
+            return Err(io::Error::last_os_error());
+        }
+        Ok(())
+    }
+
+    /// Remove the name `name`, which is not a directory, saying why when it could not.
+    pub fn unlink(&self, name: &str) -> io::Result<()> {
+        let c = entry_name(name)?;
+        // SAFETY: `self.0` is open and `c` is NUL-terminated.
+        if unsafe { libc::unlinkat(self.0.as_raw_fd(), c.as_ptr(), 0) } != 0 {
+            return Err(io::Error::last_os_error());
+        }
+        Ok(())
     }
 
     /// Open the directory `name` inside this one; a link there is an error and is not followed.
@@ -339,22 +542,13 @@ impl HeldDir {
         if unsafe { libc::fstatat(self.0.as_raw_fd(), c.as_ptr(), &raw mut st, libc::AT_SYMLINK_NOFOLLOW) } < 0 {
             return Err(io::Error::last_os_error());
         }
-        let kind = match st.st_mode & libc::S_IFMT {
-            libc::S_IFREG => EntryKind::Regular,
-            libc::S_IFDIR => EntryKind::Directory,
-            libc::S_IFLNK => EntryKind::Symlink,
-            libc::S_IFIFO => EntryKind::Fifo,
-            _ => EntryKind::Other,
-        };
-        Ok(Entry { kind, uid: st.st_uid, permission_bits: st.st_mode & 0o7777, key: FileKey::new(st.st_dev, st.st_ino) })
+        Ok(entry_of(&st))
     }
 
     /// Remove the name `name`, which is not a directory. `true` when it was removed.
     #[must_use]
     pub fn remove_file(&self, name: &str) -> bool {
-        let Ok(c) = entry_name(name) else { return false };
-        // SAFETY: `self.0` is open and `c` is NUL-terminated.
-        unsafe { libc::unlinkat(self.0.as_raw_fd(), c.as_ptr(), 0) == 0 }
+        self.unlink(name).is_ok()
     }
 
     /// Remove the directory `name` if it holds nothing. `true` when it was removed.
@@ -412,13 +606,17 @@ mod tests {
             ("open_read_write_no_follow", open_read_write_no_follow(&link)),
             ("open_or_create_no_follow", open_or_create_no_follow(&link)),
             ("open_lock_file", held.open_lock_file("link")),
+            ("open_read_no_follow_waiting", open_read_no_follow_waiting(&link)),
+            ("open_read", held.open_read("link")),
         ] {
             let err = opened.expect_err(what);
             assert_eq!(err.raw_os_error(), Some(libc::ELOOP), "{what}: {err}");
         }
         fs::create_dir(dir.join("inner")).unwrap();
         std::os::unix::fs::symlink(dir.join("inner"), dir.join("dirlink")).unwrap();
-        for (what, opened) in [("HeldDir::open", HeldDir::open(dir.join("dirlink"))), ("open_dir", held.open_dir("dirlink"))] {
+        let walk = HeldDir::open_search_root().unwrap().open_dir_for_search("dev");
+        assert!(walk.is_ok(), "a walk starts at the root");
+        for (what, opened) in [("HeldDir::open", HeldDir::open(dir.join("dirlink"))), ("open_dir", held.open_dir("dirlink")), ("open_dir_for_search", held.open_dir_for_search("dirlink"))] {
             assert!(is_link_or_not_directory(&opened.expect_err(what)), "{what}");
         }
         assert_eq!(fs::read_to_string(dir.join("target")).unwrap(), "x");
@@ -441,6 +639,11 @@ mod tests {
             assert!(held.entry(name).is_err(), "entry {name:?}");
             assert!(held.open_dir(name).is_err(), "open_dir {name:?}");
             assert!(held.open_lock_file(name).is_err(), "open_lock_file {name:?}");
+            assert!(held.open_read(name).is_err(), "open_read {name:?}");
+            assert!(held.open_dir_for_search(name).is_err(), "open_dir_for_search {name:?}");
+            assert!(held.unlink(name).is_err(), "unlink {name:?}");
+            assert!(held.link(name, "new").is_err() && held.link("new", name).is_err(), "link {name:?}");
+            assert!(held.rename(name, "new").is_err() && held.rename("new", name).is_err(), "rename {name:?}");
         }
         assert!(dir.join("held/kept/file").is_file() && dir.join("outside/file").is_file(), "nothing was removed");
         held.remove_tree("kept").unwrap();

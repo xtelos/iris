@@ -1,9 +1,11 @@
 //! The Linux implementation: `/proc`, pidfds, process groups, `PR_SET_PDEATHSIG`, `sigaction`, `openat`, `flock` and `statvfs`.
 
 pub mod account;
+pub mod errno;
 pub mod files;
 pub mod flock;
 pub mod interrupt;
+pub mod library;
 pub mod pin;
 pub mod pipe;
 pub mod procnet;

@@ -23,6 +23,10 @@ fn frame(rig: &Rig) -> String {
     tree.frame_tree.frame.id
 }
 
+/// The deadline of the two stall-note tests. It is only what makes the never-finishing load end, nothing here measures it, and it has to hold the commit, the world and the first readyState
+/// answer on a loaded box (1.5 s did not).
+const LOAD_GUARD: Duration = Duration::from_secs(6);
+
 /// The frozen Python's `_stall_note`: a load that times out names who it was still waiting on, from the browser's own event buffer (armed, with the
 /// Network domain on, as every ritual path does before its first navigation). The clause is part of the reason a caller quotes.
 #[test]
@@ -36,7 +40,7 @@ fn a_load_timeout_names_the_request_still_in_flight() {
     rig.browser.evidence_arm();
     rig.browser.call(Some(&rig.page.session), "Network.enable", iris_cdp::codec::dict(vec![]), within(5)).expect("Network.enable");
     rig.browser.note_network_on();
-    let err = rig.browser.navigate(&rig.page, &site.url("/"), Deadline::after(Duration::from_millis(1500))).expect_err("load never fires");
+    let err = rig.browser.navigate(&rig.page, &site.url("/"), Deadline::after(LOAD_GUARD)).expect_err("load never fires");
     let CdpError::NotReady { stalled, .. } = &err else { panic!("{err}") };
     let host = site.url("").trim_start_matches("http://").to_string();
     assert_eq!(stalled, &format!("; 1 request(s) were still in flight when iris gave up, from {host} (first: {})", site.url("/never.png")));
@@ -55,7 +59,7 @@ fn a_load_timeout_names_nothing_when_the_network_domain_was_not_armed_for_eviden
     let rig = Rig::new();
     rig.browser.evidence_arm();
     rig.browser.call(Some(&rig.page.session), "Network.enable", iris_cdp::codec::dict(vec![]), within(5)).expect("Network.enable");
-    let err = rig.browser.navigate(&rig.page, &site.url("/"), Deadline::after(Duration::from_millis(1500))).expect_err("load never fires");
+    let err = rig.browser.navigate(&rig.page, &site.url("/"), Deadline::after(LOAD_GUARD)).expect_err("load never fires");
     let CdpError::NotReady { stalled, .. } = &err else { panic!("{err}") };
     assert_eq!(stalled, "", "the domain was on for a certificate read, not for the verdict's evidence");
 }

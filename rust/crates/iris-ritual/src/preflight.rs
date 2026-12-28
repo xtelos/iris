@@ -18,6 +18,8 @@ use std::net::{IpAddr, SocketAddr, TcpStream, ToSocketAddrs};
 use std::path::Path;
 use std::time::{Duration, Instant};
 
+use iris_os::errno::{self, Errno};
+use iris_os::files;
 use iris_session::chromeurl;
 use iris_verdict::pystr;
 use iris_verdict::userinfo;
@@ -87,36 +89,28 @@ impl From<tls::Fail> for Failure {
     }
 }
 
-fn py_oserror_name(errno: i32) -> &'static str {
-    match errno {
-        libc::ENOENT => "FileNotFoundError",
-        libc::EACCES | libc::EPERM => "PermissionError",
-        libc::ECONNREFUSED => "ConnectionRefusedError",
-        libc::ECONNRESET => "ConnectionResetError",
-        libc::ECONNABORTED => "ConnectionAbortedError",
-        libc::EPIPE | libc::ESHUTDOWN => "BrokenPipeError",
-        libc::ETIMEDOUT => "TimeoutError",
-        libc::EINTR => "InterruptedError",
-        libc::EAGAIN => "BlockingIOError",
+fn py_oserror_name(n: i32) -> &'static str {
+    match errno::classify(n) {
+        Some(Errno::NoEntry) => "FileNotFoundError",
+        Some(Errno::AccessDenied | Errno::NotPermitted) => "PermissionError",
+        Some(Errno::ConnectionRefused) => "ConnectionRefusedError",
+        Some(Errno::ConnectionReset) => "ConnectionResetError",
+        Some(Errno::ConnectionAborted) => "ConnectionAbortedError",
+        Some(Errno::BrokenPipe | Errno::Shutdown) => "BrokenPipeError",
+        Some(Errno::TimedOut) => "TimeoutError",
+        Some(Errno::Interrupted) => "InterruptedError",
+        Some(Errno::Again) => "BlockingIOError",
         _ => "OSError",
-    }
-}
-
-fn strerror(n: i32) -> String {
-    // SAFETY: `strerror` returns a NUL-terminated string valid until the next call on this thread; it is copied at once.
-    unsafe {
-        let p = libc::strerror(n);
-        if p.is_null() { String::new() } else { std::ffi::CStr::from_ptr(p).to_string_lossy().into_owned() }
     }
 }
 
 fn io_failure(e: &std::io::Error) -> Failure {
     use std::io::ErrorKind::{TimedOut, WouldBlock};
-    if matches!(e.kind(), TimedOut | WouldBlock) && e.raw_os_error().is_none_or(|n| n == libc::EAGAIN || n == libc::ETIMEDOUT) {
+    if matches!(e.kind(), TimedOut | WouldBlock) && e.raw_os_error().is_none_or(|n| matches!(errno::classify(n), Some(Errno::Again | Errno::TimedOut))) {
         return Failure::Plain("TimeoutError: timed out".to_string());
     }
     match e.raw_os_error() {
-        Some(n) => Failure::Plain(format!("{}: [Errno {n}] {}", py_oserror_name(n), strerror(n))),
+        Some(n) => Failure::Plain(format!("{}: [Errno {n}] {}", py_oserror_name(n), files::strerror(n))),
         None => Failure::Plain(format!("OSError: {e}")),
     }
 }

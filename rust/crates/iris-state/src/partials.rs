@@ -6,10 +6,9 @@
 //! ask (the owner process is gone), only names shaped exactly like Chrome's temp file (a canonical UUID, with `.crdownload` allowed).
 
 use std::collections::HashMap;
-use std::ffi::CString;
-use std::io;
-use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 use std::sync::Mutex;
+
+use iris_os::files::{EntryKind, HeldDir};
 
 /// The directory a session that opted in to saving downloads has inside its artifact directory (`paths.DOWNLOADS_DIRNAME`).
 pub const DOWNLOADS_DIRNAME: &str = "downloads";
@@ -45,44 +44,16 @@ pub fn take_unadopted(sid: &str) -> Option<Vec<String>> {
     UNADOPTED.lock().ok().and_then(|mut g| g.as_mut().and_then(|m| m.remove(sid)))
 }
 
-fn open_dir_nofollow(path: &str) -> io::Result<OwnedFd> {
-    let c = CString::new(path).map_err(|_| io::Error::from_raw_os_error(libc::EINVAL))?;
-    // SAFETY: `c` is a valid NUL-terminated path for the length of the call; the descriptor it returns is owned by the `OwnedFd` below.
-    let fd = unsafe { libc::open(c.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
-    if fd < 0 {
-        return Err(io::Error::last_os_error());
-    }
-    // SAFETY: `fd` was just returned by `open` and nothing else owns it.
-    Ok(unsafe { OwnedFd::from_raw_fd(fd) })
-}
-
-fn unlinkat(dir: &OwnedFd, name: &str) -> bool {
-    let Ok(c) = CString::new(name) else { return false };
-    // SAFETY: `dir` is open and `c` is NUL-terminated.
-    unsafe { libc::unlinkat(dir.as_raw_fd(), c.as_ptr(), 0) == 0 }
-}
-
-fn openat_dir_nofollow(dir: &OwnedFd, name: &str) -> io::Result<OwnedFd> {
-    let c = CString::new(name).map_err(|_| io::Error::from_raw_os_error(libc::EINVAL))?;
-    // SAFETY: `dir` is an open descriptor and `c` a valid NUL-terminated name for the length of the call; the descriptor it returns is owned by the `OwnedFd` below.
-    let fd = unsafe { libc::openat(dir.as_raw_fd(), c.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
-    if fd < 0 {
-        return Err(io::Error::last_os_error());
-    }
-    // SAFETY: `fd` was just returned by `openat` and nothing else owns it.
-    Ok(unsafe { OwnedFd::from_raw_fd(fd) })
-}
-
 /// A descriptor for the artifact directory itself, opened `O_NOFOLLOW | O_DIRECTORY`, or `None` when it is not a plain directory THERE (a link, a file, missing, not absolute). A discard acts
 /// on what a RECORD names, a record is a user-writable file, and a path that ends in a link was followed by every `<artifact_dir>/<name>` the kernel resolved, so the link's target lost its own
 /// `uploads/` and `downloads/` (audit 2026-12-07, finding 3). Everything below is done RELATIVE to this descriptor, never by the path again. A trailing slash is dropped first: it makes the
 /// kernel follow a link on the last component too.
-fn open_artifact_dir(artifact_dir: &str) -> Option<OwnedFd> {
+fn open_artifact_dir(artifact_dir: &str) -> Option<HeldDir> {
     if !artifact_dir.starts_with('/') {
         return None;
     }
     let trimmed = artifact_dir.trim_end_matches('/');
-    open_dir_nofollow(if trimmed.is_empty() { "/" } else { trimmed }).ok()
+    HeldDir::open(if trimmed.is_empty() { "/" } else { trimmed }).ok()
 }
 
 /// `paths.discard_unadopted(artifact_dir, guids)`: remove what Chrome was writing and iris never named; how many files. With `guids` (the GUIDs the session's tracker was told about and
@@ -91,13 +62,13 @@ fn open_artifact_dir(artifact_dir: &str) -> Option<OwnedFd> {
 #[must_use]
 pub fn discard_unadopted(artifact_dir: &str, guids: Option<&[String]>) -> usize {
     let Some(afd) = open_artifact_dir(artifact_dir) else { return 0 };
-    let Ok(dfd) = openat_dir_nofollow(&afd, DOWNLOADS_DIRNAME) else { return 0 };
+    let Ok(dfd) = afd.open_dir(DOWNLOADS_DIRNAME) else { return 0 };
     if let Some(guids) = guids {
-        return guids.iter().filter(|g| guid_ok(g)).map(|g| [g.clone(), format!("{g}{TEMP_SUFFIX}")].iter().filter(|n| unlinkat(&dfd, n)).count()).sum();
+        return guids.iter().filter(|g| guid_ok(g)).map(|g| [g.clone(), format!("{g}{TEMP_SUFFIX}")].iter().filter(|n| dfd.remove_file(n)).count()).sum();
     }
     // listed through the descriptor, so the names are those of the directory that was opened and not of whatever the path means a moment later
-    let Ok(rd) = std::fs::read_dir(format!("/proc/self/fd/{}", dfd.as_raw_fd())) else { return 0 };
-    rd.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| is_chrome_temp_name(n)).filter(|n| unlinkat(&dfd, n)).count()
+    let Ok(rd) = dfd.read_dir() else { return 0 };
+    rd.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| is_chrome_temp_name(n)).filter(|n| dfd.remove_file(n)).count()
 }
 
 /// `paths.remove_empty_downloads_dir(artifact_dir)`: `rmdir` the downloads directory when it holds nothing (the kernel enforces "nothing"), so the artifact directory above it can be
@@ -105,9 +76,7 @@ pub fn discard_unadopted(artifact_dir: &str, guids: Option<&[String]>) -> usize 
 #[must_use]
 pub fn remove_empty_downloads_dir(artifact_dir: &str) -> bool {
     let Some(afd) = open_artifact_dir(artifact_dir) else { return false };
-    let Ok(c) = CString::new(DOWNLOADS_DIRNAME) else { return false };
-    // SAFETY: `afd` is open and `c` is NUL-terminated.
-    unsafe { libc::unlinkat(afd.as_raw_fd(), c.as_ptr(), libc::AT_REMOVEDIR) == 0 }
+    afd.remove_empty_dir(DOWNLOADS_DIRNAME)
 }
 
 /// The directory a session that uploaded has inside its artifact directory (`uploads.STAGE_DIRNAME`): the private copies the page was handed, never the caller's file.
@@ -119,19 +88,13 @@ pub const UPLOADS_DIRNAME: &str = "uploads";
 #[must_use]
 pub fn discard_staging(artifact_dir: &str) -> bool {
     let Some(afd) = open_artifact_dir(artifact_dir) else { return false };
-    let Ok(c) = CString::new(UPLOADS_DIRNAME) else { return false };
-    let looked = || -> Option<libc::mode_t> {
-        // SAFETY: an all-zero `stat` is a valid value for the call to fill in.
-        let mut st: libc::stat = unsafe { std::mem::zeroed() };
-        // SAFETY: `afd` is open, `c` is NUL-terminated and `st` is a writable `stat`.
-        (unsafe { libc::fstatat(afd.as_raw_fd(), c.as_ptr(), &mut st, libc::AT_SYMLINK_NOFOLLOW) } == 0).then_some(st.st_mode)
-    };
-    if looked().is_none_or(|mode| mode & libc::S_IFMT != libc::S_IFDIR) {
+    let looked = || afd.entry(UPLOADS_DIRNAME).ok().map(|e| e.kind);
+    if looked().is_none_or(|kind| kind != EntryKind::Directory) {
         return false;
     }
     // `remove_dir_all` does not follow a link inside the tree (it unlinks it), as `shutil.rmtree` does not, and a link that replaces `uploads` after the look above is unlinked, not entered.
-    // The path runs through the artifact directory's own descriptor (`/proc/self/fd`), so the directory it names is the one that was opened.
-    let _ = std::fs::remove_dir_all(format!("/proc/self/fd/{}/{UPLOADS_DIRNAME}", afd.as_raw_fd()));
+    // The removal runs through the artifact directory's own held handle, so the directory it names is the one that was opened.
+    let _ = afd.remove_tree(UPLOADS_DIRNAME);
     looked().is_none()
 }
 

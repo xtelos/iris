@@ -29,13 +29,12 @@
 //! (3b) The parent-swap race above is closed here and open in the Python. (3c) The reaper's discards (`iris_state::partials`) open the artifact directory `O_NOFOLLOW`. (4) Chrome's own refusal of the call is worded
 //! `DOM.setFileInputFiles failed (<code>): <message>` where the Python prints the error dict; the state, the cause and `page_can_read: false` are the same.
 
-use std::fs::{self, File, OpenOptions};
+use std::fs::{self, File};
 use std::io::{self, Read, Write};
-use std::ffi::CString;
-use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
-use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::Path;
 
+use iris_os::account;
+use iris_os::files::{self, HeldDir};
 use iris_script::unicode::{cps_of, nfkc, string_of};
 use iris_script::unicode_tables::FORMAT;
 use iris_state::contain::{basename, dirname, normpath};
@@ -536,18 +535,6 @@ struct Looked {
     ino: u64,
 }
 
-fn cstr(name: &str) -> io::Result<CString> {
-    CString::new(name).map_err(|_| io::Error::from_raw_os_error(libc::EINVAL))
-}
-
-fn opened(fd: libc::c_int) -> io::Result<OwnedFd> {
-    if fd < 0 {
-        return Err(io::Error::last_os_error());
-    }
-    // SAFETY: `fd` was just returned by `open` or `openat` and nothing else owns it.
-    Ok(unsafe { OwnedFd::from_raw_fd(fd) })
-}
-
 /// The directory descriptor of the PARENT of `real` and the final name, reached ONE COMPONENT AT A TIME from `/`, each opened `O_PATH | O_NOFOLLOW | O_DIRECTORY` relative to the one before.
 /// `O_PATH`, not `O_RDONLY`: path resolution (the frozen Python's `lstat` and `open`) needs only SEARCH on a directory, and an `O_RDONLY` open needs READ too, so a root under a directory
 /// of mode 0311 was refused as "not in root". `O_DIRECTORY` stays, because `O_PATH | O_NOFOLLOW` alone opens a link itself; `openat` and `fstatat` take an `O_PATH` descriptor.
@@ -555,19 +542,16 @@ fn opened(fd: libc::c_int) -> io::Result<OwnedFd> {
 /// use, so a directory swapped for a link between the judgement and the open (or swapped in and back out around it) was followed by `lstat` and `open` alike. A descriptor is not
 /// re-resolved: a component that is a link at the moment its step runs is `ELOOP`, never followed, and one swapped AFTER its step is a directory the walk already holds. Nothing outside the
 /// path that was judged can be reached, whatever happens to the names above it.
-fn walk_to_parent(real: &str) -> io::Result<(OwnedFd, String)> {
+fn walk_to_parent(real: &str) -> io::Result<(HeldDir, String)> {
     let mut names: Vec<&str> = real.split('/').filter(|c| !c.is_empty()).collect();
-    let Some(leaf) = names.pop() else { return Err(io::Error::from_raw_os_error(libc::EINVAL)) };
+    let not_a_path = || io::Error::from(io::ErrorKind::InvalidInput);
+    let Some(leaf) = names.pop() else { return Err(not_a_path()) };
     if !real.starts_with('/') || names.iter().chain(std::iter::once(&leaf)).any(|c| *c == "." || *c == "..") {
-        return Err(io::Error::from_raw_os_error(libc::EINVAL));
+        return Err(not_a_path());
     }
-    let slash = cstr("/")?;
-    // SAFETY: `slash` is a valid NUL-terminated path for the length of the call.
-    let mut dir = opened(unsafe { libc::open(slash.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_CLOEXEC) })?;
+    let mut dir = HeldDir::open_search_root()?;
     for name in names {
-        let c = cstr(name)?;
-        // SAFETY: `dir` is an open directory descriptor and `c` a valid NUL-terminated name.
-        dir = opened(unsafe { libc::openat(dir.as_raw_fd(), c.as_ptr(), libc::O_PATH | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) })?;
+        dir = dir.open_dir_for_search(name)?;
     }
     Ok((dir, leaf.to_string()))
 }
@@ -575,25 +559,15 @@ fn walk_to_parent(real: &str) -> io::Result<(OwnedFd, String)> {
 /// `lstat(real)` with no link followed ANYWHERE on the way ([`walk_to_parent`]), then `fstatat(AT_SYMLINK_NOFOLLOW)` on the last name.
 fn lstat_walked(real: &str) -> io::Result<Looked> {
     let (dir, leaf) = walk_to_parent(real)?;
-    let c = cstr(&leaf)?;
-    // SAFETY: an all-zero `stat` is a valid value for the call to fill in.
-    let mut st: libc::stat = unsafe { std::mem::zeroed() };
-    // SAFETY: `dir` is open, `c` is NUL-terminated and `st` is a writable `stat`.
-    if unsafe { libc::fstatat(dir.as_raw_fd(), c.as_ptr(), &mut st, libc::AT_SYMLINK_NOFOLLOW) } != 0 {
-        return Err(io::Error::last_os_error());
-    }
-    #[allow(clippy::unnecessary_cast, clippy::cast_lossless)]
-    Ok(Looked { mode: st.st_mode as u32, nlink: st.st_nlink as u64, size: st.st_size as i64, dev: st.st_dev as u64, ino: st.st_ino as u64 })
+    let st = dir.entry(&leaf)?;
+    Ok(Looked { mode: st.mode, nlink: st.links, size: st.size, dev: st.identity.0, ino: st.identity.1 })
 }
 
 /// Open `real` for reading the way the last look needs it (`O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC`), through [`walk_to_parent`], so a link in any component is an error and not a
 /// detour.
 fn open_walked(real: &str) -> io::Result<File> {
     let (dir, leaf) = walk_to_parent(real)?;
-    let c = cstr(&leaf)?;
-    // SAFETY: `dir` is open and `c` is a valid NUL-terminated name.
-    let fd = opened(unsafe { libc::openat(dir.as_raw_fd(), c.as_ptr(), libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC) })?;
-    Ok(File::from(fd))
+    dir.open_read(&leaf)
 }
 
 /// `os.path.realpath(path)` (non-strict), or the path as given when it cannot be resolved at all.
@@ -608,12 +582,13 @@ fn ismount(path: &str) -> bool {
         return false;
     }
     let Ok(s2) = fs::symlink_metadata(pjoin(path, "..")) else { return false };
-    s1.dev() != s2.dev() || s1.ino() == s2.ino()
+    let ((dev1, ino1), (dev2, ino2)) = (files::file_identity(&s1), files::file_identity(&s2));
+    dev1 != dev2 || ino1 == ino2
 }
 
 /// `_mount_points()`: the mount points of this box, from `/proc/self/mountinfo` (field 5, octal escapes decoded).
 fn mount_points() -> Vec<String> {
-    let Ok(bytes) = fs::read("/proc/self/mountinfo") else { return Vec::new() };
+    let Ok(bytes) = fs::read(files::MOUNT_TABLE) else { return Vec::new() };
     let text = String::from_utf8_lossy(&bytes);
     text.lines()
         .filter_map(|line| {
@@ -647,12 +622,6 @@ fn glob_star(dir: &str) -> Vec<String> {
     let mut names: Vec<String> = rd.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| !n.starts_with('.')).collect();
     names.sort();
     names.into_iter().map(|n| pjoin(dir, &n)).collect()
-}
-
-/// `os.getuid()`.
-fn getuid() -> u32 {
-    // SAFETY: `getuid` has no arguments and cannot fail.
-    unsafe { libc::getuid() }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -803,7 +772,7 @@ impl<'e> Judge<'e> {
         }
         add("/root");
         if let Ok(passwd) = fs::read_to_string("/etc/passwd") {
-            let me = getuid();
+            let me = account::real_uid();
             for line in passwd.lines() {
                 let f: Vec<&str> = line.split(':').collect();
                 if f.len() >= 6 && f[2].parse::<u32>().is_ok_and(|uid| uid >= 1000 || uid == me) {
@@ -1007,17 +976,17 @@ impl<'e> Judge<'e> {
         }
         let target = pjoin(artifact_dir, STAGE_DIRNAME);
         let made = || -> io::Result<Result<(), String>> {
-            match fs::DirBuilder::new().mode(0o700).create(&target) {
+            match files::dir_builder(0o700).create(&target) {
                 Ok(()) => {}
                 Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
                 Err(e) => return Err(e),
             }
             let st = fs::symlink_metadata(&target)?;
-            if st.file_type().is_symlink() || !st.is_dir() || st.uid() != door.euid() {
+            if st.file_type().is_symlink() || !st.is_dir() || files::owner_uid(&st) != door.euid() {
                 return Ok(Err("the staging directory is not a plain directory this user owns".to_string()));
             }
-            if st.mode() & 0o077 != 0 {
-                fs::set_permissions(&target, fs::Permissions::from_mode(0o700))?;
+            if files::permission_bits(&st) & 0o077 != 0 {
+                files::set_permission_bits(&target, 0o700)?;
             }
             if real_or(&target) != pjoin(&real_or(artifact_dir), STAGE_DIRNAME) {
                 return Ok(Err("the staging directory resolves outside the session's artifact directory".to_string()));
@@ -1064,7 +1033,7 @@ impl<'e> Judge<'e> {
         for (index, (item, file)) in checked.iter().zip(files).enumerate() {
             let where_ = pjoin(&made, &(index + 1).to_string());
             let step = (|| -> Result<Staged, Result<Value, io::Error>> {
-                fs::DirBuilder::new().mode(0o700).create(&where_).map_err(Err)?;
+                files::dir_builder(0o700).create(&where_).map_err(Err)?;
                 let name = stage_name(&item.base);
                 let path = pjoin(&where_, &name);
                 match copy_one(file, &path, max_bytes).map_err(Err)? {
@@ -1165,7 +1134,7 @@ fn credential(cause: &str, raw: &str) -> Value {
 }
 
 fn size_of(st: &fs::Metadata) -> i64 {
-    i64::try_from(st.size()).unwrap_or(i64::MAX)
+    i64::try_from(st.len()).unwrap_or(i64::MAX)
 }
 
 /// `_stat_refusal(st, max_bytes, leaf)`: the refusal for a stat result that is not an uploadable file, or `None`. Over the three fields it reads, so a device node (which an unprivileged
@@ -1247,7 +1216,7 @@ pub fn verify_open_between(checked: &[Checked], max_bytes: i64, between: &mut dy
         };
         between(Window::AfterOpen);
         // the DESCRIPTOR's own name is judged too: `/proc/self/fd` keeps the name the kernel was asked for, so an NTFS alias stays an alias there (audit 2026-12-07, finding 1)
-        let by_fd = fs::read_link(format!("/proc/self/fd/{}", file.as_raw_fd())).ok().and_then(|p| p.to_str().map(str::to_string));
+        let by_fd = fs::read_link(files::path_of_open_file(&file)).ok().and_then(|p| p.to_str().map(str::to_string));
         if [by_fd.as_deref().unwrap_or(&item.real), item.real.as_str()].iter().any(|name| short_name_shaped(&fold(basename(name)))) {
             return Err(credential(SHORT_NAME_CAUSE, &item.base));
         }
@@ -1259,7 +1228,7 @@ pub fn verify_open_between(checked: &[Checked], max_bytes: i64, between: &mut dy
                 vec![],
             ));
         };
-        let same = st.dev() == item.dev && st.ino() == item.ino && st.mode() & 0o170_000 == 0o100_000 && realpath(&item.real).is_ok_and(|r| r == item.real);
+        let same = files::file_identity(&st) == (item.dev, item.ino) && files::mode_bits(&st) & 0o170_000 == 0o100_000 && realpath(&item.real).is_ok_and(|r| r == item.real);
         if !same {
             return Err(refusal(
                 BAD_PATH,
@@ -1268,7 +1237,7 @@ pub fn verify_open_between(checked: &[Checked], max_bytes: i64, between: &mut dy
                 vec![],
             ));
         }
-        if let Some(bad) = stat_refusal(st.mode(), st.nlink(), size_of(&st), max_bytes, &pr(&item.base, 60)) {
+        if let Some(bad) = stat_refusal(files::mode_bits(&st), files::link_count(&st), size_of(&st), max_bytes, &pr(&item.base, 60)) {
             return Err(bad);
         }
         files.push(file);
@@ -1329,7 +1298,7 @@ fn mkdtemp(dir: &str, prefix: &str) -> io::Result<String> {
         SystemRandom::new().fill(&mut raw).map_err(|_| io::Error::other("no random source"))?;
         let name: String = raw.iter().map(|b| ALPHABET[usize::from(*b) % ALPHABET.len()] as char).collect();
         let path = pjoin(dir, &format!("{prefix}{name}"));
-        match fs::DirBuilder::new().mode(0o700).create(&path) {
+        match files::dir_builder(0o700).create(&path) {
             Ok(()) => return Ok(path),
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
             Err(e) => return Err(e),
@@ -1357,7 +1326,7 @@ fn copy_one(src: &File, dest: &str, limit: i64) -> io::Result<Copied> {
 /// test moves the source there, because no test can time a write against a copy deterministically.
 fn copy_one_between(src: &File, dest: &str, limit: i64, between: &mut dyn FnMut()) -> io::Result<Copied> {
     let before = src.metadata()?;
-    let mut out = OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC).open(dest)?;
+    let mut out = files::create_private_new(dest)?;
     let mut hasher = digest::Context::new(&digest::SHA256);
     let mut total: i64 = 0;
     let mut buf = vec![0_u8; usize::try_from(MIB).unwrap_or(1 << 20)];
@@ -1379,8 +1348,7 @@ fn copy_one_between(src: &File, dest: &str, limit: i64, between: &mut dyn FnMut(
     drop(out);
     between();
     let after = src.metadata()?;
-    let key = |m: &fs::Metadata| (m.size(), m.mtime(), m.mtime_nsec(), m.ctime(), m.ctime_nsec(), m.nlink());
-    if key(&before) != key(&after) || i64::try_from(after.size()).unwrap_or(-1) != total {
+    if files::change_stamp(&before) != files::change_stamp(&after) || i64::try_from(after.len()).unwrap_or(-1) != total {
         return Ok(Copied::Torn);
     }
     let hex: String = hasher.finish().as_ref().iter().map(|b| format!("{b:02x}")).collect();
@@ -1793,6 +1761,7 @@ mod tests {
         dir
     }
 
+    use std::fs::OpenOptions;
     use std::path::PathBuf;
 
     #[test]

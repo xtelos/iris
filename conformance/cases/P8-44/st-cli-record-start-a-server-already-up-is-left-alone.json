@@ -34,6 +34,11 @@
   "stdout.steps[*].dialogs[*].at": {
    "min": 1000000000,
    "rule": "range"
+  },
+  "stdout.steps[*].held_seconds": {
+   "max": 600,
+   "min": 0.5,
+   "rule": "range"
   }
  },
  "face": "cli",

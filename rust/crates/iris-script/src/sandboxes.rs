@@ -13,6 +13,8 @@
 
 use std::path::Path;
 
+use iris_os::errno::{self, Errno};
+use iris_os::files;
 use iris_session::listing::{base_named, Base};
 use iris_session::pyprint;
 use iris_verdict::Value;
@@ -84,22 +86,14 @@ fn qp(path: &str) -> String {
     str_repr(&shown)
 }
 
-fn strerror(n: i32) -> String {
-    // SAFETY: `strerror` returns a NUL-terminated string valid until the next call on this thread; copied at once.
-    unsafe {
-        let p = libc::strerror(n);
-        if p.is_null() { String::new() } else { std::ffi::CStr::from_ptr(p).to_string_lossy().into_owned() }
-    }
-}
-
 /// The Python exception class an `open()` failure raises.
 fn os_class(n: i32) -> &'static str {
-    match n {
-        libc::ENOENT => "FileNotFoundError",
-        libc::EACCES | libc::EPERM => "PermissionError",
-        libc::ENOTDIR => "NotADirectoryError",
-        libc::EISDIR => "IsADirectoryError",
-        libc::EEXIST => "FileExistsError",
+    match errno::classify(n) {
+        Some(Errno::NoEntry) => "FileNotFoundError",
+        Some(Errno::AccessDenied | Errno::NotPermitted) => "PermissionError",
+        Some(Errno::NotDirectory) => "NotADirectoryError",
+        Some(Errno::IsDirectory) => "IsADirectoryError",
+        Some(Errno::Exists) => "FileExistsError",
         _ => "OSError",
     }
 }
@@ -117,10 +111,10 @@ pub fn read(path: &str) -> R<Option<Value>> {
         Ok(b) => b,
         Err(e) => {
             let n = e.raw_os_error().unwrap_or(0);
-            if n == libc::ENOENT {
+            if errno::classify(n) == Some(Errno::NoEntry) {
                 return Ok(None);
             }
-            return Err(unreadable(os_class(n), &format!("[Errno {n}] {}: {}", strerror(n), str_repr(path))));
+            return Err(unreadable(os_class(n), &format!("[Errno {n}] {}: {}", files::strerror(n), str_repr(path))));
         }
     };
     let table = match pyjson::loads_text(&body) {

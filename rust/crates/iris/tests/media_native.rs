@@ -346,7 +346,7 @@ fn ctrl_c_during_a_hung_child_leaves_no_process_and_no_directory() {
     assert!(running(leader) && running(grandchild), "both are running while the front waits");
     // the private directory exists while the child runs, and is what the interrupt must remove
     assert!(root.dir_listing("tmp").iter().any(|n| n.starts_with("iris-ffmpeg-p")), "{:?}", root.dir_listing("tmp"));
-    // the pid is the one this test spawned and still holds (unwaited, so it cannot have been reused); `iris-proc/tests/census.rs` allows a plain `libc::kill` only in `iris-proc/src/sys.rs`
+    // the pid is the one this test spawned and still holds (unwaited, so it cannot have been reused); `iris-proc/tests/census.rs` allows a plain `libc::kill` only in `iris-os/src/linux/sys.rs`
     let sent = Command::new("kill").args(["-INT", &front_proc.id().to_string()]).status().expect("kill");
     assert!(sent.success());
     let status = front_proc.wait().unwrap();

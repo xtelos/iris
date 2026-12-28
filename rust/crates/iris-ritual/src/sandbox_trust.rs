@@ -20,7 +20,7 @@
 //! * **What this does NOT do:** it ADDS the pin and does not take Chrome's compiled-in public roots away (Linux has no switch for that), so a publicly trusted
 //!   certificate for the sandbox's name is accepted too. [`crate::sandbox_pin::Check`] closes that for the document and each bounce hop, and says what is left.
 //! * **How the database is built:** `certutil` is not on the box, and `libnss3.so` is (Chrome links it), so the database is built with a short sequence of
-//!   `libnss3` calls through `dlopen` (`libc`, already a dependency): `NSS_InitReadWrite`, `PK11_InitPin` with an empty password, one
+//!   `libnss3` calls through `dlopen` (`iris_os::library`): `NSS_InitReadWrite`, `PK11_InitPin` with an empty password, one
 //!   `CERT_NewTempCertificate`, `PK11_ImportCert`, `CERT_DecodeTrustString` and `CERT_ChangeCertTrust` per certificate, `NSS_Shutdown`. The library is NSS's
 //!   own and process-global, so the sequence runs under one lock and ends with the shutdown. Without `libnss3` the run is `refused:sandbox`, never run with a
 //!   weaker check.
@@ -32,10 +32,11 @@
 //!   job) under the containment rules `ProfileDir` follows; `remove_dir_all` unlinks a symlink and never follows it.
 
 use std::ffi::{c_char, c_int, c_uint, c_ulong, c_void, CStr, CString};
-use std::os::unix::fs::DirBuilderExt;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
+use iris_os::files;
+use iris_os::library::Library;
 use iris_script::sandboxes::{self, Sandbox};
 
 use crate::tls::store::Store;
@@ -81,7 +82,7 @@ fn pinned_certs(sbx: &Sandbox) -> Result<Vec<Vec<u8>>, String> {
 /// The directory `name` made directly inside `parent`, mode 0700, and never one that already exists.
 fn make_dir(parent: &Path, name: &str) -> Result<PathBuf, String> {
     let path = parent.join(name);
-    std::fs::DirBuilder::new().mode(0o700).create(&path).map_err(|e| format!("could not make {}: {e}", path.display()))?;
+    files::dir_builder(0o700).create(&path).map_err(|e| format!("could not make {}: {e}", path.display()))?;
     Ok(path)
 }
 
@@ -126,7 +127,7 @@ pub fn prepare(profile: &Path, sbx: &Sandbox, real: &dyn Fn(&str) -> Option<Stri
         for name in LEGACY_FONT_PATHS {
             let from = user_home.join(name);
             if from.exists() {
-                let _ = std::os::unix::fs::symlink(&from, home.join(name));
+                let _ = files::symlink(&from, home.join(name));
             }
         }
     }
@@ -173,14 +174,12 @@ struct Nss {
 /// One lookup of an exported symbol. `T` is the function-pointer type the caller wants it as.
 ///
 /// # Safety
-/// `lib` is a handle `dlopen` returned and `T` is a function pointer type with the symbol's real signature.
-unsafe fn symbol<T>(lib: *mut c_void, name: &CStr) -> Result<T, String> {
+/// `T` is a function pointer type with the symbol's real signature.
+unsafe fn symbol<T>(lib: Library, name: &CStr) -> Result<T, String> {
     debug_assert_eq!(std::mem::size_of::<T>(), std::mem::size_of::<*mut c_void>());
-    // SAFETY: `lib` is a live handle and `name` a C string.
-    let p = unsafe { libc::dlsym(lib, name.as_ptr()) };
-    if p.is_null() {
+    let Some(p) = lib.address_of(name) else {
         return Err(format!("libnss3 has no {}", name.to_string_lossy()));
-    }
+    };
     // SAFETY: the caller promises `T` is the symbol's function-pointer type, which is pointer sized (asserted above).
     Ok(unsafe { std::mem::transmute_copy::<*mut c_void, T>(&p) })
 }
@@ -188,14 +187,7 @@ unsafe fn symbol<T>(lib: *mut c_void, name: &CStr) -> Result<T, String> {
 impl Nss {
     /// Load `libnss3.so` (the library Chrome itself links) and look up every function the build uses.
     fn load() -> Result<Nss, String> {
-        // SAFETY: a C string literal and a documented flag set; the handle is never closed.
-        let lib = unsafe { libc::dlopen(c"libnss3.so".as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL) };
-        if lib.is_null() {
-            // SAFETY: `dlerror` returns a C string owned by libc or null.
-            let why = unsafe { libc::dlerror() };
-            let why = if why.is_null() { "no reason given".to_string() } else { unsafe { CStr::from_ptr(why) }.to_string_lossy().into_owned() };
-            return Err(format!("libnss3.so could not be loaded: {why}"));
-        }
+        let lib = Library::load(c"libnss3.so").map_err(|why| format!("libnss3.so could not be loaded: {why}"))?;
         // SAFETY: each type below is the declared C signature of the named NSS function (nss/lib/{nss,pk11wrap,certdb}).
         unsafe {
             Ok(Nss {

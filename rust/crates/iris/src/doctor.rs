@@ -15,11 +15,11 @@
 //! path that exists is the browser and is probed, one that does not is named in the note and never replaced by another.
 
 use std::ffi::OsString;
-use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use iris_os::{snapshot, sys};
 use iris_browser::discover::{self, Discovery};
 use iris_browser::pin::Target;
 use iris_browser::probe::{self, Probe};
@@ -132,11 +132,9 @@ impl pslots::Env for SlotEnv<'_> {
 
 /// `process_age`: whole seconds since `pid` started, from the kernel's own table.
 fn process_age(pid: u32) -> Option<i64> {
-    let stat = fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
-    let ticks = iris_state::identity::starttime_from_stat(&stat)?;
-    let uptime: f64 = fs::read_to_string("/proc/uptime").ok()?.split_whitespace().next()?.parse().ok()?;
-    // SAFETY: `sysconf` takes an integer name and returns a number.
-    let hz = unsafe { libc::sysconf(libc::_SC_CLK_TCK) } as f64;
+    let ticks = snapshot::starttime_in(snapshot::PROC_ROOT, pid)?;
+    let uptime = snapshot::uptime_seconds()?;
+    let hz = sys::clock_ticks_per_second() as f64;
     Some(((uptime - ticks as f64 / hz) as i64).max(0))
 }
 
@@ -152,31 +150,17 @@ fn tree_cost(pid: u32) -> Value {
             continue;
         }
         seen.push(cur);
-        if let Ok(text) = fs::read_to_string(format!("/proc/{cur}/smaps_rollup")) {
-            if let Some(kb) = text.lines().find_map(|l| l.strip_prefix("Pss:")).and_then(|r| r.split_whitespace().next()).and_then(|n| n.parse::<u64>().ok()) {
-                pss += kb;
-                pss_known = true;
-            }
+        if let Some(kb) = snapshot::pss_kib(cur) {
+            pss += kb;
+            pss_known = true;
         }
-        if let Ok(stat) = fs::read_to_string(format!("/proc/{cur}/stat")) {
-            if let Some(after) = stat.rfind(')').map(|i| &stat[i + 2..]) {
-                let f: Vec<&str> = after.split_whitespace().collect();
-                if let (Some(u), Some(sy)) = (f.get(11).and_then(|v| v.parse::<u64>().ok()), f.get(12).and_then(|v| v.parse::<u64>().ok())) {
-                    ticks += u + sy;
-                    ticks_known = true;
-                }
-            }
+        if let Some(run) = snapshot::cpu_ticks(cur) {
+            ticks += run;
+            ticks_known = true;
         }
-        if let Ok(tasks) = fs::read_dir(format!("/proc/{cur}/task")) {
-            for t in tasks.flatten() {
-                if let Ok(c) = fs::read_to_string(t.path().join("children")) {
-                    todo.extend(c.split_whitespace().filter_map(|x| x.parse::<u32>().ok()));
-                }
-            }
-        }
+        todo.extend(snapshot::children_of(cur));
     }
-    // SAFETY: `sysconf` takes an integer name and returns a number.
-    let hz = unsafe { libc::sysconf(libc::_SC_CLK_TCK) } as f64;
+    let hz = sys::clock_ticks_per_second() as f64;
     Value::Dict(vec![
         ("procs".to_string(), Value::Int(seen.len() as i64)),
         ("pss_mb".to_string(), if pss_known { Value::Float(round1(pss as f64 / 1024.0)) } else { Value::Null }),

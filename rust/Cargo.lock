@@ -70,6 +70,7 @@ dependencies = [
  "iris-browser",
  "iris-mcp",
  "iris-media",
+ "iris-os",
  "iris-proc",
  "iris-ritual",
  "iris-script",
@@ -83,10 +84,10 @@ dependencies = [
 name = "iris-browser"
 version = "0.0.1"
 dependencies = [
+ "iris-os",
  "iris-proc",
  "iris-state",
  "iris-verdict",
- "libc",
  "miniz_oxide",
  "ring",
  "rustls",
@@ -98,11 +99,11 @@ name = "iris-cdp"
 version = "0.0.1"
 dependencies = [
  "iris-cdp-gen",
+ "iris-os",
  "iris-proc",
  "iris-session",
  "iris-state",
  "iris-verdict",
- "libc",
 ]
 
 [[package]]
@@ -118,6 +119,7 @@ name = "iris-mcp"
 version = "0.0.1"
 dependencies = [
  "iris-cdp",
+ "iris-os",
  "iris-ritual",
  "iris-script",
  "iris-state",
@@ -130,6 +132,7 @@ name = "iris-media"
 version = "0.0.1"
 dependencies = [
  "iris-cdp",
+ "iris-os",
  "iris-proc",
  "iris-ritual",
  "iris-script",
@@ -141,9 +144,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "iris-os"
+version = "0.0.1"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "iris-proc"
 version = "0.0.1"
 dependencies = [
+ "iris-os",
  "libc",
 ]
 
@@ -153,6 +164,7 @@ version = "0.0.1"
 dependencies = [
  "iris-browser",
  "iris-cdp",
+ "iris-os",
  "iris-proc",
  "iris-script",
  "iris-session",
@@ -167,25 +179,26 @@ dependencies = [
 name = "iris-script"
 version = "0.0.1"
 dependencies = [
+ "iris-os",
  "iris-session",
  "iris-state",
  "iris-verdict",
- "libc",
 ]
 
 [[package]]
 name = "iris-session"
 version = "0.0.1"
 dependencies = [
+ "iris-os",
  "iris-state",
  "iris-verdict",
- "libc",
 ]
 
 [[package]]
 name = "iris-state"
 version = "0.0.1"
 dependencies = [
+ "iris-os",
  "iris-proc",
  "iris-verdict",
  "libc",

@@ -156,7 +156,17 @@ fn an_appearing_wait_that_sees_a_holder_it_cannot_name_ends_at_once_and_says_so(
 /// range (inside it, a `connect()` elsewhere on the box can take the port in that second, the child then dies of EADDRINUSE, and `start-failed` is
 /// TRUE with the message of the defect the test is after).
 fn late_binding_wrapper(port: i64) -> String {
-    format!("setsid sh -c 'sleep 1; exec python3 -m http.server {port}' >/dev/null 2>&1 < /dev/null &")
+    format!("{} &", late_binder(port, "1"))
+}
+
+/// A detached child that serves HTTP on `port` `after` seconds from its start. Its interpreter comes up DURING that time and not after it: iris looks
+/// for two seconds, and a busy machine that took one more second to start an interpreter once the sleep was over bound the port too late to be seen.
+/// The moment is read from the time since boot, which a step of the machine's own wall clock does not move. It ends itself after a minute.
+fn late_binder(port: i64, after: &str) -> String {
+    let program = "import http.server as h,signal,sys,time; signal.alarm(60); \
+                   time.sleep(max(0.0,float(sys.argv[1])+float(sys.argv[3])-time.clock_gettime(time.CLOCK_BOOTTIME))); \
+                   h.ThreadingHTTPServer((str(),int(sys.argv[2])),h.SimpleHTTPRequestHandler).serve_forever()";
+    format!("setsid sh -c 'read -r up _ < /proc/uptime; exec python3 -S -c \"{program}\" \"$up\" {port} {after}' >/dev/null 2>&1 < /dev/null")
 }
 
 #[test]
@@ -184,7 +194,7 @@ fn a_wall_clock_step_inside_the_start_wait_does_not_lose_a_child_that_binds_late
     let ctx = Ctx { env: &private.env, clock: &clock };
     // a wrapper that STAYS alive while its detached child comes up 1.5 s in: the start never confirms (the child is outside the recorded group), so
     // it times out by design and the survivor check after the teardown is what finds the child
-    let start = format!("setsid sh -c 'sleep 1.5; exec python3 -m http.server {port}' >/dev/null 2>&1 < /dev/null & sleep 30");
+    let start = format!("{} & sleep 30", late_binder(port, "1.5"));
     let began = Instant::now();
     let out = servers::start(&ctx, &private.profile(port, &start), 3.0);
     let took = began.elapsed();
@@ -192,6 +202,8 @@ fn a_wall_clock_step_inside_the_start_wait_does_not_lose_a_child_that_binds_late
     clear_port(port);
     assert_eq!(str_of(&out, "state"), "start-timeout", "{}", str_of(&out, "reason"));
     assert!(!left.is_empty(), "the wall clock stepped 3 s forward inside the 3 s start wait, the wait ended at once, and the child that bound 1.5 s in is an orphan iris said nothing about: {}", str_of(&out, "reason"));
+    // the child answered, and it is outside the group iris recorded: iris must have looked at whose answer it was and refused it
+    assert!(str_of(&out, "reason").contains("Something else answered"), "{}", str_of(&out, "reason"));
     assert!(took >= Duration::from_millis(2900), "the start wait ended after {took:?}, short of its 3 s");
     assert_eq!(clock.stepped(), true);
 }

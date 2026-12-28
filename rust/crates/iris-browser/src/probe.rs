@@ -13,6 +13,7 @@
 //!
 //! Never panics and never leaves a process behind.
 
+use iris_os::{files, sys};
 use std::time::{Duration, Instant};
 
 /// What the probe found. `state` is `ok`, `will-not-run` or `unprobed`.
@@ -63,10 +64,9 @@ pub fn first_line(raw: &[u8]) -> Option<String> {
 }
 
 /// Run `path --version`. `armed_clock` is the test clock seam (C-30): armed, nothing is spawned.
-#[cfg(unix)]
 #[must_use]
 pub fn probe_shell(path: &std::ffi::OsStr, timeout: Duration, armed_clock: Option<&str>) -> Probe {
-    use std::os::unix::process::{CommandExt, ExitStatusExt};
+    use std::os::unix::process::CommandExt;
     use std::process::{Command, Stdio};
 
     if let Some(refusal) = armed_clock {
@@ -98,8 +98,8 @@ pub fn probe_shell(path: &std::ffi::OsStr, timeout: Duration, armed_clock: Optio
             };
         }
         kill_group(pid);
-        let out = drain(child.stdout.as_ref().map(std::os::fd::AsRawFd::as_raw_fd));
-        let err = drain(child.stderr.as_ref().map(std::os::fd::AsRawFd::as_raw_fd));
+        let out = sys::read_available(child.stdout.as_ref(), OUTPUT_CAP);
+        let err = sys::read_available(child.stderr.as_ref(), OUTPUT_CAP);
         let waited = wait_up_to(&mut child, Duration::from_secs(5));
         if status == Wait::Running {
             return Probe {
@@ -109,7 +109,7 @@ pub fn probe_shell(path: &std::ffi::OsStr, timeout: Duration, armed_clock: Optio
                 error: Some(format!("did not answer --version within {}s", g_format(timeout.as_secs_f64()))),
             };
         }
-        let code = waited.map(|s| s.code().unwrap_or_else(|| -s.signal().unwrap_or(0)));
+        let code = waited.map(|s| s.code().unwrap_or_else(|| -sys::terminating_signal(s).unwrap_or(0)));
         match code {
             Some(c) if c != 0 => Probe {
                 state: "will-not-run",
@@ -135,34 +135,22 @@ pub fn probe_shell(path: &std::ffi::OsStr, timeout: Duration, armed_clock: Optio
     result
 }
 
-#[cfg(not(unix))]
-#[must_use]
-pub fn probe_shell(_path: &std::ffi::OsStr, _timeout: Duration, _armed_clock: Option<&str>) -> Probe {
-    Probe { state: "unprobed", exit_status: None, version: None, error: Some("the probe is not available on this platform yet".to_string()) }
-}
-
 /// `%g` of a number of seconds, as Python prints `10.0` there (`10`).
 fn g_format(x: f64) -> String {
     if x.fract() == 0.0 { format!("{}", x as i64) } else { format!("{x}") }
 }
 
 /// `str(OSError)` for the errors a failed exec gives: `[Errno 13] Permission denied: '/path'`.
-#[cfg(unix)]
 fn os_error_text(e: &std::io::Error, path: &str) -> String {
     match e.raw_os_error() {
         Some(n) => {
-            // SAFETY: `strerror` returns a pointer to a NUL-terminated string valid until the next call on this thread; copied at once.
-            let text = unsafe {
-                let p = libc::strerror(n);
-                if p.is_null() { String::new() } else { std::ffi::CStr::from_ptr(p).to_string_lossy().into_owned() }
-            };
+            let text = files::strerror(n);
             format!("[Errno {n}] {text}: {}", iris_verdict::pystr::str_repr(path))
         }
         None => e.to_string(),
     }
 }
 
-#[cfg(unix)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Wait {
     Exited,
@@ -172,20 +160,13 @@ enum Wait {
 
 /// Has the probe finished? Waits up to `timeout` and does NOT reap it: a zombie leader keeps its pid allocated, and its pid is the
 /// number `kill_group` signals as a process group.
-#[cfg(unix)]
 fn exited_without_reaping(pid: u32, timeout: Duration) -> Wait {
     let deadline = Instant::now() + timeout;
     loop {
-        // SAFETY: `siginfo_t` is plain data that `waitid` fills; zeroed is a valid initial value.
-        let mut info: libc::siginfo_t = unsafe { std::mem::zeroed() };
-        // SAFETY: the pointer is to a live `siginfo_t`; the options only observe the child.
-        let r = unsafe { libc::waitid(libc::P_PID, pid, &mut info, libc::WEXITED | libc::WNOHANG | libc::WNOWAIT) };
-        if r != 0 {
-            return Wait::Unknown;
-        }
-        // SAFETY: reading `si_pid` of a filled siginfo; zero means no child changed state.
-        if unsafe { info.si_pid() } != 0 {
-            return Wait::Exited;
+        match sys::child_has_exited_unreaped(pid) {
+            None => return Wait::Unknown,
+            Some(true) => return Wait::Exited,
+            Some(false) => {}
         }
         if Instant::now() >= deadline {
             return Wait::Running;
@@ -194,38 +175,12 @@ fn exited_without_reaping(pid: u32, timeout: Duration) -> Wait {
     }
 }
 
-#[cfg(unix)]
 fn kill_group(pid: u32) {
-    // the one place a group is signalled is `iris-proc`'s `sys.rs` (the census test of that crate says so); the leader is still a
+    // the one place a group is signalled is `iris-os`'s `sys.rs` (the census test in `iris-proc/tests/census.rs` says so); the leader is still a
     // zombie (or a running child we spawned a moment ago), so the group number is ours
     let _ = iris_proc::sys::kill_group(pid, iris_proc::sys::Sig::Kill);
 }
 
-/// Read what is already in a pipe without ever blocking on it, at most 64 KiB.
-#[cfg(unix)]
-fn drain(fd: Option<i32>) -> Vec<u8> {
-    let Some(fd) = fd else { return Vec::new() };
-    let mut out = Vec::new();
-    let mut buf = [0u8; 65536];
-    while out.len() < OUTPUT_CAP {
-        let mut pfd = libc::pollfd { fd, events: libc::POLLIN, revents: 0 };
-        // SAFETY: one valid pollfd, zero timeout.
-        let ready = unsafe { libc::poll(&mut pfd, 1, 0) };
-        if ready <= 0 || pfd.revents & (libc::POLLIN | libc::POLLHUP) == 0 {
-            break;
-        }
-        let want = buf.len().min(OUTPUT_CAP - out.len());
-        // SAFETY: `buf` holds at least `want` bytes and `fd` is an open pipe end owned by the caller.
-        let n = unsafe { libc::read(fd, buf.as_mut_ptr().cast(), want) };
-        if n <= 0 {
-            break;
-        }
-        out.extend_from_slice(&buf[..n as usize]);
-    }
-    out
-}
-
-#[cfg(unix)]
 fn wait_up_to(child: &mut std::process::Child, limit: Duration) -> Option<std::process::ExitStatus> {
     let deadline = Instant::now() + limit;
     loop {

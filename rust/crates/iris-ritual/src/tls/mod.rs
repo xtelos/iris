@@ -17,6 +17,7 @@ use std::net::{IpAddr, Ipv4Addr, TcpStream};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use iris_os::errno::{self, Errno};
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::crypto::WebPkiSupportedAlgorithms;
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
@@ -219,7 +220,7 @@ pub fn stream_failure(e: &io::Error, write: bool) -> Option<Fail> {
         return Some(from_rustls(re, READ_LINE));
     }
     use io::ErrorKind::{TimedOut, WouldBlock};
-    if matches!(e.kind(), TimedOut | WouldBlock) && e.raw_os_error().is_none_or(|n| n == libc::EAGAIN || n == libc::ETIMEDOUT) {
+    if matches!(e.kind(), TimedOut | WouldBlock) && e.raw_os_error().is_none_or(|n| matches!(errno::classify(n), Some(Errno::Again | Errno::TimedOut))) {
         let op = if write { "write" } else { "read" };
         return Some(Fail { ssl: false, text: format!("TimeoutError: The {op} operation timed out") });
     }
@@ -408,7 +409,7 @@ fn handshake_failure(e: &io::Error, io_fail: &dyn Fn(&io::Error) -> Fail) -> Fai
     use io::ErrorKind::{TimedOut, UnexpectedEof, WouldBlock};
     match e.kind() {
         UnexpectedEof => Fail::ssl("SSLEOFError", &format!("[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:{HANDSHAKE_LINE})")),
-        WouldBlock | TimedOut if e.raw_os_error().is_none_or(|n| n == libc::EAGAIN || n == libc::ETIMEDOUT) => handshake_timeout(),
+        WouldBlock | TimedOut if e.raw_os_error().is_none_or(|n| matches!(errno::classify(n), Some(Errno::Again | Errno::TimedOut))) => handshake_timeout(),
         _ => io_fail(e),
     }
 }

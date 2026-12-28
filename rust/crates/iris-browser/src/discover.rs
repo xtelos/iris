@@ -138,19 +138,18 @@ fn py_sort_key(bytes: &[u8]) -> Vec<u32> {
 /// * a directory name is matched and ordered as the Python holds it (`str` with surrogateescape), so a name that is not UTF-8 is a
 ///   candidate and sorts where its surrogates put it.
 fn playwright_shell(env: &dyn Env) -> Option<std::ffi::OsString> {
-    use std::os::unix::ffi::OsStrExt;
     let base = dirs::home(env).unwrap_or_else(|_| "~".to_string());
     let cache = PathBuf::from(format!("{base}/.cache/ms-playwright"));
     let mut hits: Vec<(Vec<u32>, std::ffi::OsString)> = Vec::new();
     for entry in std::fs::read_dir(&cache).ok()?.flatten() {
         let name = entry.file_name();
-        if !name.as_bytes().starts_with(b"chromium_headless_shell-") {
+        if !name.as_encoded_bytes().starts_with(b"chromium_headless_shell-") {
             continue;
         }
         let candidate = cache.join(&name).join("chrome-headless-shell-linux64").join("chrome-headless-shell");
         // glob returns a path that exists (`lexists`)
         if std::fs::symlink_metadata(&candidate).is_ok() {
-            hits.push((py_sort_key(name.as_bytes()), candidate.into_os_string()));
+            hits.push((py_sort_key(name.as_encoded_bytes()), candidate.into_os_string()));
         }
     }
     hits.sort_by(|a, b| a.0.cmp(&b.0));
@@ -197,25 +196,12 @@ pub fn lossy_os(value: &OsStr) -> String {
     shown(value)
 }
 
-#[cfg(unix)]
 fn shown(value: &OsStr) -> String {
-    use std::os::unix::ffi::OsStrExt;
-    py_printable_bytes(value.as_bytes())
+    py_printable_bytes(value.as_encoded_bytes())
 }
 
-#[cfg(not(unix))]
-fn shown(value: &OsStr) -> String {
-    value.to_string_lossy().into_owned()
-}
-
-#[cfg(unix)]
 fn lossy_path(value: &OsStr) -> String {
     shown(value)
-}
-
-#[cfg(not(unix))]
-fn lossy_path(value: &OsStr) -> String {
-    value.to_string_lossy().into_owned()
 }
 
 #[cfg(test)]

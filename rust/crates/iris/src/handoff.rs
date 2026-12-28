@@ -20,6 +20,8 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use iris_os::{account, files};
+
 /// How the front runs the Python. The real one execs; a test's records what it was asked.
 pub trait PythonLauncher {
     /// Find the Python and check it can run. An error is a message and nothing has been stamped or started.
@@ -36,29 +38,15 @@ pub enum Launch {
     Failed(String),
 }
 
-#[cfg(unix)]
-unsafe extern "C" {
-    /// The effective user id of this process (libc, which `std` links already).
-    safe fn geteuid() -> u32;
-}
-
-#[cfg(unix)]
 fn current_uid() -> u32 {
-    geteuid()
-}
-
-#[cfg(not(unix))]
-fn current_uid() -> u32 {
-    0
+    account::effective_uid()
 }
 
 /// Why `path` (a file or a directory) cannot be trusted as part of the place the Python runs from, or `None`. `uid` is the user
 /// the front runs as; root's ownership is trusted too (a system install). `shielded` says a directory above this one has no search
 /// permission for others, so nobody outside the owner and the group can reach what is below it, and a world-writable bit down there
 /// lets nobody in (on one box the checkouts' parent is 0777 under a 0750 home).
-#[cfg(unix)]
 fn untrusted(path: &Path, uid: u32, directory: bool, shielded: bool) -> (Option<String>, bool) {
-    use std::os::unix::fs::MetadataExt;
     let meta = match std::fs::metadata(path) {
         Ok(m) => m,
         Err(e) => return (Some(format!("{} cannot be read ({e})", path.display())), shielded),
@@ -66,19 +54,14 @@ fn untrusted(path: &Path, uid: u32, directory: bool, shielded: bool) -> (Option<
     if directory != meta.is_dir() {
         return (Some(format!("{} is not a {}", path.display(), if directory { "directory" } else { "regular file" })), shielded);
     }
-    if meta.uid() != uid && meta.uid() != 0 {
-        return (Some(format!("{} is owned by uid {}, not by this user (uid {uid}) or root", path.display(), meta.uid())), shielded);
+    let owner = files::owner_uid(&meta);
+    if owner != uid && owner != 0 {
+        return (Some(format!("{} is owned by uid {owner}, not by this user (uid {uid}) or root", path.display())), shielded);
     }
-    let mode = meta.mode();
-    if !shielded && mode & 0o002 != 0 && !(directory && mode & 0o1000 != 0) {
+    if !shielded && files::is_world_writable(&meta) && !(directory && files::is_sticky(&meta)) {
         return (Some(format!("{} is writable by everyone{}", path.display(), if directory { " and not sticky" } else { "" })), shielded);
     }
-    (None, shielded || (directory && mode & 0o001 == 0))
-}
-
-#[cfg(not(unix))]
-fn untrusted(_path: &Path, _uid: u32, _directory: bool, shielded: bool) -> (Option<String>, bool) {
-    (None, shielded)
+    (None, shielded || (directory && !files::is_searchable_by_others(&meta)))
 }
 
 /// The first reason the install tree rooted at `dir` (holding `bin/iris` and `iris/cli.py`) cannot be trusted, or `None`. Directories
@@ -125,15 +108,8 @@ pub fn locate_from(exe: &Path) -> Result<PathBuf, String> {
     locate_with(exe, current_uid())
 }
 
-#[cfg(unix)]
 fn is_executable(path: &Path) -> bool {
-    use std::os::unix::fs::PermissionsExt;
-    std::fs::metadata(path).map(|m| m.is_file() && m.permissions().mode() & 0o111 != 0).unwrap_or(false)
-}
-
-#[cfg(not(unix))]
-fn is_executable(path: &Path) -> bool {
-    path.is_file()
+    std::fs::metadata(path).map(|m| m.is_file() && files::is_executable_by_anyone(&m)).unwrap_or(false)
 }
 
 /// The launcher the binary uses.

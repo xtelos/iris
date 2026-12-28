@@ -8,7 +8,7 @@
 //! `None` when they disagree, so a [`Snapshot`] is one process or nothing.
 //!
 //! Nothing here enumerates processes. [`read_in`] opens `/proc/<pid>/...` for the one pid it was given, and
-//! `tests/census.rs` fails a source file that lists `/proc` outside the group scan below (a scan by process GROUP number, the
+//! `iris-proc`'s `tests/census.rs` fails a source file that lists `/proc` outside the group scan below (a scan by process GROUP number, the
 //! teardown's own question), or reads a `comm` or a command line anywhere else.
 
 use std::fs;
@@ -68,6 +68,118 @@ pub fn cmdline_names_user_data_dir(line: &[u8], dir: &str) -> bool {
 fn stat_fields(stat: &str) -> Option<Vec<&str>> {
     let after = &stat[stat.rfind(')')? + 1..];
     Some(after.split_whitespace().collect())
+}
+
+/// Field 22 of a stat line, the start time, index 19 after the comm. Nothing else of the line has to read.
+#[must_use]
+pub fn starttime_from_stat(stat: &str) -> Option<u64> {
+    stat_fields(stat)?.get(19)?.parse().ok()
+}
+
+/// `(state letter, pgrp)` of a stat line: fields 3 and 5, indices 0 and 2 after the comm.
+#[must_use]
+pub fn state_and_group(stat: &str) -> Option<(char, u32)> {
+    let f = stat_fields(stat)?;
+    Some((f.first()?.chars().next()?, f.get(2)?.parse().ok()?))
+}
+
+// The single questions about one pid, each one read, for a caller that keeps them apart. `proc_root` is [`PROC_ROOT`] or a
+// test's own tree. A decision about a recorded pid reads [`read_in`] instead.
+
+/// Where the process table is.
+pub const PROC_ROOT: &str = "/proc";
+
+fn stat_text(proc_root: &str, pid: u32) -> Option<String> {
+    fs::read_to_string(format!("{proc_root}/{pid}/stat")).ok()
+}
+
+/// The resolved binary behind `pid`, `None` when it is gone, unreadable or not UTF-8.
+#[must_use]
+pub fn exe_in(proc_root: &str, pid: u32) -> Option<String> {
+    fs::read_link(format!("{proc_root}/{pid}/exe")).ok()?.into_os_string().into_string().ok()
+}
+
+/// The start time of `pid`, a zombie's included.
+#[must_use]
+pub fn starttime_in(proc_root: &str, pid: u32) -> Option<u64> {
+    starttime_from_stat(&stat_text(proc_root, pid)?)
+}
+
+/// The process exists and is not a zombie. A stat line that reads but does not parse counts as alive.
+#[must_use]
+pub fn is_alive_in(proc_root: &str, pid: u32) -> bool {
+    match stat_text(proc_root, pid) {
+        None => false,
+        Some(stat) => state_and_group(&stat).is_none_or(|(state, _)| state != 'Z'),
+    }
+}
+
+/// The process group of `pid`.
+#[must_use]
+pub fn pgid_in(proc_root: &str, pid: u32) -> Option<u32> {
+    state_and_group(&stat_text(proc_root, pid)?).map(|(_, g)| g)
+}
+
+/// [`group_has_live_member`] under `proc_root`, asking no more of a stat line than its state and group.
+#[must_use]
+pub fn group_alive_in(proc_root: &str, pgid: u32) -> bool {
+    let Ok(entries) = fs::read_dir(proc_root) else {
+        // cannot inspect: do not pretend the group is gone
+        return true;
+    };
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let Some(pid) = name.to_str().and_then(|n| n.parse::<u32>().ok()) else { continue };
+        if let Some((state, group)) = stat_text(proc_root, pid).as_deref().and_then(state_and_group) {
+            if group == pgid && state != 'Z' {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// This boot's id, `None` when unreadable.
+#[must_use]
+pub fn boot_id_in(proc_root: &str) -> Option<String> {
+    fs::read_to_string(format!("{proc_root}/sys/kernel/random/boot_id")).ok().map(|s| s.trim().to_string())
+}
+
+/// Seconds since this boot, `None` when unreadable.
+#[must_use]
+pub fn uptime_seconds() -> Option<f64> {
+    fs::read_to_string(format!("{PROC_ROOT}/uptime")).ok()?.split_whitespace().next()?.parse().ok()
+}
+
+/// The proportional resident set of `pid` in KiB, from `smaps_rollup`.
+#[must_use]
+pub fn pss_kib(pid: u32) -> Option<u64> {
+    let text = fs::read_to_string(format!("{PROC_ROOT}/{pid}/smaps_rollup")).ok()?;
+    text.lines().find_map(|l| l.strip_prefix("Pss:")).and_then(|r| r.split_whitespace().next()).and_then(|n| n.parse().ok())
+}
+
+/// The clock ticks `pid` has run for, user and system together (fields 14 and 15 of `stat`).
+#[must_use]
+pub fn cpu_ticks(pid: u32) -> Option<u64> {
+    let stat = stat_text(PROC_ROOT, pid)?;
+    let after = stat.rfind(')').map(|i| &stat[i + 2..])?;
+    let f: Vec<&str> = after.split_whitespace().collect();
+    let (user, system) = (f.get(11)?.parse::<u64>().ok()?, f.get(12)?.parse::<u64>().ok()?);
+    Some(user + system)
+}
+
+/// The children of `pid`, as each of its threads lists them.
+#[must_use]
+pub fn children_of(pid: u32) -> Vec<u32> {
+    let mut found = Vec::new();
+    if let Ok(tasks) = fs::read_dir(format!("{PROC_ROOT}/{pid}/task")) {
+        for t in tasks.flatten() {
+            if let Ok(c) = fs::read_to_string(t.path().join("children")) {
+                found.extend(c.split_whitespace().filter_map(|x| x.parse::<u32>().ok()));
+            }
+        }
+    }
+    found
 }
 
 /// `(state, pgrp, starttime)` of a stat line.

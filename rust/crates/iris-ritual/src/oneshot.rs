@@ -345,9 +345,8 @@ pub(crate) fn navigation_of(url: &str, err: &CdpError) -> Option<Navigation> {
 pub(crate) fn busy_value(slots_n: usize, waited: Duration, wait: f64, holders: &[slots::Holder]) -> (Value, String) {
     let age = |pid: u32| -> Value {
         let start = iris_proc::snapshot::read(pid).map(|s| s.starttime);
-        let uptime = std::fs::read_to_string("/proc/uptime").ok().and_then(|t| t.split_whitespace().next().and_then(|u| u.parse::<f64>().ok()));
-        // SAFETY: `sysconf` takes an integer name and returns a number.
-        let hz = unsafe { libc::sysconf(libc::_SC_CLK_TCK) };
+        let uptime = iris_os::snapshot::uptime_seconds();
+        let hz = iris_os::sys::clock_ticks_per_second();
         match (start, uptime, hz) {
             (Some(st), Some(up), hz) if hz > 0 => Value::Int(((up - st as f64 / hz as f64) as i64).max(0)),
             _ => Value::Null,

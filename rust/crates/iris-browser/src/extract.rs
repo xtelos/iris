@@ -19,9 +19,11 @@
 //! execute bit and `0644` otherwise; no setuid, setgid or sticky bit survives, and no other owner or group bit is ever carried.
 
 use std::collections::HashSet;
-use std::fs::{self, DirBuilder, File, OpenOptions};
+use std::fs::{self, File};
 use std::io::{Read, Seek, Write};
 use std::path::{Path, PathBuf};
+
+use iris_os::files;
 
 use crate::zip::{escape, Archive, Entry, ZipError};
 
@@ -313,13 +315,7 @@ fn make_dirs(dest: &Path, rel: &[String]) -> Result<PathBuf, Refusal> {
             Ok(meta) if meta.file_type().is_dir() => {}
             Ok(_) => return Err(refuse(Cause::Conflict, format!("{} exists and is not a plain directory", path.display()))),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-                let mut b = DirBuilder::new();
-                #[cfg(unix)]
-                {
-                    use std::os::unix::fs::DirBuilderExt;
-                    b.mode(0o755);
-                }
-                b.create(&path).map_err(|e| refuse(Cause::Disk, format!("could not make {}: {e}", path.display())))?;
+                files::dir_builder(0o755).create(&path).map_err(|e| refuse(Cause::Disk, format!("could not make {}: {e}", path.display())))?;
             }
             Err(e) => return Err(refuse(Cause::Disk, format!("could not inspect {}: {e}", path.display()))),
         }
@@ -327,27 +323,13 @@ fn make_dirs(dest: &Path, rel: &[String]) -> Result<PathBuf, Refusal> {
     Ok(path)
 }
 
-#[cfg(unix)]
 fn create_file(path: &Path) -> std::io::Result<File> {
-    use std::os::unix::fs::OpenOptionsExt;
     // O_EXCL | O_NOFOLLOW: never through an existing name, whatever it is
-    OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(libc::O_NOFOLLOW).open(path)
+    files::create_private_new(path)
 }
 
-#[cfg(not(unix))]
-fn create_file(path: &Path) -> std::io::Result<File> {
-    OpenOptions::new().write(true).create_new(true).open(path)
-}
-
-#[cfg(unix)]
 fn set_mode(path: &Path, executable: bool) -> std::io::Result<()> {
-    use std::os::unix::fs::PermissionsExt;
-    fs::set_permissions(path, fs::Permissions::from_mode(if executable { 0o755 } else { 0o644 }))
-}
-
-#[cfg(not(unix))]
-fn set_mode(_path: &Path, _executable: bool) -> std::io::Result<()> {
-    Ok(())
+    files::set_permission_bits(path, if executable { 0o755 } else { 0o644 })
 }
 
 /// Extract every entry of `archive` under `dest` (an existing, empty directory this process made), judging all of them first.
@@ -399,12 +381,8 @@ pub fn check_binary(dest: &Path, binary: &str) -> Result<PathBuf, Refusal> {
     if !meta.file_type().is_file() {
         return Err(refuse(Cause::Contents, format!("{binary} is not a plain file")));
     }
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        if meta.permissions().mode() & 0o111 == 0 {
-            return Err(refuse(Cause::Contents, format!("{binary} is not executable: the archive did not mark it so")));
-        }
+    if !files::is_executable_by_anyone(&meta) {
+        return Err(refuse(Cause::Contents, format!("{binary} is not executable: the archive did not mark it so")));
     }
     Ok(path)
 }

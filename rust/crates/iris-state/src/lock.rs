@@ -14,18 +14,11 @@
 //! empties any file this user can. The Rust opens it with `O_NOFOLLOW` and without `O_TRUNC` (the lock file's content means
 //! nothing), and a sidecar that is a symlink is [`LockError::Symlink`]: nothing is locked and nothing is written.
 
-use std::fs::{self, File, OpenOptions, TryLockError};
+use std::fs::{self, File, TryLockError};
 use std::io;
-use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 
-/// `O_NOFOLLOW`, by platform (no libc crate): the value differs between the architectures Linux supports and from the BSDs.
-#[cfg(all(target_os = "linux", any(target_arch = "aarch64", target_arch = "arm", target_arch = "powerpc", target_arch = "powerpc64")))]
-const O_NOFOLLOW: i32 = 0o100_000;
-#[cfg(all(target_os = "linux", not(any(target_arch = "aarch64", target_arch = "arm", target_arch = "powerpc", target_arch = "powerpc64"))))]
-const O_NOFOLLOW: i32 = 0o400_000;
-#[cfg(not(target_os = "linux"))]
-const O_NOFOLLOW: i32 = 0x100;
+use iris_os::files;
 
 /// The sidecar's path: the state file's path with `.lock` appended (`registry.Lock`).
 #[must_use]
@@ -95,14 +88,14 @@ fn open_sidecar(state_file: &Path) -> Result<File, LockError> {
         return Err(LockError::Symlink(side));
     }
     // Create it if it is missing (owner and umask decide the mode), never follow a link, never truncate.
-    let file = match OpenOptions::new().write(true).create(true).custom_flags(O_NOFOLLOW).open(&side) {
+    let file = match files::open_or_create_no_follow(&side) {
         Ok(f) => f,
         // `O_NOFOLLOW` on a link is ELOOP; a link that appeared after the check above is named as what it is
         Err(e) => return Err(if is_symlink(&side) { LockError::Symlink(side) } else { LockError::Io(e) }),
     };
     // The descriptor must be the file the path names NOW: a swap between the open and here is refused.
     match (file.metadata(), fs::symlink_metadata(&side)) {
-        (Ok(a), Ok(b)) if !b.file_type().is_symlink() && a.dev() == b.dev() && a.ino() == b.ino() => Ok(file),
+        (Ok(a), Ok(b)) if !b.file_type().is_symlink() && files::same_file(&a, &b) => Ok(file),
         _ => Err(LockError::Symlink(side)),
     }
 }
@@ -151,18 +144,6 @@ mod tests {
         drop(first);
         assert!(Lock::try_acquire(&state).unwrap().is_some());
         assert!(sidecar_of(&state).ends_with("sessions.json.lock"));
-        let _ = fs::remove_dir_all(&dir);
-    }
-
-    #[test]
-    fn o_nofollow_is_the_flag_this_platform_means() {
-        // the constant is hand-written per platform: prove it refuses a link here (ELOOP), not merely that it compiles
-        let dir = scratch("nofollow");
-        fs::create_dir_all(&dir).unwrap();
-        fs::write(dir.join("target"), "x").unwrap();
-        std::os::unix::fs::symlink(dir.join("target"), dir.join("link")).unwrap();
-        let err = OpenOptions::new().write(true).custom_flags(O_NOFOLLOW).open(dir.join("link")).unwrap_err();
-        assert_eq!(err.raw_os_error().map(|c| c == 40 || c == 62), Some(true), "{err}");
         let _ = fs::remove_dir_all(&dir);
     }
 }

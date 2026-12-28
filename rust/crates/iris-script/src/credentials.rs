@@ -35,6 +35,8 @@
 //! readers ignore a relative one. [`config_path`] reproduces the credentials behaviour exactly; `tests/credentials_differential.rs` pins it against the
 //! frozen Python and names Q-8.
 
+use iris_os::errno::{self, Errno};
+use iris_os::files;
 use iris_state::dirs::{Env, DirsError, Platform};
 use iris_verdict::Value;
 
@@ -219,20 +221,12 @@ fn truthy(v: &Value) -> bool {
     }
 }
 
-fn strerror(n: i32) -> String {
-    // SAFETY: `strerror` returns a NUL-terminated string valid until the next call on this thread; copied at once.
-    unsafe {
-        let p = libc::strerror(n);
-        if p.is_null() { String::new() } else { std::ffi::CStr::from_ptr(p).to_string_lossy().into_owned() }
-    }
-}
-
 fn os_class(n: i32) -> &'static str {
-    match n {
-        libc::ENOENT => "FileNotFoundError",
-        libc::EACCES | libc::EPERM => "PermissionError",
-        libc::ENOTDIR => "NotADirectoryError",
-        libc::EISDIR => "IsADirectoryError",
+    match errno::classify(n) {
+        Some(Errno::NoEntry) => "FileNotFoundError",
+        Some(Errno::AccessDenied | Errno::NotPermitted) => "PermissionError",
+        Some(Errno::NotDirectory) => "NotADirectoryError",
+        Some(Errno::IsDirectory) => "IsADirectoryError",
         _ => "OSError",
     }
 }
@@ -247,7 +241,7 @@ fn table(path: &str) -> Result<Vec<(String, Value)>, Failure> {
     }
     let body = std::fs::read(path).map_err(|e| {
         let n = e.raw_os_error().unwrap_or(0);
-        Failure::Unreadable { class: os_class(n), message: format!("[Errno {n}] {}: {}", strerror(n), str_repr(path)) }
+        Failure::Unreadable { class: os_class(n), message: format!("[Errno {n}] {}: {}", files::strerror(n), str_repr(path)) }
     })?;
     let loaded = match pyjson::loads_text(&body) {
         Ok(v) => v,

@@ -290,10 +290,25 @@ fn a_server_that_was_already_up_is_left_alone_in_both_implementations() {
     for rust in [true] {
         let w = world(if rust { "al-r" } else { "al-p" }, "plain");
         // a server a human raised: the same fake app on the profile's own port, started by the test and recorded nowhere
-        let mut human = Command::new("python3").arg(w.root.join("bin/app.py")).arg(w.port.to_string()).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().expect("python3");
-        let end = Instant::now() + Duration::from_secs(10);
-        while !w.port_held() && Instant::now() < end {
+        let said = w.root.join("human.err");
+        let err_file = std::fs::File::create(&said).unwrap();
+        let mut human = Command::new("python3").arg(w.root.join("bin/app.py")).arg(w.port.to_string()).stdin(Stdio::null()).stdout(Stdio::null()).stderr(err_file).spawn().expect("python3");
+        // it is up when it takes a connection. Not a bind check: binding the port to look at it can take it from the server that is about to bind. A server that never
+        // comes up is this test's own failure and is said here, or `verify` starts one of its own and the failure reads as a second server.
+        let end = Instant::now() + Duration::from_secs(30);
+        let up = loop {
+            if std::net::TcpStream::connect(("127.0.0.1", w.port)).is_ok() {
+                break true;
+            }
+            if human.try_wait().expect("wait").is_some() || Instant::now() >= end {
+                break false;
+            }
             std::thread::sleep(Duration::from_millis(50));
+        };
+        if !up {
+            let _ = human.kill();
+            let _ = human.wait();
+            panic!("rust={rust}: the server a human raised never listened on {}: {}", w.port, std::fs::read_to_string(&said).unwrap_or_default());
         }
         let before = w.app_pids();
         let (res, code, err) = w.verify(rust);

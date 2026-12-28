@@ -2,7 +2,7 @@
 # one `rust/Cargo.lock`, and no other manifest or lockfile anywhere in the repository.
 [workspace]
 resolver = "3"
-members = ["crates/iris", "crates/iris-browser", "crates/iris-cdp", "crates/iris-cdp-gen", "crates/iris-mcp", "crates/iris-media", "crates/iris-proc", "crates/iris-ritual", "crates/iris-script", "crates/iris-session", "crates/iris-state", "crates/iris-verdict"]
+members = ["crates/iris", "crates/iris-browser", "crates/iris-cdp", "crates/iris-cdp-gen", "crates/iris-mcp", "crates/iris-media", "crates/iris-os", "crates/iris-proc", "crates/iris-ritual", "crates/iris-script", "crates/iris-session", "crates/iris-state", "crates/iris-verdict"]
 
 [workspace.package]
 version = "0.0.1"

@@ -220,7 +220,7 @@ fn the_browser_is_gone_after_a_run_and_ctrl_c_in_the_middle_of_the_launch_leaves
     let hung: u32 = std::fs::read_to_string(&pids).expect("the stand-in started").trim().parse().unwrap();
     assert!(running(hung), "the stand-in runs while the front waits on it");
     assert!(root.tmp_listing().iter().any(|n| n.starts_with("iris-media-p")), "the profile directory exists while the check runs: {:?}", root.tmp_listing());
-    // `iris-proc/tests/census.rs` allows a plain `libc::kill` only in `iris-proc/src/sys.rs`
+    // `iris-proc/tests/census.rs` allows a plain `libc::kill` only in `iris-os/src/linux/sys.rs`
     let sent = Command::new("kill").args(["-INT", &front_proc.id().to_string()]).status().expect("kill");
     assert!(sent.success());
     let status = front_proc.wait().unwrap();

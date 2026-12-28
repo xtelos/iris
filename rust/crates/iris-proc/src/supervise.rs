@@ -1,5 +1,5 @@
 //! The supervised child: one dedicated spawn thread (SPEC C-24), a guard whose drop terminates and reaps, a held pidfd, and
-//! tree containment by process group (SPEC supervisor table, Linux column).
+//! tree containment by process group (SPEC supervisor table, Linux column). The calls themselves are `iris-os`'s `spawn` module.
 //!
 //! **Why one thread.** `PR_SET_PDEATHSIG` is delivered when the THREAD that created the child exits, not when the process does
 //! (R3 A3). A child spawned from a thread that later retires (an async runtime's blocking pool does this to its idle threads)
@@ -13,75 +13,31 @@
 //! signal), and the identity read at spawn. Dropping it sends SIGTERM to the group, waits a bounded grace, sends SIGKILL to the
 //! group and reaps. A child is always the leader of its own group (or session), so one signal reaches the tree.
 //!
-//! **The kernel half.** Drop does not run on SIGKILL or a power cut. The child sets `PR_SET_PDEATHSIG` to SIGKILL BETWEEN `fork`
-//! AND `exec`, before the program starts, and then checks its parent is still the process that forked it, which closes the
-//! window in which the parent died before the `prctl`. A server that must outlive the iris process that started it
-//! ([`Lifetime::Detached`]) does not get the signal; that is the only difference.
-//!
 //! **A tool** ([`Spec::tool`], P8-48: `ffmpeg`) is the same guard with two more things in the same `pre_exec` and one at its end: `SIGXFSZ` back to its default and
 //! `RLIMIT_FSIZE`/`RLIMIT_CORE` (and `RLIMIT_DATA`, D-20a, when asked) set (the smaller of the inherited hard limit and the cap) right after the parent-death signal, and, after the close-on-exec marking, a direct
 //! `execve` of the absolute path in place of `Command`'s `execvp`, which would hand a file the kernel cannot execute to `/bin/sh`. Both are off for a browser and a dev server.
 
 use std::ffi::OsString;
 use std::io;
-use std::os::fd::{AsFd, OwnedFd};
-use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use std::process::{Child, Command, ExitStatus, Stdio};
+use std::process::ExitStatus;
 use std::sync::mpsc::{self, Sender};
 use std::sync::OnceLock;
 use std::time::Duration;
 
+use iris_os::spawn::{Child, Command, Containment, Held};
+
 use crate::snapshot;
 use crate::sys::{self, Sig};
+
+pub use iris_os::spawn::{Isolation, Lifetime, Limits};
 
 /// How long a dropped guard waits for SIGTERM to be enough before SIGKILL.
 pub const DROP_GRACE: Duration = Duration::from_secs(2);
 /// How long a kill waits for the kernel to report the exit before iris gives up on reaping (an uninterruptible process).
 const KILL_WAIT: Duration = Duration::from_secs(5);
-
-/// How a child is set apart from iris's own group, so that one signal reaches its whole tree and none reaches iris.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Isolation {
-    /// `setpgid(0, 0)`: the leader of a new process group.
-    ProcessGroup,
-    /// `setsid()`: the leader of a new session and group (a browser and a dev server both, as the Python does).
-    Session,
-}
-
-/// Whether the child is signalled when its spawning thread dies.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Lifetime {
-    /// `PR_SET_PDEATHSIG` = SIGKILL: the child dies with iris (a browser).
-    DiesWithParent,
-    /// No parent-death signal: the child outlives this process (a dev server a later `iris down` stops).
-    Detached,
-}
-
-/// What a tool child may not exceed, applied in the child between `fork` and `exec` (the Python's `_limits`).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Limits {
-    /// `RLIMIT_FSIZE`, the largest file the child may write, its logs included. Never looser than the hard limit the child inherited (the smaller of the two is set).
-    pub file_size: u64,
-    /// `RLIMIT_CORE`.
-    pub core: u64,
-    /// `RLIMIT_DATA` (D-20a, P8-48: the frozen Python sets none), `None` for no limit. Like the other two it is the smaller of this and the hard limit the child inherited.
-    pub data: Option<u64>,
-}
-
-impl Limits {
-    /// A file-size cap and no core dump: the pair the frozen `ffmpeg._limits` sets.
-    #[must_use]
-    pub fn capped(file_size: u64) -> Limits {
-        Limits { file_size, core: 0, data: None }
-    }
-
-    /// The same limits and a memory limit (`RLIMIT_DATA`, bytes).
-    #[must_use]
-    pub fn with_data(self, data: u64) -> Limits {
-        Limits { data: Some(data), ..self }
-    }
-}
+/// How long an interrupt waits for a browser's group to be gone, so the profile directory is removed after the processes that write into it.
+const INTERRUPT_WAIT: Duration = Duration::from_secs(3);
 
 /// What to run, and how it is contained. The arguments, the working directory and the environment are the caller's, set in the
 /// `configure` closure of [`Supervisor::spawn`].
@@ -191,7 +147,7 @@ pub struct Identity {
 #[derive(Debug)]
 pub struct Supervised {
     child: Option<Child>,
-    pidfd: OwnedFd,
+    held: Held,
     pid: u32,
     identity: Identity,
     lifetime: Lifetime,
@@ -199,17 +155,6 @@ pub struct Supervised {
     /// For a child that dies with iris (a browser): what an interrupt ends it with while a [`crate::interrupt::Scope`] is installed. Declared last, so it is
     /// dropped after the guard's own teardown has run.
     _interrupt: Option<crate::interrupt::Cleanup>,
-}
-
-/// What an interrupt does to a browser's group: SIGKILL through a pidfd clone (it names the process it was opened for and answers `ESRCH` for one that is
-/// gone, whatever has the number now), then wait for the whole group to be gone, so the profile directory is removed after the processes that write into it.
-fn end_group_on_interrupt(fd: OwnedFd, pid: u32) {
-    let pinned = crate::pin::Pinned::from_fd(fd, pid);
-    let _ = pinned.signal(Sig::Kill, Some(pid));
-    let end = std::time::Instant::now() + Duration::from_secs(3);
-    while std::time::Instant::now() < end && snapshot::group_has_live_member(pid) {
-        std::thread::sleep(Duration::from_millis(20));
-    }
 }
 
 /// A child that is killed and reaped unless it is disarmed: what holds it between `spawn` and the end of `spawn_core`.
@@ -234,78 +179,19 @@ impl Drop for Armed {
 
 /// The spawn itself. Runs on [`Supervisor`]'s thread; `pub(crate)` for the tests' negative control, which runs it elsewhere.
 pub(crate) fn spawn_core(spec: &Spec, configure: impl FnOnce(&mut Command)) -> Result<Supervised, SpawnError> {
-    // An ignored SIGCHLD makes the kernel reap every child at its exit, so a guard's group signal by number would go to a number it no
-    // longer holds. Repaired before the fork (and refused if it cannot be).
-    sys::ensure_sigchld_not_ignored().map_err(SpawnError::Spawn)?;
-    let mut cmd = Command::new(&spec.program);
-    cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
-    if spec.isolation == Isolation::ProcessGroup {
-        cmd.process_group(0);
-    }
-    if spec.direct_exec && !std::path::Path::new(&spec.program).is_absolute() {
-        // no PATH search and no working-directory lookup: the path is the recorded one or nothing
-        return Err(SpawnError::Spawn(io::Error::from_raw_os_error(libc::EINVAL)));
-    }
-    let (isolation, lifetime, parent, limits) = (spec.isolation, spec.lifetime, std::process::id(), spec.limits);
-    // SAFETY: the closure runs in the forked child before exec and calls only async-signal-safe system calls (`setsid`, `prctl`,
-    // `getppid`, `sigaction`, `getrlimit`, `setrlimit`); it allocates nothing and takes no lock. It is registered FIRST, so the parent-death
-    // signal is armed before any closure `configure` adds. A tool's `SIGXFSZ` is put back to its default and its limits are set here, before
-    // the exec, so the child is never unbounded for an instant (a `prlimit` after the spawn would leave that window).
-    unsafe {
-        cmd.pre_exec(move || {
-            if isolation == Isolation::Session && libc::setsid() < 0 {
-                return Err(io::Error::last_os_error());
-            }
-            if lifetime == Lifetime::DiesWithParent {
-                sys::set_parent_death_signal(Sig::Kill)?;
-                // the process that forked us may have died before the prctl: then the signal will never come
-                if std::os::unix::process::parent_id() != parent {
-                    return Err(io::Error::from_raw_os_error(libc::ESRCH));
-                }
-            }
-            if let Some(l) = limits {
-                sys::sigxfsz_to_default()?;
-                sys::limit_at_most(sys::Rlimit::FileSize, l.file_size)?;
-                sys::limit_at_most(sys::Rlimit::Core, l.core)?;
-                if let Some(data) = l.data {
-                    sys::limit_at_most(sys::Rlimit::Data, data)?;
-                }
-            }
-            Ok(())
-        });
-    }
-    configure(&mut cmd);
-    // Built BEFORE the fork, from what `configure` set (it allocates; the child may not). The environment of a direct exec is the variables `configure` gave
-    // (`Command::env`), nothing inherited, whether or not `env_clear` was called.
-    let image = if spec.direct_exec {
-        let envs = cmd.get_envs().filter_map(|(k, v)| v.map(|v| (k, v)));
-        Some(sys::ExecImage::new(&spec.program, cmd.get_args(), envs).map_err(SpawnError::Spawn)?)
-    } else {
-        None
+    let what = Containment {
+        program: &spec.program,
+        isolation: spec.isolation,
+        lifetime: spec.lifetime,
+        keep_fds: &spec.keep_fds,
+        limits: spec.limits,
+        direct_exec: spec.direct_exec,
     };
-    // LAST, after any closure `configure` added (a caller that places the CDP pipe with `dup2` has done it by now): every descriptor
-    // above 2 that is not in `keep_fds` becomes close-on-exec. `std` closes nothing it did not open, so a descriptor the iris process
-    // itself inherited without CLOEXEC (the gate's own lock, found by it: fd 9) would otherwise be inherited by the browser and held
-    // by it after iris died. The Python's `close_fds=True` is this. Marking, not closing, keeps `std`'s own exec-status pipe working.
-    let mut keep = spec.keep_fds.clone();
-    keep.sort_unstable();
-    // SAFETY: the closure calls only `close_range`/`fcntl` (async-signal-safe) over a slice it only reads.
-    unsafe {
-        cmd.pre_exec(move || sys::cloexec_all_but(&keep));
-    }
-    if let Some(image) = image {
-        // LAST of all, after the close-on-exec marking: `execve` itself, so `Command`'s own `execvp` (and its `/bin/sh` fallback for a file that is not a program) never runs. It returns only on
-        // failure, and the errno travels to the parent through `std`'s own status pipe as the spawn error.
-        // SAFETY: the closure calls only `execve` over a fully built image, which is async-signal-safe and allocates nothing (`io::Error::from_raw_os_error` is a bare integer).
-        unsafe {
-            cmd.pre_exec(move || Err(image.exec()));
-        }
-    }
+    let lifetime = spec.lifetime;
     let spawned_on = sys::thread_id();
-    let armed = Armed(Some(cmd.spawn().map_err(SpawnError::Spawn)?));
+    let armed = Armed(Some(iris_os::spawn::spawn(&what, configure).map_err(SpawnError::Spawn)?));
     let pid = armed.0.as_ref().map(Child::id).expect("armed");
-    // The child is unreaped, so its pid is ours until we wait: the descriptor refers to it.
-    let pidfd = sys::pidfd_open(pid).map_err(SpawnError::Unheld)?;
+    let held = Held::new(armed.0.as_ref().expect("armed")).map_err(SpawnError::Unheld)?;
     let snap = snapshot::read(pid);
     if snap.as_ref().is_some_and(|s| s.pgid != pid) {
         return Err(SpawnError::NotIsolated);
@@ -313,11 +199,11 @@ pub(crate) fn spawn_core(spec: &Spec, configure: impl FnOnce(&mut Command)) -> R
     let identity = Identity { exe: snap.as_ref().and_then(|s| s.exe.clone()), starttime: snap.as_ref().map(|s| s.starttime) };
     // a browser is ended by an interrupt too (P8-32 round 2): a clone of the descriptor, because the job runs on another thread
     let interrupt = if lifetime == Lifetime::DiesWithParent {
-        pidfd.try_clone().ok().map(|fd| crate::interrupt::register(move || end_group_on_interrupt(fd, pid)))
+        held.try_clone().ok().map(|held| crate::interrupt::register(move || held.kill_tree_and_wait(INTERRUPT_WAIT)))
     } else {
         None
     };
-    Ok(Supervised { child: Some(armed.take()), pidfd, pid, identity, lifetime, spawned_on, _interrupt: interrupt })
+    Ok(Supervised { child: Some(armed.take()), held, pid, identity, lifetime, spawned_on, _interrupt: interrupt })
 }
 
 type Job = Box<dyn FnOnce() + Send>;
@@ -418,7 +304,7 @@ impl Supervised {
         if self.child.is_none() {
             return Ok(false);
         }
-        sys::pidfd_wait_exit(self.pidfd.as_fd(), Duration::ZERO).map(|exited| !exited)
+        self.held.wait_exit(Duration::ZERO).map(|exited| !exited)
     }
 
     /// Wait up to `timeout` for the leader to exit (not to be reaped). `Ok(true)` when it has.
@@ -426,7 +312,7 @@ impl Supervised {
         if self.child.is_none() {
             return Ok(true);
         }
-        sys::pidfd_wait_exit(self.pidfd.as_fd(), timeout)
+        self.held.wait_exit(timeout)
     }
 
     /// Reap the leader if it has exited, without waiting.
@@ -441,7 +327,7 @@ impl Supervised {
 
     /// Wait for the leader and reap it.
     pub fn wait(&mut self) -> io::Result<ExitStatus> {
-        let Some(mut child) = self.child.take() else { return Ok(ExitStatus::from_raw(0)) };
+        let Some(mut child) = self.child.take() else { return Ok(iris_os::spawn::exit_success()) };
         child.wait()
     }
 
@@ -451,13 +337,13 @@ impl Supervised {
         if self.child.is_none() {
             return Ok(Exit { how: Ended::AlreadyExited, status: None });
         }
-        let already = sys::pidfd_wait_exit(self.pidfd.as_fd(), Duration::ZERO)?;
+        let already = self.held.wait_exit(Duration::ZERO)?;
         if !already {
-            let _ = sys::kill_group(self.pid, Sig::Term);
+            let _ = self.held.signal_tree(Sig::Term);
         }
-        let in_grace = already || sys::pidfd_wait_exit(self.pidfd.as_fd(), grace)?;
+        let in_grace = already || self.held.wait_exit(grace)?;
         // the leader (alive, or a zombie that still holds the number) pins the group: sweep what ignored SIGTERM
-        let _ = sys::kill_group(self.pid, Sig::Kill);
+        let _ = self.held.signal_tree(Sig::Kill);
         let status = self.reap_after_kill();
         let how = if already { Ended::AlreadyExited } else if in_grace { Ended::Terminated } else { Ended::Killed };
         Ok(Exit { how, status })
@@ -468,14 +354,14 @@ impl Supervised {
         if self.child.is_none() {
             return Ok(Exit { how: Ended::AlreadyExited, status: None });
         }
-        let _ = sys::kill_group(self.pid, Sig::Kill);
+        let _ = self.held.signal_tree(Sig::Kill);
         let status = self.reap_after_kill();
         Ok(Exit { how: Ended::Killed, status })
     }
 
     fn reap_after_kill(&mut self) -> Option<ExitStatus> {
         let mut child = self.child.take()?;
-        match sys::pidfd_wait_exit(self.pidfd.as_fd(), KILL_WAIT) {
+        match self.held.wait_exit(KILL_WAIT) {
             Ok(true) => child.wait().ok(),
             // would not die (uninterruptible) or could not be read: waiting would hang a drop, so the corpse is left to init
             _ => {

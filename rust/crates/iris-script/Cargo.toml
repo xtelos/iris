@@ -16,4 +16,5 @@ publish.workspace = true
 iris-session = { path = "../iris-session" }
 iris-state = { path = "../iris-state" }
 iris-verdict = { path = "../iris-verdict" }
-libc = "0.2"
+# The C library's words for an error number and which failure it is come from the workspace sibling `iris-os`.
+iris-os = { path = "../iris-os" }

@@ -9,11 +9,11 @@
 //! * **A broadcast.** `kill(-1, sig)` signals everything the user owns and `kill(0, sig)` the caller's own group; a group number
 //!   below 2 is refused before the call, so a forged or truncated `pgid` cannot be one of them ([`kill_group`]).
 //!
-//! Every `unsafe` block in the crate that calls the system is in this file, plus the `pre_exec` closures of
-//! `supervise.rs`, which can call nothing that allocates.
+//! Every other module of this crate that makes a system call `std` does not wrap keeps its `unsafe` block beside the code that
+//! needs it. The `pre_exec` closures of `spawn.rs` and the signal handlers can call nothing that allocates.
 
 use std::io;
-use std::os::fd::{AsRawFd, BorrowedFd, FromRawFd, OwnedFd, RawFd};
+use std::os::fd::{AsFd, AsRawFd, BorrowedFd, FromRawFd, OwnedFd, RawFd};
 use std::time::Duration;
 
 /// A signal iris may send. There is no zero.
@@ -378,6 +378,80 @@ pub fn die_by_interrupt() -> ! {
 pub fn thread_id() -> u32 {
     // SAFETY: `gettid` takes nothing and cannot fail.
     unsafe { libc::syscall(libc::SYS_gettid) as u32 }
+}
+
+/// How many CPUs are online (`_SC_NPROCESSORS_ONLN`), `None` when the system will not say.
+#[must_use]
+pub fn online_cpus() -> Option<usize> {
+    // SAFETY: `sysconf` takes an integer name and returns a number.
+    let cpus = unsafe { libc::sysconf(libc::_SC_NPROCESSORS_ONLN) };
+    usize::try_from(cpus).ok().filter(|n| *n >= 1)
+}
+
+/// How many clock ticks make a second (`_SC_CLK_TCK`), the unit of the times in the process table. Not positive when the system
+/// will not say.
+#[must_use]
+pub fn clock_ticks_per_second() -> i64 {
+    // SAFETY: `sysconf` takes an integer name and returns a number.
+    #[allow(clippy::useless_conversion)]
+    i64::from(unsafe { libc::sysconf(libc::_SC_CLK_TCK) })
+}
+
+/// The kernel's name for itself (`uname`'s `sysname`), `None` when it will not say or the name is empty or not UTF-8.
+#[must_use]
+pub fn system_name() -> Option<String> {
+    // SAFETY: `uname` fills the whole struct it is given and nothing else; a zeroed `utsname` is a valid initial value (arrays of `c_char`).
+    let mut u: libc::utsname = unsafe { std::mem::zeroed() };
+    if unsafe { libc::uname(&mut u) } != 0 {
+        return None;
+    }
+    let bytes: Vec<u8> = u.sysname.iter().take_while(|c| **c != 0).map(|c| *c as u8).collect();
+    let name = String::from_utf8(bytes).ok()?;
+    (!name.is_empty()).then_some(name)
+}
+
+/// The number of the signal that ended a child, `None` when it exited by itself.
+#[must_use]
+pub fn terminating_signal(status: std::process::ExitStatus) -> Option<i32> {
+    std::os::unix::process::ExitStatusExt::signal(&status)
+}
+
+/// Has this child exited? Does NOT reap it, so its number stays its own. `None` when it cannot be asked (something else reaped it).
+#[must_use]
+pub fn child_has_exited_unreaped(pid: u32) -> Option<bool> {
+    // SAFETY: `siginfo_t` is plain data that `waitid` fills; zeroed is a valid initial value.
+    let mut info: libc::siginfo_t = unsafe { std::mem::zeroed() };
+    // SAFETY: the pointer is to a live `siginfo_t`; the options only observe the child.
+    let r = unsafe { libc::waitid(libc::P_PID, pid, &mut info, libc::WEXITED | libc::WNOHANG | libc::WNOWAIT) };
+    if r != 0 {
+        return None;
+    }
+    // SAFETY: reading `si_pid` of a filled siginfo; zero means no child changed state.
+    Some(unsafe { info.si_pid() } != 0)
+}
+
+/// Read what is already in a pipe without ever blocking on it, at most `cap` bytes. Nothing for no pipe.
+#[must_use]
+pub fn read_available(pipe: Option<&impl AsFd>, cap: usize) -> Vec<u8> {
+    let Some(fd) = pipe.map(|p| p.as_fd().as_raw_fd()) else { return Vec::new() };
+    let mut out = Vec::new();
+    let mut buf = [0u8; 65536];
+    while out.len() < cap {
+        let mut pfd = libc::pollfd { fd, events: libc::POLLIN, revents: 0 };
+        // SAFETY: one valid pollfd, zero timeout.
+        let ready = unsafe { libc::poll(&mut pfd, 1, 0) };
+        if ready <= 0 || pfd.revents & (libc::POLLIN | libc::POLLHUP) == 0 {
+            break;
+        }
+        let want = buf.len().min(cap - out.len());
+        // SAFETY: `buf` holds at least `want` bytes and `fd` is an open pipe end the caller's borrow keeps open.
+        let n = unsafe { libc::read(fd, buf.as_mut_ptr().cast(), want) };
+        if n <= 0 {
+            break;
+        }
+        out.extend_from_slice(&buf[..n as usize]);
+    }
+    out
 }
 
 #[cfg(test)]

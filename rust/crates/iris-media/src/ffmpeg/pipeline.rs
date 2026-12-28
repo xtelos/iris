@@ -21,11 +21,11 @@
 //! state of every private directory that could not be made), a working directory that is not UTF-8 when a relative input must be made absolute (`refused:input`), and an artifact root or working
 //! directory the out-path door cannot name (`refused:out`, the door's own sentence). Nothing is handed to the Python and no answer is half of one.
 
-use std::fs::{self, OpenOptions};
+use std::fs;
 use std::io::{Read, Write};
-use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::Path;
 
+use iris_os::files;
 use iris_proc::profile::ProfileDir;
 use iris_state::dirs::{self, Env, TempDirError};
 use iris_state::outpath::{is_exists_refusal, Door};
@@ -186,16 +186,16 @@ struct Staged {
 /// `EAGAIN`, so the Python's `set_blocking(True)` has no effect to port (and `fcntl` would be an `unsafe` this directory does not carry).
 fn stage_input(absolute: &str, lst: &fs::Metadata, dest: &Path, bounds: &Bounds) -> Result<Staged, String> {
     let cap = bounds.max_input_bytes;
-    let mut src = match OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC).open(absolute) {
+    let mut src = match files::open_read_no_follow(absolute) {
         Ok(f) => f,
         Err(e) => return Err(format!("cannot open {} ({})", shown(absolute, 200), pyos::class_of_error(&e))),
     };
     let could_not = |e: &std::io::Error| format!("could not read {} ({})", shown(absolute, 200), pyos::class_of_error(e));
     let st = src.metadata().map_err(|e| could_not(&e))?;
-    if !st.file_type().is_file() || (st.dev(), st.ino()) != (lst.dev(), lst.ino()) {
+    if !st.file_type().is_file() || !files::same_file(&st, lst) {
         return Err(format!("{} changed while it was being read, so iris did not use it", shown(absolute, 200)));
     }
-    let mut dst = OpenOptions::new().write(true).create_new(true).custom_flags(libc::O_CLOEXEC).mode(0o600).open(dest).map_err(|e| could_not(&e))?;
+    let mut dst = files::create_private_write_new(dest).map_err(|e| could_not(&e))?;
     let mut digest = ring::digest::Context::new(&ring::digest::SHA256);
     let (mut total, mut head) = (0u64, Vec::new());
     let mut chunk = vec![0u8; 1 << 20];
@@ -223,7 +223,7 @@ fn check_output(produced: &Path, bounds: &Bounds) -> Result<iris_ritual::mp4::Fi
     if st.file_type().is_symlink() || !st.file_type().is_file() {
         return Err("left something other than a regular file as its output".to_string());
     }
-    if st.nlink() != 1 {
+    if files::link_count(&st) != 1 {
         return Err("left an output with more than one link".to_string());
     }
     if st.len() == 0 {
@@ -272,7 +272,7 @@ fn lost_samples(input: &iris_ritual::mp4::Film, output: &iris_ritual::mp4::Film)
 
 /// `_read_output(produced)`: the bytes the child wrote and their hash, through a no-follow descriptor; `None` when they cannot be read back.
 fn read_output(produced: &Path) -> Option<(Vec<u8>, String)> {
-    let mut file = OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC).open(produced).ok()?;
+    let mut file = files::open_read_no_follow_waiting(produced).ok()?;
     let mut data = Vec::new();
     let mut chunk = vec![0u8; 1 << 20];
     loop {
@@ -364,7 +364,7 @@ pub fn pipeline(use_: Use, env: &dyn Env, door: &Door<'_>, req: &Request<'_>, bo
         // an artifact root or a working directory the door cannot name as text (D-21b): its own sentence, as `refused:out`
         Err(why) => return result(use_, "refused:out", Some(&why)),
     };
-    let same_file = fs::symlink_metadata(&target).is_ok_and(|e| (e.dev(), e.ino()) == (lst.dev(), lst.ino()));
+    let same_file = fs::symlink_metadata(&target).is_ok_and(|e| files::same_file(&e, &lst));
     if target == absolute || same_file {
         return result(use_, "refused:out", Some("the output is the input file, which a derived film must never replace"));
     }
@@ -517,13 +517,13 @@ fn run_in(use_: Use, door: &Door<'_>, req: &Request<'_>, bounds: &Bounds, found:
         }
         return result(use_, "refused:out", Some(&err));
     }
-    let wrote_id = fs::symlink_metadata(&target).ok().map(|m| (m.dev(), m.ino()));
+    let wrote_id = fs::symlink_metadata(&target).ok().map(|m| files::file_identity(&m));
     let side = sidecar_path(req.out);
     let body = format!("{}\n", iris_state::json::dumps_indent2(&doc));
     if let Some(err) = door.write_out_atomic(&side, body.as_bytes(), req.outside_root, &[], false) {
         // A derived film whose provenance cannot be written is the lesser file this adapter refuses to make. The name was free when this ran, so what stands there is the file just
         // written, and only that file is removed: if its identity is not the one the write produced, something else took the name and it is left alone.
-        let removed = fs::symlink_metadata(&target).is_ok_and(|now| wrote_id.is_some_and(|id| id == (now.dev(), now.ino()))) && fs::remove_file(&target).is_ok();
+        let removed = fs::symlink_metadata(&target).is_ok_and(|now| wrote_id.is_some_and(|id| id == files::file_identity(&now))) && fs::remove_file(&target).is_ok();
         return result(
             use_,
             "unverified:sidecar",
@@ -565,6 +565,7 @@ pub fn remux(env: &dyn Env, door: &Door<'_>, req: &Request<'_>, bounds: &Bounds)
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::os::unix::fs::MetadataExt as _;
 
     #[test]
     fn the_ok_states_are_the_frozen_ones() {

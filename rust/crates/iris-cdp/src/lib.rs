@@ -1,7 +1,7 @@
 //! `iris-cdp`: Chrome DevTools Protocol over `--remote-debugging-pipe`, on Linux (P8-19).
 //!
-//! * [`pipe`], [`launch`]: the pipe pair placed on the child's descriptors 3 and 4 (the frozen Python's four fd traps, closed), and
-//!   the launch line that can never carry a debugging port (SPEC C-8, I-2);
+//! * [`launch`]: the launch line that can never carry a debugging port (SPEC C-8, I-2); the pipe pair placed on the child's
+//!   descriptors 3 and 4 (the frozen Python's four fd traps, closed) is `iris_os::pipe`;
 //! * [`actor`], [`log`]: ONE reader task per browser stamping a sequence number on every message into an ordered log (C-7), and what
 //!   it does itself on the event path (the screencast ack, the dialog answer, the navigation lifecycle, the isolated worlds);
 //! * [`browser`]: the handle that owns a Chrome: the raw `call` door, typed commands, attach, navigate, dialogs, the log;
@@ -29,7 +29,6 @@ pub mod error;
 pub mod generated;
 pub mod launch;
 pub mod log;
-pub mod pipe;
 pub mod popups;
 pub mod screencast;
 pub mod seam;

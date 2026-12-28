@@ -180,13 +180,19 @@ fn t10_a_background_tabs_dialog_is_seen_only_by_a_page_enabled_session() {
     // 1. a session that never enabled Page: attach straight away, then wait the confirm out
     let blind_tab = open_background();
     let _blind = rig.browser.command(None, &target::AttachToTarget { target_id: blind_tab.clone(), flatten: Some(true) }, within(10)).expect("a bare session").session_id;
-    std::thread::sleep(Duration::from_millis(5500));
+    // the tab's own title is the page's record of what its `confirm` returned (the browser-level target list says it, no page world is read). It is waited for, and not for a fixed
+    // time: the confirm fires 3 s after a load that a busy machine can make slow
+    let title = || {
+        let listed = rig.browser.command(None, &target::GetTargets { filter: None }, within(10)).expect("the target list");
+        listed.target_infos.iter().find(|t| t.target_id == blind_tab).map(|t| t.title.clone())
+    };
+    let started = Instant::now();
+    while !title().is_some_and(|t| t.starts_with("answered:")) && started.elapsed() < Duration::from_secs(30) {
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    assert_eq!(title().as_deref(), Some("answered:false"), "Chrome answered the confirm itself, unseen");
     assert!(rig.browser.pending_dialog().is_none(), "a session with no Page domain saw no dialog: {:?}", rig.browser.pending_dialog());
     assert_eq!(rig.browser.dialog_log().1, 0, "and none was logged");
-    // the tab's own title is the page's record of what its `confirm` returned (the browser-level target list says it, no page world is read)
-    let listed = rig.browser.command(None, &target::GetTargets { filter: None }, within(10)).expect("the target list");
-    let shown = listed.target_infos.iter().find(|t| t.target_id == blind_tab).map(|t| t.title.clone());
-    assert_eq!(shown.as_deref(), Some("answered:false"), "Chrome answered the confirm itself, unseen: {:?}", listed.target_infos.iter().map(|t| (&t.target_id, &t.title)).collect::<Vec<_>>());
     // 2. a Page-enabled session from the start: the dialog is seen and held
     let seen_tab = open_background();
     let page = rig.browser.attach_target(&seen_tab, within(10)).expect("a Page-enabled session");

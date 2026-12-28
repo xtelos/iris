@@ -9,8 +9,8 @@
 //! * **A broadcast.** `kill(-1, sig)` signals everything the user owns and `kill(0, sig)` the caller's own group; a group number
 //!   below 2 is refused before the call, so a forged or truncated `pgid` cannot be one of them ([`kill_group`]).
 //!
-//! The `unsafe` blocks under process supervision are in this file, plus the `pre_exec` closures of `spawn.rs`, which can call
-//! nothing that allocates. The pipes, the wait for stdin, the files and the locks keep theirs beside the code that needs them.
+//! Every other module of this crate that makes a system call `std` does not wrap keeps its `unsafe` block beside the code that
+//! needs it. The `pre_exec` closures of `spawn.rs` and the signal handlers can call nothing that allocates.
 
 use std::io;
 use std::os::fd::{AsRawFd, BorrowedFd, FromRawFd, OwnedFd, RawFd};

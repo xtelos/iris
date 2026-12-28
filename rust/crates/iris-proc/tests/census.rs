@@ -65,7 +65,7 @@ fn is_comment(line: &str) -> bool {
 
 /// Does this line list `/proc` (a `read_dir` whose argument is the proc root)?
 fn lists_proc(line: &str) -> bool {
-    line.contains("read_dir(") && (line.contains("\"/proc\"") || line.contains("self.root") || line.contains("proc_root"))
+    line.contains("read_dir(") && (line.contains("\"/proc\"") || line.contains("self.root") || line.to_lowercase().contains("proc_root"))
 }
 
 const LISTS_PROC_BY_GROUP: &[&str] = &["iris-os/src/linux/snapshot.rs"];
@@ -151,6 +151,7 @@ fn a_planted_enumeration_fails_the_census() {
         ("a comm read", "fn f() { let _ = std::fs::read_to_string(format!(\"/proc/{}/comm\", 1)); }", "comm"),
         ("a command line scan", "fn f() { let _ = std::fs::read(format!(\"/proc/{}/cmdline\", 1)); }", "command line"),
         ("a /proc listing", "fn f() { for _ in std::fs::read_dir(\"/proc\").unwrap() {} }", "lists /proc"),
+        ("a /proc listing by the constant", "fn f() { for _ in std::fs::read_dir(snapshot::PROC_ROOT).unwrap() {} }", "lists /proc"),
         ("a plain kill", "fn f() { unsafe { libc::kill(1, 15) }; }", "plain kill"),
         ("a killpg", "fn f() { unsafe { libc::killpg(1, 15) }; }", "group"),
         ("a ps", "fn f() { std::process::Command::new(\"ps\"); }", "ps lists"),

@@ -259,8 +259,9 @@ pub fn volume(path: &str) -> Result<Volume, VolumeError> {
 
 // ------------------------------------------------------------------------------------------------------------------ a held directory
 
-/// A directory held open. Everything asked of it by name is asked of THAT directory, whatever its path names by then. The handle
-/// does not survive an exec.
+/// A directory held open. Everything asked of it by name is asked of THAT directory, whatever its path names by then: a name is
+/// one entry of it, and one that is empty, `.`, `..` or holds a `/` or a NUL is an error (`EINVAL`) and reaches nothing. The
+/// handle does not survive an exec.
 #[derive(Debug)]
 pub struct HeldDir(File);
 
@@ -285,6 +286,14 @@ pub struct Entry {
     pub key: FileKey,
 }
 
+/// The name of one entry of a held directory, never a path that leads out of it or back to it.
+fn entry_name(name: &str) -> io::Result<CString> {
+    if name.is_empty() || name == "." || name == ".." || name.contains('/') {
+        return Err(io::Error::from_raw_os_error(libc::EINVAL));
+    }
+    c_string(name.as_bytes())
+}
+
 fn owned(fd: i32) -> io::Result<File> {
     if fd < 0 {
         return Err(io::Error::last_os_error());
@@ -294,7 +303,8 @@ fn owned(fd: i32) -> io::Result<File> {
 }
 
 impl HeldDir {
-    /// Open `path` itself when it is a directory; a link there is an error and is not followed.
+    /// Open `path` itself when it is a directory; a link there is an error and is not followed (a path that ends in `/` names what
+    /// the link points at, so the caller takes the slash off).
     pub fn open(path: impl AsRef<Path>) -> io::Result<HeldDir> {
         let c = c_string(path.as_ref().as_os_str().as_bytes())?;
         // SAFETY: `c` is a valid NUL-terminated path for the length of the call.
@@ -304,7 +314,7 @@ impl HeldDir {
 
     /// Open the directory `name` inside this one; a link there is an error and is not followed.
     pub fn open_dir(&self, name: &str) -> io::Result<HeldDir> {
-        let c = c_string(name.as_bytes())?;
+        let c = entry_name(name)?;
         // SAFETY: `self.0` is an open descriptor and `c` a valid NUL-terminated name for the length of the call.
         let fd = unsafe { libc::openat(self.0.as_raw_fd(), c.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC) };
         owned(fd).map(HeldDir)
@@ -322,7 +332,7 @@ impl HeldDir {
 
     /// Look at `name` without following it.
     pub fn entry(&self, name: &str) -> io::Result<Entry> {
-        let c = c_string(name.as_bytes())?;
+        let c = entry_name(name)?;
         // SAFETY: an all-zero `stat` is a valid value for the call to fill in.
         let mut st: libc::stat = unsafe { std::mem::zeroed() };
         // SAFETY: `self.0` is open, `c` is NUL-terminated and `st` is a writable `stat`.
@@ -342,7 +352,7 @@ impl HeldDir {
     /// Remove the name `name`, which is not a directory. `true` when it was removed.
     #[must_use]
     pub fn remove_file(&self, name: &str) -> bool {
-        let Ok(c) = CString::new(name) else { return false };
+        let Ok(c) = entry_name(name) else { return false };
         // SAFETY: `self.0` is open and `c` is NUL-terminated.
         unsafe { libc::unlinkat(self.0.as_raw_fd(), c.as_ptr(), 0) == 0 }
     }
@@ -350,7 +360,7 @@ impl HeldDir {
     /// Remove the directory `name` if it holds nothing. `true` when it was removed.
     #[must_use]
     pub fn remove_empty_dir(&self, name: &str) -> bool {
-        let Ok(c) = CString::new(name) else { return false };
+        let Ok(c) = entry_name(name) else { return false };
         // SAFETY: `self.0` is open and `c` is NUL-terminated.
         unsafe { libc::unlinkat(self.0.as_raw_fd(), c.as_ptr(), libc::AT_REMOVEDIR) == 0 }
     }
@@ -358,6 +368,7 @@ impl HeldDir {
     /// Remove the directory `name` and everything in it, following no link inside it. The path runs through the held directory,
     /// so the one it names is the one that was opened.
     pub fn remove_tree(&self, name: &str) -> io::Result<()> {
+        entry_name(name)?;
         fs::remove_dir_all(format!("{}/{name}", path_of_open_file(&self.0)))
     }
 
@@ -369,7 +380,7 @@ impl HeldDir {
     /// Open the file `name` for a lock, making it (owner alone) if it is missing: never through a link, without blocking on a
     /// FIFO, and the handle does not survive an exec.
     pub fn open_lock_file(&self, name: &str) -> io::Result<File> {
-        let c = c_string(name.as_bytes())?;
+        let c = entry_name(name)?;
         // SAFETY: `c` is a NUL-terminated name and `self.0` a live directory descriptor.
         let fd = unsafe { libc::openat(self.0.as_raw_fd(), c.as_ptr(), libc::O_RDWR | libc::O_CREAT | libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK, 0o600 as libc::c_uint) };
         owned(fd)
@@ -380,16 +391,60 @@ impl HeldDir {
 mod tests {
     use super::*;
 
-    #[test]
-    fn o_nofollow_is_the_flag_this_platform_means() {
-        // prove the flag refuses a link here (ELOOP), not merely that it compiles
-        let dir = std::env::temp_dir().join(format!("iris-os-files-{}-nofollow", std::process::id()));
+    fn scratch(name: &str) -> std::path::PathBuf {
+        let dir = std::env::temp_dir().join(format!("iris-os-files-{}-{name}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn no_open_here_follows_a_link_at_the_last_component() {
+        // each open is asked for a planted link: ELOOP says the flag is there and is the one this platform means
+        let dir = scratch("nofollow");
         fs::write(dir.join("target"), "x").unwrap();
         std::os::unix::fs::symlink(dir.join("target"), dir.join("link")).unwrap();
-        let err = OpenOptions::new().write(true).custom_flags(libc::O_NOFOLLOW).open(dir.join("link")).unwrap_err();
-        assert_eq!(err.raw_os_error().map(|c| c == 40 || c == 62), Some(true), "{err}");
+        let link = dir.join("link");
+        let held = HeldDir::open(&dir).unwrap();
+        for (what, opened) in [
+            ("open_read_no_follow", open_read_no_follow(&link)),
+            ("open_overwrite", open_overwrite(&link, false)),
+            ("open_read_write_no_follow", open_read_write_no_follow(&link)),
+            ("open_or_create_no_follow", open_or_create_no_follow(&link)),
+            ("open_lock_file", held.open_lock_file("link")),
+        ] {
+            let err = opened.expect_err(what);
+            assert_eq!(err.raw_os_error(), Some(libc::ELOOP), "{what}: {err}");
+        }
+        fs::create_dir(dir.join("inner")).unwrap();
+        std::os::unix::fs::symlink(dir.join("inner"), dir.join("dirlink")).unwrap();
+        for (what, opened) in [("HeldDir::open", HeldDir::open(dir.join("dirlink"))), ("open_dir", held.open_dir("dirlink"))] {
+            assert!(is_link_or_not_directory(&opened.expect_err(what)), "{what}");
+        }
+        assert_eq!(fs::read_to_string(dir.join("target")).unwrap(), "x");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_held_directory_takes_the_name_of_an_entry_and_nothing_else() {
+        let dir = scratch("names");
+        for sub in ["held/kept", "outside"] {
+            fs::create_dir_all(dir.join(sub)).unwrap();
+            fs::write(dir.join(sub).join("file"), "x").unwrap();
+        }
+        let held = HeldDir::open(dir.join("held")).unwrap();
+        let absolute = dir.join("outside/file").to_str().unwrap().to_string();
+        for name in ["", ".", "..", "../outside", "../outside/file", "kept/file", "kept/", absolute.as_str(), "a\0b"] {
+            assert!(held.remove_tree(name).is_err(), "remove_tree {name:?}");
+            assert!(!held.remove_file(name), "remove_file {name:?}");
+            assert!(!held.remove_empty_dir(name), "remove_empty_dir {name:?}");
+            assert!(held.entry(name).is_err(), "entry {name:?}");
+            assert!(held.open_dir(name).is_err(), "open_dir {name:?}");
+            assert!(held.open_lock_file(name).is_err(), "open_lock_file {name:?}");
+        }
+        assert!(dir.join("held/kept/file").is_file() && dir.join("outside/file").is_file(), "nothing was removed");
+        held.remove_tree("kept").unwrap();
+        assert!(!dir.join("held/kept").exists());
         let _ = fs::remove_dir_all(&dir);
     }
 }

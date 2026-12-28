@@ -159,13 +159,14 @@ fn late_binding_wrapper(port: i64) -> String {
     format!("{} &", late_binder(port, "1"))
 }
 
-/// A detached child that listens on `port` `after` seconds from its start. Its interpreter comes up DURING that time and not after it: iris looks for
-/// two seconds, and a busy machine that took one more second to start an interpreter once the sleep was over bound the port too late to be seen.
+/// A detached child that serves HTTP on `port` `after` seconds from its start. Its interpreter comes up DURING that time and not after it: iris looks
+/// for two seconds, and a busy machine that took one more second to start an interpreter once the sleep was over bound the port too late to be seen.
+/// The moment is read from the time since boot, which a step of the machine's own wall clock does not move. It ends itself after a minute.
 fn late_binder(port: i64, after: &str) -> String {
-    let program = "import socket,sys,time; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); \
-                   time.sleep(max(0.0,int(sys.argv[1])/1e9+float(sys.argv[3])-time.time())); s.bind((\"0.0.0.0\",int(sys.argv[2]))); s.listen(5); time.sleep(60)";
-    let program = program.replace('"', "\\\"");
-    format!("setsid sh -c 'exec python3 -S -c \"{program}\" \"$(date +%s%N)\" {port} {after}' >/dev/null 2>&1 < /dev/null")
+    let program = "import http.server as h,signal,sys,time; signal.alarm(60); \
+                   time.sleep(max(0.0,float(sys.argv[1])+float(sys.argv[3])-time.clock_gettime(time.CLOCK_BOOTTIME))); \
+                   h.ThreadingHTTPServer((str(),int(sys.argv[2])),h.SimpleHTTPRequestHandler).serve_forever()";
+    format!("setsid sh -c 'read -r up _ < /proc/uptime; exec python3 -S -c \"{program}\" \"$up\" {port} {after}' >/dev/null 2>&1 < /dev/null")
 }
 
 #[test]
@@ -201,6 +202,8 @@ fn a_wall_clock_step_inside_the_start_wait_does_not_lose_a_child_that_binds_late
     clear_port(port);
     assert_eq!(str_of(&out, "state"), "start-timeout", "{}", str_of(&out, "reason"));
     assert!(!left.is_empty(), "the wall clock stepped 3 s forward inside the 3 s start wait, the wait ended at once, and the child that bound 1.5 s in is an orphan iris said nothing about: {}", str_of(&out, "reason"));
+    // the child answered, and it is outside the group iris recorded: iris must have looked at whose answer it was and refused it
+    assert!(str_of(&out, "reason").contains("Something else answered"), "{}", str_of(&out, "reason"));
     assert!(took >= Duration::from_millis(2900), "the start wait ended after {took:?}, short of its 3 s");
     assert_eq!(clock.stepped(), true);
 }

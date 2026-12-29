@@ -81,6 +81,23 @@ pub fn refuse_forbidden(args: &[String]) -> Result<(), LaunchError> {
     Ok(())
 }
 
+/// The line for an APP iris launches (Electron): the pipe, a fixed ratio, no hover or pointer (as the headless browser reports none), the caller's switches and then
+/// the app's folder. No `--headless`, `--no-sandbox` or `about:blank`: the app opens its own window. Refused like every other line.
+pub fn app_args(extra: &[String], app_dir: Option<&str>) -> Result<Vec<String>, LaunchError> {
+    let mut args = vec![
+        "--remote-debugging-pipe".to_string(),
+        "--force-device-scale-factor=1".to_string(),
+        format!("--blink-settings={NO_HOVER_BLINK_SETTINGS}"),
+    ];
+    args.extend(extra.iter().cloned());
+    args.extend(app_dir.map(str::to_string));
+    if args.iter().filter(|a| switch_name(a) == Some("remote-debugging-pipe")).count() != 1 {
+        return Err(LaunchError::DuplicatePipe);
+    }
+    refuse_forbidden(&args)?;
+    Ok(args)
+}
+
 /// What a browser launch is asked for.
 #[derive(Clone, Debug)]
 pub struct LaunchOptions {

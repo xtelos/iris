@@ -15,6 +15,8 @@
 //! * listing `/proc` (`read_dir` on it): only `iris-os/src/linux/snapshot.rs`, which asks by
 //!   process GROUP number, never by name, and only to decide whether a group is empty. It also walks PARENT LINKS from one
 //!   recorded leader (`descendants_in`, P8-32: the children a dev server moved out of its group), reading `stat` and nothing else.
+//! * `iris-os/src/linux/marked.rs` is the one more that lists `/proc` and reads command lines: it asks for the processes that carry a random folder THIS run of
+//!   iris made and handed to an app it launched (a detached service outlives its parent links and its group), never for a name.
 //! * `libc::kill(`: only `iris-os/src/linux/sys.rs`, whose one caller refuses a group below 2 and takes a `Sig` that has no zero. `killpg`
 //!   and a `kill -0` are forbidden everywhere.
 //! * the slot pool (`iris-proc/src/slots.rs`, and the directory and lock calls under it in `iris-os/src/linux/files.rs` and
@@ -40,7 +42,7 @@ const FORBIDDEN_EVERYWHERE: &[(&str, &str)] = &[
 
 /// `(needle, why, files allowed to contain it, as paths relative to the crates directory)`.
 const FILE_RULES: &[(&str, &str, &[&str])] = &[
-    ("/cmdline\"", "only the snapshot reads one command line, for one recorded pid", &["iris-os/src/linux/snapshot.rs"]),
+    ("/cmdline\"", "only the snapshot reads one command line, for one recorded pid", &["iris-os/src/linux/snapshot.rs", "iris-os/src/linux/marked.rs"]),
     ("libc::kill(", "only sys.rs sends a plain kill, to a group of at least two", &["iris-os/src/linux/sys.rs"]),
 ];
 
@@ -68,7 +70,7 @@ fn lists_proc(line: &str) -> bool {
     line.contains("read_dir(") && (line.contains("\"/proc\"") || line.contains("self.root") || line.to_lowercase().contains("proc_root"))
 }
 
-const LISTS_PROC_BY_GROUP: &[&str] = &["iris-os/src/linux/snapshot.rs"];
+const LISTS_PROC_BY_GROUP: &[&str] = &["iris-os/src/linux/snapshot.rs", "iris-os/src/linux/marked.rs"];
 
 const SIGNALS_NOTHING: &[&str] = &["iris-proc/src/slots.rs", "iris-os/src/linux/files.rs", "iris-os/src/linux/flock.rs"];
 
@@ -124,7 +126,7 @@ fn no_source_file_in_the_tree_enumerates_processes_by_name() {
     let violations = scan(&dir);
     assert!(violations.is_empty(), "{}", violations.join("\n"));
     // and it really read the tree: the files the rules name exist and were scanned
-    for must in ["iris-os/src/linux/snapshot.rs", "iris-os/src/linux/sys.rs", "iris-os/src/linux/files.rs", "iris-os/src/linux/flock.rs", "iris-proc/src/slots.rs", "iris-state/src/identity.rs"] {
+    for must in ["iris-os/src/linux/snapshot.rs", "iris-os/src/linux/marked.rs", "iris-os/src/linux/sys.rs", "iris-os/src/linux/files.rs", "iris-os/src/linux/flock.rs", "iris-proc/src/slots.rs", "iris-state/src/identity.rs"] {
         assert!(dir.join(must).is_file(), "{must}");
     }
 }

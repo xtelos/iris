@@ -188,6 +188,15 @@ pub fn apply(b: &Browser, page: &Page, color_scheme: Option<&str>, reduced_motio
     Some(record)
 }
 
+/// Hold the page at `width` by `height` CSS pixels at ratio 1, for a window iris did not size (an app's, `oneshot::run_app`).
+///
+/// # Errors
+/// The browser refused or did not answer.
+pub fn hold_size(b: &Browser, page: &Page, width: i64, height: i64, timeout: f64) -> Result<(), String> {
+    let params = iris_cdp::codec::dict(vec![("width", Value::Int(width)), ("height", Value::Int(height)), ("deviceScaleFactor", Value::Int(1)), ("mobile", Value::Bool(false))]);
+    b.call(Some(&page.session), "Emulation.setDeviceMetricsOverride", params, iris_cdp::Deadline::after(std::time::Duration::from_secs_f64(timeout))).map(|_| ()).map_err(|e| e.to_string())
+}
+
 /// `describe(record)`: one clause for the sentence a caller quotes: empty when there is no variant or it read back.
 #[must_use]
 pub fn describe(record: Option<&Value>) -> String {

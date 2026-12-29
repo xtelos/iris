@@ -11,7 +11,7 @@
 //! * [`profile`]: a profile directory whose name carries its creator, and the launch guard that undoes a half-finished open;
 //! * [`slots`]: the slot pool, `flock` files in the format the frozen Python reads and writes (C-5).
 //!
-//! `sys`, `snapshot`, `pin` and `procnet` are `iris-os`'s, re-exported here: that crate holds the operating system calls, and
+//! `sys`, `snapshot`, `pin`, `procnet` and `marked` are `iris-os`'s, re-exported here: that crate holds the operating system calls, and
 //! this one holds what is done with them.
 //!
 //! Linux only for now: macOS (kqueue, `proc_pidinfo`) and Windows (job objects) are P8-05 and P8-24.
@@ -19,7 +19,7 @@
 #[cfg(not(target_os = "linux"))]
 compile_error!("iris-proc is Linux only until the macOS and Windows supervisors are ported; see lib.rs");
 
-pub use iris_os::{pin, procnet, snapshot, sys};
+pub use iris_os::{marked, pin, procnet, snapshot, sys};
 
 pub mod interrupt;
 pub mod profile;

@@ -101,7 +101,8 @@ A take writes `<film>.json` beside the film (`tour.mp4` and `tour.mp4.json`). It
 | `direction` | What the film drew: captions, cards and zooms performed or refused. |
 | `vtt`, `stills` | The caption file and the stills directory, each with its count and `derived_from`. |
 | `variant` | For `--color-scheme` and `--reduced-motion`, whether the browser read the preference back. |
-| `environment`, `blackhole`, `allow_hosts`, `resolver_rule`, `isolation` | The header and host policy the take ran under. |
+| `environment`, `blackhole`, `why_blackhole`, `allow_hosts`, `allow_host_sources`, `allow_hosts_policy`, `resolver_rule`, `isolation` | The header and host policy the take ran under. |
+| `pointer`, `chrome_clock` | Diagnostics: how many cursor moves were pushed and drawn, and samples of the host clock against Chrome's frame timestamps. |
 
 ### The timeline
 

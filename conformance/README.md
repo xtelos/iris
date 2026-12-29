@@ -5,7 +5,7 @@ The labels used below (D-4, C-16, standing rule 6, P8-13 and the like) are the n
 The frozen Python the goldens were first recorded from is gone; the two port-support changes it took (the last section) and the C-10 fixes (the third is the `--user-data-dir` check, below) are recorded there for the history.
 
     python3 -m conformance.harness check                       # load every case and the allowed-differences file
-    python3 -m conformance.harness record                      # run each case twice, write conformance/goldens/
+    python3 -m conformance.harness record --oracle rust --reviewed-by "<who, against what>" --id <new id>   # a NEW case's golden, run twice (see below)
     python3 -m conformance.harness replay --workers 6          # run each case against $IRIS_BIN, compare
     python3 -m conformance.harness replay --expect-native P8-22 --owner P8-22     # a porting row's check
     python3 -m conformance.harness census [--write [--retire ID --reason TEXT]]   # the case set against census.json
@@ -35,7 +35,7 @@ printed and counted nowhere, and a case that needs a browser or ffmpeg the box l
 browser-free case and one browser case per (owner, tag, face) and calls itself sampled. `bin/tests/test_gate_replay.py` pins the lanes, the sample and the two replay floors to the case set.
 The gate also runs the tests of this directory as a counted leg BESIDE the replay (`bin/gate_tooling.py`, `nice -n 10`, `tooling[...]` in the stamp): `python3 -m unittest discover -s conformance/tests -t .` less
 `conformance.tests.test_conformance_replay` (which replays the committed cases through this suite, exactly what `bin/gate_replay.py` already does, so it would be the same cases twice), judged against an exact floor
-(`TOOLING_CONF_FLOOR` 637; the fast gate runs the quick modules only, `FAST_TOOLING_CONF_FLOOR` 121), with `bin/tests` beside it (`TOOLING_BIN_FLOOR` 298, fast 157).
+(`TOOLING_CONF_FLOOR`; the fast gate runs the quick modules only, `FAST_TOOLING_CONF_FLOOR`), with `bin/tests` beside it (`TOOLING_BIN_FLOOR`, `FAST_TOOLING_BIN_FLOOR`). The counts are at the top of `bin/gate`.
 
 **Every way `conformance/` read, imported or ran the frozen tree, and its fate.**
 
@@ -147,7 +147,8 @@ the case's own rules, so it is quarantined and never recorded; a case is never r
 
 ## Adding a case
 
-Write `conformance/cases/<owner>/<id>.json`, `check`, `record --id <id>`, read the golden diff in review, then
+Write `conformance/cases/<owner>/<id>.json`, `check`, record its golden with `record --oracle rust --reviewed-by ... --id <id>`
+against a conformance build (see "Recording a NEW case after the cutover" above; a plain `record` needs the frozen Python and is refused), read the golden diff in review, then
 `census --write`. A case needing a later row is moved to that row's directory by name. MCP-face cases are owned by
 P8-40 or later (standing rule 8): the loader refuses an earlier owner, because before P8-40 the MCP server was the frozen
 Python and the comparison would have been Python with Python.

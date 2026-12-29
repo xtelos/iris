@@ -190,21 +190,23 @@ fn a_wall_clock_step_inside_the_start_wait_does_not_lose_a_child_that_binds_late
     let _guard = serial();
     let port = port_outside_the_ephemeral_range();
     let private = Private::new("startwait");
-    let clock = Stepped::by_time(3.0, Duration::from_millis(300));
+    // the step is as long as the whole wait, so a wait read off the wall clock ends at once. Six seconds, because the child has to come up AND answer
+    // inside it: with three it had 1.5 s for both, and a busy box took longer
+    let clock = Stepped::by_time(6.0, Duration::from_millis(300));
     let ctx = Ctx { env: &private.env, clock: &clock };
     // a wrapper that STAYS alive while its detached child comes up 1.5 s in: the start never confirms (the child is outside the recorded group), so
     // it times out by design and the survivor check after the teardown is what finds the child
     let start = format!("{} & sleep 30", late_binder(port, "1.5"));
     let began = Instant::now();
-    let out = servers::start(&ctx, &private.profile(port, &start), 3.0);
+    let out = servers::start(&ctx, &private.profile(port, &start), 6.0);
     let took = began.elapsed();
     let left = survivors_of(&out);
     clear_port(port);
     assert_eq!(str_of(&out, "state"), "start-timeout", "{}", str_of(&out, "reason"));
-    assert!(!left.is_empty(), "the wall clock stepped 3 s forward inside the 3 s start wait, the wait ended at once, and the child that bound 1.5 s in is an orphan iris said nothing about: {}", str_of(&out, "reason"));
+    assert!(!left.is_empty(), "the wall clock stepped 6 s forward inside the 6 s start wait, the wait ended at once, and the child that bound 1.5 s in is an orphan iris said nothing about: {}", str_of(&out, "reason"));
     // the child answered, and it is outside the group iris recorded: iris must have looked at whose answer it was and refused it
     assert!(str_of(&out, "reason").contains("Something else answered"), "{}", str_of(&out, "reason"));
-    assert!(took >= Duration::from_millis(2900), "the start wait ended after {took:?}, short of its 3 s");
+    assert!(took >= Duration::from_millis(5900), "the start wait ended after {took:?}, short of its 6 s");
     assert_eq!(clock.stepped(), true);
 }
 

@@ -65,6 +65,13 @@ pub fn confirmed(record: &Value, tmp: &TempRoot, procs: &dyn Procs) -> bool {
     confirmation(record, tmp, procs) == Confirmation::Ours
 }
 
+/// Does `pid`, or a member of the process group it leads, carry the app instance's folder? The app's own main process may not: Electron writes its process
+/// title over its environment block. Its renderers do, in its group. No stranger's group can, the folder's name being this run's own, and neither can the
+/// group of a shell or a server the app descends from, since iris starts the app in a group of its own.
+fn leads_a_carrier(pid: u32, dir: &str, procs: &dyn Procs) -> bool {
+    iris_proc::marked::names(pid, dir) || iris_proc::marked::naming(dir).into_iter().any(|c| procs.getpgid(c) == Some(pid))
+}
+
 /// `session._confirmed` in three answers, decided from ONE observation of the process (P8-18):
 ///
 /// * [`Confirmation::NotOurs`] when a claim the Python also makes fails (it drops the record);
@@ -80,13 +87,6 @@ pub fn confirmed(record: &Value, tmp: &TempRoot, procs: &dyn Procs) -> bool {
 /// Measured with the real browser: its command line is rewritten into one space-joined string ending in a NUL, so the match is a
 /// delimited substring ([`iris_proc::snapshot::cmdline_names_user_data_dir`]); the decision and its limits are
 /// `docs/gotchas/sessions-processes-state.md#51`.
-/// Does `pid`, or a member of the process group it leads, carry the app instance's folder? The app's own main process may not: Electron writes its process
-/// title over its environment block. Its renderers do, in its group. No stranger's group can, the folder's name being this run's own, and neither can the
-/// group of a shell or a server the app descends from, since iris starts the app in a group of its own.
-fn leads_a_carrier(pid: u32, dir: &str, procs: &dyn Procs) -> bool {
-    iris_proc::marked::names(pid, dir) || iris_proc::marked::naming(dir).into_iter().any(|c| procs.getpgid(c) == Some(pid))
-}
-
 #[must_use]
 pub fn confirmation(record: &Value, tmp: &TempRoot, procs: &dyn Procs) -> Confirmation {
     let Some(pid) = pid_of(record.get("pid")) else { return Confirmation::NotOurs };

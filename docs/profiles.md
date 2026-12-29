@@ -189,11 +189,11 @@ When the run ends, every process that names the throwaway folder is ended (a det
 
 For every process of the instance, under `verify` and a held session alike:
 
-- stand-ins for `xdg-open`, `gio open`, `wslview`, the usual browser names and, for WSL, `powershell.exe`, `cmd.exe`, `explorer.exe` and `rundll32.exe` come first on `PATH`, also in a login shell. They open nothing;
+- stand-ins for `xdg-open`, `gio open`, `wslview`, `open`, the common browser names and, for WSL, `powershell.exe`, `cmd.exe`, `explorer.exe` and `rundll32.exe` come first on `PATH`, also in a login shell. They open nothing;
 - `BROWSER` names a stand-in, and the instance's own desktop handlers take `http`, `https`, `ftp`, `mailto` and HTML, so `/usr/bin/xdg-open` and `/usr/bin/gio` called by path reach it too;
-- on WSL, nothing under a mounted Windows drive can be executed, by any path (Linux's Landlock, which a process cannot shed), and those folders are left off `PATH`. A kernel without it gets no app launched. A setuid program inside the app does not elevate there.
+- on WSL, nothing under a share of the Windows host (the drives and the driver store, over `drvfs`, `9p` or `virtiofs`) can be executed, by any path (Linux's Landlock, which a process cannot shed), and those folders are left off `PATH`. A kernel without it gets no app launched, and neither does a WSL where iris recognises no mounted drive (automount turned off included). A setuid program inside the app does not elevate there.
 
-This is not a sandbox against an app that means to get out. These stay open: a Linux browser run by its absolute path; a process that builds its own environment and then runs one; on WSL, a Windows program first copied into the Linux filesystem, or handed to `/init` by hand; and a request to a service outside the instance that opens things itself.
+This is not a sandbox against an app that means to get out. These stay open: a Linux browser run by its absolute path; a browser or opener under a name iris has no stand-in for, or one started through `flatpak run` or `snap run`; a process that builds its own environment and then runs one; on WSL, a Windows program first copied into the Linux filesystem, or handed to `/init` by hand; and a request to a service outside the instance that opens things itself.
 
 ### Holding an app open
 

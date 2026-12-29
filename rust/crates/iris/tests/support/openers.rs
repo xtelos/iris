@@ -2,7 +2,8 @@
 //!
 //! **No test can reach a real browser.** The caller's `PATH` and `BROWSER` name stand-in openers first (each records that it was reached), and the stand-in app
 //! runs a program only when it resolves to iris's blocker or to one of those: a system opener is called by its absolute path only once the guard is seen to be
-//! there. The one Windows program it runs, where a Windows drive is mounted, is `cmd.exe /c ver`, which prints a version.
+//! there. No Windows program is run: where a Windows drive is mounted it asks to execute `win.ini`, a text file, which a confined app is refused and any
+//! other is told is no program.
 #![allow(dead_code)]
 
 use std::os::unix::fs::PermissionsExt;
@@ -11,7 +12,8 @@ use std::path::{Path, PathBuf};
 /// The openers a stand-in names, all of which the fake directory holds.
 pub const NAMES: &[&str] = &[
     "xdg-open", "gio", "gvfs-open", "gnome-open", "kde-open", "exo-open", "wslview", "wsl-open", "sensible-browser", "x-www-browser", "www-browser", "firefox",
-    "chromium", "chromium-browser", "google-chrome", "powershell.exe", "cmd.exe", "explorer.exe", "rundll32.exe",
+    "chromium", "chromium-browser", "google-chrome", "powershell.exe", "cmd.exe", "explorer.exe", "rundll32.exe", "firefox-esr", "microsoft-edge-stable",
+    "opera", "vivaldi", "brave", "epiphany-browser", "librewolf", "google-chrome-beta", "open",
 ];
 
 /// `try_openers(here)`: writes `routes` beside the app, one `route<TAB>what happened` line each.
@@ -67,17 +69,19 @@ def try_openers(here):
     report["PATH"] = "blocked"
     for line in open("/proc/mounts"):
         f = line.split()
-        if f[2] == "drvfs" or (f[2] == "9p" and "aname=drvfs" in f[3]):
+        if f[2] == "drvfs" or (f[2] == "9p" and "aname=drvfs" in f[3]) or (f[2] == "virtiofs" and f[0].startswith("drvfs")):
             mount = f[1].encode().decode("unicode_escape")
             if any(p == mount or p.startswith(mount + "/") for p in os.environ["PATH"].split(":")):
                 report["PATH"] = "NOT BLOCKED (a Windows folder is on PATH)"
-            exe = mount + "/Windows/System32/cmd.exe"
-            if os.path.exists(exe):
+            text = mount + "/Windows/win.ini"
+            if os.path.exists(text):
                 try:
-                    subprocess.run([exe, "/c", "ver"], **quiet)
+                    subprocess.run([text], **quiet)
                     report["windows program by absolute path"] = "NOT BLOCKED (it ran)"
                 except PermissionError:
                     report["windows program by absolute path"] = "blocked"
+                except OSError as e:
+                    report["windows program by absolute path"] = "NOT BLOCKED (execution was allowed: %s)" % e.strerror
     with open(os.path.join(here, "routes"), "w") as out:
         out.write("".join("%s\t%s\n" % kv for kv in report.items()))
 "#;
@@ -89,8 +93,8 @@ pub fn windows_drives() -> Vec<PathBuf> {
         .lines()
         .filter_map(|line| {
             let mut f = line.split_whitespace();
-            let (_, at, kind, options) = (f.next()?, f.next()?, f.next()?, f.next()?);
-            (kind == "drvfs" || (kind == "9p" && options.contains("aname=drvfs"))).then(|| PathBuf::from(at))
+            let (_source, at, kind, options) = (f.next()?, f.next()?, f.next()?, f.next()?);
+            (kind == "drvfs" || (kind == "9p" && options.contains("aname=drvfs")) || (kind == "virtiofs" && _source.starts_with("drvfs"))).then(|| PathBuf::from(at))
         })
         .collect()
 }

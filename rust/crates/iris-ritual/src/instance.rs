@@ -84,7 +84,8 @@ impl Instance {
         let mut instance = Instance { root, env: Vec::new(), recorded, leftover, _interrupt: interrupt, confinement: None };
         fs::write(instance.root.join("owner"), format!("{me} {started} {}", snapshot::own_pid_namespace())).map_err(|e| format!("could not claim {root_text} ({e})"))?;
         let mut vars: Vec<(String, String)> = Vec::new();
-        let drives = confine::windows_drives(&fs::read_to_string("/proc/mounts").map_err(|e| format!("could not read the mount table ({e})"))?);
+        let mounts = fs::read_to_string("/proc/mounts").map_err(|e| format!("could not read the mount table ({e})"))?;
+        let drives = confine::windows_mounts(&mounts, confine::on_wsl()).map_err(|e| format!("iris cannot stop it from running Windows programs, which would let it open your own browser: {e}"))?;
         if !drives.is_empty() {
             let confined = confine::Confinement::no_execute_under(&drives);
             instance.confinement = Some(confined.map_err(|e| format!("iris cannot stop it from running Windows programs, which would let it open your own browser: {e}"))?);
@@ -182,7 +183,10 @@ const STAND_INS: &str = "b";
 const OPENERS: &[&str] = &[
     "xdg-open", "gvfs-open", "gnome-open", "kde-open", "kde-open5", "exo-open", "wslview", "wsl-open", "sensible-browser", "x-www-browser", "www-browser",
     "gnome-www-browser", "firefox", "chromium", "chromium-browser", "google-chrome", "google-chrome-stable", "brave-browser", "microsoft-edge", "powershell.exe",
-    "pwsh.exe", "cmd.exe", "explorer.exe", "rundll32.exe", "chrome.exe", "msedge.exe", "firefox.exe",
+    "pwsh.exe", "cmd.exe", "explorer.exe", "rundll32.exe", "chrome.exe", "msedge.exe", "firefox.exe", "firefox-esr", "firefox-beta", "firefox-developer-edition",
+    "iceweasel", "librewolf", "waterfox", "zen-browser", "floorp", "google-chrome-beta", "google-chrome-unstable", "microsoft-edge-stable", "microsoft-edge-beta",
+    "microsoft-edge-dev", "opera", "vivaldi", "vivaldi-stable", "brave", "brave-browser-stable", "epiphany", "epiphany-browser", "konqueror", "falkon", "midori",
+    "seamonkey", "qutebrowser", "open", "see", "run-mailcap",
 ];
 /// What the instance's desktop handlers take over.
 const HANDLED: &[&str] = &["x-scheme-handler/http", "x-scheme-handler/https", "x-scheme-handler/ftp", "x-scheme-handler/mailto", "text/html", "application/xhtml+xml"];

@@ -30,19 +30,43 @@ struct PathBeneathAttr {
     parent_fd: libc::c_int,
 }
 
-/// Where Windows drives are mounted (WSL), from the text of `/proc/mounts`.
+/// Is this a WSL guest? Any one sign is enough: the kernel's release names Microsoft, or the interop WSL registers or its sockets are there.
 #[must_use]
-pub fn windows_drives(mounts: &str) -> Vec<PathBuf> {
-    mounts
-        .lines()
-        .filter_map(|line| {
-            let mut f = line.split_whitespace();
-            let (_, at, kind, options) = (f.next()?, f.next()?, f.next()?, f.next()?);
-            let drive = kind == "drvfs" || (kind == "9p" && options.split([',', ';']).any(|o| o == "aname=drvfs"));
-            // the kernel writes a space, a tab, a newline and a backslash of a path as three octal digits
-            drive.then(|| PathBuf::from(at.replace("\\040", " ").replace("\\011", "\t").replace("\\012", "\n").replace("\\134", "\\")))
-        })
-        .collect()
+pub fn on_wsl() -> bool {
+    fs::read_to_string("/proc/sys/kernel/osrelease").is_ok_and(|r| r.to_ascii_lowercase().contains("microsoft"))
+        || Path::new("/proc/sys/fs/binfmt_misc/WSLInterop").exists()
+        || Path::new("/run/WSL").exists()
+}
+
+/// The mounts an app on WSL may not execute from, from the text of `/proc/mounts`: every share of the Windows host, the drives and the driver store alike,
+/// however it is served (`drvfs`, `9p`, `virtiofs`). Off WSL only a `drvfs` mount counts, so a virtual machine's own shares are left alone. The root is
+/// never one of them.
+///
+/// # Errors
+/// On WSL no Windows drive is recognised. A drive mounted in a way iris does not know would otherwise go unguarded and unsaid.
+pub fn windows_mounts(mounts: &str, wsl: bool) -> io::Result<Vec<PathBuf>> {
+    let mut denied = Vec::new();
+    let mut drive_seen = false;
+    for line in mounts.lines() {
+        let mut f = line.split_whitespace();
+        let (Some(_), Some(at), Some(kind), Some(options)) = (f.next(), f.next(), f.next(), f.next()) else { continue };
+        // the kernel writes a space, a tab, a newline and a backslash of a path as three octal digits
+        let at = PathBuf::from(at.replace("\\040", " ").replace("\\011", "\t").replace("\\012", "\n").replace("\\134", "\\"));
+        if at == Path::new("/") {
+            continue;
+        }
+        let drive = kind == "drvfs"
+            || (kind == "9p" && options.split([',', ';']).any(|o| o == "aname=drvfs"))
+            || (wsl && kind == "virtiofs" && !at.starts_with("/usr/lib/wsl"));
+        drive_seen |= drive;
+        if drive || (wsl && matches!(kind, "9p" | "virtiofs")) {
+            denied.push(at);
+        }
+    }
+    if wsl && !drive_seen {
+        return Err(io::Error::other("this is WSL and iris recognises no mounted Windows drive, so it cannot tell what to keep the app from running"));
+    }
+    Ok(denied)
 }
 
 /// A restriction made in this process and laid on each child it is [`Confinement::apply`]'d to.

@@ -190,7 +190,7 @@ impl Drop for Root {
 }
 
 fn world<'a>(root: &'a Root, exe: &'a Path) -> World<'a> {
-    World { env: &root.env, platform: Platform::current(), exe }
+    World { env: &root.env, platform: Platform::current(), exe, recheck: &|| Ok(()) }
 }
 
 fn assert_nothing_left(root: &Root) {

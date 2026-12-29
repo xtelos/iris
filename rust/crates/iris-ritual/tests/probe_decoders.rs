@@ -28,7 +28,7 @@ const FILE_READERS: &[(&str, usize, &str)] = &[
     ("iris-ritual/src/graduation.rs", 1, "`graduation.json`, the ledger committed in the repo"),
     ("iris-cdp-gen/src/lib.rs", 2, "the pinned protocol files and `PIN.json`, which the code generator reads at build time"),
     ("iris-session/src/localprofiles.rs", 1, "the profile files in `~/.config/iris` (their own reader, `pyjson`, which refuses what the Python's loader refuses)"),
-    ("iris-script/src/flow.rs", 1, "a flow document (its own reader, `pyjson`)"),
+    ("iris-script/src/flow.rs", 2, "a flow document (its own reader, `pyjson`): `load`, and `carries_placeholder`, which reads the file a save would replace"),
     ("iris-script/src/sandboxes.rs", 1, "`sandboxes.json` (its own reader, `pyjson::loads_text`)"),
     ("iris-script/src/credentials.rs", 1, "`credentials.json` (P8-39, its own reader, `pyjson::loads_text`: the box's file, never a page's text)"),
     ("iris-mcp/src/wire.rs", 1, "P8-40: one JSON-RPC line a CLIENT wrote on the server's stdin, read with `pyjson::loads_text` after an invalid byte inside a string became the escape `\\udcXX`: a lone surrogate (an escape the client sent, or one made of an invalid byte) lands as the stand-in the `NOT_UTF8` door refuses, which is the Python's own `_answer_message` refusal; never a page's text"),

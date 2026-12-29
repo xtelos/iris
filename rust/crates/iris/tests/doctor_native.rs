@@ -341,6 +341,12 @@ fn a_playwright_chromium_is_never_a_candidate_only_its_headless_shell_is() {
     std::fs::set_permissions(&shell, std::fs::Permissions::from_mode(0o755)).unwrap();
     let out = root.doctor(&[], &["--json"]);
     assert!(json(&out).contains("\"chrome_shell_state\": \"ok\""), "{}", json(&out));
+    assert!(json(&out).contains("not hash-checked"), "doctor says what it did not check: {}", json(&out));
+    // and one that another user could rewrite is not run at all: doctor names it and why
+    std::fs::set_permissions(&shell, std::fs::Permissions::from_mode(0o757)).unwrap();
+    let out = root.doctor(&[], &["--json"]);
+    let text = json(&out);
+    assert!(text.contains("\"chrome_shell_state\": \"absent\"") && text.contains("writable by everyone") && text.contains(&shell.display().to_string()), "{text}");
 }
 
 #[test]

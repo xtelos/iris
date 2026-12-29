@@ -544,6 +544,18 @@ pub struct OnceArgs {
     pub speed: f64,
 }
 
+/// The refusal of an act that holds a sign-in placeholder in a field the caller gave, naming the first such field and never its value; `None` when no field does.
+#[must_use]
+pub fn placeholder_refusal(verb: Option<&str>, fields: &[(&str, Option<&Value>)]) -> Option<Value> {
+    let (field, token) = fields.iter().find_map(|(field, v)| v.and_then(script_flow::placeholder_anywhere).map(|token| (field, token)))?;
+    Some(step_result(
+        script_flow::CREDENTIAL_STATE,
+        verb,
+        &format!("`{field}` carries the sign-in placeholder {token}, and an act never carries a credential: a login belongs to a profile's `login` flow, run by `iris verify`. Nothing was sent."),
+        vec![],
+    ))
+}
+
 impl OnceArgs {
     #[must_use]
     pub fn new(verb: &str, deadline: f64) -> OnceArgs {
@@ -568,6 +580,26 @@ impl OnceArgs {
             humanize: false,
             speed: crate::act::pacing::DEFAULT_SPEED,
         }
+    }
+
+    /// [`placeholder_refusal`] over every text the caller gave this act.
+    fn placeholder_refusal(&self) -> Option<Value> {
+        let text = |s: &Option<String>| s.clone().map(Value::Str);
+        let (ref_, at) = (text(&self.ref_), text(&self.at));
+        placeholder_refusal(
+            Some(&self.verb),
+            &[
+                ("value", Some(&self.value)),
+                ("to", self.to.as_ref()),
+                ("ref", ref_.as_ref()),
+                ("role", self.role.as_ref()),
+                ("name", self.name.as_ref()),
+                ("name_mode", self.name_mode.as_ref()),
+                ("offtree", self.offtree.as_ref()),
+                ("offtree_text", self.offtree_text.as_ref()),
+                ("at", at.as_ref()),
+            ],
+        )
     }
 
     /// `cli._locator_asked(args)`: whether the caller named a LOCATOR (`--role`, `--name`, `--nth`): any of the three means they did.
@@ -654,6 +686,10 @@ pub fn holds_text(verb: &str, value: &Value) -> bool {
 /// # Errors
 /// What a door raises that nothing under it catches (`KeyboardInterrupt`).
 pub fn act_once(d: &mut dyn Drive, sess: &mut SessionView<'_>, hooks: &mut dyn StepHooks, args: &OnceArgs, refuse_credential: bool) -> R<Value> {
+    // BEFORE ANYTHING IS READ, TYPED OR LOGGED: a logged step is what `flow.save` writes a flow from
+    if let Some(refused) = args.placeholder_refusal() {
+        return Ok(refused);
+    }
     let located = args.located();
     let generation = sess.refs.generation;
     let before = if located { None } else { Some(refs_before(d)) };
@@ -767,6 +803,10 @@ pub fn act_once(d: &mut dyn Drive, sess: &mut SessionView<'_>, hooks: &mut dyn S
 /// A PROMPT'S TEXT IS NEVER LOGGED, so `flow.save` has none to write: a prompt has no field type to read, and `window.prompt("password")` is a password. The row says `text_withheld`, and
 /// `text_answered` when the page received it (an accepted prompt), which is the step a saved flow cannot carry.
 pub fn dialog_once(d: &mut dyn Drive, ledger: &mut Ledger, hooks: &mut dyn StepHooks, verb: &str, value: Option<&str>, text_in: Option<&str>) -> (Value, bool) {
+    let (held_value, held_text) = (value.map(vs), text_in.map(vs));
+    if let Some(refused) = placeholder_refusal(Some(verb), &[("value", held_value.as_ref()), ("text", held_text.as_ref())]) {
+        return (refused, false);
+    }
     let res = answer_dialog(d, hooks, value.unwrap_or(""), text_in, 5.0);
     let state = res.get("state").and_then(Value::as_str).unwrap_or("").to_string();
     if state == "unverified:no-dialog" || state == "unverified:bad-value" || state == DIALOG_NOT_HELD_STATE {
@@ -837,6 +877,7 @@ pub fn act_steps(d: &mut dyn Drive, sess: &mut SessionView<'_>, hooks: &mut dyn 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::act::vocab::VERBS;
 
     fn step(items: Vec<(&str, Value)>) -> Value {
         Value::Dict(items.into_iter().map(|(k, v)| (k.to_string(), v)).collect())
@@ -1019,5 +1060,99 @@ mod tests {
         assert_eq!(parse_point("640, 320"), Ok((640, 320)));
         assert_eq!(parse_point("1,2,3").unwrap_err(), "--at takes x,y in CSS pixels, e.g. 640,320; got '1,2,3'");
         assert_eq!(parse_point("a,2").unwrap_err(), "--at takes whole numbers of CSS pixels, got 'a'");
+    }
+
+    /// A page that must not be reached: every read, dispatch and clock reading panics.
+    struct Untouched;
+
+    impl Drive for Untouched {
+        fn call(&mut self, _m: &str, _p: Option<Value>, _t: Option<f64>, _kw: &[(&str, Value)]) -> R<Value> {
+            panic!("a command was sent")
+        }
+        fn probe(&mut self, _e: &str, _t: f64, _main: bool) -> R<Value> {
+            panic!("the page was read")
+        }
+        fn resolve_node(&mut self, _b: i64, _t: f64, _main: bool) -> R<Value> {
+            panic!("the page was read")
+        }
+        fn pump(&mut self, _s: f64, _stop: bool, _buffer: bool) -> R<()> {
+            panic!("the pipe was read")
+        }
+        fn binding_calls(&mut self, _n: &str) -> Vec<String> {
+            panic!("the page was read")
+        }
+        fn held_input(&self) -> Option<Value> {
+            panic!("input was looked at")
+        }
+        fn set_held_input(&mut self, _r: Option<Value>) {
+            panic!("input was changed")
+        }
+        fn target_id(&self) -> Option<String> {
+            panic!("the target was read")
+        }
+        fn pending_dialog(&self) -> Option<Value> {
+            panic!("the dialog was read")
+        }
+        fn monotonic(&mut self) -> f64 {
+            panic!("the clock was read")
+        }
+        fn time(&mut self) -> f64 {
+            panic!("a step was stamped")
+        }
+        fn sleep(&mut self, _s: f64) {
+            panic!("iris waited")
+        }
+        fn urandom(&mut self, _n: usize) -> Vec<u8> {
+            panic!("randomness was read")
+        }
+        fn dialog_mark(&self) -> i64 {
+            panic!("the dialog log was read")
+        }
+        fn dialogs_since(&self, _mark: i64) -> Vec<Value> {
+            panic!("the dialog log was read")
+        }
+    }
+
+    #[test]
+    fn a_single_act_refuses_a_sign_in_placeholder_before_anything_is_typed_or_logged() {
+        type Set = fn(&mut OnceArgs, &str);
+        let fields: [(&str, Set); 9] = [
+            ("value", |a, t| a.value = vs(t)),
+            ("to", |a, t| a.to = Some(vs(t))),
+            ("ref", |a, t| a.ref_ = Some(t.to_string())),
+            ("role", |a, t| a.role = Some(Value::List(vec![vs("button"), vs(t)]))),
+            ("name", |a, t| a.name = Some(vs(t))),
+            ("name_mode", |a, t| a.name_mode = Some(vs(t))),
+            ("offtree", |a, t| a.offtree = Some(vs(t))),
+            ("offtree_text", |a, t| a.offtree_text = Some(vs(t))),
+            ("at", |a, t| a.at = Some(t.to_string())),
+        ];
+        for verb in VERBS {
+            for (field, set) in fields {
+                for token in ["{{user}}", "{{pass}}"] {
+                    let mut args = OnceArgs::new(verb, 1.0);
+                    set(&mut args, &format!("x {token}"));
+                    let mut refs = RefTable::new(crate::observe::KEEP_GENERATIONS, false);
+                    let mut ledger = Ledger::default();
+                    let mut view = SessionView { refs: &mut refs, nodes: None, ledger: &mut ledger, pointer: None };
+                    let res = act_once(&mut Untouched, &mut view, &mut crate::act::acts::NoHooks, &args, false).expect("a result");
+                    assert_eq!(res.get("state"), Some(&vs("refused:credential-step")), "{verb} {field}");
+                    let said = res.get("reason").and_then(Value::as_str).unwrap_or("");
+                    assert!(said.contains(&format!("`{field}` carries the sign-in placeholder {token}")), "{said}");
+                    assert!(!said.contains("x {{"), "the value is never echoed: {said}");
+                    assert!(ledger.steps.is_empty(), "{verb} {field}: nothing is logged");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_dialog_answer_holding_a_sign_in_placeholder_is_never_sent() {
+        for (value, text) in [(Some("accept"), Some("{{pass}}")), (Some("{{user}}"), None)] {
+            let mut ledger = Ledger::default();
+            let (res, logged) = dialog_once(&mut Untouched, &mut ledger, &mut crate::act::acts::NoHooks, "dialog", value, text);
+            assert_eq!(res.get("state"), Some(&vs("refused:credential-step")));
+            assert!(!logged && ledger.steps.is_empty());
+        }
     }
 }

@@ -110,7 +110,7 @@ fn probed() -> Probed {
 
 fn check(root: &Root, opts: &Options<'_>) -> Value {
     let exe = chrome();
-    browser_check(&root.env, Platform::current(), &Shell::Found { exe: &exe, probe: probed() }, opts)
+    browser_check(&root.env, Platform::current(), &Shell::Found { exe: &exe, probe: probed(), recheck: &|| Ok(()) }, opts)
 }
 
 fn text<'a>(v: &'a Value, key: &str) -> &'a str {
@@ -205,7 +205,7 @@ fn an_unchecked_browser_makes_the_report_not_ok_and_the_human_form_says_unknown_
     let exe = chrome();
     let insecure = answer("String(location.href)", false);
     for opts in [Options { timeout_s: 2.0, page_url: Some("about:blank"), probe_js: None }, Options { probe_js: Some(&insecure), ..Options::default() }] {
-        let report = media_report(&root.env, Platform::current(), &Shell::Found { exe: &exe, probe: probed() }, &opts);
+        let report = media_report(&root.env, Platform::current(), &Shell::Found { exe: &exe, probe: probed(), recheck: &|| Ok(()) }, &opts);
         assert_eq!(report.get("ok"), Some(&Value::Bool(false)), "{report:?}");
         let note = text(&report, "note");
         assert!(note.starts_with("the browser media check could not run: "), "{note}");
@@ -370,7 +370,7 @@ fn a_request_the_check_page_makes_to_a_loopback_listener_is_never_connected_but_
     let exe = chrome();
     // the check's own browser (the spec `browser_check` launches with): neither the page's request nor a navigation of the browser itself reaches the listener
     let spec = ScratchSpec { prefix: PROFILE_PREFIX, page: SCRATCH_PAGE, call_timeout_s: CHECK_TIMEOUT_S };
-    let world = World { env: &root.env, platform: Platform::current(), exe: &exe };
+    let world = World { env: &root.env, platform: Platform::current(), exe: &exe, recheck: &|| Ok(()) };
     let sb = ScratchBrowser::open_with(&world, &spec).expect("the check's browser");
     let (answer, after_fetch, connected) = reaches(sb.browser(), sb.page_uri(), &hits, port);
     assert!(answer.starts_with("blocked"), "the page's request must fail, got {answer:?}");

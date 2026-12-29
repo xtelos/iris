@@ -12,7 +12,7 @@ use std::os::unix::fs::{symlink, MetadataExt, PermissionsExt};
 use std::os::unix::net::UnixListener;
 use std::path::{Path, PathBuf};
 
-use iris_ritual::uploads::{cap_mb, root_allowed, stat_refusal, verify_open, verify_open_between, Checked, Judge, Window, MAX_FILES, MIB, STAGE_TOTAL_BYTES};
+use iris_ritual::uploads::{cap_mb, root_allowed, session_root, stat_refusal, verify_open, verify_open_between, Checked, Judge, RootRefusal, Window, MAX_FILES, MIB, STAGE_TOTAL_BYTES};
 use iris_state::dirs::Platform;
 use iris_verdict::Value;
 
@@ -666,6 +666,23 @@ fn only_a_root_the_human_listed_may_be_named_over_mcp() {
     assert!(!root_allowed(&format!("{}/out", w.root_real()), &human));
     // `..` is resolved by the kernel's rule, so a path that climbs out is judged where it lands
     assert!(!root_allowed(&format!("{}/sub/../../outside", w.root_real()), &human));
+}
+
+#[test]
+fn the_root_a_session_gets_is_one_the_humans_list_holds_even_if_the_path_is_swapped_after_the_first_look() {
+    let w = World::new("swap");
+    fs::create_dir_all(w.up.join("shared/sub")).unwrap();
+    let human = vec![w.root_real()];
+    let raw = format!("{}/shared/sub", w.root_real());
+    let judge = w.judge();
+    assert_eq!(session_root(&judge, &raw, Some(&human), &mut || {}), Ok(raw.clone()), "control: nothing swapped");
+    let got = session_root(&judge, &raw, Some(&human), &mut || {
+        fs::remove_dir(&raw).unwrap();
+        symlink(&w.outside, &raw).unwrap();
+    });
+    assert_eq!(got, Err(RootRefusal::NotAllowed));
+    // with no list (a person at a shell) the directory named is the control, wherever it leads
+    assert_eq!(session_root(&judge, &raw, None, &mut || {}), Ok(w.outside.to_string_lossy().into_owned()));
 }
 
 #[test]

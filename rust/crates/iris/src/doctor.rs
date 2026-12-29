@@ -438,11 +438,12 @@ pub fn report(world: &World) -> Result<(Value, bool), String> {
     let state = state_report(&sessions_file, &servers_file, &sessions_store, &servers_store);
 
     let (probe, mut note): (Probe, String) = match &disc {
-        Discovery::Found { exec, path, .. } => {
+        Discovery::Found { exec, path, source } => {
             let armed = testclock::arm(world.env).map(|_| testclock::refusal("run the browser probe"));
             let p = probe::probe_shell(exec, probe::TIMEOUT, armed.as_deref());
             let shown = printable(path);
             let n = match p.state {
+                "ok" if *source == discover::Source::PlaywrightCache => "ready (this build is Playwright's: its owner and permissions were checked, but it is not hash-checked, since iris holds no reference hash for it)".to_string(),
                 "ok" => "ready".to_string(),
                 "unprobed" => format!("iris could not check the binary at {shown}: {}", p.error.clone().unwrap_or_default()),
                 _ => format!("chrome-headless-shell is installed at {shown} and will not run: {}", p.error.clone().unwrap_or_default()),

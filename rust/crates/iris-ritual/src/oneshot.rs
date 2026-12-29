@@ -62,6 +62,16 @@ pub const NAVIGATE_BUDGET: Duration = Duration::from_secs(30);
 /// The default `call` timeout of the attach (`timeout=15.0`).
 pub const ATTACH_BUDGET: Duration = Duration::from_secs(15);
 
+impl World<'_> {
+    /// [`discover::recheck`] for this world: asked between a slot and a launch.
+    ///
+    /// # Errors
+    /// The refusal's sentence.
+    pub fn recheck(&self, exe: &Path) -> Result<(), String> {
+        discover::recheck(self.discovery, self.chrome_override.as_deref(), self.env, self.target, exe)
+    }
+}
+
 /// What the one-shot reads from outside itself, so a test gives it a private world.
 pub struct World<'a> {
     pub env: &'a dyn Env,
@@ -1002,6 +1012,18 @@ fn run_browser_inner(req: &Request, world: &World<'_>, hooks: &Hooks<'_>, prepar
         Ok(p) => p,
         Err(e) => return failed(format!("could not make a profile directory in {}: {e}", tmp.display())),
     };
+    // the slot may have been a long wait: what is about to run is judged again, now
+    if let Err(why) = world.recheck(exe) {
+        // what was measured before the wait stays, as in the slot refusals above
+        return Outcome::Result(result::unverified(&Unverified {
+            preflight: Some(&pf),
+            window,
+            resolver_rule: plan.rule.as_deref(),
+            call_allow_hosts: &widened,
+            arm: Some("refused:no-browser"),
+            ..Unverified::new(url, &result::say_widened(&why, call_hosts, blackhole, &local_hosts), blackhole)
+        }));
+    }
     let mut opts = LaunchOptions::new(exe, profile.path());
     let (w, h) = window.unwrap_or((1280, 800));
     opts.window = (u32::try_from(w).unwrap_or(u32::MAX), u32::try_from(h).unwrap_or(u32::MAX));
@@ -1377,6 +1399,7 @@ pub fn open_for_session(req: &Request, world: &World<'_>, window: Option<(i64, i
     };
     let tmp = dirs::temp_dir(world.env).map(PathBuf::from).map_err(|e| failed(format!("no usable temporary directory ({e:?})")))?;
     let profile = ProfileDir::create(&tmp).map_err(|e| failed(format!("could not make a profile directory in {}: {e}", tmp.display())))?;
+    world.recheck(&exe).map_err(|why| fail("refused:no-browser", why))?;
     let mut opts = LaunchOptions::new(exe.clone(), profile.path());
     let (w, h) = window.unwrap_or((1280, 800));
     opts.window = (u32::try_from(w).unwrap_or(u32::MAX), u32::try_from(h).unwrap_or(u32::MAX));

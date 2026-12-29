@@ -290,22 +290,37 @@ fn a_route_with_no_readiness_condition_is_refused_so_a_splash_never_reads_as_the
     w.assert_nothing_left();
 }
 
+/// An app run that sits waiting for its window, the app's side fully started.
+fn waiting(w: &World) -> std::process::Child {
+    w.put(&w.document(r#", "ready_timeout": 60"#), 0o600);
+    let child = w.command(&["verify", "desk", "/", "--json"]).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    while w.launches().is_empty() {
+        assert!(std::time::Instant::now() < until, "the app was never launched");
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    std::thread::sleep(std::time::Duration::from_millis(300));
+    child
+}
+
 #[test]
 fn an_iris_that_is_terminated_or_hung_up_takes_its_instance_with_it() {
-    for (signal, name) in [(libc::SIGTERM, "TERM"), (libc::SIGHUP, "HUP"), (libc::SIGINT, "INT")] {
-        let w = world(&format!("sig{signal}"));
+    // TERM and HUP arrive in pairs from one event (a closed terminal, `timeout`): a repeat must not cut the teardown short, early or in the middle of it
+    for (tag, signal, names) in [
+        ("term", libc::SIGTERM, &["TERM", "TERM", "TERM"][..]),
+        ("hup", libc::SIGHUP, &["HUP", "HUP", "HUP"][..]),
+        ("mix", libc::SIGTERM, &["TERM", "HUP", "TERM"][..]),
+        ("int", libc::SIGINT, &["INT"][..]),
+    ] {
+        let w = world(tag);
         w.mode("quiet");
-        w.put(&w.document(r#", "ready_timeout": 60"#), 0o600);
-        let mut child = w.command(&["verify", "desk", "/", "--json"]).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
-        let until = std::time::Instant::now() + std::time::Duration::from_secs(20);
-        while w.launches().is_empty() {
-            assert!(std::time::Instant::now() < until, "the app was never launched");
-            std::thread::sleep(std::time::Duration::from_millis(50));
+        let mut child = waiting(&w);
+        for (i, name) in names.iter().enumerate() {
+            std::thread::sleep(std::time::Duration::from_millis([0, 5, 300][i]));
+            assert!(Command::new("kill").args(["-s", name, &child.id().to_string()]).status().unwrap().success());
         }
-        std::thread::sleep(std::time::Duration::from_millis(300));
-        assert!(Command::new("kill").args(["-s", name, &child.id().to_string()]).status().unwrap().success());
         let status = child.wait().unwrap();
-        assert_eq!(std::os::unix::process::ExitStatusExt::signal(&status), Some(signal), "ended by the signal it was sent: {status:?}");
+        assert_eq!(std::os::unix::process::ExitStatusExt::signal(&status), Some(signal), "{tag}: ended by the signal it was sent first: {status:?}");
         w.assert_nothing_left();
     }
 }

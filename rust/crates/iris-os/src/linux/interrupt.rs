@@ -22,8 +22,9 @@ pub fn in_progress() -> bool {
 extern "C" fn on_sigint(sig: libc::c_int) {
     // SAFETY: `__errno_location` is async-signal-safe; the value is put back so the code this interrupted never sees the `write` below change it.
     let saved = unsafe { *libc::__errno_location() };
-    if IN_PROGRESS.swap(true, SeqCst) {
-        // A SECOND interrupt: no more cleanup. Default action back, and the signal again (both async-signal-safe).
+    let repeated = IN_PROGRESS.swap(true, SeqCst);
+    if repeated && sig == libc::SIGINT {
+        // A SIGINT AFTER the first signal is the operator insisting: no more cleanup. Default action back, and the signal again (both async-signal-safe).
         // SAFETY: a zeroed `sigaction` with the default handler; `raise` takes one integer.
         unsafe {
             let mut dfl: libc::sigaction = std::mem::zeroed();
@@ -32,7 +33,8 @@ extern "C" fn on_sigint(sig: libc::c_int) {
             libc::sigaction(sig, &raw const dfl, std::ptr::null_mut());
             libc::raise(sig);
         }
-    } else {
+    } else if !repeated {
+        // (a repeated SIGTERM or SIGHUP is ignored: one closed terminal or one `timeout` sends them in pairs, and the teardown is already running)
         TAKEN.store(sig, SeqCst);
         let fd = WRITE_FD.load(SeqCst);
         let byte = 1u8;

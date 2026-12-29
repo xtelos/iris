@@ -335,7 +335,15 @@ fn a_signal_ends_a_helper_that_does_not_carry_the_instance_folder() {
     let w = world("bare");
     w.mode("bare");
     let mut child = waiting(&w);
-    let helper: u32 = std::fs::read_to_string(w.root.join("app/helper")).expect("the helper was started").parse().unwrap();
+    // the stand-in starts the helper after it says it was launched: waited for, never assumed
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    let helper: u32 = loop {
+        if let Some(pid) = std::fs::read_to_string(w.root.join("app/helper")).ok().and_then(|t| t.parse().ok()) {
+            break pid;
+        }
+        assert!(std::time::Instant::now() < until, "the helper was never started");
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    };
     let pinned = iris_proc::pin::pin(helper).expect("the helper runs");
     let running = || std::fs::read_to_string(format!("/proc/{helper}/stat")).is_ok_and(|s| !s.rsplit_once(')').is_some_and(|(_, rest)| rest.trim_start().starts_with('Z')));
     assert!(running() && !w.processes().contains(&helper), "the control: the helper runs and nothing but its parent says whose it is");

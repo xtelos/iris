@@ -236,7 +236,8 @@ pub fn wait_within(spec: &Spec, timeout: Option<f64>, ceiling: f64, clock: &dyn 
     let last = loop {
         polls += 1;
         let reading = read(poll_timeout(deadline_s - (clock.now() - began)));
-        if reading.met {
+        // a cancelled call gets no further answer from the page, so waiting out the deadline only keeps the app up
+        if reading.met || iris_cdp::cancelled() {
             break reading;
         }
         let left = deadline_s - (clock.now() - began);

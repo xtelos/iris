@@ -529,6 +529,10 @@ fn snap_held(host: &Host<'_>, parsed: &Parsed, sid: &str) -> Value {
                 return snap("unverified:unsettled", url, Some(&format!("{}{clause}", emulation::describe_unsettled(v))), policy);
             }
         }
+        // an app's window is looked at again BEFORE anything of the capture is written: it may have left the origin since the look that let this call in
+        if let Some(why) = sess.app_problem() {
+            return snap("refused:target", url, Some(&why), policy);
+        }
         let Some(png) = png else {
             return snap("failed", url, Some(&format!("the browser did not answer with a capture{clause}")), policy);
         };

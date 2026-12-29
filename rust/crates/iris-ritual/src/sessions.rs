@@ -432,7 +432,7 @@ impl Session {
             return Some(format!("refused:target: the window left the app's origin {origin} and shows {shown}, so iris reads and drives nothing there; close this session"));
         }
         // installed (and read) on every look, so a document loaded since the last one has it before the next input
-        oneshot::guard(b, &self.page, origin).map(|asked| format!("refused:target: {asked}"))
+        oneshot::guard(b, &self.page, origin).unwrap_or_else(Some).map(|why| format!("refused:target: {why}"))
     }
 
     #[must_use]
@@ -1434,6 +1434,9 @@ impl<'a> Host<'a> {
         if let Err(e) = emulation::hold_size(b, &page, width, height, ATTACH_BUDGET.as_secs_f64()) {
             return failed(format!("its window could not be set to {width}x{height}: {e}"));
         }
+        if let Err(why) = oneshot::guard_new_documents(b, &page, origin) {
+            return failed(why);
+        }
         if let Err(e) = b.navigate(&page, url, Deadline::after(NAVIGATE_BUDGET)) {
             return match oneshot::navigation_of(url, &e) {
                 Some(nav) => refused("refused:no-document", &format!("{}; no session was opened", nav.reason), vec![]),
@@ -1442,6 +1445,9 @@ impl<'a> Host<'a> {
         }
         let clock = crate::settle::RealClock::new();
         let waited = ready::wait_within(&app.ready, Some(app.budget), app.budget, &clock, &mut |t| presence::read(b, &page, &app.ready, t));
+        if iris_cdp::cancelled() {
+            return failed("the call was cancelled while iris waited for the app to be ready".to_string());
+        }
         if !waited.met {
             return failed(format!("the readiness condition {} was not met within {:.0}s ({}), and a start-up screen is never handed out as the app", ready::describe(&app.ready), app.budget, waited.reason));
         }

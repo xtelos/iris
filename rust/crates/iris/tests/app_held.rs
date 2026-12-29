@@ -40,7 +40,10 @@ PAGES = {
     "/": """<!doctype html><title>Sample Desk</title><main id=m><h1>Welcome to Sample Desk</h1>
 <button onclick="document.getElementById('m').innerHTML='<h1>Choose a folder</h1><button>Open board</button>'">Get started</button>
 <a href="/settings">Settings</a> <a href="ELSEWHERE">Leave the app</a>
-<button onclick="setTimeout(function(){location.href='ELSEWHERE'},300)">Leave later</button></main>""",
+<button onclick="setTimeout(function(){location.href='ELSEWHERE'},300)">Leave later</button>
+<button onclick="setTimeout(function(){location.href='/auto'},1500)">Move on</button></main>""",
+    "/auto": """<title>Auto</title><h1>Welcome to Auto</h1><button>Still here</button><script>setTimeout(function(){location.href='ELSEWHERE'},600)</script>""",
+    "/opaque": "<!doctype html><title>Opaque</title><h1>Welcome, opaque</h1><a href=\'ELSEWHERE\'>Leave the app</a>",
     "/settings": "<!doctype html><title>Settings</title><h1>Welcome to Settings</h1><button>Save</button>",
 }
 
@@ -55,6 +58,9 @@ def serve(pages, hits):
             body = pages.get(self.path.split("?")[0].split("#")[0], "<h1>Elsewhere</h1>")
             self.send_response(200)
             self.send_header("Content-Type", "text/html")
+            if self.path == "/opaque":
+                # an opaque origin, which is what a document of a scheme not registered as standard has
+                self.send_header("Content-Security-Policy", "sandbox allow-scripts")
             self.end_headers()
             self.wfile.write(body.encode())
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
@@ -109,11 +115,23 @@ def pump(src, dst, lock, old, new, seen):
         while b"\0" in buf:
             raw, buf = buf.split(b"\0", 1)
             if seen(raw):
+                # an app whose Electron has no Navigation API, as far as the guard can tell
+                if flag("no-navigation-api"):
+                    raw = raw.replace(b"navigation.addEventListener", b"noSuchThing.addEventListener")
                 with lock:
                     send(dst, raw.replace(old, new) + b"\0")
 
+def flag(name):
+    return os.path.exists(os.path.join(here, name))
+
 def from_front(raw):
     ask = json.loads(raw)
+    if flag("jump-at-shot") and ask.get("method") == "Page.captureScreenshot":
+        # the app's main process loading another address between iris's look at the address and its capture
+        os.unlink(os.path.join(here, "jump-at-shot"))
+        with to_app:
+            send(w_in, json.dumps({"id": 900000002, "sessionId": ask["sessionId"], "method": "Page.navigate", "params": {"url": other + "shot"}}).encode() + b"\0")
+        time.sleep(1.5)
     if ask.get("sessionId") and ask.get("method") == "Page.enable":
         session[:] = [ask["sessionId"]]
     return True
@@ -130,7 +148,7 @@ def jumper():
                 send(w_in, json.dumps(ask).encode() + b"\0")
 
 threading.Thread(target=jumper, daemon=True).start()
-threading.Thread(target=pump, args=(r_out, to_iris, to_front, BASE, ORIGIN, lambda raw: not raw.startswith(b'{"id":900000001,')), daemon=True).start()
+threading.Thread(target=pump, args=(r_out, to_iris, to_front, BASE, ORIGIN, lambda raw: not raw.startswith(b'{"id":90000000')), daemon=True).start()
 pump(from_iris, w_in, to_app, ORIGIN, BASE, from_front)
 "##;
 
@@ -297,6 +315,21 @@ impl Server {
         let mut child = command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().unwrap();
         let (stdin, stdout) = (child.stdin.take(), BufReader::new(child.stdout.take().unwrap()));
         Server { child, stdin, stdout, id: 0 }
+    }
+
+    /// Send one line and wait for nothing.
+    fn send(&mut self, line: &str) {
+        let stdin = self.stdin.as_mut().unwrap();
+        writeln!(stdin, "{line}").unwrap();
+        stdin.flush().unwrap();
+    }
+
+    /// `iris_open`, not awaited.
+    fn begin_open(&mut self) -> i64 {
+        self.id += 1;
+        let line = format!(r#"{{"jsonrpc":"2.0","id":{},"method":"tools/call","params":{{"name":"iris_open","arguments":{{"repo":"desk"}}}}}}"#, self.id);
+        self.send(&line);
+        self.id
     }
 
     /// One tool call: the payload's text, parsed.
@@ -545,4 +578,93 @@ fn nothing_a_held_app_starts_can_open_the_users_browser() {
     let mut s = Server::start(command);
     s.open("");
     openers::assert_all_blocked(&w.root, &w.root.join("app"));
+}
+
+#[test]
+fn a_page_the_app_loads_by_itself_is_guarded_from_its_start() {
+    let w = world("newdoc");
+    let mut s = w.serve();
+    let sid = s.open("");
+    let acted = s.click(&sid, "button", "Move on");
+    assert_eq!(state(&acted), "acted", "{acted:?}");
+    // no call of iris's between the load of the next page and its own leaving
+    std::thread::sleep(Duration::from_secs(4));
+    assert_eq!(w.elsewhere_hits(), "", "the new page was not guarded: its navigation went out");
+    let seen = s.call("iris_observe", &format!(r#"{{"session":"{sid}"}}"#));
+    assert_eq!(state(&seen), "refused:target", "{seen:?}");
+    assert!(reason(&seen).contains("asked to navigate"), "{seen:?}");
+    assert!(s.names(&sid).contains("Still here"));
+}
+
+#[test]
+fn an_app_whose_window_cannot_be_guarded_is_not_held() {
+    let w = world("noapi");
+    std::fs::write(w.root.join("app/no-navigation-api"), "").unwrap();
+    let mut s = w.serve();
+    let out = s.call("iris_open", r#"{"repo":"desk"}"#);
+    assert_ne!(state(&out), "opened", "{out:?}");
+    assert!(reason(&out).contains("guard"), "{out:?}");
+    w.assert_nothing_left();
+}
+
+/// Every `.png` anywhere under `root`.
+fn pictures(root: &std::path::Path) -> Vec<PathBuf> {
+    let (mut found, mut dirs) = (Vec::new(), vec![root.to_path_buf()]);
+    while let Some(d) = dirs.pop() {
+        for e in std::fs::read_dir(d).into_iter().flatten().flatten() {
+            match e.file_type() {
+                Ok(t) if t.is_dir() => dirs.push(e.path()),
+                _ if e.path().extension().is_some_and(|x| x == "png") => found.push(e.path()),
+                _ => {}
+            }
+        }
+    }
+    found
+}
+
+#[test]
+fn a_window_that_leaves_as_it_is_photographed_leaves_no_picture() {
+    // into the session's own folder, and at a path the caller names
+    for named in [false, true] {
+        let w = world("shot");
+        let mut s = w.serve();
+        let sid = s.open("");
+        let args = if named { format!(r#","out":"{}","outside_root":true"#, w.root.join("asked.png").display()) } else { String::new() };
+        std::fs::write(w.root.join("app/jump-at-shot"), "").unwrap();
+        let out = s.call("iris_snap", &format!(r#"{{"session":"{sid}"{args}}}"#));
+        assert_eq!(state(&out), "refused:target", "{named}: {out:?}");
+        assert!(w.elsewhere_hits().contains("shot"), "the control: the window left during the snap");
+        assert_eq!(pictures(&w.root), Vec::<PathBuf>::new(), "{named}: a picture of the other origin was left");
+    }
+}
+
+#[test]
+fn an_open_that_is_cancelled_or_interrupted_stops_waiting_for_the_app() {
+    for interrupt in [false, true] {
+        let w = world("cancel");
+        let at = w.root.join("config/iris/profiles/desk.json");
+        let body = std::fs::read_to_string(&at).unwrap().replace(r#""text": "Welcome""#, r#""text": "Never there""#).replace(r#""ready_timeout": 30"#, r#""ready_timeout": 120"#);
+        std::fs::write(&at, body).unwrap();
+        let mut s = w.serve();
+        let id = s.begin_open();
+        w.assert_the_app_is_up();
+        std::thread::sleep(Duration::from_secs(3));
+        if interrupt {
+            assert!(Command::new("kill").args(["-s", "INT", &s.child.id().to_string()]).status().unwrap().success());
+            within(20, "the server is still waiting for the app", || s.child.try_wait().unwrap().is_some());
+        } else {
+            s.send(&format!(r#"{{"jsonrpc":"2.0","method":"notifications/cancelled","params":{{"requestId":{id}}}}}"#));
+        }
+        w.assert_nothing_left();
+    }
+}
+
+#[test]
+fn an_app_whose_documents_the_guard_cannot_watch_is_not_held() {
+    let w = world("opaque");
+    let mut s = w.serve();
+    let out = s.call("iris_open", r#"{"repo":"desk","route":"opaque"}"#);
+    assert_ne!(state(&out), "opened", "{out:?}");
+    assert!(reason(&out).contains("guard") && reason(&out).contains("opaque origin"), "{out:?}");
+    w.assert_nothing_left();
 }

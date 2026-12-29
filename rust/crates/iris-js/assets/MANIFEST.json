@@ -4,12 +4,12 @@
  "files": [
   {
    "path": "app_origin/ORIGIN_GUARD.js",
-   "sha256": "a4d3a5802147d0bcd95e01615b67646ef66e0c1e0cb31952535f6495e56d4e3d",
+   "sha256": "67ffe89378e5852253901fade8a5411b455d5c8f50a9161bbbd5378a1a421f1a",
    "license": "MIT OR Apache-2.0",
    "source": "iris-ritual/src/oneshot/app.rs:GUARD",
    "line": 1,
    "key": "app:GUARD",
-   "bytes": 312,
+   "bytes": 520,
    "lines": 1,
    "placeholders": [
     "/*@iris:origin*/"

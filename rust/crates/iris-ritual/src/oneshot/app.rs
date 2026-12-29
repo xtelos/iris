@@ -12,6 +12,7 @@ use iris_session::localprofiles::{self as profiles, App};
 /// The CSS size an app's window is judged at, whatever size it opened.
 pub(crate) const APP_WINDOW: (i64, i64) = (1280, 800);
 const WINDOW_POLL: Duration = Duration::from_millis(100);
+const GUARD_BUDGET: Duration = Duration::from_secs(5);
 
 /// What a run of an app profile needs beside the request.
 #[derive(Clone)]
@@ -143,11 +144,38 @@ pub(crate) fn top_url(b: &Browser, page: &Page) -> Option<String> {
 /// the last one cancelled, once. (A navigation the page did not ask for is not cancelable here: the address check beside it catches that.)
 const GUARD: &str = include_str!("../../../iris-js/assets/app_origin/ORIGIN_GUARD.js");
 
-/// Put the guard in the current document (again is a no-op) and read what it cancelled since the last look: the sentence, or `None`.
-pub(crate) fn guard(b: &Browser, page: &Page, origin: &str) -> Option<String> {
-    let asked = crate::closed::probe_top(b, page, &GUARD.replace("/*@iris:origin*/", &format!("{origin:?}")), 5.0).ok()?;
-    let asked = asked.as_str()?;
-    Some(format!("the window asked to navigate to {}, which is not under the app's origin {origin}; iris cancelled it and the window still shows the app", policy::redact(asked, 120)))
+fn guard_script(origin: &str) -> String {
+    GUARD.replace("/*@iris:origin*/", &format!("{origin:?}"))
+}
+
+/// Have every document the window loads from now on start with the guard, in iris's own world, before any script of the page's.
+pub(crate) fn guard_new_documents(b: &Browser, page: &Page, origin: &str) -> Result<(), String> {
+    let params = iris_cdp::codec::dict(vec![("source", s(&guard_script(origin))), ("worldName", s(iris_cdp::worlds::WORLD_NAME))]);
+    b.call(Some(&page.session), "Page.addScriptToEvaluateOnNewDocument", params, Deadline::after(ATTACH_BUDGET))
+        .map(|_| ())
+        .map_err(|e| format!("iris could not put its navigation guard in the app's new documents: {}", failure_text(&e, ATTACH_BUDGET)))
+}
+
+/// Put the guard in the current document (again is a no-op) and read what it cancelled since the last look: the sentence, or `None`. `Err` when the guard
+/// cannot be had: a window nothing guards is never driven as if nothing had been cancelled.
+pub(crate) fn guard(b: &Browser, page: &Page, origin: &str) -> Result<Option<String>, String> {
+    let script = guard_script(origin);
+    // a document being replaced under the look answers the next one
+    let until = Deadline::after(GUARD_BUDGET);
+    loop {
+        match crate::closed::probe_top(b, page, &script, GUARD_BUDGET.as_secs_f64()) {
+            Ok(asked) => {
+                return Ok(asked.as_str().map(|asked| {
+                    format!("the window asked to navigate to {}, which is not under the app's origin {origin}; iris cancelled it and the window still shows the app", policy::redact(asked, 120))
+                }));
+            }
+            Err(_) if b.pending_dialog().is_some() => return Ok(None),
+            Err(e) if until.expired() => {
+                return Err(format!("iris could not put its navigation guard in the window ({}), so a navigation away from {origin} would not be stopped, and it reads and drives nothing there", failure_text(&e, GUARD_BUDGET)));
+            }
+            Err(_) => std::thread::sleep(WINDOW_POLL),
+        }
+    }
 }
 
 /// `refused:target` when the document iris holds is no longer the app's (or cannot be read): nothing of it is judged or kept.

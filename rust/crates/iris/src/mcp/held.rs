@@ -86,6 +86,41 @@ pub(crate) fn vanished(sid: &str) -> (String, String) {
 /// # Errors
 /// The exception the Python's verb raises (a `--nth` that is not a whole number).
 pub fn answer(host: &Host<'_>, parsed: &Parsed, sid: &str) -> Out {
+    // never the session's lock for a session whose open has not answered: its sign-in holds it, and the call must be refused at once, not queued behind it
+    let app = !host.is_unrevealed(sid) && host.with_session(sid, |sess| sess.app.is_some()) == Some(true);
+    if !app {
+        return answer_held(host, parsed, sid);
+    }
+    let refusal = |state: &str, why: &str| step_result(state, Some(parsed.path), why, vec![("session", s(sid))]);
+    if let Some(what) = not_for_an_app(parsed) {
+        return Ok(refusal("refused:use", &format!("refused:use: {what} is not available on a session over an app profile, so nothing was done")));
+    }
+    // THE ONE ORIGIN, held before the verb reads or drives anything and again after it, so nothing of another document is answered
+    let problem = || host.with_session(sid, |sess| sess.app_problem()).flatten();
+    if let Some(why) = problem() {
+        return Ok(refusal("refused:target", &why));
+    }
+    let out = answer_held(host, parsed, sid)?;
+    Ok(match problem() {
+        Some(why) => refusal("refused:target", &why),
+        None => out,
+    })
+}
+
+/// What an app's session does not offer, by name: everything that needs a scratch tab (an app has its own windows and no other), that runs several inputs
+/// between two looks at the origin, or that moves the window's size.
+fn not_for_an_app(parsed: &Parsed) -> Option<String> {
+    let flag = |f: &str| parsed.value(f).is_some();
+    match parsed.path {
+        "look" | "tabs" | "tab switch" | "tab close" | "upload" | "baseline" => Some(parsed.path.to_string()),
+        "act" if flag("--steps") => Some("act with steps".to_string()),
+        "flow" if parsed.value("action") == Some("run") => Some("flow run".to_string()),
+        "snap" => ["--width", "--height", "--dpr"].into_iter().find(|f| flag(f)).map(|f| format!("snap with {}", f.trim_start_matches('-'))),
+        _ => None,
+    }
+}
+
+fn answer_held(host: &Host<'_>, parsed: &Parsed, sid: &str) -> Out {
     if crate::mcp::acting::handles(parsed) {
         return crate::mcp::acting::answer(host, parsed, sid);
     }

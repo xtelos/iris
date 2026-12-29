@@ -67,6 +67,10 @@ fn session_url(parsed: &Parsed, table: &Table, pin: Option<&iris_script::sandbox
     if let Some(url) = parsed.truthy("--url") {
         return Ok(url.to_string());
     }
+    // an app profile's route is a path of the app's own origin
+    if let Some(app) = parsed.truthy("--repo").and_then(|r| table.apps.get(r)).and_then(|p| p.app.as_ref()) {
+        return Ok(oneshot::url_in(&app.origin, parsed.value("--route").unwrap_or("/")));
+    }
     if let Some(sbx) = pin.filter(|_| parsed.value("--repo").is_some_and(|r| r.contains('@'))) {
         return Ok(crate::sandbox_run::url_for(sbx, parsed.value("--route").unwrap_or("/")));
     }
@@ -185,6 +189,20 @@ pub fn open(parsed: &Parsed, discovery: Mode) -> Answer {
             return bare("refused:no-login", &format!("profile {} declares no login, so iris has no flow to replay and no credential key to resolve", pystr::str_repr(name)));
         }
     }
+    // an app profile named (and no `--url`): the open launches the app, and needs the route's readiness condition
+    let mut app_open = None;
+    if let (None, Some(name)) = (parsed.truthy("--url"), repo)
+        && let Some((profile, spec)) = table.apps.get(name).and_then(|p| Some((p, p.app.clone()?)))
+    {
+        let route = parsed.value("--route").unwrap_or("/");
+        let Some(ready) = profile.ready_for(route).and_then(|d| iris_ritual::ready::spec_of_declared(&d)) else {
+            return refused("refused:use", &format!("refused:use: {name} declares no readiness condition for the route {route}, and without one the app's start-up screen would be driven as the app"), 2);
+        };
+        app_open = Some(Box::new(sessions::AppOpen { spec, ready, budget: profile.ready_timeout, hosts: profile.allow_hosts.clone() }));
+    }
+    let server = crate::mcp::shared::get();
+    // an app's background service outlives a signal that only kills this process: a terminated or hung-up shell takes the instance down first
+    let _scope = (app_open.is_some() && server.is_none()).then(|| iris_proc::interrupt::Scope::install_with_termination().ok()).flatten();
     let world = world_of(&env, discovery);
     // inside the MCP server this is the server's one host (holder `iris mcp`); in a CLI process a fresh one, as it always was
     let host = match crate::mcp::shared::host(world) {
@@ -192,7 +210,6 @@ pub fn open(parsed: &Parsed, discovery: Mode) -> Answer {
         Err(message) => return failure(message),
     };
     let host: &Host<'_> = &host;
-    let server = crate::mcp::shared::get();
     let request = OpenRequest {
         url: url.clone(),
         dpr_text: None,
@@ -219,6 +236,7 @@ pub fn open(parsed: &Parsed, discovery: Mode) -> Answer {
         // INSIDE THE SERVER A SIGN-IN IS PART OF THE OPEN: the frozen server runs the open and its sign-in as one serial call, so no other call can see the id before the open answers.
         // Here the handle exists as soon as the browser is up, so it is not drivable by any other call until the sign-in is over and the open answers (or the failed one is closed)
         unrevealed: server.is_some() && login_plan.is_some(),
+        app: app_open,
     };
     let mut res = host.open(&request);
     if res.get("state").and_then(Value::as_str) != Some("opened") {

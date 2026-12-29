@@ -160,7 +160,7 @@ demo-serve.json | start | uses start, and a profile file may use that only from 
 
 ## A desktop app iris launches
 
-A fourth power, `app`, says the name is not served at a port: it is an Electron app that `iris verify NAME ROUTE` launches itself, over the debugging pipe, into a throwaway instance. It names a program iris runs, so it needs `"format": 2` and passes the guard above. No command-line flag or MCP argument can grant it.
+A fourth power, `app`, says the name is not served at a port: it is an Electron app that iris launches itself, over the debugging pipe, into a throwaway instance. It names a program iris runs, so it needs `"format": 2` and passes the guard above. No command-line flag or MCP argument can grant it.
 
 ```json
 {
@@ -179,11 +179,22 @@ A fourth power, `app`, says the name is not served at a port: it is an Electron 
 
 `origin` is the one `scheme://host/` iris attaches to, navigates in and judges. `isolate` names the app's own state variables, each pointed into the throwaway folder along with `HOME`, `TMPDIR` and the XDG directories. `ready` (or `ready_by_route`) is required, so a start-up screen is never judged as the app; `ready_timeout` defaults to 90 seconds and is at most 180. The app gets none of the caller's environment except `PATH`, `USER`, `LOGNAME`, `LANG`, `SHELL` and the display. iris needs `DISPLAY`, and the app opens a real window. Linux only.
 
-An app profile takes `routes`, `settle`, `ready*`, `allow_hosts`, `optional_requests`, `stay` and `scrolls_horizontally`, and `verify` takes `--settle`, `--out`, `--outside-root`, `--stay`, `--allow-host`, `--allow-internal-hosts` and `--json`. Everything else is refused by name, and no other verb can use the profile. The host blackhole covers the app's pages, not what its own main process or background services send.
+An app profile takes `routes`, `settle`, `ready*`, `allow_hosts`, `optional_requests`, `stay` and `scrolls_horizontally`. Two things run it: `iris verify NAME ROUTE`, which judges one screen of a fresh copy, and a [held session](#holding-an-app-open), which lets you click through screens. `verify` takes `--settle`, `--out`, `--outside-root`, `--stay`, `--allow-host`, `--allow-internal-hosts` and `--json`. Everything else is refused by name, and no other verb can use the profile. The host blackhole covers the app's pages, not what its own main process or background services send or start.
 
 When the run ends, every process that names the throwaway folder is ended (a detached background service included) and the folder is removed. SIGINT, SIGTERM and SIGHUP do the same. A repeated SIGTERM or SIGHUP does not cut it short (a second ctrl-C does). After a SIGKILL of iris the service and the folder stay until the next app run removes them. A helper that the app handed an environment without the folder is found only through its parent, so it is missed if the app exits before iris does.
 
-`iris profiles` lists an app profile with `kind` `app` and `only_verb` `verify`. iris takes the first window of `origin` it sees, so an app that shows a start-up screen in a window of its own on that origin has that window judged.
+`iris profiles` lists an app profile with `kind` `app` and `verbs` `verify` and `session open`. iris takes the first window of `origin` it sees, so an app that shows a start-up screen in a window of its own on that origin has that window judged.
+
+### Holding an app open
+
+Over MCP, `iris_open {"repo": "NAME", "route": "/"}` launches the app, waits for the route's readiness condition and keeps the window. `iris_observe`, `iris_act`, `iris_check`, `iris_wait`, `iris_pause`, `iris_measure`, `iris_snap`, `iris_flow` with `action: "save"` and `iris_close` then work on it as on any [session](sessions.md). From a shell, `iris session open --repo NAME --route /` probes (opens and closes), `--hold` keeps the app until Ctrl-C or the TTL, and `iris session list` and `iris session close` work from any process.
+
+The session is held to the profile's `origin`. A click or a script that asks the window to navigate elsewhere is cancelled and answered `refused:target`. A window that got elsewhere without asking the page (the app's main process loading another address) is not read, photographed or driven: every verb but close answers `refused:target`. A new window the app opens is reported and closed, never followed.
+
+A held app refuses by name: `look`, `tabs`, `baseline`, `upload`, a recording, `act` with `steps`, `flow run`, `snap` at another size, and every open option that changes the window or reaches outside the page (`device`, `window`, `dpr`, `keep_tabs`, `allow_downloads`, `allow_uploads`, `allow_all_hosts`). The app is still a real program on your machine: what a button makes its own processes do (open your browser, send a request) happens.
+
+A held app ends on close, when its TTL runs out, when its server ends or is signalled, and, after a SIGKILL of iris, at the next iris command. Each way ends every process of the instance and removes its folder.
+
 
 ## Sandbox copies of a remote profile
 

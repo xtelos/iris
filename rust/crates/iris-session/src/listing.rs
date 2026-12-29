@@ -221,7 +221,7 @@ impl ProfileView {
 }
 
 /// An app profile as a row: the keys of [`listing`] in their order (nothing is served, so `port` is null and `scheme` and `host` are the origin's), `kind` `app`,
-/// and `only_verb` naming the one verb that runs it. `None` for a profile without the `app` power.
+/// and `verbs` naming the two verbs that run it. `None` for a profile without the `app` power.
 #[must_use]
 pub fn app_listing(p: &localprofiles::Profile) -> Option<Value> {
     let origin = &p.app.as_ref()?.origin;
@@ -240,7 +240,7 @@ pub fn app_listing(p: &localprofiles::Profile) -> Option<Value> {
             _ => {}
         }
     }
-    row.push(("only_verb".to_string(), Value::Str("verify".to_string())));
+    row.push(("verbs".to_string(), Value::List(vec![Value::Str("verify".to_string()), Value::Str("session open".to_string())])));
     Some(Value::Dict(row))
 }
 

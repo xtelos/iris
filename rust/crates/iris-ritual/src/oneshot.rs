@@ -865,6 +865,7 @@ pub fn chrome_shell(world: &World<'_>) -> Result<PathBuf, String> {
 
 mod app;
 pub use app::{prepare_app, under, url_in, AppRun};
+pub(crate) use app::{guard, launch, resolver_rule, top_url, AppUp, APP_WINDOW};
 mod proving;
 pub use proving::{open as open_for_prove, open_for_learn, open_for_record, open_for_record_planned, Learning, Look, OpenError, Proving, Recording, Stop};
 

@@ -144,6 +144,23 @@ pub fn contain_profile_dir(raw: &str, tmp: &TempRoot) -> Result<ContainedProfile
     Ok(ContainedProfileDir { path: norm })
 }
 
+/// The prefix of an app instance's folder (`iris_ritual::instance::PREFIX`).
+pub const APP_PREFIX: &str = "iris-app-";
+
+/// Is `raw`, as written, the folder of an app instance: directly inside the temp root and named [`APP_PREFIX`]`...`? Nothing is ever deleted on this
+/// answer; it only says which identity check a session's record takes.
+#[must_use]
+pub fn is_app_instance_dir(raw: &str, tmp: &TempRoot) -> bool {
+    let norm = path::normalize(raw);
+    norm == raw && path::normalize(&path::parent(&norm)) == tmp.0 && path::file_name(&norm).starts_with(APP_PREFIX)
+}
+
+/// Is the app instance folder a REAL directory this uid owns?
+#[must_use]
+pub fn is_real_app_dir_owned_by_us(raw: &str) -> bool {
+    fs::symlink_metadata(Path::new(raw)).is_ok_and(|m| m.is_dir() && Some(iris_os::files::owner_uid(&m)) == crate::identity::own_uid())
+}
+
 /// `session._SID_RE`: `s` and one or more ASCII digits, the whole string (`\A` and `\Z`, never `^` and `$`).
 #[must_use]
 pub fn is_minted_sid(sid: &str) -> bool {

@@ -267,7 +267,6 @@ fn what_needs_more_than_a_one_shot_look_is_refused_by_name_before_the_app_is_lau
     for args in [
         vec!["sweep", "desk", "--json"],
         vec!["serve", "desk", "--json"],
-        vec!["session", "open", "--repo", "desk", "--json"],
         vec!["baseline", "record", "b", "--repo", "desk", "--route", "/", "--json"],
         vec!["look", "--repo", "desk", "--route", "/", "--json"],
     ] {
@@ -357,19 +356,19 @@ fn a_signal_ends_a_helper_that_does_not_carry_the_instance_folder() {
 }
 
 #[test]
-fn an_app_profile_is_listed_and_named_as_known_and_marked_as_verify_only() {
+fn an_app_profile_is_listed_and_named_as_known_and_marked_with_its_two_verbs() {
     let w = world("list");
     w.put(&w.document(""), 0o600);
     for args in [vec!["profiles", "--json"], vec!["profiles", "--repo", "desk", "--json"]] {
         let out = w.iris(&args);
         let said = text(&out);
         assert!(out.status.success(), "{args:?}: {said}");
-        for want in [r#""count": 1"#, r#""name": "desk""#, r#""kind": "app""#, r#""only_verb": "verify""#, "sample-desk://app/"] {
+        for want in [r#""count": 1"#, r#""name": "desk""#, r#""kind": "app""#, r#""session open""#, "sample-desk://app/"] {
             assert!(said.contains(want), "{args:?}: {want}: {said}");
         }
     }
     let out = w.iris(&["verify", "nope", "/", "--json"]);
-    assert!(text(&out).contains("app profiles (verify only): desk"), "{}", text(&out));
+    assert!(text(&out).contains("app profiles (verify and session open only): desk"), "{}", text(&out));
     assert_eq!(w.launches(), "");
 }
 

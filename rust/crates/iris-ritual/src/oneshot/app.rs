@@ -1,4 +1,4 @@
-//! The one-shot over an APP iris launches itself (the `app` power of a profile file): the app on the debugging pipe in a throwaway instance
+//! An APP iris launches itself (the `app` power of a profile file), and the one-shot over it (a held session over one is `crate::sessions`): the app on the debugging pipe in a throwaway instance
 //! ([`crate::instance`]), its own window found by ORIGIN, then the same arm, navigation, watch and judge every verify takes. No preflight (there is no server),
 //! no headless browser and no debugging port, and iris never attaches to anything it did not launch.
 //!
@@ -6,11 +6,11 @@
 //! `origin`, builds every url it asks for under it, and reads the top document's url (the browser's own frame tree) before and after the capture.
 
 use super::*;
-use crate::instance::{Instance, Leftover};
+use crate::instance::{Instance, Leftover, Recorder};
 use iris_session::localprofiles::{self as profiles, App};
 
 /// The CSS size an app's window is judged at, whatever size it opened.
-const APP_WINDOW: (i64, i64) = (1280, 800);
+pub(crate) const APP_WINDOW: (i64, i64) = (1280, 800);
 const WINDOW_POLL: Duration = Duration::from_millis(100);
 
 /// What a run of an app profile needs beside the request.
@@ -49,20 +49,47 @@ pub fn prepare_app(req: &Request, run: AppRun, ready: (ready::Spec, Option<f64>)
     Ok(Prepared { exe, window: Some(APP_WINDOW), dpr: 1, device: None, widths: None, blackhole: true, call_hosts, ready: Some(ready), pin: None, app: Some(run) })
 }
 
-/// What an app launch holds, dropped in the order that is the teardown: the app (its process group ends), the slot, then the instance (every process that
-/// names its folder is ended and the folder removed).
-struct LiveApp {
-    _record: iris_proc::interrupt::Cleanup,
-    browser: Browser,
-    _slot: Option<slots::Slot>,
-    instance: Instance,
+/// An app launched into its instance, its window found. THE FIELD ORDER IS THE TEARDOWN: the tree is recorded while the app lives, then the app (its process
+/// group ends), then the instance (every process that names its folder, or descends from one, is ended and the folder removed).
+pub(crate) struct AppUp {
+    pub record: iris_proc::interrupt::Cleanup,
+    pub recorder: Recorder,
+    pub browser: Browser,
+    pub instance: Instance,
+    /// The target id of the app's own window.
+    pub target: String,
 }
 
-impl Drop for LiveApp {
-    fn drop(&mut self) {
-        // the parent links say who is the app's only while it lives
-        self.instance.record(self.browser.pid());
+/// The host rule an app runs under: nothing resolves but the hosts `widened` names.
+pub(crate) fn resolver_rule(widened: &[String]) -> String {
+    let mut rule = "MAP * ~NOTFOUND".to_string();
+    for host in widened.iter().filter(|h| plan::host_pattern(h)) {
+        rule.push_str(&format!(", EXCLUDE {host}"));
     }
+    rule
+}
+
+/// Launch the app of `spec` on the pipe into a throwaway instance and wait for its window. `Err` is (arm, sentence), with nothing left running.
+pub(crate) fn launch(world: &World<'_>, spec: &App, rule: &str, dialogs: DialogPolicy, budget: f64, leftover: Leftover) -> Result<AppUp, (Option<&'static str>, String)> {
+    let exe = PathBuf::from(&spec.exec);
+    let tmp = match dirs::temp_dir(world.env) {
+        Ok(t) => PathBuf::from(t),
+        Err(e) => return Err((None, format!("no usable temporary directory ({e:?})"))),
+    };
+    let instance = Instance::create(&tmp, spec, world.env, leftover).map_err(|why| (None, format!("the app was not launched: {why}")))?;
+    let args = iris_cdp::launch::app_args(&[format!("{}{rule}", plan::FLAG)], spec.dir.as_deref()).map_err(|e| (None, e.to_string()))?;
+    let cwd = spec.dir.as_ref().map_or_else(|| instance.home(), PathBuf::from);
+    let browser = Browser::open_pipe_isolated(&exe, args, instance.env(), &cwd, dialogs).map_err(|e| (None, format!("failed to start the app {}: {e}", exe.display())))?;
+    let record = instance.record_on_interrupt(browser.pid());
+    let recorder = instance.recorder(browser.pid());
+    let mut up = AppUp { record, recorder, browser, instance, target: String::new() };
+    {
+        let mut st = up.browser.emulated();
+        st.window = Some(APP_WINDOW);
+        st.dpr = Some(1.0);
+    }
+    up.target = wait_for_window(&up.browser, &spec.origin, Duration::from_secs_f64(budget))?;
+    Ok(up)
 }
 
 /// Wait for a window of the app's origin. `Err` is (arm, sentence).
@@ -107,9 +134,20 @@ fn wait_for_window(b: &Browser, origin: &str, budget: Duration) -> Result<String
 }
 
 /// The top document's url as the BROWSER names it (`Page.getFrameTree`), never as the page does.
-pub(super) fn top_url(b: &Browser, page: &Page) -> Option<String> {
+pub(crate) fn top_url(b: &Browser, page: &Page) -> Option<String> {
     let tree = b.call(Some(&page.session), "Page.getFrameTree", iris_cdp::codec::dict(vec![]), Deadline::after(ATTACH_BUDGET)).ok()?;
     tree.get("frameTree").and_then(|t| t.get("frame")).and_then(|f| f.get("url")).and_then(Value::as_str).map(str::to_string)
+}
+
+/// Put in iris's own world of the app's document: a navigation the PAGE asks for that leaves the origin is cancelled and remembered. Answers the address of
+/// the last one cancelled, once. (A navigation the page did not ask for is not cancelable here: the address check beside it catches that.)
+const GUARD: &str = include_str!("../../../iris-js/assets/app_origin/ORIGIN_GUARD.js");
+
+/// Put the guard in the current document (again is a no-op) and read what it cancelled since the last look: the sentence, or `None`.
+pub(crate) fn guard(b: &Browser, page: &Page, origin: &str) -> Option<String> {
+    let asked = crate::closed::probe_top(b, page, &GUARD.replace("/*@iris:origin*/", &format!("{origin:?}")), 5.0).ok()?;
+    let asked = asked.as_str()?;
+    Some(format!("the window asked to navigate to {}, which is not under the app's origin {origin}; iris cancelled it and the window still shows the app", policy::redact(asked, 120)))
 }
 
 /// `refused:target` when the document iris holds is no longer the app's (or cannot be read): nothing of it is judged or kept.
@@ -134,10 +172,7 @@ pub(super) fn run_app(req: &Request, world: &World<'_>, hooks: &Hooks<'_>, prepa
     let table = profiles::read(&iris_os::path::separated(&config, "profiles"));
     let local_hosts: Vec<String> = req.named_profile.as_ref().and_then(|n| table.apps.get(n)).map(|p| p.allow_hosts.clone()).unwrap_or_default();
     let widened = hostlist::merge(&[call_hosts, &local_hosts]);
-    let mut rule = "MAP * ~NOTFOUND".to_string();
-    for host in widened.iter().filter(|h| plan::host_pattern(h)) {
-        rule.push_str(&format!(", EXCLUDE {host}"));
-    }
+    let rule = resolver_rule(&widened);
     let refused = |arm: Option<&str>, reason: String| {
         Outcome::Result(result::unverified(&Unverified {
             window: Some(APP_WINDOW),
@@ -153,41 +188,16 @@ pub(super) fn run_app(req: &Request, world: &World<'_>, hooks: &Hooks<'_>, prepa
     if !prepared.exe.is_file() {
         return refused(None, format!("the app's binary is not there: {}", prepared.exe.display()));
     }
-    let slot = match acquire_slot(world.env, world.platform) {
+    let _slot = match acquire_slot(world.env, world.platform) {
         Ok(slot) => slot,
         Err(e) => return refused(None, e.reason),
     };
-    let tmp = match dirs::temp_dir(world.env) {
-        Ok(t) => PathBuf::from(t),
-        Err(e) => return refused(None, format!("no usable temporary directory ({e:?})")),
-    };
-    let instance = match Instance::create(&tmp, &run.spec, world.env, run.leftover.clone()) {
-        Ok(i) => i,
-        Err(why) => return refused(None, format!("the app was not launched: {why}")),
-    };
-    let args = match iris_cdp::launch::app_args(&[format!("{}{rule}", plan::FLAG)], run.spec.dir.as_deref()) {
-        Ok(a) => a,
-        Err(e) => return refused(None, e.to_string()),
-    };
-    let cwd = run.spec.dir.as_ref().map_or_else(|| instance.home(), PathBuf::from);
-    let browser = match Browser::open_pipe_isolated(&prepared.exe, args, instance.env(), &cwd, DialogPolicy::Dismiss) {
-        Ok(b) => b,
-        Err(e) => return refused(None, format!("failed to start the app {}: {e}", prepared.exe.display())),
-    };
-    let record = instance.record_on_interrupt(browser.pid());
-    let live = LiveApp { _record: record, browser, _slot: slot, instance };
-    {
-        let mut st = live.browser.emulated();
-        st.window = Some(APP_WINDOW);
-        st.dpr = Some(1.0);
-    }
-    let b = &live.browser;
-    let budget = Duration::from_secs_f64(run.budget);
-    let target = match wait_for_window(b, &run.spec.origin, budget) {
-        Ok(t) => t,
+    let live = match launch(world, &run.spec, &rule, DialogPolicy::Dismiss, run.budget, run.leftover.clone()) {
+        Ok(live) => live,
         Err((arm, why)) => return refused(arm, why),
     };
-    let page = match b.attach_target(&target, Deadline::after(ATTACH_BUDGET)) {
+    let b = &live.browser;
+    let page = match b.attach_target(&live.target, Deadline::after(ATTACH_BUDGET)) {
         Ok(p) => p,
         Err(e) => return refused(None, format!("the app's window could not be attached: {}", failure_text(&e, ATTACH_BUDGET))),
     };

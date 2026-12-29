@@ -10,8 +10,9 @@
 //! random and made by this run, so a process of the user's own copy of the app can never match. A daemon that detaches and outlives the app is found by the
 //! first test. Each signal goes through a pidfd, after the match is read again.
 //!
-//! **The end.** Drop (after the app's own process group is gone), an interrupt, and, for an iris that was SIGKILLed, the next launch: a folder whose recorded
-//! creator is dead is ended and removed (only one made in this pid namespace: from another, a live creator looks dead).
+//! **The end.** Drop (after the app's own process group is gone), an interrupt, and, for an iris that was SIGKILLed, the next iris that reaps (any verb) or launches
+//! an app: a folder whose recorded creator is dead is ended and removed (only one made in this pid namespace: from another, a live creator looks dead).
+//! Each look also records the descendants of whatever it finds, so a child that a background service handed a clean environment goes with that service.
 //! What could not be ended or removed is said in [`Leftover`], which the verb turns into `leaked-server`.
 
 use std::fs;
@@ -111,9 +112,16 @@ impl Instance {
         self.root.join("h")
     }
 
-    /// Remember who descends from `leader` NOW, while the parent links still say so.
-    pub fn record(&self, leader: u32) {
-        record_into(&self.recorded, leader);
+    /// A guard that remembers who descends from `leader` when it is dropped, while the parent links still say so: the holder drops it BEFORE the app.
+    #[must_use]
+    pub fn recorder(&self, leader: u32) -> Recorder {
+        Recorder { recorded: self.recorded.clone(), leader }
+    }
+
+    /// The instance's folder.
+    #[must_use]
+    pub fn root(&self) -> &Path {
+        &self.root
     }
 
     /// The same on an interrupt. Register it AFTER the app is spawned: jobs run latest first, so it looks before the app's own job kills it.
@@ -121,6 +129,18 @@ impl Instance {
     pub fn record_on_interrupt(&self, leader: u32) -> iris_proc::interrupt::Cleanup {
         let recorded = self.recorded.clone();
         iris_proc::interrupt::register(move || record_into(&recorded, leader))
+    }
+}
+
+/// See [`Instance::recorder`].
+pub struct Recorder {
+    recorded: Arc<Mutex<Vec<(u32, u64)>>>,
+    leader: u32,
+}
+
+impl Drop for Recorder {
+    fn drop(&mut self) {
+        record_into(&self.recorded, self.leader);
     }
 }
 
@@ -161,12 +181,21 @@ fn members(root: &str, recorded: &[(u32, u64)]) -> Vec<u32> {
 /// End every process of the instance and remove its folder. `None` when both are gone, else the sentence that says what is left.
 fn end(root: &Path, recorded: &[(u32, u64)]) -> Option<String> {
     let text = root.to_str()?;
+    let mut recorded = recorded.to_vec();
     let began = Instant::now();
     let mut first_seen: std::collections::BTreeMap<u32, Instant> = std::collections::BTreeMap::new();
     let mut quiet = 0;
     let mut left = Vec::new();
     while quiet < QUIET_LOOKS {
-        left = members(text, recorded);
+        left = members(text, &recorded);
+        // while their parent still lives: a child handed a clean environment has no other mark
+        for pid in &left {
+            for child in snapshot::descendants_of(*pid) {
+                if child.pid != std::process::id() && !recorded.contains(&(child.pid, child.starttime)) {
+                    recorded.push((child.pid, child.starttime));
+                }
+            }
+        }
         quiet = if left.is_empty() { quiet + 1 } else { 0 };
         for pid in &left {
             let since = *first_seen.entry(*pid).or_insert_with(Instant::now);
@@ -202,7 +231,7 @@ fn end(root: &Path, recorded: &[(u32, u64)]) -> Option<String> {
 
 /// End and remove every instance under `tmp` whose creator is dead (an iris that was SIGKILLed ran no teardown). A folder whose creator is alive, or that does
 /// not say who made it, is left alone.
-fn sweep_dead(tmp: &Path) {
+pub fn sweep_dead(tmp: &Path) {
     let Ok(entries) = fs::read_dir(tmp) else { return };
     for entry in entries.flatten() {
         let ours = entry.file_name().to_string_lossy().starts_with(PREFIX) && entry.metadata().is_ok_and(|m| m.is_dir() && Some(files::owner_uid(&m)) == snapshot::own_uid());

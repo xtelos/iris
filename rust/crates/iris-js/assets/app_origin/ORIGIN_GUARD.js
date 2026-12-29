@@ -1,0 +1,1 @@
+(()=>{const o=/*@iris:origin*/;let g=window.__irisGuard;if(!g){g=window.__irisGuard={blocked:null};navigation.addEventListener('navigate',e=>{const u=e.destination.url;if(e.cancelable&&e.downloadRequest===null&&!u.startsWith(o)){g.blocked=u;e.preventDefault();}});}const b=g.blocked;g.blocked=null;return b;})()

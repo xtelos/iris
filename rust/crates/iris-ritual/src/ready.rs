@@ -221,7 +221,15 @@ fn round2(x: f64) -> f64 {
 /// `presence.wait`: poll `read` until it is met or the deadline passes. ALWAYS reads at least once; the LAST reading decides, so a condition
 /// that was true once and is not now is unmet. `read` is given the timeout each page call of that poll may take.
 pub fn wait(spec: &Spec, timeout: Option<f64>, clock: &dyn Clock, read: &mut dyn FnMut(f64) -> Reading) -> Waited {
-    let deadline_s = sane_timeout(timeout);
+    wait_within(spec, timeout, consts::READY_MAX_TIMEOUT, clock, read)
+}
+
+/// [`wait`] with another ceiling: an app iris launches starts cold and may take longer than a served page does.
+pub fn wait_within(spec: &Spec, timeout: Option<f64>, ceiling: f64, clock: &dyn Clock, read: &mut dyn FnMut(f64) -> Reading) -> Waited {
+    let deadline_s = match timeout {
+        Some(v) if v.is_finite() => v.min(ceiling).max(0.0),
+        other => sane_timeout(other),
+    };
     let began = clock.now();
     let mut polls = 0_i64;
     let mut step = consts::READY_FIRST_POLL;

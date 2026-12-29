@@ -42,6 +42,7 @@ pub mod frames;
 pub mod graduation;
 pub mod hover;
 pub mod identity;
+pub mod instance;
 pub mod idna;
 pub mod keyboard;
 pub mod learn;

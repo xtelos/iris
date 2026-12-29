@@ -10,6 +10,8 @@ use std::sync::atomic::{AtomicBool, AtomicI32, Ordering::SeqCst};
 static WRITE_FD: AtomicI32 = AtomicI32::new(-1);
 /// Set by the handler on the first interrupt, never cleared: from then on the process is on its way to ending by the signal.
 static IN_PROGRESS: AtomicBool = AtomicBool::new(false);
+/// The signal that was taken first (SIGINT, or SIGTERM or SIGHUP under [`Termination`]): what the process ends by.
+static TAKEN: AtomicI32 = AtomicI32::new(libc::SIGINT);
 
 /// Has an interrupt been taken since this process started? Once true, the process is being ended by it.
 #[must_use]
@@ -17,20 +19,23 @@ pub fn in_progress() -> bool {
     IN_PROGRESS.load(SeqCst)
 }
 
-extern "C" fn on_sigint(_sig: libc::c_int) {
+extern "C" fn on_sigint(sig: libc::c_int) {
     // SAFETY: `__errno_location` is async-signal-safe; the value is put back so the code this interrupted never sees the `write` below change it.
     let saved = unsafe { *libc::__errno_location() };
-    if IN_PROGRESS.swap(true, SeqCst) {
-        // A SECOND interrupt: no more cleanup. Default action back, and the signal again (both async-signal-safe).
+    let repeated = IN_PROGRESS.swap(true, SeqCst);
+    if repeated && sig == libc::SIGINT {
+        // A SIGINT AFTER the first signal is the operator insisting: no more cleanup. Default action back, and the signal again (both async-signal-safe).
         // SAFETY: a zeroed `sigaction` with the default handler; `raise` takes one integer.
         unsafe {
             let mut dfl: libc::sigaction = std::mem::zeroed();
             dfl.sa_sigaction = libc::SIG_DFL;
             libc::sigemptyset(&raw mut dfl.sa_mask);
-            libc::sigaction(libc::SIGINT, &raw const dfl, std::ptr::null_mut());
-            libc::raise(libc::SIGINT);
+            libc::sigaction(sig, &raw const dfl, std::ptr::null_mut());
+            libc::raise(sig);
         }
-    } else {
+    } else if !repeated {
+        // (a repeated SIGTERM or SIGHUP is ignored: one closed terminal or one `timeout` sends them in pairs, and the teardown is already running)
+        TAKEN.store(sig, SeqCst);
         let fd = WRITE_FD.load(SeqCst);
         let byte = 1u8;
         // SAFETY: `write` of one byte from a live local to a non-blocking pipe descriptor; a full pipe (impossible with one byte ever sent) would fail, not block.
@@ -147,6 +152,73 @@ impl Drop for Handler {
             libc::sigaction(libc::SIGINT, &raw const self.old, std::ptr::null_mut());
         }
     }
+}
+
+/// The same handler on SIGTERM and SIGHUP, for a run whose teardown cannot be left to a later sweep (an app iris launched leaves a daemon of its own
+/// running). Only a signal still at its DEFAULT action is taken: one that is ignored stays ignored, and one somebody else handles (the MCP server's own stop,
+/// which lets the call in flight finish) is left to them. Dropping it puts each previous disposition back.
+pub struct Termination {
+    old: Vec<(libc::c_int, libc::sigaction)>,
+}
+
+impl Termination {
+    /// Take whichever of the two are at their default action. Call [`wake_pipe`] first.
+    #[must_use]
+    pub fn install() -> Termination {
+        let mut taken = Vec::new();
+        for sig in [libc::SIGTERM, libc::SIGHUP] {
+            // SAFETY: as in `Handler::install`: a read of the current action, then a handler that does only async-signal-safe work, with the old action kept
+            // for `drop`.
+            unsafe {
+                let mut current: libc::sigaction = std::mem::zeroed();
+                if libc::sigaction(sig, std::ptr::null(), &raw mut current) != 0 || current.sa_sigaction != libc::SIG_DFL {
+                    continue;
+                }
+                let mut new: libc::sigaction = std::mem::zeroed();
+                new.sa_sigaction = on_sigint as *const () as usize;
+                libc::sigemptyset(&raw mut new.sa_mask);
+                if libc::sigaction(sig, &raw const new, std::ptr::null_mut()) == 0 {
+                    taken.push((sig, current));
+                }
+            }
+        }
+        Termination { old: taken }
+    }
+
+    /// Was neither signal taken?
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.old.is_empty()
+    }
+}
+
+impl Drop for Termination {
+    fn drop(&mut self) {
+        for (sig, old) in &self.old {
+            // SAFETY: restores the action `install` read; the pointer is to a live `sigaction`.
+            unsafe {
+                libc::sigaction(*sig, old, std::ptr::null_mut());
+            }
+        }
+    }
+}
+
+/// End this process BY the signal that was taken, so the caller reads the signal and never an exit code.
+pub fn die_as_taken() -> ! {
+    let sig = TAKEN.load(SeqCst);
+    if sig == libc::SIGINT {
+        super::sys::die_by_interrupt()
+    }
+    // SAFETY: the default action back for the signal that was taken, and the same signal again.
+    unsafe {
+        let mut dfl: libc::sigaction = std::mem::zeroed();
+        dfl.sa_sigaction = libc::SIG_DFL;
+        libc::sigemptyset(&raw mut dfl.sa_mask);
+        libc::sigaction(sig, &raw const dfl, std::ptr::null_mut());
+        libc::raise(sig);
+    }
+    std::thread::sleep(std::time::Duration::from_secs(1));
+    std::process::exit(128 + sig)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

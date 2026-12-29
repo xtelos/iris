@@ -42,6 +42,14 @@ pub struct Page {
     pub target_id: String,
 }
 
+/// What the child gets besides its arguments.
+enum Surroundings {
+    /// iris's own environment and working directory, with the caller's variables over them.
+    Inherited,
+    /// Only the caller's variables, in this working directory.
+    Only(std::path::PathBuf),
+}
+
 /// A live browser.
 pub struct Browser {
     pub(crate) shared: Arc<Shared>,
@@ -131,6 +139,16 @@ impl Browser {
     /// [`Browser::open_pipe`] with `env` set on the child over the environment it inherits: each `(name, value)` replaces the inherited variable of that
     /// name. The one caller that needs it is a pinned sandbox run (D-14), whose browser gets a private `HOME` that holds its own certificate store.
     pub fn open_pipe_env(program: &std::path::Path, args: Vec<String>, env: &[(String, String)], dialogs: DialogPolicy, trace: bool) -> Result<Browser, LaunchError> {
+        Browser::spawn_on_pipe(program, args, env, Surroundings::Inherited, dialogs, trace)
+    }
+
+    /// [`Browser::open_pipe`] for an app iris launches into a throwaway instance: the child's environment is EXACTLY `env` (nothing of iris's own is inherited)
+    /// and its working directory is `cwd`.
+    pub fn open_pipe_isolated(program: &std::path::Path, args: Vec<String>, env: &[(String, String)], cwd: &std::path::Path, dialogs: DialogPolicy) -> Result<Browser, LaunchError> {
+        Browser::spawn_on_pipe(program, args, env, Surroundings::Only(cwd.to_path_buf()), dialogs, false)
+    }
+
+    fn spawn_on_pipe(program: &std::path::Path, args: Vec<String>, env: &[(String, String)], around: Surroundings, dialogs: DialogPolicy, trace: bool) -> Result<Browser, LaunchError> {
         launch::refuse_forbidden(&args)?;
         let env = env.to_vec();
         let pipes = Pipes::make().map_err(|e| LaunchError::Spawn(format!("the pipes: {e}")))?;
@@ -139,6 +157,9 @@ impl Browser {
         let rest = args;
         let spawned = supervisor.spawn(Spec::browser(program).keeping(grant.keep_fds()), move |cmd: &mut Command| {
             cmd.args(&rest);
+            if let Surroundings::Only(cwd) = &around {
+                cmd.env_clear().current_dir(cwd);
+            }
             for (name, value) in &env {
                 cmd.env(name, value);
             }

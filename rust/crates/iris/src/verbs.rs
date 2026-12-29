@@ -68,7 +68,13 @@ pub(crate) fn unknown_reason(name: &str, table: &Table) -> String {
 
 /// [`unknown_reason`] for a repo that may not have been given at all: the Python formats `None` with `%r`, so a run that named no repo says `unknown repo None`.
 pub(crate) fn unknown_reason_of(name: Option<&str>, table: &Table) -> String {
+    if let Some(app) = name.filter(|n| table.apps.contains_key(*n)) {
+        return format!("{} is an app profile: only `iris verify {app} ROUTE` runs it. Serving, sweeping, sessions, look, contrast, baselines, film and recurrence are not available for an app yet", pystr::str_repr(app));
+    }
     let mut shown = format!("unknown repo {}; known: {}", name.map_or_else(|| "None".to_string(), pystr::str_repr), known(table).join(", "));
+    if !table.apps.is_empty() {
+        shown.push_str(&format!("; app profiles (verify only): {}", table.apps.keys().cloned().collect::<Vec<_>>().join(", ")));
+    }
     for row in table.invalid.iter().filter(|r| name.is_some() && r.stem.as_deref() == name) {
         let problem = match &row.key {
             Some(k) => format!("{k}: {}", row.reason),
@@ -123,8 +129,8 @@ pub fn profiles(repo: Option<&str>, as_json: bool) -> Answer {
                 Ok(Resolved::NotASandbox) => {}
             }
         }
-        return match view_of(name, &table) {
-            Some(view) => Answer { stdout: doctor::render_rows(rows_payload(vec![listing::listing(&view)]), "profiles", as_json), stderr: String::new(), code: 0 },
+        return match table.apps.get(name).and_then(listing::app_listing).or_else(|| view_of(name, &table).map(|v| listing::listing(&v))) {
+            Some(row) => Answer { stdout: doctor::render_rows(rows_payload(vec![row]), "profiles", as_json), stderr: String::new(), code: 0 },
             None => emit(
                 Value::Dict(vec![
                     ("state".to_string(), Value::Str("unknown-repo".to_string())),
@@ -136,6 +142,7 @@ pub fn profiles(repo: Option<&str>, as_json: bool) -> Answer {
         };
     }
     let mut rows: Vec<Value> = known(&table).iter().filter_map(|n| view_of(n, &table)).map(|v| listing::listing(&v)).collect();
+    rows.extend(table.apps.values().filter_map(listing::app_listing));
     // declared sandboxes follow the shipped rows, same fixed shape; a broken file costs these rows and never the shipped ones
     for (_, sbx) in sandboxes::names(&sandboxes_file) {
         if let Some(base) = view_of(&sbx.base, &table) {
@@ -468,7 +475,7 @@ mod tests {
     use iris_session::localprofiles::Profile;
 
     fn table_of(profiles: Vec<Profile>) -> Table {
-        Table { dir: String::new(), state: "ok", note: None, profiles: profiles.into_iter().map(|p| (p.name.clone(), p)).collect(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false }
+        Table { dir: String::new(), state: "ok", note: None, profiles: profiles.into_iter().map(|p| (p.name.clone(), p)).collect(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false }
     }
 
     #[test]

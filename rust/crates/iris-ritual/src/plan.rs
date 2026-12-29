@@ -252,7 +252,7 @@ mod tests {
 
     #[test]
     fn a_profile_file_widens_its_own_origin_only() {
-        let mut table = Table { dir: String::new(), state: "ok", note: None, profiles: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
+        let mut table = Table { dir: String::new(), state: "ok", note: None, profiles: Default::default(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
         table.profiles.insert(
             "demo".to_string(),
             iris_session::localprofiles::Profile { name: "demo".into(), port: 3000, host: "localhost".into(), allow_hosts: vec!["*.cdn.example".into()], ..Default::default() },
@@ -262,7 +262,7 @@ mod tests {
         assert_eq!(allow_hosts_for_url("http://127.0.0.1:3000/", &entries), vec!["*.cdn.example".to_string()]);
         assert!(allow_hosts_for_url("http://localhost:3001/", &entries).is_empty());
         // and with no file iris ships no profile to widen anything
-        let none = effective_profiles(&Table { dir: String::new(), state: "absent", note: None, profiles: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false });
+        let none = effective_profiles(&Table { dir: String::new(), state: "absent", note: None, profiles: Default::default(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false });
         assert!(allow_hosts_for_url("http://localhost:3000/", &none).is_empty());
     }
 }

@@ -220,6 +220,30 @@ impl ProfileView {
     }
 }
 
+/// An app profile as a row: the keys of [`listing`] in their order (nothing is served, so `port` is null and `scheme` and `host` are the origin's), `kind` `app`,
+/// and `only_verb` naming the one verb that runs it. `None` for a profile without the `app` power.
+#[must_use]
+pub fn app_listing(p: &localprofiles::Profile) -> Option<Value> {
+    let origin = &p.app.as_ref()?.origin;
+    let (scheme, host) = origin.trim_end_matches('/').split_once("://")?;
+    let Value::Dict(mut row) = listing(&ProfileView::local(p)) else { return None };
+    let urls: Vec<Value> = p.routes.iter().map(|r| Value::Str(format!("{origin}{}", r.trim_start_matches('/')))).collect();
+    for (key, value) in &mut row {
+        match key.as_str() {
+            "landing" => *value = urls.first().cloned().unwrap_or(Value::Null),
+            "urls" => *value = Value::List(urls.clone()),
+            "host" => *value = Value::Str(host.to_string()),
+            "port" => *value = Value::Null,
+            "scheme" => *value = Value::Str(scheme.to_string()),
+            "remote" | "shadows" => *value = Value::Bool(false),
+            "kind" => *value = Value::Str("app".to_string()),
+            _ => {}
+        }
+    }
+    row.push(("only_verb".to_string(), Value::Str("verify".to_string())));
+    Some(Value::Dict(row))
+}
+
 /// `profiles.is_remote`: a host that is not one of the local ones. Absence counts as remote.
 #[must_use]
 pub fn is_remote(host: &str) -> bool {

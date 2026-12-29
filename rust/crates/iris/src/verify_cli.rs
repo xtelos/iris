@@ -305,6 +305,9 @@ const VERIFY_HEIGHT: i64 = 800;
 
 fn run(parsed: &Parsed, repo: &str, route: &str, found: Lookup, table: &Table, discovery: Mode) -> Answer {
     let as_json = parsed.flags.contains(&"--json");
+    if let Some(app) = table.apps.get(repo) {
+        return run_app(parsed, repo, route, app, table, discovery);
+    }
     let prof = match found {
         Lookup::SandboxRefused(message) => return crate::serve::sandbox_refusal(&message, as_json),
         Lookup::Unknown => {
@@ -399,6 +402,63 @@ fn run(parsed: &Parsed, repo: &str, route: &str, found: Lookup, table: &Table, d
     emit(result, repo, table, as_json, flag("--keyboard"))
 }
 
+/// The flags an app's one look takes. Every other flag of `verify` is refused by name: each needs a second load, a tab iris makes, a press in the app (a debug
+/// press counts as the person's own) or a size nobody measured an app at.
+const APP_FLAGS: &[&str] = &["--settle", "--out", "--outside-root", "--stay", "--allow-host", "--allow-internal-hosts", "--json"];
+const VERIFY_FLAGS: &[&str] = &[
+    "--dpr", "--device", "--out", "--outside-root", "--settle", "--repeat", "--film", "--film-seconds", "--recurrence", "--widths", "--contrast", "--a11y", "--keyboard", "--stay",
+    "--after", "--allow-host", "--allow-internal-hosts", "--json",
+];
+
+/// `verify NAME ROUTE` of an APP profile: the refusals, then one launch.
+fn run_app(parsed: &Parsed, repo: &str, route: &str, app: &Profile, table: &Table, discovery: Mode) -> Answer {
+    let as_json = parsed.flags.contains(&"--json");
+    let spec = app.app.clone().expect("the apps of a table have the power");
+    let url = oneshot::url_in(&spec.origin, route);
+    let refuse = |arm: &str, reason: String| {
+        let v = iris_ritual::result::unverified(&iris_ritual::result::Unverified { arm: Some(arm), ..iris_ritual::result::Unverified::new(&url, &reason, true) });
+        emit(v, repo, table, as_json, false)
+    };
+    let asked: Vec<&str> = VERIFY_FLAGS.iter().copied().filter(|f| !APP_FLAGS.contains(f) && (parsed.value(f).is_some() || parsed.flags.contains(f))).collect();
+    if !asked.is_empty() {
+        return refuse("refused:use", format!("refused:use: {} is not available for an app profile yet, so nothing was launched (it takes {})", asked.join(", "), APP_FLAGS.join(", ")));
+    }
+    let Some(ready) = app.ready_for(route).and_then(|spec| ready::spec_of_declared(&spec)) else {
+        return refuse("refused:use", format!("refused:use: {repo} declares no readiness condition for the route {route}, and without one the app's start-up screen would be judged as the app"));
+    };
+    let env = ProcessEnv;
+    let leftover: iris_ritual::instance::Leftover = Default::default();
+    let request = Request {
+        url: url.clone(),
+        allow_hosts: parsed.flags.contains(&"--allow-host").then(|| parsed.all("--allow-host")),
+        allow_internal_hosts: parsed.flags.contains(&"--allow-internal-hosts"),
+        dpr: 1,
+        settle: Some(parsed.value("--settle").and_then(iris_verdict::pystr::float_from_str).unwrap_or(app.settle)),
+        judge: Some(crate::side_cli::judge_for(false, false)),
+        stay: app.stay || parsed.flags.contains(&"--stay"),
+        optional_requests: app.optional_requests.clone(),
+        wide_by_design: app.scrolls_horizontally,
+        named_profile: Some(repo.to_string()),
+        ..Request::default()
+    };
+    let run = oneshot::AppRun { spec, budget: app.ready_timeout, leftover: leftover.clone() };
+    let prepared = match oneshot::prepare_app(&request, run, (ready, Some(app.ready_timeout))) {
+        Ok(p) => p,
+        Err(refusal) => return emit(refusal, repo, table, as_json, false),
+    };
+    let scope = iris_proc::interrupt::Scope::install_with_termination().ok();
+    let mut won = crate::shoot::execute(parsed, &request, &prepared, discovery, &env, &url);
+    drop(scope);
+    if won.result.get("arm").and_then(Value::as_str) == Some("refused:target") {
+        won.png = None;
+    }
+    let leak = leftover.lock().unwrap_or_else(std::sync::PoisonError::into_inner).take();
+    won.result = with_server_leak(won.result, leak.map(|why| ("leaked-server", why)));
+    profile_run::stamp(&mut won.result, repo, table);
+    let result = crate::shoot::finish_run(won, parsed, &env);
+    emit(result, repo, table, as_json, false)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -427,11 +487,11 @@ mod tests {
             powers: vec!["host", "login"],
             ..Profile::default()
         };
-        Table { dir: String::new(), state: "ok", note: None, profiles: [demo, remote].into_iter().map(|p| (p.name.clone(), p)).collect(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false }
+        Table { dir: String::new(), state: "ok", note: None, profiles: [demo, remote].into_iter().map(|p| (p.name.clone(), p)).collect(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false }
     }
 
     fn no_files() -> Table {
-        Table { dir: String::new(), state: "absent", note: None, profiles: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false }
+        Table { dir: String::new(), state: "absent", note: None, profiles: Default::default(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false }
     }
 
     fn found(repo: &str, table: &Table) -> Prof {

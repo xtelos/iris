@@ -453,6 +453,8 @@ pub struct Prepared {
     /// The sandbox this run resolved (a `--url` on the remote host's name, or a `<remote>@<name>` repo): the one address the preflight dials, the one certificate it
     /// trusts and the one key the browser is told to accept.
     pin: Option<Sandbox>,
+    /// Set for an app profile ([`prepare_app`]): the run launches that app instead of the browser at `exe`.
+    app: Option<AppRun>,
 }
 
 /// Run one `iris shoot` as far as the answers that return before the page is judged.
@@ -592,7 +594,7 @@ pub fn prepare(req: &Request, world: &World<'_>) -> Result<Prepared, Value> {
         }
     };
 
-    Ok(Prepared { exe, window, dpr: launch_dpr, device, widths, blackhole, call_hosts, ready, pin })
+    Ok(Prepared { exe, window, dpr: launch_dpr, device, widths, blackhole, call_hosts, ready, pin, app: None })
 }
 
 impl Prepared {
@@ -716,7 +718,7 @@ pub fn prepare_verify(req: &Request, world: &World<'_>, pin: Option<Sandbox>, re
         Some(Ok(w)) => Some(w),
         Some(Err(why)) => return Err(result::unverified(&Unverified::new(url, &format!("invalid --widths: {why}"), true))),
     };
-    Ok(Prepared { exe, window, dpr: launch_dpr, device, widths, blackhole: true, call_hosts, ready, pin })
+    Ok(Prepared { exe, window, dpr: launch_dpr, device, widths, blackhole: true, call_hosts, ready, pin, app: None })
 }
 
 /// A refusal of `cmd_prove` that comes BEFORE a browser: the state, the url it names and the sentence, in `prove.result`'s own shape (not a verdict's).
@@ -767,7 +769,7 @@ pub fn prepare_prove(req: &Request, world: &World<'_>, pin: Option<Sandbox>, rea
         Discovery::Found { exec, .. } => PathBuf::from(exec),
         other => return Err(ProveRefusal { state: "unverified".to_string(), url: url.to_string(), reason: no_browser_sentence(&other) }),
     };
-    Ok(Prepared { exe, window: None, dpr: req.dpr.max(1), device: None, widths: None, blackhole: true, call_hosts, ready, pin })
+    Ok(Prepared { exe, window: None, dpr: req.dpr.max(1), device: None, widths: None, blackhole: true, call_hosts, ready, pin, app: None })
 }
 
 /// A refusal of `cmd_sweep` that comes BEFORE a browser: the state and the sentence, in `sweep.result`'s own shape. `with_states` says whether the refusal names the profile's
@@ -828,7 +830,7 @@ pub fn prepare_sweep(req: &Request, world: &World<'_>, pin: Option<Sandbox>, dev
             }
         }
     }
-    Ok(Prepared { exe, window, dpr, device: chosen, widths: None, blackhole: true, call_hosts, ready: None, pin })
+    Ok(Prepared { exe, window, dpr, device: chosen, widths: None, blackhole: true, call_hosts, ready: None, pin, app: None })
 }
 
 impl Prepared {
@@ -861,13 +863,18 @@ pub fn chrome_shell(world: &World<'_>) -> Result<PathBuf, String> {
     }
 }
 
+mod app;
+pub use app::{prepare_app, under, url_in, AppRun};
 mod proving;
 pub use proving::{open as open_for_prove, open_for_learn, open_for_record, open_for_record_planned, Learning, Look, OpenError, Proving, Recording, Stop};
 
 fn run_browser(req: &Request, world: &World<'_>, hooks: &Hooks<'_>, prepared: &Prepared) -> Outcome {
     // `verify()`'S ONE CHOKE POINT (`ritual_verify.verify` wraps `_verify` and scrubs EVERY return of it): the browser's memory of what was typed lives here, outside the run, so
     // that no exit of the run, however it is reached, leaves without the scrub (security audit F2 of P8-39: the failure exits after a credential was typed used to skip it)
-    run_through_the_door(req, world, |act, scrubbed| run_browser_inner(req, world, hooks, prepared, act, scrubbed))
+    run_through_the_door(req, world, |act, scrubbed| match &prepared.app {
+        Some(run) => app::run_app(req, world, hooks, prepared, run, act, scrubbed),
+        None => run_browser_inner(req, world, hooks, prepared, act, scrubbed),
+    })
 }
 
 /// [`run_browser`]'s frame, with the run as a parameter so a test can hand it an exit of its own: the memory of what was typed is made here, outside the run, and whatever the run
@@ -1096,7 +1103,7 @@ fn run_browser_inner(req: &Request, world: &World<'_>, hooks: &Hooks<'_>, prepar
                     }
                 }
             }
-            watched(b, &page, req, ready, mark, url, &plan.effective, world, hooks, &Facts { preflight: &pf_run, window, blackhole, widened: &widened, call_hosts, local_hosts: &local_hosts, rule: plan.rule.as_deref(), device: device_block.as_ref(), check: check.as_ref(), login: login_value.as_ref(), scrubbed: scrubbed_by_the_run, fail_raw: None, pin_raw: None }, act)
+            watched(b, &page, req, ready, mark, url, &plan.effective, world, hooks, &Facts { preflight: &pf_run, window, blackhole, widened: &widened, call_hosts, local_hosts: &local_hosts, rule: plan.rule.as_deref(), device: device_block.as_ref(), check: check.as_ref(), login: login_value.as_ref(), scrubbed: scrubbed_by_the_run, fail_raw: None, pin_raw: None, app: None }, act)
         }
         Err(e) => match navigation_of(url, &e) {
             Some(nav) => {
@@ -1579,7 +1586,8 @@ fn watched(b: &Browser, page: &iris_cdp::Page, req: &Request, ready: Option<&(re
         if not_opened {
             return ready::skipped(spec, *timeout, "the state the `--after` flow was to open was never reached");
         }
-        let waited = ready::wait(spec, *timeout, &clock, &mut |t| presence::read(b, page, spec, t));
+        let cap = facts.app.map_or(consts::READY_MAX_TIMEOUT, |(_, budget)| budget);
+        let waited = ready::wait_within(spec, *timeout, cap, &clock, &mut |t| presence::read(b, page, spec, t));
         let Value::Dict(mut items) = waited.value() else { unreachable!("Waited::value is a mapping") };
         let mut rewatched = false;
         // THE WATCH ABOVE ENDED BEFORE THIS WAIT BEGAN. A wait that needed more than one poll saw the page change after the watch, so the `settled` we hold
@@ -1596,6 +1604,10 @@ fn watched(b: &Browser, page: &iris_cdp::Page, req: &Request, ready: Option<&(re
         items.push(("rewatched".to_string(), Value::Bool(rewatched)));
         Value::Dict(items)
     });
+    // AN APP'S DOCUMENT IS HELD TO ITS ORIGIN here, before anything is captured, and again after the capture below
+    if let Some(off) = facts.app.and_then(|(origin, _)| app::left_origin(b, page, origin, url)) {
+        return Outcome::Result(off);
+    }
     if let Some(j) = &req.judge {
         let ctx = graduation::Ctx::new(world.env, j.ledger.clone(), j.planted.clone(), j.root.clone());
         let opts = verify::Options {
@@ -1612,6 +1624,9 @@ fn watched(b: &Browser, page: &iris_cdp::Page, req: &Request, ready: Option<&(re
         let info = verify::Info { preflight: facts.preflight, window: facts.window, blackhole: facts.blackhole, widened: facts.widened, call_hosts: facts.call_hosts, local_hosts: facts.local_hosts, rule: facts.rule, on_capture: hooks.capture, recurrence: recurrence_found, login: facts.login.cloned(), after: after_result, landed_url };
         return match verify::shoot_result(&ctx, &j.planted, b, page, url, &opts, mark, watch.clone(), ready_value, pre, &info) {
             Ok(result) => {
+                if let Some(off) = facts.app.and_then(|(origin, _)| app::left_origin(b, page, origin, url)) {
+                    return Outcome::Result(off);
+                }
                 // `verify()`'s ONE CHOKE POINT on what leaves after a sign-in: the sign-in page's console, the final URL, `moved`, the network and the dialogs are strings the app under
                 // test wrote, and the whole result is scrubbed of every credential value in play. A verdict is decided before this and never moved by it.
                 let secrets = signin::secrets_for(act.secrets.clone(), world.platform, world.env, req.login.as_ref().map(|a| &a.login));
@@ -1668,6 +1683,8 @@ struct Facts<'a> {
     /// P8-48c stage 3: a `prove`, `sweep` run, where a pinned run's bounce hop that came under a certificate the pin did not sign ENDS THE WHOLE RUN (`Stop::Sandbox`), not one verdict. The cell takes
     /// the sentence of the refusal; the `refused:sandbox` result `watched` returns for it is then not used. `None` for every other run.
     pin_raw: Option<&'a std::cell::RefCell<Option<String>>>,
+    /// An app run's origin and readiness budget: the document is held to the origin around the capture, and `ready` may take the app's own budget.
+    app: Option<(&'a str, f64)>,
 }
 
 /// `Page.navigate` as a run makes it: with the leaf check of a pinned run when there is one (the document's certificate is read as it commits), and the plain

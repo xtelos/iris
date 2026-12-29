@@ -130,7 +130,7 @@ pub(super) fn run_app(req: &Request, world: &World<'_>, hooks: &Hooks<'_>, prepa
     let call_hosts = prepared.call_hosts.as_slice();
     let ready = prepared.ready.as_ref();
     let config = dirs::config_dir(world.platform, world.env).unwrap_or_default();
-    let table = profiles::read(&format!("{config}/profiles"));
+    let table = profiles::read(&iris_os::path::separated(&config, "profiles"));
     let local_hosts: Vec<String> = req.named_profile.as_ref().and_then(|n| table.apps.get(n)).map(|p| p.allow_hosts.clone()).unwrap_or_default();
     let widened = hostlist::merge(&[call_hosts, &local_hosts]);
     let mut rule = "MAP * ~NOTFOUND".to_string();

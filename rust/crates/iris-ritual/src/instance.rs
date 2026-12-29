@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use iris_os::files;
+use iris_os::{files, path};
 use iris_proc::{marked, snapshot};
 use iris_proc::sys::Sig;
 use iris_session::localprofiles::App;
@@ -82,19 +82,19 @@ impl Instance {
             }
         }
         vars.push(("DISPLAY".to_string(), display));
-        let authority = env.get("XAUTHORITY").filter(|a| !a.is_empty()).or_else(|| env.get("HOME").map(|h| format!("{h}/.Xauthority")).filter(|a| Path::new(a).is_file()));
+        let authority = env.get("XAUTHORITY").filter(|a| !a.is_empty()).or_else(|| env.get("HOME").map(|h| path::separated(&h, ".Xauthority")).filter(|a| Path::new(a).is_file()));
         if let Some(a) = authority {
             vars.push(("XAUTHORITY".to_string(), a));
         }
         vars.push(("DBUS_SESSION_BUS_ADDRESS".to_string(), "disabled:".to_string()));
         for (name, dir) in [("HOME", "h"), ("TMPDIR", "t"), ("XDG_CONFIG_HOME", "c"), ("XDG_CACHE_HOME", "k"), ("XDG_DATA_HOME", "d"), ("XDG_STATE_HOME", "s"), ("XDG_RUNTIME_DIR", "r")] {
             make(&instance.root.join(dir))?;
-            vars.push((name.to_string(), format!("{root_text}/{dir}")));
+            vars.push((name.to_string(), path::separated(&root_text, dir)));
         }
         for (i, name) in app.isolate.iter().enumerate() {
             let dir = format!("i{i}");
             make(&instance.root.join(&dir))?;
-            vars.push((name.clone(), format!("{root_text}/{dir}")));
+            vars.push((name.clone(), path::separated(&root_text, &dir)));
         }
         instance.env = vars;
         Ok(instance)

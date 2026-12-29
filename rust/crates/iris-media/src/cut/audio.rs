@@ -252,7 +252,7 @@ pub fn calibrate(scratch: &dyn Eval, the_plan: &Plan, source_video: &Value, over
                 }
                 Err(PassError::Failed(e)) => note = Some(format!("the probe page failed: {}", printable(&e.reason, 160))),
                 Err(PassError::Driven(class, _)) => note = Some(format!("the probe's browser call failed ({class}: the browser did not answer)")),
-                Err(PassError::Slots { .. }) => note = Some("the probe returned no reading".to_string()),
+                Err(PassError::NotStarted { .. }) => note = Some("the probe returned no reading".to_string()),
             }
         }
     }

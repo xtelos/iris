@@ -209,6 +209,9 @@ const WHY_PROMPT: &str = "this step answered a prompt with text, and iris never 
 /// Why a step holding a password the session is known to have typed is not written.
 const WHY_KNOWN: &str = "this step's recorded text (a value, an expectation, a name or an address) holds a value this session typed into a password field, so it is not written: iris never writes a credential into a flow. The step is NOT in this flow, so a replay does less than the session did.";
 
+/// Why a step holding a sign-in placeholder is not written.
+const WHY_PLACEHOLDER: &str = "this step's recorded text holds a sign-in placeholder, so it is not written: iris writes a sign-in placeholder into no step of a flow, because a sign-in fills a real credential in for one. The step is NOT in this flow, so a replay does less than the session did.";
+
 /// The fields of a step that a flow copies as text (`to` is a drag's destination).
 const COPIED_TEXT: [&str; 5] = ["value", "expected", "url", "text", "to"];
 /// A known password this long or longer is matched wherever it stands. A shorter one is matched only as a whole word, or `admin` and `test` would take out `administrator` and `Latest orders`;
@@ -245,12 +248,17 @@ pub fn mark_known(steps: &mut [Value], secrets: &[String]) {
     }
 }
 
-/// Write `entry`, the flow's copy of `step`, unless a field it copies holds a known password: then the step is named in `skipped`.
-fn write_unless_known(step: &Value, entry: Value, written: &mut Vec<Value>, skipped: &mut Vec<Value>) {
+/// Write `entry`, the flow's copy of `step`, unless a field it copies holds a known password, or any field of it holds a sign-in placeholder: then the step is named in `skipped`.
+fn write_unless_credential(step: &Value, entry: Value, written: &mut Vec<Value>, skipped: &mut Vec<Value>) {
     let held = matches!(step.get("holds_known"), Some(Value::List(keys)) if keys.iter().filter_map(Value::as_str).any(|k| entry.get(k).is_some_and(|v| !matches!(v, Value::Null))));
-    if held {
+    let why = if script_flow::placeholder_anywhere(&entry).is_some() {
+        Some(WHY_PLACEHOLDER)
+    } else {
+        held.then_some(WHY_KNOWN)
+    };
+    if let Some(why) = why {
         let verb = first_truthy(&[step.get("check"), step.get("verb"), step.get("action")]);
-        skipped.push(skipped_row(step, verb, vec![("state", vs(CREDENTIAL_STATE)), ("why", vs(WHY_KNOWN))]));
+        skipped.push(skipped_row(step, verb, vec![("state", vs(CREDENTIAL_STATE)), ("why", vs(why))]));
     } else {
         written.push(entry);
     }
@@ -299,7 +307,7 @@ pub fn document(steps: &[Value], head: &Head, now: f64) -> Value {
             if is_finite_at(step) {
                 entry.insert("at", step.get("at").cloned().unwrap_or(Value::Null));
             }
-            written.push(entry);
+            write_unless_credential(step, entry, &mut written, &mut skipped);
             continue;
         }
         if is_text(Some(&first_truthy(&[step.get("verb"), step.get("action")])), DIALOG_VERB) {
@@ -314,7 +322,7 @@ pub fn document(steps: &[Value], head: &Head, now: f64) -> Value {
             if is_finite_at(step) {
                 entry.insert("at", step.get("at").cloned().unwrap_or(Value::Null));
             }
-            written.push(entry);
+            write_unless_credential(step, entry, &mut written, &mut skipped);
             continue;
         }
         if is_text(step.get("action"), "upload") {
@@ -345,7 +353,7 @@ pub fn document(steps: &[Value], head: &Head, now: f64) -> Value {
             if is_finite_at(step) {
                 entry.insert("at", step.get("at").cloned().unwrap_or(Value::Null));
             }
-            write_unless_known(step, entry, &mut written, &mut skipped);
+            write_unless_credential(step, entry, &mut written, &mut skipped);
             continue;
         }
         if !step.get("check").is_some_and(truthy) {
@@ -404,7 +412,7 @@ pub fn document(steps: &[Value], head: &Head, now: f64) -> Value {
             if let Some(hold) = step.get("hold").filter(|v| !matches!(v, Value::Null)) {
                 entry.insert("hold", hold.clone());
             }
-            write_unless_known(step, entry, &mut written, &mut skipped);
+            write_unless_credential(step, entry, &mut written, &mut skipped);
         } else {
             if step.get("value_withheld").is_some_and(truthy) {
                 skipped.push(skipped_row(step, step.get("check").cloned().unwrap_or(Value::Null), vec![("state", vs(CREDENTIAL_STATE)), ("why", vs(WHY_UNREAD))]));
@@ -417,7 +425,7 @@ pub fn document(steps: &[Value], head: &Head, now: f64) -> Value {
             if is_finite_at(step) {
                 entry.insert("at", step.get("at").cloned().unwrap_or(Value::Null));
             }
-            write_unless_known(step, entry, &mut written, &mut skipped);
+            write_unless_credential(step, entry, &mut written, &mut skipped);
         }
     }
     let mut not_saved: i64 = 0;
@@ -455,8 +463,10 @@ pub fn document(steps: &[Value], head: &Head, now: f64) -> Value {
 /// The write goes through the one out-path door (P6-12): a flow is saved under a flows directory (a bare name always resolves into one) or inside the artifact root, and anywhere else
 /// only with `outside_root`, which still will not replace a file that is not a flow. `flows_dirs` is `paths.flows_dirs()`: the config directory's and the checkout's.
 ///
+/// A file already there that carries a sign-in placeholder is a sign-in flow, and it is never replaced.
+///
 /// # Errors
-/// [`SaveError`] names the refusal; nothing is written and no directory is made.
+/// [`SaveError`] names the refusal; nothing is written.
 pub fn save(door: &Door<'_>, steps: &[Value], path: &str, outside_root: bool, flows_dirs: &[String], head: &Head, now: f64) -> Result<Value, SaveError> {
     let doc = document(steps, head, now);
     // `json.dumps(doc, indent=2)` of what the file holds: the keys that say what was cut are the RESULT's and are not written.
@@ -465,6 +475,16 @@ pub fn save(door: &Door<'_>, steps: &[Value], path: &str, outside_root: bool, fl
         items.retain(|(k, _)| k != "truncated_at" && k != "not_saved");
     }
     let body = pyrepr::dumps_indent2(&on_disk);
+    let (refused, target, _) = door.prepared_out(path, false, outside_root, flows_dirs);
+    if let Some(err) = refused {
+        return Err(SaveError(err));
+    }
+    let target = target.unwrap_or_default();
+    match script_flow::carries_placeholder(&target) {
+        Ok(false) => {}
+        Ok(true) => return Err(SaveError(format!("{target} carries a sign-in placeholder, so iris will not replace it (a flow that carries one is a sign-in flow): save under another name"))),
+        Err(why) => return Err(SaveError(format!("{target} exists and could not be checked for a sign-in placeholder ({why}), so iris will not replace it: save under another name"))),
+    }
     if let Some(err) = door.write_out(path, body.as_bytes(), outside_root, flows_dirs) {
         return Err(SaveError(err));
     }
@@ -979,6 +999,123 @@ mod tests {
         let Some(Value::List(skipped)) = doc.get("skipped") else { panic!() };
         assert_eq!(skipped[0].get("state"), Some(&vs("refused:credential-step")));
         assert_eq!(doc.get("steps"), Some(&Value::List(vec![])));
+    }
+
+    fn logged(n: i64, fields: Vec<(&str, Value)>) -> Value {
+        let mut step = d(vec![("n", Value::Int(n))]);
+        for (k, v) in fields {
+            step.insert(k, v);
+        }
+        step
+    }
+
+    fn button(name: &str) -> Value {
+        d(vec![("role", vs("button")), ("name", vs(name))])
+    }
+
+    fn filled(doc: &Value) -> String {
+        let secret = iris_script::credentials::Secret::new("not-a-real-password".to_string());
+        format!("{:?}", iris_script::signin::substitute(doc, "not-a-real-user", &secret).get("steps"))
+    }
+
+    #[test]
+    fn a_logged_step_holding_a_sign_in_placeholder_is_never_written() {
+        let held = [
+            logged(1, vec![("action", vs("type")), ("locator", button("Go")), ("value", vs("{{pass}}"))]),
+            logged(2, vec![("action", vs("type")), ("locator", button("Go")), ("value", vs("x {{user}} y"))]),
+            logged(3, vec![("check", vs("text")), ("locator", button("Go")), ("expected", vs("{{user}}"))]),
+            logged(4, vec![("action", vs("click")), ("locator", button("{{pass}}"))]),
+            logged(5, vec![("action", vs("drag")), ("locator", button("Go")), ("to", vs("{{pass}}"))]),
+            logged(6, vec![("action", vs("wait")), ("until", vs("present")), ("locator", button("{{user}}"))]),
+            logged(7, vec![("action", vs("dialog")), ("value", vs("{{pass}}"))]),
+            logged(8, vec![("action", vs("pause")), ("seconds", vs("{{pass}}"))]),
+        ];
+        for step in held {
+            let doc = document(std::slice::from_ref(&step), &Head::default(), 1.0);
+            assert!(!filled(&doc).contains("not-a-real-"), "sign-in would fill a value into {step:?}");
+            assert_eq!(doc.get("steps"), Some(&Value::List(vec![])), "{step:?}");
+            let Some(Value::List(skipped)) = doc.get("skipped") else { panic!() };
+            assert_eq!(skipped[0].get("state"), Some(&vs("refused:credential-step")), "{step:?}");
+            assert!(!format!("{skipped:?}").contains("{{"), "the reason names no token: {skipped:?}");
+        }
+    }
+
+    #[test]
+    fn braces_that_are_not_a_sign_in_placeholder_are_written() {
+        for value in ["{{name}}", "{user}", "{pass}", "{{ pass }}", "{{PASS}}", "{{password}}"] {
+            let doc = document(&[logged(1, vec![("action", vs("type")), ("locator", button("Go")), ("value", vs(value))])], &Head::default(), 1.0);
+            let Some(Value::List(steps)) = doc.get("steps") else { panic!() };
+            assert_eq!(steps.len(), 1, "{value}");
+        }
+    }
+
+    struct Scratch(std::path::PathBuf);
+
+    impl Scratch {
+        fn new(tag: &str) -> Scratch {
+            let dir = std::env::temp_dir().join(format!("iris-flow-{tag}-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&dir);
+            std::fs::create_dir_all(dir.join("flows")).unwrap();
+            Scratch(dir)
+        }
+
+        /// `flow save` of one ordinary click over `name` in this scratch flows directory.
+        fn save(&self, name: &str) -> Result<Value, SaveError> {
+            let env: std::collections::HashMap<String, String> = [("IRIS_ARTIFACT_ROOT".to_string(), self.0.join("root").to_string_lossy().into_owned())].into();
+            let flows = [self.0.join("flows").to_string_lossy().into_owned()];
+            let path = self.0.join("flows").join(name).to_string_lossy().into_owned();
+            save(&Door::new(&env), &[logged(1, vec![("action", vs("click")), ("locator", button("Go"))])], &path, false, &flows, &Head::default(), 1.0)
+        }
+    }
+
+    impl Drop for Scratch {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn saving_never_replaces_a_flow_that_carries_a_sign_in_placeholder() {
+        let box_ = Scratch::new("login");
+        let login = br#"{"format": 3, "steps": [{"kind": "act", "verb": "type", "locator": {"role": "textbox", "name": "P"}, "value": "{{pass}}"}]}"#;
+        let escaped = br#"{"format": 3, "steps": [{"kind": "check", "expected": "\u007b\u007buser}}"}]}"#;
+        let half_written = br#"{"format": 3, "steps": [{"value": "{{user}}" "#;
+        for (name, body) in [("login.json", &login[..]), ("escaped.json", &escaped[..]), ("half.json", &half_written[..])] {
+            let path = box_.0.join("flows").join(name);
+            std::fs::write(&path, body).unwrap();
+            let err = box_.save(name).expect_err(name);
+            assert!(err.0.contains(name) && err.0.contains("save under another name"), "{}", err.0);
+            assert_eq!(std::fs::read(&path).unwrap(), body, "{name} is untouched");
+        }
+        // other encodings a flow is read in, bytes that are no UTF-8, and a file that can be written and not read
+        let utf16: Vec<u8> = "\u{feff}{\"format\": 3, \"steps\": [{\"value\": \"{{pass}}\"}]}".encode_utf16().flat_map(u16::to_le_bytes).collect();
+        for (name, body) in [("utf16.json", utf16.as_slice()), ("binary.json", b"\xff\xfe\x00 {{pass}}".as_slice())] {
+            let path = box_.0.join("flows").join(name);
+            std::fs::write(&path, body).unwrap();
+            box_.save(name).expect_err(name);
+            assert_eq!(std::fs::read(&path).unwrap(), body, "{name} is untouched");
+        }
+        let unread = box_.0.join("flows/unread.json");
+        std::fs::write(&unread, login).unwrap();
+        iris_os::files::set_permission_bits(&unread, 0o200).unwrap();
+        if std::fs::read(&unread).is_err() {
+            let err = box_.save("unread.json").expect_err("unread.json");
+            assert!(err.0.contains("could not be checked"), "{}", err.0);
+            iris_os::files::set_permission_bits(&unread, 0o600).unwrap();
+            assert_eq!(std::fs::read(&unread).unwrap(), login);
+        }
+    }
+
+    #[test]
+    fn a_new_flow_and_an_ordinary_flow_are_written_as_before() {
+        let box_ = Scratch::new("ordinary");
+        box_.save("new.json").unwrap();
+        box_.save("new.json").unwrap();
+        // the tokens outside the steps are not a login flow's: nothing substitutes them
+        std::fs::write(box_.0.join("flows/note.json"), br#"{"format": 3, "header": {"route": "{{pass}}"}, "steps": []}"#).unwrap();
+        box_.save("note.json").unwrap();
+        std::fs::write(box_.0.join("flows/braces.json"), br#"{"format": 3, "steps": [{"value": "{{name}}"}]}"#).unwrap();
+        box_.save("braces.json").unwrap();
     }
 
     #[test]

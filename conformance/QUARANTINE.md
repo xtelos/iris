@@ -49,7 +49,7 @@ each `selected=1438 ran=1438 equal=1420 different=0 failed=0 quarantined=18 real
 consecutive, 3161 to 3401 s each (3079.0 to 3161.3 s by the harness), loadavg 0.70 to 4.45.
 
 **One entry joined on 2026-12-12, by the owner's ruling under D-12 (22 entries now): `st-cli-cut-ok-audio-ramp`, whose Rust cut declines an audio move the frozen Python always makes when the box did not
-present steadily.** It names six fields of the one resync row and the error beside it; the quiet-box claim is the Rust test its reason names.
+present steadily.** It names six fields of the one resync row and the error beside it, and since 2026-12-28 the decoded length of the calibration tone (`st-cli-cut-ok-audio-plain` still holds that one exactly); the quiet-box claim is the Rust test its reason names.
 
 **Three entries joined on 2026-12-06, by the owner's ruling under standing rule 6 (so the list is 21 entries: P8-14's 18 plus these three, each named in its
 `row` as P8-46, the owner of the cases).** They are P8-46 live-take cases that read one count off by one inside full gates and nowhere else: the frozen Python,
@@ -318,6 +318,7 @@ run-failure codes covered), `evidence` (the run and the values), `reason` (why i
   {
    "id": "st-cli-cut-ok-audio-ramp",
    "fields": [
+    "files.sidecar.json.audio.calibration.decoded_seconds",
     "files.sidecar.json.audio.ramp_resync_error_s",
     "files.sidecar.json.audio.ramp_resyncs[0].applied",
     "files.sidecar.json.audio.ramp_resyncs[0].correction_s",
@@ -325,8 +326,8 @@ run-failure codes covered), `evidence` (the run and the values), `reason` (why i
     "files.sidecar.json.audio.ramp_resyncs[0].passes",
     "files.sidecar.json.audio.ramp_resyncs[0].why"
    ],
-   "evidence": "The owner's ruling of 2026-12-12 under SPEC D-12 and standing rule 6. Measured on the Rust front: equal 3 of 3 alone at load average 0.74 to 0.95; different alone once at 1.46 and once at 5.24 (window spreads 26 and 38 ms against the 25 ms gate), and different in the stage 6 replays at load 13 to 17 and at 9. Beside 16 busy processes on 2026-12-12 it was different 2 of 2: ramp_resyncs[0].applied false where the golden holds true, passes 0 for 1, correction_s and held_error_s null, why a sentence for null, ramp_resync_error_s null for 0.0235.",
-   "reason": "after a ramp the frozen Python always moves the audio; under D-12 the Rust moves it only when the frames and the audio clock it reads held steady, so on a box that did not present steadily it declines and says why, which is the ruled difference and not a defect. Which of the two a run gets is the CPU the browser had in one second, so no bound exists. The claim that a quiet box DOES apply the resync, within its reported error, is held by the quiet-box cut of `cut_audio_ramp_real.rs::one_recorded_take_is_cut_with_audio_on_a_quiet_box_beside_16_busy_processes_and_under_a_late_load` (the function `on_a_quiet_box_a_ramp_cut_applies_its_resync_and_the_measured_error_is_within_the_reported_one` it calls first; one take recorded once and cut three times since 2026-12-17), measured on the decoded film. One of the two runs beside 16 processes also read `target_lag_s` 0.5137, past the 0.5 s cap the case declares; the owner's ruling names these six fields and not that one, so such a run still fails the replay.",
+   "evidence": "The owner's ruling of 2026-12-12 under SPEC D-12 and standing rule 6. Measured on the Rust front: equal 3 of 3 alone at load average 0.74 to 0.95; different alone once at 1.46 and once at 5.24 (window spreads 26 and 38 ms against the 25 ms gate), and different in the stage 6 replays at load 13 to 17 and at 9. Beside 16 busy processes on 2026-12-12 it was different 2 of 2: ramp_resyncs[0].applied false where the golden holds true, passes 0 for 1, correction_s and held_error_s null, why a sentence for null, ramp_resync_error_s null for 0.0235. The owner added calibration.decoded_seconds on 2026-12-28: a full gate read 0.82 where the golden holds 0.88 and failed on nothing else, and one run at a time the field differed in 1 of 8 runs on main (0.64) and in 1 of 8 on the branch that gate judged (0.82), whose diff did not touch the code that measures it.",
+   "reason": "after a ramp the frozen Python always moves the audio; under D-12 the Rust moves it only when the frames and the audio clock it reads held steady, so on a box that did not present steadily it declines and says why, which is the ruled difference and not a defect. Which of the two a run gets is the CPU the browser had in one second, so no bound exists. The claim that a quiet box DOES apply the resync, within its reported error, is held by the quiet-box cut of `cut_audio_ramp_real.rs::one_recorded_take_is_cut_with_audio_on_a_quiet_box_beside_16_busy_processes_and_under_a_late_load` (the function `on_a_quiet_box_a_ramp_cut_applies_its_resync_and_the_measured_error_is_within_the_reported_one` it calls first; one take recorded once and cut three times since 2026-12-17), measured on the decoded film. One of the two runs beside 16 processes also read `target_lag_s` 0.5137, past the 0.5 s cap the case declares; the owner's rulings name these seven fields and not that one, so such a run still fails the replay.",
    "row": "P8-47"
   }
  ]

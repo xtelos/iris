@@ -152,11 +152,27 @@ fn an_appearing_wait_that_sees_a_holder_it_cannot_name_ends_at_once_and_says_so(
 // the whole `start`, with a step inside each wait
 // ---------------------------------------------------------------------------------------------------------------------
 
-/// The `npm run dev` shape: a wrapper that exits at once and a detached child that binds about a second later, on a port outside the ephemeral
-/// range (inside it, a `connect()` elsewhere on the box can take the port in that second, the child then dies of EADDRINUSE, and `start-failed` is
-/// TRUE with the message of the defect the test is after).
-fn late_binding_wrapper(port: i64) -> String {
-    format!("{} &", late_binder(port, "1"))
+/// The detached child of a wrapper that has exited (the `npm run dev` shape), up and warm before the wrapper runs: it binds `port` one second after the
+/// file `go` appears. iris looks for two seconds, which is its own constant, so on a busy box an interpreter started by the wrapper could use them all.
+/// The port is outside the ephemeral range (inside it, a `connect()` elsewhere on the box can take the port in that second, the child then dies of
+/// EADDRINUSE, and `start-failed` is TRUE with the message of the defect the test is after). It ends itself after a minute.
+fn warm_late_child(port: i64, go: &std::path::Path) -> std::process::Child {
+    use std::io::BufRead;
+    let program = "import http.server as h,os,signal,sys,time; signal.alarm(60); print('ready',flush=True)\n\
+                   while not os.path.exists(sys.argv[2]): time.sleep(0.005)\n\
+                   time.sleep(1); h.ThreadingHTTPServer(('',int(sys.argv[1])),h.SimpleHTTPRequestHandler).serve_forever()";
+    let mut child = std::process::Command::new("python3")
+        .args(["-S", "-c", program, &port.to_string()])
+        .arg(go)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .expect("python3 starts");
+    let mut line = String::new();
+    std::io::BufReader::new(child.stdout.take().expect("piped")).read_line(&mut line).expect("the child speaks");
+    assert_eq!(line, "ready\n");
+    child
 }
 
 /// A detached child that serves HTTP on `port` `after` seconds from its start. Its interpreter comes up DURING that time and not after it: iris looks
@@ -176,11 +192,15 @@ fn a_wall_clock_step_inside_the_appearing_wait_does_not_lose_the_child_that_bind
     let private = Private::new("appear");
     let clock = Stepped::by_time(3.0, Duration::from_millis(300));
     let ctx = Ctx { env: &private.env, clock: &clock };
-    let out = servers::start(&ctx, &private.profile(port, &late_binding_wrapper(port)), 8.0);
+    let go = private.root.join("go");
+    let mut child = warm_late_child(port, &go);
+    let out = servers::start(&ctx, &private.profile(port, &format!("touch '{}'", go.display())), 8.0);
     let left = survivors_of(&out);
-    clear_port(port);
+    let _ = child.kill();
+    let _ = child.wait();
     assert_eq!(str_of(&out, "state"), "start-failed", "{}", str_of(&out, "reason"));
     assert!(!left.is_empty(), "the wall clock stepped 3 s forward while iris waited for the wrapper's child to bind, the wait ended early, and the child that bound a moment later is an orphan iris said nothing about: {}", str_of(&out, "reason"));
+    assert_eq!(left, [i64::from(child.id())], "the survivor is that child");
     assert!(str_of(&out, "reason").contains("WRAPPER"), "{}", str_of(&out, "reason"));
     assert_eq!(clock.stepped(), true, "the step must have landed (the call outlasted 0.3 s)");
 }
@@ -190,21 +210,23 @@ fn a_wall_clock_step_inside_the_start_wait_does_not_lose_a_child_that_binds_late
     let _guard = serial();
     let port = port_outside_the_ephemeral_range();
     let private = Private::new("startwait");
-    let clock = Stepped::by_time(3.0, Duration::from_millis(300));
+    // the step is as long as the whole wait, so a wait read off the wall clock ends at once. Six seconds, because the child has to come up AND answer
+    // inside it: with three it had 1.5 s for both, and a busy box took longer
+    let clock = Stepped::by_time(6.0, Duration::from_millis(300));
     let ctx = Ctx { env: &private.env, clock: &clock };
     // a wrapper that STAYS alive while its detached child comes up 1.5 s in: the start never confirms (the child is outside the recorded group), so
     // it times out by design and the survivor check after the teardown is what finds the child
     let start = format!("{} & sleep 30", late_binder(port, "1.5"));
     let began = Instant::now();
-    let out = servers::start(&ctx, &private.profile(port, &start), 3.0);
+    let out = servers::start(&ctx, &private.profile(port, &start), 6.0);
     let took = began.elapsed();
     let left = survivors_of(&out);
     clear_port(port);
     assert_eq!(str_of(&out, "state"), "start-timeout", "{}", str_of(&out, "reason"));
-    assert!(!left.is_empty(), "the wall clock stepped 3 s forward inside the 3 s start wait, the wait ended at once, and the child that bound 1.5 s in is an orphan iris said nothing about: {}", str_of(&out, "reason"));
+    assert!(!left.is_empty(), "the wall clock stepped 6 s forward inside the 6 s start wait, the wait ended at once, and the child that bound 1.5 s in is an orphan iris said nothing about: {}", str_of(&out, "reason"));
     // the child answered, and it is outside the group iris recorded: iris must have looked at whose answer it was and refused it
     assert!(str_of(&out, "reason").contains("Something else answered"), "{}", str_of(&out, "reason"));
-    assert!(took >= Duration::from_millis(2900), "the start wait ended after {took:?}, short of its 3 s");
+    assert!(took >= Duration::from_millis(5900), "the start wait ended after {took:?}, short of its 6 s");
     assert_eq!(clock.stepped(), true);
 }
 

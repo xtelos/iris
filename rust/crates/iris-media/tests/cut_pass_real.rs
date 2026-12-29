@@ -131,7 +131,7 @@ fn seed(root: &Root) -> (String, String, u64) {
 }
 
 fn world<'a>(root: &'a Root, exe: &'a Path) -> World<'a> {
-    World { env: &root.env, platform: Platform::current(), exe }
+    World { env: &root.env, platform: Platform::current(), exe, recheck: &|| Ok(()) }
 }
 
 fn run(root: &Root, take: &(String, String, u64), the_plan: &Plan, limit: Option<f64>) -> Result<Facts, PassError> {

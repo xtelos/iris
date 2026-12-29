@@ -194,6 +194,35 @@ pub fn change_stamp(meta: &Metadata) -> ChangeStamp {
     ChangeStamp { size: meta.size(), mtime: meta.mtime(), mtime_nsec: meta.mtime_nsec(), ctime: meta.ctime(), ctime_nsec: meta.ctime_nsec(), links: meta.nlink() }
 }
 
+/// The gid of the group that owns the file.
+#[must_use]
+pub fn group_gid(meta: &Metadata) -> u32 {
+    meta.gid()
+}
+
+/// May its group write it?
+#[must_use]
+pub fn is_group_writable(meta: &Metadata) -> bool {
+    meta.mode() & 0o020 != 0
+}
+
+/// May a member of its group pass through it?
+#[must_use]
+pub fn is_searchable_by_group(meta: &Metadata) -> bool {
+    meta.mode() & 0o010 != 0
+}
+
+/// Does the path carry a POSIX access list? With one, the group bits of its mode are the list's MASK: they no longer say what its group
+/// may do, nor that nobody but the group is meant. A link is not followed. No such attribute, or a file system that keeps none, is `false`;
+/// any other failure to ask is `true`, the answer that trusts less. A directory's DEFAULT list is another attribute and not this one.
+#[must_use]
+pub fn has_access_acl(path: &Path) -> bool {
+    let Ok(c) = c_string(path.as_os_str().as_bytes()) else { return true };
+    // SAFETY: both names are NUL-terminated and outlive the call, and a size of 0 asks for the length only, so nothing is written.
+    let got = unsafe { libc::lgetxattr(c.as_ptr(), c"system.posix_acl_access".as_ptr(), std::ptr::null_mut(), 0) };
+    got >= 0 || !matches!(io::Error::last_os_error().raw_os_error(), Some(libc::ENODATA | libc::EOPNOTSUPP))
+}
+
 /// May everybody write it?
 #[must_use]
 pub fn is_world_writable(meta: &Metadata) -> bool {
@@ -651,5 +680,41 @@ mod tests {
         held.remove_tree("kept").unwrap();
         assert!(!dir.join("held/kept").exists());
         let _ = fs::remove_dir_all(&dir);
+    }
+}
+
+#[cfg(test)]
+mod access_list_tests {
+    use super::has_access_acl;
+    use std::os::unix::ffi::OsStrExt;
+    use std::path::Path;
+
+    /// Give `path` the list `u::rw-, u:65534:rw-, g::r--, m::rw-, o::---` under `name`, in the kernel's own layout.
+    fn set_list(path: &Path, name: &std::ffi::CStr) {
+        let c = std::ffi::CString::new(path.as_os_str().as_bytes()).unwrap();
+        let mut value = 2u32.to_le_bytes().to_vec();
+        for (tag, perm, id) in [(0x01u16, 6u16, u32::MAX), (0x02, 6, 65534), (0x04, 4, u32::MAX), (0x10, 6, u32::MAX), (0x20, 0, u32::MAX)] {
+            value.extend(tag.to_le_bytes());
+            value.extend(perm.to_le_bytes());
+            value.extend(id.to_le_bytes());
+        }
+        // SAFETY: two NUL-terminated names and a buffer of the length given, all live across the call.
+        let done = unsafe { libc::setxattr(c.as_ptr(), name.as_ptr(), value.as_ptr().cast(), value.len(), 0) };
+        assert_eq!(done, 0, "could not set {name:?}: {}", std::io::Error::last_os_error());
+    }
+
+    #[test]
+    fn an_access_list_is_seen_a_default_list_is_not_and_what_cannot_be_asked_counts() {
+        let dir = std::env::temp_dir().join(format!("iris-os-acl-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("plain")).unwrap();
+        std::fs::write(dir.join("listed"), "x").unwrap();
+        assert!(!has_access_acl(&dir.join("listed")) && !has_access_acl(&dir.join("plain")));
+        set_list(&dir.join("listed"), c"system.posix_acl_access");
+        set_list(&dir.join("plain"), c"system.posix_acl_default");
+        assert!(has_access_acl(&dir.join("listed")));
+        assert!(!has_access_acl(&dir.join("plain")), "a default list is not an access list");
+        assert!(has_access_acl(&dir.join("not-there")), "a question that fails is not a no");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

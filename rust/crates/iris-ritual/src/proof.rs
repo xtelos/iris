@@ -194,6 +194,7 @@ pub fn launch(world: &World<'_>, window: (i64, i64)) -> Result<Live, NoBrowser> 
     };
     let tmp = dirs::temp_dir(world.env).map(PathBuf::from).map_err(|e| NoBrowser(format!("no usable temporary directory ({e:?})")))?;
     let profile = ProfileDir::create(&tmp).map_err(|e| NoBrowser(format!("could not make a profile directory in {}: {e}", tmp.display())))?;
+    discover::recheck(world.discovery, world.chrome_override.as_deref(), world.env, world.target, &exe).map_err(NoBrowser)?;
     let mut opts = LaunchOptions::new(&exe, profile.path());
     opts.window = (u32::try_from(window.0).unwrap_or(1280), u32::try_from(window.1).unwrap_or(800));
     opts.dialogs = DialogPolicy::Dismiss;

@@ -37,7 +37,7 @@ pub fn run_mp4(ready: &Ready, run: &Run<'_>, world: &World<'_>, door: &Door<'_>,
     let fact = match chrome::chrome_pass_audio(world, &ready.take_abs, &ready.take_sha256, ready.take_bytes, &ready.plan, progress, limit, supplied.as_ref()) {
         Ok(f) => f,
         Err(PassError::Failed(e)) => return result(&e.state, Some(&e.reason)),
-        Err(PassError::Slots { state, reason }) => return result(&state, Some(&printable(&reason, 300))),
+        Err(PassError::NotStarted { state, reason }) => return result(&state, Some(&printable(&reason, 300))),
         Err(PassError::Driven(class, _)) => return result("unverified:cut-failed", Some(&format!("the browser could not be driven ({class})"))),
     };
     let tmp = iris_state::dirs::temp_dir(world.env).unwrap_or_default();

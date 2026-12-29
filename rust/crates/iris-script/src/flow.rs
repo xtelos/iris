@@ -212,6 +212,42 @@ fn placeholder_in(text: &str) -> Option<&'static str> {
     }
 }
 
+/// The sign-in placeholder a value holds anywhere in it (a string, or a string, key or item inside a list or dict), or `None`.
+#[must_use]
+pub fn placeholder_anywhere(v: &Value) -> Option<&'static str> {
+    match v {
+        Value::Str(s) => placeholder_in(s),
+        Value::List(l) => l.iter().find_map(placeholder_anywhere),
+        Value::Dict(d) => d.iter().find_map(|(k, v)| placeholder_in(k).or_else(|| placeholder_anywhere(v))),
+        _ => None,
+    }
+}
+
+/// Whether the regular file at `path` is a flow that carries a sign-in placeholder in a step, read as [`load`] reads one. A file that does not parse as a flow is judged by its
+/// bytes. Nothing there, or something that is not a regular file, is `false` (the write door judges those).
+///
+/// # Errors
+/// The file exists and could not be read whole, so it cannot be called either.
+pub fn carries_placeholder(path: &str) -> Result<bool, String> {
+    let Ok(meta) = std::fs::symlink_metadata(path) else { return Ok(false) };
+    if !meta.file_type().is_file() {
+        return Ok(false);
+    }
+    let mut body = Vec::new();
+    let file = files::open_read_no_follow(path).map_err(|e| os_error(&e, path))?;
+    file.take(MAX_FLOW_BYTES as u64 + 1).read_to_end(&mut body).map_err(|e| os_error(&e, path))?;
+    if body.len() > MAX_FLOW_BYTES {
+        return Err(format!("it is larger than the {MAX_FLOW_BYTES} bytes a flow may be"));
+    }
+    if let Ok(doc) = pyjson::loads(&body) {
+        if let Some(steps @ Value::List(_)) = doc.get("steps") {
+            return Ok(placeholder_anywhere(steps).is_some());
+        }
+    }
+    let raw = String::from_utf8_lossy(&body);
+    Ok(placeholder_in(&raw).is_some())
+}
+
 /// `flow.unsubstituted(doc)`: the steps still carrying a `{{token}}`, as `(n, verb, token)` triples, `n` from 1. THE FIELDS ARE `value`, `expected` and `url` (and `text` of a `wait` or a `dialog`): `substitute` fills in
 /// `value` only, so a check recorded with `expected: "{{user}}"` would assert the literal placeholder; a url and a wait's text are never substituted either. The verb is the step's `verb`, else
 /// its `check`, else its `kind`, as the Python's `or` chain reads it (a falsy word falls through).

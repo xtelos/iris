@@ -96,8 +96,12 @@ pub fn doctor(parsed: &Parsed, discovery: Mode) -> Answer {
         }
         _ => None,
     };
+    let recheck = || match &found {
+        Discovery::Found { exec, .. } => discover::recheck(world.discovery, world.chrome_override.as_deref(), world.env, world.target, Path::new(exec)),
+        _ => Ok(()),
+    };
     let shell = match (&found, probed) {
-        (_, Some((exe, probe))) => Shell::Found { exe, probe },
+        (_, Some((exe, probe))) => Shell::Found { exe, probe, recheck: &recheck },
         (Discovery::InstalledRefused { reason }, None) => Shell::Absent { refused: Some(reason) },
         _ => Shell::Absent { refused: None },
     };

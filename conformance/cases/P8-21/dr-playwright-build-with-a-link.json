@@ -1,0 +1,28 @@
+{
+ "argv": [
+  "doctor",
+  "--json"
+ ],
+ "env": {
+  "IRIS_BROWSER_SLOTS": "4"
+ },
+ "face": "cli",
+ "id": "dr-playwright-build-with-a-link",
+ "note": "the build in Playwright's cache is judged by the layout-trust rule before it may run: a link inside it (which holds whatever directory the run is in, unlike a permission bit under the private 0700 root) is refused by name and the script is not run",
+ "owner": "P8-21",
+ "parse": {
+  "stdout": "json"
+ },
+ "state": {
+  "files": {
+   "$HOME/.cache/ms-playwright/chromium_headless_shell-1/chrome-headless-shell-linux64/chrome-headless-shell": "#!/bin/sh\n: > \"$HOME/.cache/ms-playwright/ran\"\n"
+  },
+  "links": {
+   "$HOME/.cache/ms-playwright/chromium_headless_shell-1/chrome-headless-shell-linux64/extra": "/bin/true"
+  },
+  "modes": {
+   "$HOME/.cache/ms-playwright/chromium_headless_shell-1/chrome-headless-shell-linux64/chrome-headless-shell": "755"
+  }
+ },
+ "tag": "doctor"
+}

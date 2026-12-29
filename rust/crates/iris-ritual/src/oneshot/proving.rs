@@ -414,6 +414,7 @@ impl Proving {
             scrubbed,
             fail_raw: Some(raw),
             pin_raw: Some(pinned),
+            app: None,
         };
         Ok(watched(b, page, req, ready, mark, url, &plan.effective, world, hooks, &facts, act))
     }

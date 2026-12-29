@@ -28,7 +28,7 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicU32, AtomicU64, Ordering::SeqCst};
 use std::sync::{Mutex, OnceLock};
 
-use iris_os::interrupt::{Handler, Wake};
+use iris_os::interrupt::{Handler, Termination, Wake};
 
 pub use iris_os::interrupt::{in_progress, Flag};
 
@@ -82,7 +82,7 @@ fn watch(wake: Wake) {
             let _ = catch_unwind(AssertUnwindSafe(job));
         }
     }
-    crate::sys::die_by_interrupt()
+    iris_os::interrupt::die_as_taken()
 }
 
 fn start_watcher() -> io::Result<()> {
@@ -98,6 +98,8 @@ fn start_watcher() -> io::Result<()> {
 pub struct Scope {
     /// `None` when SIGINT was IGNORED as the scope began: nothing was installed, so nothing is restored and nothing is counted.
     handler: Option<Handler>,
+    /// SIGTERM and SIGHUP, for the ones [`Scope::install_with_termination`] took.
+    also: Option<Termination>,
 }
 
 impl Scope {
@@ -109,20 +111,41 @@ impl Scope {
     /// begins, nothing is installed (no thread, no handler): [`register`] stays inert and the disposition is left alone.
     pub fn install() -> io::Result<Scope> {
         if iris_os::interrupt::is_ignored()? {
-            return Ok(Scope { handler: None });
+            return Ok(Scope { handler: None, also: None });
         }
         start_watcher()?;
         let handler = Handler::install()?;
         DEPTH.fetch_add(1, SeqCst);
-        Ok(Scope { handler: Some(handler) })
+        Ok(Scope { handler: Some(handler), also: None })
+    }
+
+    /// [`Scope::install`], and SIGTERM and SIGHUP run the cleanups too (see [`Termination`] for which are taken).
+    ///
+    /// # Errors
+    /// As [`Scope::install`].
+    pub fn install_with_termination() -> io::Result<Scope> {
+        let mut scope = Scope::install()?;
+        // an ignored SIGINT started no thread, and the other two still need one to wake
+        start_watcher()?;
+        let also = Termination::install();
+        if !also.is_empty() {
+            if scope.handler.is_none() {
+                DEPTH.fetch_add(1, SeqCst);
+            }
+            scope.also = Some(also);
+        }
+        Ok(scope)
     }
 }
 
 impl Drop for Scope {
     fn drop(&mut self) {
-        let Some(handler) = self.handler.take() else { return };
-        // puts back the action `install` found
-        drop(handler);
+        let (handler, also) = (self.handler.take(), self.also.take());
+        if handler.is_none() && also.is_none() {
+            return;
+        }
+        // each puts back the action its install found
+        drop((handler, also));
         DEPTH.fetch_sub(1, SeqCst);
         if in_progress() {
             park_forever();

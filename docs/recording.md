@@ -61,7 +61,7 @@ With `--out tour.mp4`, a take writes these files (a relative `--out` lands in th
 
 `iris timeline validate [--film take.mp4] sidecar.json` checks a sidecar against its schema. [screenplay.md](screenplay.md#the-sidecar) describes what the sidecar holds.
 
-Useful options: `--seed N` (every path in the take derives from one number), `--cursor`, `--bitrate`, `--high-profile` (H.264 High instead of Baseline), `--no-direction` (the raw take, with no caption, zoom or card), `--stop-on-fail` and `--repo` with a [profile](profiles.md). A recording defaults to `--allow-all-hosts`, the opposite of `shoot`, because a reel of somebody's site with their logo blackholed is a false picture of it. `--no-allow-all-hosts` restores the blackhole.
+Useful options: `--seed N` (every path in the take derives from one number), `--cursor`, `--bitrate`, `--high-profile` (H.264 High instead of Baseline), `--no-direction` (the raw take, with no caption, zoom or card), `--stop-on-fail` and `--repo` with a [profile](profiles.md). A recording lets the page reach every host by default, the opposite of `shoot`, because a reel of somebody's site with their logo blackholed is a false picture of it. `--no-allow-all-hosts` restores the blackhole.
 
 ### Variants
 

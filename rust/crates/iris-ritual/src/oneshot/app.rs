@@ -52,6 +52,7 @@ pub fn prepare_app(req: &Request, run: AppRun, ready: (ready::Spec, Option<f64>)
 /// What an app launch holds, dropped in the order that is the teardown: the app (its process group ends), the slot, then the instance (every process that
 /// names its folder is ended and the folder removed).
 struct LiveApp {
+    _record: iris_proc::interrupt::Cleanup,
     browser: Browser,
     _slot: Option<slots::Slot>,
     instance: Instance,
@@ -173,7 +174,8 @@ pub(super) fn run_app(req: &Request, world: &World<'_>, hooks: &Hooks<'_>, prepa
         Ok(b) => b,
         Err(e) => return refused(None, format!("failed to start the app {}: {e}", prepared.exe.display())),
     };
-    let live = LiveApp { browser, _slot: slot, instance };
+    let record = instance.record_on_interrupt(browser.pid());
+    let live = LiveApp { _record: record, browser, _slot: slot, instance };
     {
         let mut st = live.browser.emulated();
         st.window = Some(APP_WINDOW);

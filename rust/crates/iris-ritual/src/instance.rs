@@ -113,8 +113,14 @@ impl Instance {
 
     /// Remember who descends from `leader` NOW, while the parent links still say so.
     pub fn record(&self, leader: u32) {
-        let mut held = lock(&self.recorded);
-        held.extend(snapshot::descendants_of(leader).iter().map(|d| (d.pid, d.starttime)));
+        record_into(&self.recorded, leader);
+    }
+
+    /// The same on an interrupt. Register it AFTER the app is spawned: jobs run latest first, so it looks before the app's own job kills it.
+    #[must_use]
+    pub fn record_on_interrupt(&self, leader: u32) -> iris_proc::interrupt::Cleanup {
+        let recorded = self.recorded.clone();
+        iris_proc::interrupt::register(move || record_into(&recorded, leader))
     }
 }
 
@@ -124,6 +130,11 @@ impl Drop for Instance {
             *lock(&self.leftover) = Some(why);
         }
     }
+}
+
+fn record_into(recorded: &Mutex<Vec<(u32, u64)>>, leader: u32) {
+    let found = snapshot::descendants_of(leader);
+    lock(recorded).extend(found.iter().map(|d| (d.pid, d.starttime)));
 }
 
 fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {

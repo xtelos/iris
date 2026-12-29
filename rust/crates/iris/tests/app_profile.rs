@@ -14,7 +14,8 @@ struct World {
     root: PathBuf,
 }
 
-/// `$MODE` of the stand-in: `exit` (spawn the daemon and die), `elsewhere` (answer with a window of another origin), `quiet` (read and never answer).
+/// `$MODE` of the stand-in: `exit` (spawn the daemon and die), `elsewhere` (answer with a window of another origin), `quiet` (read and never answer), `bare`
+/// (`quiet`, with a detached helper that was handed an environment without the instance's folder: only the parent links say whose it is).
 const STAND_IN: &str = r#"#!/usr/bin/env python3
 import json, os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
@@ -26,6 +27,10 @@ quiet = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": su
 subprocess.Popen(["sh", "-c", "sleep 1; exec sleep 120"], start_new_session=True, **quiet)
 if mode == "exit":
     sys.exit(3)
+if mode == "bare":
+    helper = subprocess.Popen(["sleep", "120"], env={"PATH": os.environ["PATH"]}, start_new_session=True, cwd="/", **quiet)
+    with open(os.path.join(here, "helper"), "w") as f:
+        f.write(str(helper.pid))
 buf = b""
 while True:
     chunk = os.read(3, 65536)
@@ -35,7 +40,7 @@ while True:
     while b"\0" in buf:
         raw, buf = buf.split(b"\0", 1)
         ask = json.loads(raw)
-        if mode == "quiet":
+        if mode in ("quiet", "bare"):
             continue
         result = {}
         if ask["method"] == "Target.getTargets":
@@ -323,6 +328,24 @@ fn an_iris_that_is_terminated_or_hung_up_takes_its_instance_with_it() {
         assert_eq!(std::os::unix::process::ExitStatusExt::signal(&status), Some(signal), "{tag}: ended by the signal it was sent first: {status:?}");
         w.assert_nothing_left();
     }
+}
+
+#[test]
+fn a_signal_ends_a_helper_that_does_not_carry_the_instance_folder() {
+    let w = world("bare");
+    w.mode("bare");
+    let mut child = waiting(&w);
+    let helper: u32 = std::fs::read_to_string(w.root.join("app/helper")).expect("the helper was started").parse().unwrap();
+    let pinned = iris_proc::pin::pin(helper).expect("the helper runs");
+    let running = || std::fs::read_to_string(format!("/proc/{helper}/stat")).is_ok_and(|s| !s.rsplit_once(')').is_some_and(|(_, rest)| rest.trim_start().starts_with('Z')));
+    assert!(running() && !w.processes().contains(&helper), "the control: the helper runs and nothing but its parent says whose it is");
+    assert!(Command::new("kill").args(["-s", "TERM", &child.id().to_string()]).status().unwrap().success());
+    let _ = child.wait();
+    let left = running();
+    // never leave it behind, whatever the verdict
+    let _ = pinned.signal(iris_proc::sys::Sig::Kill, None);
+    assert!(!left, "the helper outlived iris");
+    w.assert_nothing_left();
 }
 
 #[test]

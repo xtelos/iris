@@ -1,6 +1,6 @@
 [package]
 name = "iris-os"
-description = "The operating system calls under iris's process supervision, DevTools pipe, MCP server and file doors, in one crate so that other platforms can be added: process identity, held handles, the spawn door, the interrupt, the listener table, the browser pipes, the wait for stdin, opens that follow no link, file facts and locks, error numbers, a library loaded by name and what the host says of itself. Linux is the one implementation."
+description = "The operating system calls under iris's process supervision, DevTools pipe, MCP server and file doors, in one crate so that other platforms can be added: process identity, held handles, the spawn door, the interrupt, the listener table, the browser pipes, the wait for stdin, opens that follow no link, file facts and locks, error numbers, a library loaded by name, the rules for the text of a local path and what the host says of itself. Linux is the one implementation."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

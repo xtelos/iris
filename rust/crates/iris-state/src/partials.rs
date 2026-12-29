@@ -9,6 +9,7 @@ use std::collections::HashMap;
 use std::sync::Mutex;
 
 use iris_os::files::{EntryKind, HeldDir};
+use iris_os::path;
 
 /// The directory a session that opted in to saving downloads has inside its artifact directory (`paths.DOWNLOADS_DIRNAME`).
 pub const DOWNLOADS_DIRNAME: &str = "downloads";
@@ -49,10 +50,10 @@ pub fn take_unadopted(sid: &str) -> Option<Vec<String>> {
 /// `uploads/` and `downloads/` (audit 2026-12-07, finding 3). Everything below is done RELATIVE to this descriptor, never by the path again. A trailing slash is dropped first: it makes the
 /// kernel follow a link on the last component too.
 fn open_artifact_dir(artifact_dir: &str) -> Option<HeldDir> {
-    if !artifact_dir.starts_with('/') {
+    if !path::is_absolute(artifact_dir) {
         return None;
     }
-    let trimmed = artifact_dir.trim_end_matches('/');
+    let trimmed = path::trim_trailing_separators(artifact_dir);
     HeldDir::open(if trimmed.is_empty() { "/" } else { trimmed }).ok()
 }
 

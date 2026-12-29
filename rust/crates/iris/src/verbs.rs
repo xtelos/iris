@@ -101,8 +101,8 @@ pub fn profiles(repo: Option<&str>, as_json: bool) -> Answer {
         Ok(c) => c,
         Err(a) => return a,
     };
-    let profiles_dir = format!("{config}/profiles");
-    let sandboxes_file = format!("{config}/sandboxes.json");
+    let profiles_dir = iris_os::path::separated(&config, "profiles");
+    let sandboxes_file = iris_os::path::separated(&config, "sandboxes.json");
     // `resolve_once`: the profiles directory read ONCE for the run, and the sandbox a name asks for resolved before the verb runs
     let table = localprofiles::read(&profiles_dir);
     let repo = repo.filter(|r| !r.is_empty());
@@ -438,7 +438,7 @@ pub fn flow_validate(path_arg: &str, as_json: bool) -> Answer {
         Err(a) => return a,
     };
     let checkout = doctor::checkout().map(|c| c.join("flows").to_string_lossy().into_owned());
-    let roots = FlowRoots { config: format!("{config}/flows"), checkout };
+    let roots = FlowRoots { config: iris_os::path::separated(&config, "flows"), checkout };
     let path = match flow::flow_path(path_arg, &roots) {
         Ok(p) => Ok(p),
         Err(PathError::Refused(why)) => Err(why),

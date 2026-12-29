@@ -22,9 +22,10 @@
 use std::fs;
 use std::io;
 
+use iris_os::path;
 use iris_cdp::downloads::guid_ok;
 use iris_os::files::{self, Entry, EntryKind, HeldDir};
-use iris_state::outpath::{inside, os_error_text, realpath, Door};
+use iris_state::outpath::{os_error_text, realpath, Door};
 use ring::digest;
 
 pub const DOWNLOADS_DIRNAME: &str = "downloads";
@@ -70,7 +71,7 @@ fn is_lnk(m: &fs::Metadata) -> bool {
 /// the real path is compared with the two roots iris owns. An error string, or `None`.
 #[must_use]
 pub fn owned_session_dir(door: &Door, artifact_dir: &str) -> Option<String> {
-    if !artifact_dir.starts_with('/') || artifact_dir.contains('\0') {
+    if !path::is_absolute(artifact_dir) || artifact_dir.contains('\0') {
         return Some("the session's artifact directory must be an absolute path".to_string());
     }
     let st = match fs::symlink_metadata(artifact_dir) {
@@ -87,7 +88,7 @@ pub fn owned_session_dir(door: &Door, artifact_dir: &str) -> Option<String> {
     let roots = [door.artifact_root().ok(), Some(door.artifacts_root())];
     for base in roots.into_iter().flatten() {
         if let Ok(base_real) = realpath(&base) {
-            if inside(&real, &base_real) {
+            if path::is_within(&real, &base_real) {
                 return None;
             }
         }
@@ -105,7 +106,7 @@ pub fn ensure_downloads_dir(door: &Door, artifact_dir: &str) -> Result<String, S
     if let Some(why) = owned_session_dir(door, artifact_dir) {
         return Err(why);
     }
-    let target = format!("{}/{DOWNLOADS_DIRNAME}", artifact_dir.trim_end_matches('/'));
+    let target = path::separated(path::trim_trailing_separators(artifact_dir), DOWNLOADS_DIRNAME);
     let judged = door.judge(&target, true, false, &[artifact_dir.to_string()]);
     if let Some(why) = judged.error {
         return Err(why);
@@ -127,7 +128,7 @@ pub fn ensure_downloads_dir(door: &Door, artifact_dir: &str) -> Result<String, S
         if files::permission_bits(&st) & 0o077 != 0 {
             files::set_permission_bits(&judged, 0o700)?;
         }
-        let want = format!("{}/{DOWNLOADS_DIRNAME}", realpath(artifact_dir).unwrap_or_else(|_| artifact_dir.to_string()).trim_end_matches('/'));
+        let want = path::separated(path::trim_trailing_separators(&realpath(artifact_dir).unwrap_or_else(|_| artifact_dir.to_string())), DOWNLOADS_DIRNAME);
         if realpath(&judged).unwrap_or_else(|_| judged.clone()) != want {
             return Ok(Err(format!("{judged} resolves outside the session's artifact directory, so iris refused it")));
         }
@@ -182,7 +183,7 @@ pub fn downloads_modes_refusal(directory: &str, mountinfo: &str) -> Option<Strin
     if let Ok(mut f) = fs::File::open("/dev/urandom") {
         let _ = io::Read::read_exact(&mut f, &mut rnd);
     }
-    let probe = format!("{directory}/.iris-mode-probe-{}-{}", std::process::id(), rnd.iter().map(|b| format!("{b:02x}")).collect::<String>());
+    let probe = path::separated(directory, &format!(".iris-mode-probe-{}-{}", std::process::id(), rnd.iter().map(|b| format!("{b:02x}")).collect::<String>()));
     if let Err(e) = files::dir_builder(0o700).create(&probe) {
         return Some(format!("could not test whether {directory} keeps permission bits ({})", os_error_text(&e, Some(&probe))));
     }
@@ -237,7 +238,7 @@ pub fn adopt_download(door: &Door, artifact_dir: &str, guid: &str, names: &mut d
         return Err("that is not the name Chrome gives a download, so iris did not look for it".to_string());
     }
     let (dfd, dl) = open_downloads_dir(door, artifact_dir)?;
-    let where_ = format!("{dl}/{guid}");
+    let where_ = path::separated(&dl, guid);
     let src = dfd.open_read(guid).map_err(|e| format!("could not open the downloaded file {where_} ({})", os_error_text(&e, Some(guid))))?;
     let kept = |e: io::Error| format!("could not keep the download ({})", os_error_text(&e, None));
     let st = files::open_file_facts(&src).map_err(kept)?;
@@ -326,7 +327,7 @@ pub fn adopt_download(door: &Door, artifact_dir: &str, guid: &str, names: &mut d
         return Err(format!("{dl}/{chosen} has more than one link, so iris will not report it as kept"));
     }
     let hex: String = ctx.finish().as_ref().iter().map(|b| format!("{b:02x}")).collect();
-    Ok(Adopted { path: format!("{dl}/{chosen}"), name: chosen, bytes: i64::try_from(count).unwrap_or(i64::MAX), sha256: hex })
+    Ok(Adopted { path: path::separated(&dl, &chosen), name: chosen, bytes: i64::try_from(count).unwrap_or(i64::MAX), sha256: hex })
 }
 
 /// `_plain_downloads_dir_fd(artifact_dir)`: a directory fd for `<artifact_dir>/downloads` if it is a real directory there, else `None`. Read only.
@@ -338,10 +339,10 @@ fn plain_downloads_dir_fd(artifact_dir: &str) -> Option<HeldDir> {
 /// what a RECORD names, and a record is a user-writable file: a path that ends in a link was followed by `<artifact_dir>/downloads`, so the link's target lost its own partials (audit
 /// 2026-12-07, finding 3; `iris_state::partials` is the same door for the reaper). A trailing slash is dropped first: it makes the kernel follow a link on the last component too.
 fn artifact_dir_fd(artifact_dir: &str) -> Option<HeldDir> {
-    if !artifact_dir.starts_with('/') {
+    if !path::is_absolute(artifact_dir) {
         return None;
     }
-    let trimmed = artifact_dir.trim_end_matches('/');
+    let trimmed = path::trim_trailing_separators(artifact_dir);
     HeldDir::open(if trimmed.is_empty() { "/" } else { trimmed }).ok()
 }
 
@@ -383,11 +384,11 @@ pub fn remove_empty_downloads_dir(artifact_dir: &str) -> bool {
 pub fn rel_to_root(door: &Door, path: &str) -> Option<String> {
     let real = realpath(path).ok()?;
     let root = realpath(&door.artifact_root().ok()?).ok()?;
-    if !inside(&real, &root) {
+    if !path::is_within(&real, &root) {
         return None;
     }
     // `os.path.relpath(real, root)`: both are absolute and normalised, `root` is a prefix by components
-    let rest = real.strip_prefix(root.trim_end_matches('/')).unwrap_or(&real).trim_start_matches('/');
+    let rest = path::rest_below(&real, &root);
     Some(if rest.is_empty() { ".".to_string() } else { rest.to_string() })
 }
 

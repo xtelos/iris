@@ -121,9 +121,9 @@ pub fn open(parsed: &Parsed, discovery: Mode) -> Answer {
     let as_json = parsed.flags.contains(&"--json");
     let env = ProcessEnv;
     let config = dirs::config_dir(Platform::current(), &env).unwrap_or_default();
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
     // `run_verb`'s `resolve_once` (P8-39): the sandbox this run names, resolved before anything else
-    let pin = match crate::sandbox_run::resolve_once(parsed.value("--repo"), parsed.value("--url"), &format!("{config}/sandboxes.json")) {
+    let pin = match crate::sandbox_run::resolve_once(parsed.value("--repo"), parsed.value("--url"), &iris_os::path::separated(&config, "sandboxes.json")) {
         Ok(p) => p,
         Err(message) => return crate::serve::sandbox_refusal(&message, as_json),
     };
@@ -180,7 +180,7 @@ pub fn open(parsed: &Parsed, discovery: Mode) -> Answer {
                 "--login without --hold or --keep-open would sign in for real and then close the session, spending a credential against a live app for nothing. Pass --hold to keep this process around the session, or use iris_open over MCP",
             );
         }
-        login_plan = crate::verify_cli::login_plan(name, &table, &format!("{config}/sandboxes.json"));
+        login_plan = crate::verify_cli::login_plan(name, &table, &iris_os::path::separated(&config, "sandboxes.json"));
         if login_plan.is_none() {
             return bare("refused:no-login", &format!("profile {} declares no login, so iris has no flow to replay and no credential key to resolve", pystr::str_repr(name)));
         }
@@ -228,7 +228,7 @@ pub fn open(parsed: &Parsed, discovery: Mode) -> Answer {
     if let Some((ask, prof_settle)) = &login_plan {
         // THE PROFILE'S measured budget by default, like every other `--settle` in the parser: a remote app's form can mount seconds after the rest of the page is actionable
         let settle = parsed.value("--settle").and_then(pystr::float_from_str).unwrap_or(*prof_settle);
-        let roots = iris_script::flow::FlowRoots { config: format!("{config}/flows"), checkout: crate::doctor::checkout().map(|c| c.join("flows").to_string_lossy().into_owned()) };
+        let roots = iris_script::flow::FlowRoots { config: iris_os::path::separated(&config, "flows"), checkout: crate::doctor::checkout().map(|c| c.join("flows").to_string_lossy().into_owned()) };
         let signed = host
             .with_session(&sid, |sess| {
                 let mut state = iris_ritual::act::real::ActState::default();

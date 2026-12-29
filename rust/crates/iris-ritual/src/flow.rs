@@ -685,7 +685,7 @@ fn capture(d: &mut dyn Drive, artifact_dir: &str, index: usize) -> Option<String
     let (b, page) = d.real()?;
     let png = crate::visual::screenshot(b, page, 30.0).ok()?;
     std::fs::create_dir_all(artifact_dir).ok()?;
-    let path = if artifact_dir.ends_with('/') { format!("{artifact_dir}step-{index:02}.png") } else { format!("{artifact_dir}/step-{index:02}.png") };
+    let path = iris_os::path::child_of(artifact_dir, &format!("step-{index:02}.png"));
     std::fs::write(&path, png).ok()?;
     Some(path)
 }

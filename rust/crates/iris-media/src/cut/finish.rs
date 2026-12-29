@@ -7,6 +7,7 @@
 
 use std::io::Write as _;
 
+use iris_os::path::file_name;
 use iris_os::files;
 use iris_state::outpath::{is_exists_refusal, Door};
 use iris_verdict::Value;
@@ -419,9 +420,6 @@ fn stage_answer(e: StageError) -> Value {
     }
 }
 
-fn basename(p: &str) -> &str {
-    p.rsplit('/').next().unwrap_or(p)
-}
 
 fn sha256_hex(bytes: &[u8]) -> String {
     let mut ctx = ring::digest::Context::new(&ring::digest::SHA256);
@@ -530,7 +528,7 @@ pub fn finish(req: &Request<'_>, fact: &Facts, door: &Door<'_>, mut gif: Option<
         let why = block.get("calibration").and_then(|c| c.get("why_not")).and_then(Value::as_str).filter(|w| !w.is_empty()).unwrap_or("no reason recorded");
         warnings.push(s(&format!("the audio's delay is the measured constant {applied:.4} s and was not measured on this binary ({why}); the sync is that of the binary it was measured on")));
     }
-    let note = printable(basename(req.take_abs), 120);
+    let note = printable(file_name(req.take_abs), 120);
     let mut crop_note = "the crop is derived from the timeline's DOM rects and cursor samples, never from pixels".to_string();
     let mut post = d(vec![("tool", s("iris cut")), ("pass", s("chrome-mediarecorder")), ("planner", s(&the_plan.planner)), ("aspect", s(&the_plan.aspect)), ("follow", Value::Bool(the_plan.follow))]);
     if !the_plan.removed.is_empty() {
@@ -587,7 +585,7 @@ pub fn finish(req: &Request<'_>, fact: &Facts, door: &Door<'_>, mut gif: Option<
             "derived_from",
             d(vec![
                 ("take", d(vec![("name", s(&note)), ("sha256", s(req.take_sha)), ("bytes", n(req.take_bytes as i64))])),
-                ("timeline", d(vec![("sha256", s(req.side_sha)), ("name", s(&printable(basename(req.side_path), 120)))])),
+                ("timeline", d(vec![("sha256", s(req.side_sha)), ("name", s(&printable(file_name(req.side_path), 120)))])),
                 ("note", s(&crop_note)),
             ]),
         ),

@@ -7,6 +7,7 @@ pub mod flock;
 pub mod interrupt;
 pub mod library;
 pub mod marked;
+pub mod path;
 pub mod pin;
 pub mod pipe;
 pub mod procnet;

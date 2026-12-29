@@ -84,7 +84,7 @@ pub fn confirmed(record: &Value, tmp: &TempRoot, procs: &dyn Procs) -> bool {
 pub fn confirmation(record: &Value, tmp: &TempRoot, procs: &dyn Procs) -> Confirmation {
     let Some(pid) = pid_of(record.get("pid")) else { return Confirmation::NotOurs };
     let Some(exe) = record.get("exe").and_then(Value::as_str) else { return Confirmation::NotOurs };
-    if contain::basename(exe) != SHELL_BASENAME {
+    if iris_os::path::file_name(exe) != SHELL_BASENAME {
         return Confirmation::NotOurs;
     }
     let Some(profile) = contained_profile_dir(record.get("user_data_dir"), tmp) else { return Confirmation::NotOurs };

@@ -5,7 +5,7 @@
 //! must remember to call, then deletes with a string the predicate did not see (the divergence that cost a review, gotcha
 //! "validate one string and delete another"). Here the rule is the type:
 //!
-//! * a path is judged as TEXT, by component, after [`normpath`] (`os.path.normpath`, which is textual: it erases `a/..`
+//! * a path is judged as TEXT, by component, after [`path::normalize`] (`os.path.normpath`, which is textual: it erases `a/..`
 //!   whatever `a` is on disk);
 //! * the judgement returns a TOKEN ([`ContainedProfileDir`], [`ContainedArtifactDir`]) holding the NORMALISED string, and
 //!   the only delete functions ([`remove_profile_dir`], [`remove_empty_artifact_dir`]) take a token, never a string, so the
@@ -17,8 +17,9 @@
 //! both act on the normalised string, and `std::fs::remove_dir_all` removes a link's own entry and never follows one, which
 //! is what keeps `/tmp/iris-session-EVIL -> /home/me` and a link inside a profile directory harmless).
 //!
-//! POSIX path text only: the Windows form (drive letters, `\`, case folding, junctions) is the Windows row's (P8-25), and the
-//! crate does not compile there, so this module cannot be reached with text it would judge wrongly.
+//! The text rules are [`iris_os::path`]'s. It has the POSIX form only: the Windows form (drive letters, `\`, case folding,
+//! junctions) is the Windows row's (P8-25), and the crate does not compile there, so this module cannot be reached with text
+//! it would judge wrongly.
 //!
 //! ```compile_fail
 //! // An unvalidated string cannot be deleted: the function takes a token, not a path.
@@ -38,67 +39,10 @@
 use std::fs;
 use std::path::Path;
 
+use iris_os::path;
+
 /// Prefix every session's chrome profile directory carries (`session._PROFILE_PREFIX`). Half of what a delete accepts.
 pub const PROFILE_PREFIX: &str = "iris-session-";
-
-/// `posixpath.normpath`: collapse `//`, `.` and `a/..` textually. A path that normalises to nothing is `"."`; exactly two
-/// leading slashes are kept (POSIX), one or three or more are one.
-#[must_use]
-pub fn normpath(path: &str) -> String {
-    if path.is_empty() {
-        return ".".to_string();
-    }
-    let initial = if path.starts_with("//") && !path.starts_with("///") {
-        2
-    } else if path.starts_with('/') {
-        1
-    } else {
-        0
-    };
-    let mut comps: Vec<&str> = Vec::new();
-    for comp in path.split('/') {
-        if comp.is_empty() || comp == "." {
-            continue;
-        }
-        if comp != ".." || (initial == 0 && comps.is_empty()) || comps.last() == Some(&"..") {
-            comps.push(comp);
-        } else if !comps.is_empty() {
-            comps.pop();
-        }
-    }
-    let joined = comps.join("/");
-    let out = format!("{}{}", "/".repeat(initial), joined);
-    if out.is_empty() { ".".to_string() } else { out }
-}
-
-/// `posixpath.basename`.
-#[must_use]
-pub fn basename(path: &str) -> &str {
-    &path[path.rfind('/').map_or(0, |i| i + 1)..]
-}
-
-/// `posixpath.dirname`.
-#[must_use]
-pub fn dirname(path: &str) -> String {
-    let head = &path[..path.rfind('/').map_or(0, |i| i + 1)];
-    if !head.is_empty() && head.bytes().any(|b| b != b'/') {
-        head.trim_end_matches('/').to_string()
-    } else {
-        head.to_string()
-    }
-}
-
-/// `os.path.join(a, b)` for a `b` that is a plain name: `a` alone when `a` is empty, no doubled slash.
-#[must_use]
-pub fn join(a: &str, name: &str) -> String {
-    if a.is_empty() {
-        name.to_string()
-    } else if a.ends_with('/') {
-        format!("{a}{name}")
-    } else {
-        format!("{a}/{name}")
-    }
-}
 
 /// Why a path was not contained.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -126,10 +70,10 @@ impl TempRoot {
     /// RECURSIVE there.
     #[must_use]
     pub fn new(path: &str) -> Option<TempRoot> {
-        if !path.starts_with('/') || path.contains('\0') {
+        if !path::is_absolute(path) || path.contains('\0') {
             return None;
         }
-        Some(TempRoot(normpath(path)))
+        Some(TempRoot(path::normalize(path)))
     }
 
     #[must_use]
@@ -146,7 +90,7 @@ impl ArtifactsRoot {
     /// `session.artifacts_root()`: `artifacts/` beside the sessions file.
     #[must_use]
     pub fn beside(sessions_file: &str) -> ArtifactsRoot {
-        ArtifactsRoot(normpath(&join(&dirname(sessions_file), "artifacts")))
+        ArtifactsRoot(path::normalize(&path::join_relative(&path::parent(sessions_file), "artifacts")))
     }
 
     #[must_use]
@@ -190,11 +134,11 @@ pub fn contain_profile_dir(raw: &str, tmp: &TempRoot) -> Result<ContainedProfile
     if raw.is_empty() {
         return Err(Refusal::NotAPath);
     }
-    let norm = normpath(raw);
-    if normpath(&dirname(&norm)) != tmp.0 {
+    let norm = path::normalize(raw);
+    if path::normalize(&path::parent(&norm)) != tmp.0 {
         return Err(Refusal::WrongParent);
     }
-    if !basename(&norm).starts_with(PROFILE_PREFIX) {
+    if !path::file_name(&norm).starts_with(PROFILE_PREFIX) {
         return Err(Refusal::WrongName);
     }
     Ok(ContainedProfileDir { path: norm })
@@ -215,11 +159,11 @@ pub fn contain_artifact_dir(sid: &str, raw: &str, root: &ArtifactsRoot) -> Resul
     if raw.is_empty() {
         return Err(Refusal::NotAPath);
     }
-    let norm = normpath(raw);
-    if basename(&norm) != sid {
+    let norm = path::normalize(raw);
+    if path::file_name(&norm) != sid {
         return Err(Refusal::WrongName);
     }
-    if normpath(&dirname(&norm)) != root.0 {
+    if path::normalize(&path::parent(&norm)) != root.0 {
         return Err(Refusal::WrongParent);
     }
     Ok(ContainedArtifactDir { path: norm })
@@ -281,24 +225,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn normpath_is_posixpath_normpath() {
-        for (raw, want) in [
-            ("/tmp/a/../b", "/tmp/b"),
-            ("/tmp//a/./b/", "/tmp/a/b"),
-            ("//tmp", "//tmp"),
-            ("///tmp", "/tmp"),
-            ("/..", "/"),
-            ("../a", "../a"),
-            ("a/../..", ".."),
-            ("a/..", "."),
-            ("", "."),
-            ("/tmp/hop/../iris-session-V", "/tmp/iris-session-V"),
-        ] {
-            assert_eq!(normpath(raw), want, "{raw:?}");
-        }
-    }
-
-    #[test]
     fn a_real_dir_counts_as_ours_only_for_the_uid_that_owns_it() {
         // Coordinator, P8-17 review: dropping the uid comparison from the predicate passed every other test, because a test
         // cannot make a directory another uid owns without root. Asked with a uid that is not the owner's, it must say no.
@@ -322,16 +248,6 @@ mod tests {
         assert!(ours, "a directory this uid made is ours");
         assert!(!theirs, "the same directory asked about another uid is not");
         assert!(via_us, "the public predicate asks about this process's uid");
-    }
-
-    #[test]
-    fn dirname_and_basename_follow_posixpath() {
-        assert_eq!(dirname("/tmp/x"), "/tmp");
-        assert_eq!(dirname("/x"), "/");
-        assert_eq!(dirname("x"), "");
-        assert_eq!(dirname("//"), "//");
-        assert_eq!(basename("/tmp/x"), "x");
-        assert_eq!(basename("/tmp/"), "");
     }
 
     #[test]

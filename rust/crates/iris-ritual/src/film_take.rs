@@ -587,7 +587,7 @@ fn filmed(b: &Browser, page: &Page, d: &mut dyn Drive, door: &Door, plan: &Plan,
             // THE LEDGER SURVIVES A LOST FILM (P6-18)
             match sidecar_for(vec![("film_state", s(&state)), ("film_reason", s(&why))], &vtt_block, &stills_block, &timeline) {
                 Ok(Some(path)) => {
-                    let base = path.rsplit('/').next().unwrap_or(&path).to_string();
+                    let base = iris_os::path::file_name(&path).to_string();
                     why.push_str(&format!("; the step ledger is in {base}"));
                     lost_sidecar = s(&path);
                 }
@@ -684,7 +684,7 @@ fn filmed(b: &Browser, page: &Page, d: &mut dyn Drive, door: &Door, plan: &Plan,
                 "{} frame(s) relayed over {}s into {}; {} step(s), verdict {verdict}{unchecked}",
                 report.frames,
                 fixed(report.span_seconds, 2),
-                o.rsplit('/').next().unwrap_or(o),
+                iris_os::path::file_name(o),
                 steps.len()
             ),
         ),

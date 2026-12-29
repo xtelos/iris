@@ -59,9 +59,9 @@ pub fn serve_in(env: &dyn Env, repo: &str, as_json: bool, timeout: f64) -> Answe
         Err(e) => return Answer { stdout: String::new(), stderr: format!("iris: no configuration location ({e:?})\n"), code: 1 },
     };
     // `resolve_once`: the profiles directory read ONCE for the run, and the sandbox a name asks for resolved before the verb runs
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
     let profile = if repo.contains('@') {
-        match sandboxes::resolve(repo, &format!("{config}/sandboxes.json")) {
+        match sandboxes::resolve(repo, &iris_os::path::separated(&config, "sandboxes.json")) {
             Err(e) => return sandbox_refusal(&e.0, as_json),
             Ok(Resolved::Found(sbx)) => Some(DevProfile { name: repo.to_string(), port: sbx.port, host: sbx.base_host.clone(), scheme: sbx.base_scheme.clone(), start: None }),
             Ok(Resolved::NotASandbox) => None,

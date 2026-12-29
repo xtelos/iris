@@ -19,13 +19,14 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use iris_os::path as pathtext;
 use iris_os::{snapshot, sys};
 use iris_browser::discover::{self, Discovery};
 use iris_browser::pin::Target;
 use iris_browser::probe::{self, Probe};
 use iris_proc::slots as pslots;
 use iris_session::{localprofiles, policy};
-use iris_state::contain::{normpath, TempRoot};
+use iris_state::contain::TempRoot;
 use iris_state::dirs::{self, Env, Platform, ProcessEnv};
 use iris_state::doors::Doors;
 use iris_state::identity::LinuxProc;
@@ -90,10 +91,6 @@ pub(crate) fn printable(x: &str) -> String {
 #[must_use]
 pub fn writability(path: &str) -> (bool, Option<String>) {
     iris_state::writability::writability(path)
-}
-
-fn dirname(path: &str) -> String {
-    iris_state::contain::dirname(path)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -275,35 +272,36 @@ pub(crate) fn slots_report(world: &World, sessions_file: &str, held: usize) -> V
 // ---------------------------------------------------------------------------------------------------------------------
 
 fn absolute(path: &str) -> String {
-    if path.starts_with('/') {
-        return normpath(path);
+    if pathtext::is_absolute(path) {
+        return pathtext::normalize(path);
     }
+    // the join always adds a separator, so from `/` a relative name keeps two leading slashes
     match std::env::current_dir() {
-        Ok(cwd) => normpath(&format!("{}/{path}", cwd.display())),
-        Err(_) => normpath(path),
+        Ok(cwd) => pathtext::normalize(&pathtext::separated(&cwd.display().to_string(), path)),
+        Err(_) => pathtext::normalize(path),
     }
 }
 
 /// `paths.artifact_root_info`: `(root, source)`.
 fn artifact_root_info(world: &World, sessions_file: &str) -> (String, &'static str) {
     let configured = world.artifact_env.clone().unwrap_or_default();
-    if !configured.is_empty() && configured.starts_with('/') {
-        return (normpath(&configured), "env");
+    if !configured.is_empty() && pathtext::is_absolute(&configured) {
+        return (pathtext::normalize(&configured), "env");
     }
-    let derived = dirname(sessions_file);
-    let (root, ignored) = if derived.starts_with('/') {
-        (absolute(&format!("{derived}/artifacts")), false)
+    let derived = pathtext::parent(sessions_file);
+    let (root, ignored) = if pathtext::is_absolute(&derived) {
+        (absolute(&pathtext::separated(&derived, "artifacts")), false)
     } else {
-        let override_ = world.env.get("IRIS_SESSIONS").filter(|o| o.starts_with('/'));
+        let override_ = world.env.get("IRIS_SESSIONS").filter(|o| pathtext::is_absolute(o));
         let base = match override_ {
-            Some(o) => dirname(&o),
+            Some(o) => pathtext::parent(&o),
             None => {
-                let xdg = world.env.get("XDG_STATE_HOME").filter(|x| x.starts_with('/'));
-                let xdg = xdg.unwrap_or_else(|| format!("{}/.local/state", dirs::home(world.env).unwrap_or_default()));
-                format!("{xdg}/iris")
+                let xdg = world.env.get("XDG_STATE_HOME").filter(|x| pathtext::is_absolute(x));
+                let xdg = xdg.unwrap_or_else(|| pathtext::separated(&dirs::home(world.env).unwrap_or_default(), ".local/state"));
+                pathtext::separated(&xdg, "iris")
             }
         };
-        (absolute(&format!("{base}/artifacts")), true)
+        (absolute(&pathtext::separated(&base, "artifacts")), true)
     };
     if !configured.is_empty() {
         return (root, "default:env-relative-ignored");
@@ -353,7 +351,7 @@ fn git_strays(root: &Path) -> (Vec<String>, Option<String>) {
         .lines()
         .map(|l| l.trim_matches(pystr::is_space))
         .filter(|l| !l.is_empty())
-        .map(|l| format!("{}/{l}", root.to_string_lossy().trim_end_matches('/')))
+        .map(|l| pathtext::separated(pathtext::trim_trailing_separators(&root.to_string_lossy()), l))
         .collect();
     paths.sort();
     (paths, None)
@@ -477,8 +475,8 @@ pub fn report(world: &World) -> Result<(Value, bool), String> {
     }
 
     let config = dirs::config_dir(world.platform, world.env).map_err(|e| format!("iris: no configuration location ({e:?})"))?;
-    let flows_dir = format!("{config}/flows");
-    let profiles_dir = format!("{config}/profiles");
+    let flows_dir = iris_os::path::separated(&config, "flows");
+    let profiles_dir = iris_os::path::separated(&config, "profiles");
     // A shipped build reads nothing from a checkout (`world.checkout` is `None`) and ships no flow of its own (owner's ruling, 2026-12-18): every flow is a file in `flows_dir`.
     // The three keys stay in the shape: `flows_fallback_dir` is null (there is no second place), `flows_in_checkout` is 0 and `flows_in_checkout_note` says so. With a checkout (a
     // conformance build) the keys are the frozen Python's, unchanged.

@@ -34,16 +34,16 @@ pub fn class_of_error(err: &std::io::Error) -> &'static str {
 /// `os.path.abspath(path)`: the working directory joined to a relative path, then `normpath`. `Err` is the class a failed `os.getcwd()` raises, or `ValueError` for a NUL
 /// (`abspath` itself never reads the file system for an absolute path).
 pub fn abspath(path: &str) -> Result<String, &'static str> {
+    use iris_os::path as pathtext;
     if path.contains('\0') {
         return Err("ValueError");
     }
-    if path.starts_with('/') {
-        return Ok(iris_state::contain::normpath(path));
+    if pathtext::is_absolute(path) {
+        return Ok(pathtext::normalize(path));
     }
     let cwd = std::env::current_dir().map_err(|e| class_of_error(&e))?;
     let cwd = cwd.to_str().ok_or("UnicodeDecodeError")?;
-    let joined = if cwd.ends_with('/') { format!("{cwd}{path}") } else { format!("{cwd}/{path}") };
-    Ok(iris_state::contain::normpath(&joined))
+    Ok(pathtext::normalize(&pathtext::join(cwd, path)))
 }
 
 #[cfg(test)]

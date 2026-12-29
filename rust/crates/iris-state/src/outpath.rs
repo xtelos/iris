@@ -31,10 +31,9 @@ use std::fs;
 use std::io::{self, Write};
 use std::sync::{Arc, Mutex};
 
-use iris_os::files;
+use iris_os::{files, path as pathtext};
 use iris_verdict::{pystr, Value};
 
-use crate::contain::{basename, dirname, normpath};
 use crate::dirs::{self, Env};
 
 /// `IRIS_ARTIFACT_ROOT`: where every caller-chosen output is contained unless the caller escapes it. A RELATIVE value is ignored.
@@ -74,23 +73,6 @@ pub const VTT_HEAD: &[u8] = b"WEBVTT\n\nNOTE\niris: written from the sidecar tim
 /// A JSON artifact bigger than this is not read to classify it.
 const JSON_PEEK: u64 = 1 << 20;
 
-// ------------------------------------------------------------------------------------------------------------------ path text
-
-fn is_abs(path: &str) -> bool {
-    path.starts_with('/')
-}
-
-/// `posixpath.join(a, b)`.
-fn join(a: &str, b: &str) -> String {
-    if is_abs(b) {
-        b.to_string()
-    } else if a.is_empty() || a.ends_with('/') {
-        format!("{a}{b}")
-    } else {
-        format!("{a}/{b}")
-    }
-}
-
 /// `str(OSError)`: `[Errno N] strerror` and, when the call had a file name, `: 'name'` in the Python's own quoting.
 pub fn os_error_text(e: &io::Error, filename: Option<&str>) -> String {
     let Some(n) = e.raw_os_error() else { return e.to_string() };
@@ -117,7 +99,7 @@ fn cwd() -> Result<String, String> {
 
 /// `os.path.abspath`.
 fn abspath(path: &str) -> Result<String, String> {
-    if is_abs(path) { Ok(normpath(path)) } else { Ok(normpath(&join(&cwd()?, path))) }
+    if pathtext::is_absolute(path) { Ok(pathtext::normalize(path)) } else { Ok(pathtext::normalize(&pathtext::join(&cwd()?, path))) }
 }
 
 /// `os.path.realpath(path)`, non-strict, as CPython 3.10's `posixpath._joinrealpath` does it: every existing component is followed (a
@@ -130,15 +112,12 @@ pub fn realpath(path: &str) -> Result<String, String> {
 
 fn joinrealpath(path: &str, rest: &str, seen: &mut HashMap<String, Option<String>>) -> Result<(String, bool), String> {
     let (mut path, mut rest) = (path.to_string(), rest.to_string());
-    if is_abs(&rest) {
-        rest = rest[1..].to_string();
-        path = "/".to_string();
+    if let Some((root, below)) = pathtext::split_root(&rest) {
+        (path, rest) = (root.to_string(), below.to_string());
     }
     while !rest.is_empty() {
-        let (name, tail) = match rest.split_once('/') {
-            Some((n, t)) => (n.to_string(), t.to_string()),
-            None => (rest.clone(), String::new()),
-        };
+        let (name, tail) = pathtext::split_first(&rest);
+        let (name, tail) = (name.to_string(), tail.to_string());
         rest = tail;
         if name.is_empty() || name == "." {
             continue;
@@ -147,12 +126,12 @@ fn joinrealpath(path: &str, rest: &str, seen: &mut HashMap<String, Option<String
             if path.is_empty() {
                 path = "..".to_string();
             } else {
-                let (head, tail) = (dirname(&path), basename(&path).to_string());
-                path = if tail == ".." { join(&join(&head, ".."), "..") } else { head };
+                let (head, tail) = (pathtext::parent(&path), pathtext::file_name(&path).to_string());
+                path = if tail == ".." { pathtext::join(&pathtext::join(&head, ".."), "..") } else { head };
             }
             continue;
         }
-        let newpath = join(&path, &name);
+        let newpath = pathtext::join(&path, &name);
         let is_link = fs::symlink_metadata(&newpath).is_ok_and(|m| m.file_type().is_symlink());
         if !is_link {
             path = newpath;
@@ -164,7 +143,7 @@ fn joinrealpath(path: &str, rest: &str, seen: &mut HashMap<String, Option<String
                 continue;
             }
             // not resolved: a symlink loop. Return the resolved part and the rest unchanged.
-            return Ok((join(&newpath, &rest), false));
+            return Ok((pathtext::join(&newpath, &rest), false));
         }
         seen.insert(newpath.clone(), None);
         let target = fs::read_link(&newpath).map_err(|e| os_error_text(&e, Some(&newpath)))?;
@@ -172,28 +151,11 @@ fn joinrealpath(path: &str, rest: &str, seen: &mut HashMap<String, Option<String
         let (resolved, ok) = joinrealpath(&path, &target, seen)?;
         path = resolved;
         if !ok {
-            return Ok((join(&path, &rest), false));
+            return Ok((pathtext::join(&path, &rest), false));
         }
         seen.insert(newpath, Some(path.clone()));
     }
     Ok((path, true))
-}
-
-/// `os.path.commonpath([root, candidate]) == root`, `False` for a ValueError (an absolute and a relative path mixed).
-pub fn inside(candidate: &str, root_real: &str) -> bool {
-    if is_abs(candidate) != is_abs(root_real) {
-        return false;
-    }
-    let comps = |p: &str| p.split('/').filter(|c| !c.is_empty() && *c != ".").map(str::to_string).collect::<Vec<_>>();
-    let (a, b) = (comps(root_real), comps(candidate));
-    let common = a.iter().zip(b.iter()).take_while(|(x, y)| x == y).count();
-    let prefix = if is_abs(root_real) { "/" } else { "" };
-    format!("{prefix}{}", a[..common].join("/")) == root_real
-}
-
-/// `[part.casefold() for part in path.split("/") if part]`.
-fn parts(path: &str) -> Vec<String> {
-    path.split('/').filter(|p| !p.is_empty()).map(pystr::casefold).collect()
 }
 
 fn lib_like(first: &str) -> bool {
@@ -205,7 +167,7 @@ fn expanduser(env: &dyn Env, rest: &str) -> String {
     let home = env.get("HOME").or_else(dirs::passwd_home);
     match home {
         Some(h) => {
-            let h = h.trim_end_matches('/');
+            let h = pathtext::trim_trailing_separators(&h);
             let out = format!("{h}{rest}");
             if out.is_empty() { "/".to_string() } else { out }
         }
@@ -213,15 +175,20 @@ fn expanduser(env: &dyn Env, rest: &str) -> String {
     }
 }
 
+/// `[part.casefold() for part in path.split("/") if part]`.
+fn folded_parts(path: &str) -> Vec<String> {
+    pathtext::names(path).map(pystr::casefold).collect()
+}
+
 /// Why `path` (a lexical or realpath string) is an execution or persistence location, or `None` (`paths._sensitive_cause`). The homes are the
 /// caller's: [`Door::homes`].
 pub fn sensitive_cause(path: &str, directory: bool, homes: &[String]) -> Option<&'static str> {
-    let parts = parts(path);
+    let parts = folded_parts(path);
     if parts.is_empty() {
         return None;
     }
     for home in homes {
-        let base = self::parts(home);
+        let base = folded_parts(home);
         if parts.len() > base.len() && parts[..base.len()] == base[..] && parts[base.len()].starts_with('.') {
             return Some("a dotfile or dot directory in the home directory");
         }
@@ -464,35 +431,35 @@ impl<'e> Door<'e> {
             return o;
         }
         let base = self.env.get("XDG_STATE_HOME").filter(|b| !b.is_empty()).unwrap_or_else(|| expanduser(self.env, "/.local/state"));
-        join(&join(&base, "iris"), "sessions.json")
+        pathtext::join(&pathtext::join(&base, "iris"), "sessions.json")
     }
 
     /// `session.artifacts_root()`: where per-session artifact directories live, beside the state file.
     #[must_use]
     pub fn artifacts_root(&self) -> String {
-        join(&dirname(&self.state_path()), "artifacts")
+        pathtext::join(&pathtext::parent(&self.state_path()), "artifacts")
     }
 
     /// `cli.baselines_root()`: where baselines live, beside the session state and not in the user's repo (a baseline is iris's evidence, not the project's source).
     #[must_use]
     pub fn baselines_root(&self) -> String {
-        join(&dirname(&self.state_path()), "baselines")
+        pathtext::join(&pathtext::parent(&self.state_path()), "baselines")
     }
 
     /// `paths._default_root()`: (root, ignored), the root derived from the state file, with a RELATIVE state directory refused.
     fn default_root(&self) -> Result<(String, bool), String> {
-        let derived = dirname(&self.state_path());
-        if is_abs(&derived) {
-            return Ok((abspath(&join(&derived, "artifacts"))?, false));
+        let derived = pathtext::parent(&self.state_path());
+        if pathtext::is_absolute(&derived) {
+            return Ok((abspath(&pathtext::join(&derived, "artifacts"))?, false));
         }
-        let base = match self.env.get("IRIS_SESSIONS").filter(|o| is_abs(o)) {
-            Some(o) => dirname(&o),
+        let base = match self.env.get("IRIS_SESSIONS").filter(|o| pathtext::is_absolute(o)) {
+            Some(o) => pathtext::parent(&o),
             None => {
-                let xdg = self.env.get("XDG_STATE_HOME").filter(|x| is_abs(x)).unwrap_or_else(|| expanduser(self.env, "/.local/state"));
-                join(&xdg, "iris")
+                let xdg = self.env.get("XDG_STATE_HOME").filter(|x| pathtext::is_absolute(x)).unwrap_or_else(|| expanduser(self.env, "/.local/state"));
+                pathtext::join(&xdg, "iris")
             }
         };
-        Ok((abspath(&join(&base, "artifacts"))?, true))
+        Ok((abspath(&pathtext::join(&base, "artifacts"))?, true))
     }
 
     /// `(root, source)`: `source` is `env`, `default`, `default:env-relative-ignored` or `default:state-relative-ignored`.
@@ -510,8 +477,8 @@ impl<'e> Door<'e> {
             }
         }
         let configured = self.env.get(ARTIFACT_ROOT_ENV).unwrap_or_default();
-        if !configured.is_empty() && is_abs(&configured) {
-            return Ok((normpath(&configured), "env"));
+        if !configured.is_empty() && pathtext::is_absolute(&configured) {
+            return Ok((pathtext::normalize(&configured), "env"));
         }
         for name in ["IRIS_SESSIONS", "XDG_STATE_HOME"] {
             if self.env.not_unicode(name) {
@@ -536,10 +503,10 @@ impl<'e> Door<'e> {
     /// `paths.out_target`: the ONE string an output is judged, made and opened by. `abspath` collapses `a/b/../c` lexically and the kernel does
     /// not, so the directory is made from this string, the file is opened by this string and the containment test judges this string.
     pub fn out_target(&self, path: &str, outside_root: bool) -> Result<String, String> {
-        if is_abs(path) || outside_root {
+        if pathtext::is_absolute(path) || outside_root {
             return abspath(path);
         }
-        abspath(&join(&self.artifact_root()?, path))
+        abspath(&pathtext::join(&self.artifact_root()?, path))
     }
 
     fn basic_refusal(path: &str, directory: bool) -> Option<String> {
@@ -551,10 +518,10 @@ impl<'e> Door<'e> {
         }
         if !directory {
             // A trailing separator or a "." / ".." leaf names a DIRECTORY.
-            if path.ends_with('/') {
+            if pathtext::ends_with_separator(path) {
                 return Some("an output path must name a file, not a directory".to_string());
             }
-            let leaf = basename(path);
+            let leaf = pathtext::file_name(path);
             if leaf == "." || leaf == ".." {
                 return Some(format!("an output path must name a file, not {}", pystr::str_repr(leaf)));
             }
@@ -567,11 +534,11 @@ impl<'e> Door<'e> {
     pub fn homes(&self) -> Vec<String> {
         let mut found: Vec<String> = Vec::new();
         for home in [dirs::passwd_home(), Some(expanduser(self.env, ""))].into_iter().flatten() {
-            if !is_abs(&home) {
+            if !pathtext::is_absolute(&home) {
                 continue;
             }
-            for form in [Some(normpath(&home)), realpath(&home).ok()].into_iter().flatten() {
-                if form != "/" && !found.contains(&form) {
+            for form in [Some(pathtext::normalize(&home)), realpath(&home).ok()].into_iter().flatten() {
+                if !pathtext::is_root(&form) && !found.contains(&form) {
                     found.push(form);
                 }
             }
@@ -598,9 +565,9 @@ impl<'e> Door<'e> {
         if directory {
             return realpath(target);
         }
-        let parent = dirname(target);
+        let parent = pathtext::parent(target);
         let parent = if parent.is_empty() { "/".to_string() } else { parent };
-        Ok(join(&realpath(&parent)?, basename(target)))
+        Ok(pathtext::join(&realpath(&parent)?, pathtext::file_name(target)))
     }
 
     /// True when `real` is inside a root iris owns that is not broad enough to hide a home: `/` and any root that contains `$HOME` exempt nothing.
@@ -608,10 +575,10 @@ impl<'e> Door<'e> {
         let homes: Vec<String> = self.homes().iter().filter_map(|h| realpath(h).ok()).collect();
         for root in roots {
             let Ok(root_real) = realpath(root) else { continue };
-            if root_real == "/" || homes.iter().any(|h| inside(h, &root_real)) {
+            if pathtext::is_root(&root_real) || homes.iter().any(|h| pathtext::is_within(h, &root_real)) {
                 continue;
             }
-            if inside(real, &root_real) {
+            if pathtext::is_within(real, &root_real) {
                 return true;
             }
         }
@@ -667,7 +634,7 @@ impl<'e> Door<'e> {
         let where_ = if directory {
             target.clone()
         } else {
-            let d = dirname(&target);
+            let d = pathtext::parent(&target);
             if d.is_empty() { "/".to_string() } else { d }
         };
         let matched = Self::containing_root(&where_, &roots);
@@ -691,7 +658,7 @@ impl<'e> Door<'e> {
         let where_real = realpath(where_).ok()?;
         for root in roots {
             let Ok(root_real) = realpath(root) else { continue };
-            if inside(&where_real, &root_real) {
+            if pathtext::is_within(&where_real, &root_real) {
                 return Some(root_real);
             }
         }
@@ -750,7 +717,7 @@ impl<'e> Door<'e> {
     /// The artifact root itself (never an extra root, never `/`, the root the test suite sets so that containment is off).
     fn is_the_artifact_root(&self, root_real: Option<&str>) -> bool {
         let Some(root_real) = root_real else { return false };
-        root_real != "/" && self.artifact_root().ok().and_then(|r| realpath(&r).ok()).as_deref() == Some(root_real)
+        !pathtext::is_root(root_real) && self.artifact_root().ok().and_then(|r| realpath(&r).ok()).as_deref() == Some(root_real)
     }
 
     fn root_ownership_refusal(&self, root_real: &str, st: &fs::Metadata) -> Option<String> {
@@ -803,7 +770,7 @@ impl<'e> Door<'e> {
         let made = if directory {
             target.clone()
         } else {
-            let d = dirname(&target);
+            let d = pathtext::parent(&target);
             if d.is_empty() { "/".to_string() } else { d }
         };
         if self.is_the_artifact_root(judged.matched.as_deref()) {
@@ -817,7 +784,7 @@ impl<'e> Door<'e> {
         }
         if let Some(root_real) = judged.matched.as_deref() {
             // The check/use race: what exists NOW is not inside the root (a directory was swapped for a link between the judgement and the mkdir).
-            if !realpath(&made).is_ok_and(|m| inside(&m, root_real)) {
+            if !realpath(&made).is_ok_and(|m| pathtext::is_within(&m, root_real)) {
                 return Judged::refused(format!("{made} resolved outside the artifact root while it was being made, so iris refused it"));
             }
         }
@@ -921,7 +888,7 @@ impl<'e> Door<'e> {
             return Some(why);
         }
         if let Some(root_real) = prepared.matched.as_deref() {
-            if !inside(&opened_path, root_real) {
+            if !pathtext::is_within(&opened_path, root_real) {
                 Self::discard(&target, &file, created);
                 return Some(format!("{target} resolved outside the artifact root when it was opened, so iris wrote nothing to it"));
             }
@@ -1021,12 +988,12 @@ impl<'e> Door<'e> {
                 Err(why) => return Some(format!("{target} could not be resolved when it was opened ({why}), so iris wrote nothing to it")),
             };
             // THE NAME JUDGED IS THE FINAL ONE, in the directory the temp was really opened in
-            let judged = join(&dirname(&opened_path), basename(&target));
+            let judged = pathtext::join(&pathtext::parent(&opened_path), pathtext::file_name(&target));
             if let Some(why) = self.sensitive_refusal(&judged, false, &roots) {
                 return Some(why);
             }
             if let Some(root_real) = prepared.matched.as_deref() {
-                if !inside(&opened_path, root_real) {
+                if !pathtext::is_within(&opened_path, root_real) {
                     return Some(format!("{target} resolved outside the artifact root when it was opened, so iris wrote nothing to it"));
                 }
             }
@@ -1047,7 +1014,7 @@ impl<'e> Door<'e> {
                 return Some(format!("could not write {target} ({})", os_error_text_pair(&e, &temp, &target)));
             }
             moved = true;
-            fsync_dir(&dirname(&target));
+            fsync_dir(&pathtext::parent(&target));
             None
         })();
         if !moved {
@@ -1096,8 +1063,8 @@ fn temp_beside(target: &str) -> String {
         let _ = io::Read::read_exact(&mut f, &mut bytes);
     }
     let hex: String = bytes.iter().map(|b| format!("{b:02x}")).collect();
-    let d = dirname(target);
-    join(if d.is_empty() { "." } else { &d }, &format!(".iris-{hex}.tmp"))
+    let d = pathtext::parent(target);
+    pathtext::join(if d.is_empty() { "." } else { &d }, &format!(".iris-{hex}.tmp"))
 }
 
 /// `paths._atomic_refusal(target)`: why an atomic write must not replace what is at `target`. A rename swaps the NAME, so it would quietly replace a symlink (the plain write refuses to
@@ -1152,10 +1119,10 @@ fn fsync_dir(directory: &str) {
 /// `os.makedirs(path, mode, exist_ok)` as CPython 3.10 does it: the leaf gets `mode`, a missing parent gets the default; `Err` carries the
 /// file name the failing `mkdir` was given (the Python's `OSError.filename`).
 pub fn makedirs(path: &str, mode: u32, exist_ok: bool) -> Result<(), (io::Error, String)> {
-    let (mut head, mut tail) = (dirname(path), basename(path).to_string());
+    let (mut head, mut tail) = (pathtext::parent(path), pathtext::file_name(path).to_string());
     if tail.is_empty() {
-        tail = basename(&head).to_string();
-        head = dirname(&head);
+        tail = pathtext::file_name(&head).to_string();
+        head = pathtext::parent(&head);
     }
     if !head.is_empty() && !tail.is_empty() && fs::metadata(&head).is_err() {
         match makedirs(&head, 0o777, exist_ok) {
@@ -1185,16 +1152,6 @@ mod tests {
 
     fn env(pairs: &[(&str, &str)]) -> HashMap<String, String> {
         pairs.iter().map(|(k, v)| ((*k).to_string(), (*v).to_string())).collect()
-    }
-
-    #[test]
-    fn commonpath_is_a_prefix_of_components_and_never_of_text() {
-        assert!(inside("/a/b/c", "/a/b"));
-        assert!(inside("/a/b", "/a/b"));
-        assert!(!inside("/a/bc", "/a/b"), "root-evil is not inside root");
-        assert!(inside("/anything", "/"));
-        assert!(!inside("/a", "/a/b"));
-        assert!(!inside("a/b", "/a"), "an absolute and a relative path are never inside one another");
     }
 
     #[test]

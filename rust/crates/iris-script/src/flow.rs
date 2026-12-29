@@ -8,7 +8,7 @@ use std::fs::File;
 use std::io::Read;
 
 use iris_os::files;
-use iris_state::contain::normpath;
+use iris_os::path::{is_absolute, join_relative, leads_above, normalize};
 use iris_verdict::pystr;
 use iris_verdict::Value;
 
@@ -166,39 +166,29 @@ pub enum PathError {
     Refused(String),
 }
 
-/// `os.path.isabs`.
-fn is_abs(p: &str) -> bool {
-    p.starts_with('/')
-}
-
 /// `paths.flow_path(name)`: the path a recorded flow's name resolves to, or why it does not.
 pub fn flow_path(name: &str, roots: &FlowRoots) -> Result<String, PathError> {
-    if is_abs(name) {
+    if is_absolute(name) {
         return Ok(name.to_string());
     }
-    let rel = normpath(name);
-    if rel == ".." || rel.starts_with("../") || is_abs(&rel) {
+    let rel = normalize(name);
+    if leads_above(&rel) || is_absolute(&rel) {
         return Err(PathError::Refused(format!(
             "login flow {} resolves outside the flows directory; iris will not replay a file from outside it against a live app",
             str_repr(name)
         )));
     }
-    let in_config = join(&roots.config, &rel);
+    let in_config = join_relative(&roots.config, &rel);
     if std::path::Path::new(&in_config).exists() {
         return Ok(in_config);
     }
     if let Some(checkout) = &roots.checkout {
-        let in_checkout = join(checkout, &rel);
+        let in_checkout = join_relative(checkout, &rel);
         if std::path::Path::new(&in_checkout).exists() {
             return Ok(in_checkout);
         }
     }
     Ok(in_config)
-}
-
-/// `os.path.join(a, b)` for a relative `b`.
-fn join(a: &str, b: &str) -> String {
-    if a.is_empty() || a.ends_with('/') { format!("{a}{b}") } else { format!("{a}/{b}") }
 }
 
 /// `str.strip` of the Python's whitespace, for the callers that read it.

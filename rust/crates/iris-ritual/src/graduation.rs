@@ -439,10 +439,10 @@ pub fn public_id(url: &Value) -> Result<String, LedgerError> {
 /// Where this machine's private-page key lives: OUTSIDE the checkout. `IRIS_GRADUATION_KEY` names a file instead.
 #[must_use]
 pub fn key_path(env: &dyn Env) -> PathBuf {
-    if let Some(e) = env.get("IRIS_GRADUATION_KEY").filter(|e| e.starts_with('/')) {
+    if let Some(e) = env.get("IRIS_GRADUATION_KEY").filter(|e| iris_os::path::is_absolute(e)) {
         return PathBuf::from(e);
     }
-    let base = env.get("XDG_CONFIG_HOME").filter(|b| b.starts_with('/')).unwrap_or_else(|| format!("{}/.config", env.get("HOME").unwrap_or_default()));
+    let base = env.get("XDG_CONFIG_HOME").filter(|b| iris_os::path::is_absolute(b)).unwrap_or_else(|| iris_os::path::separated(&env.get("HOME").unwrap_or_default(), ".config"));
     PathBuf::from(base).join("iris").join("graduation.key")
 }
 
@@ -781,7 +781,7 @@ fn check_fixture_file(ctx: &Ctx<'_>, page: &str, sha: &str) -> Result<(), Ledger
     let rel = &page["fixture:".len()..];
     let base = fs::canonicalize(&ctx.root).unwrap_or_else(|_| ctx.root.clone());
     let path = fs::canonicalize(base.join(rel)).unwrap_or_else(|_| base.join(rel));
-    if rel.starts_with('/') || rel.split('/').any(|p| p == "..") || !path.starts_with(&base) {
+    if iris_os::path::is_absolute(rel) || iris_os::path::names(rel).any(|p| p == "..") || !path.starts_with(&base) {
         return err(format!("fixture page {} is not a path inside the repo", pystr::str_repr(rel)));
     }
     if !path.is_file() {

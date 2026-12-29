@@ -49,7 +49,7 @@ pub fn decide(parsed: &Parsed, discovery: Mode) -> Answer {
     };
     // `run_verb`'s `resolve_once`: a sandbox name is resolved from `sandboxes.json` before anything else. A name that does not resolve is refused here; one that does is the run's pin (D-14),
     // which `answer` reads off the profile copy `lookup` builds from the same file
-    if let Err(message) = crate::sandbox_run::resolve_once(Some(repo), None, &format!("{config}/sandboxes.json")) {
+    if let Err(message) = crate::sandbox_run::resolve_once(Some(repo), None, &iris_os::path::separated(&config, "sandboxes.json")) {
         crate::verbs::reap();
         return crate::serve::sandbox_refusal(&message, as_json);
     }
@@ -103,11 +103,11 @@ fn plan_of(prof: &Prof, settle: f64, began: Instant) -> Plan {
 pub fn answer(parsed: &Parsed, discovery: Mode, config: &str, repo: &str) -> Answer {
     let as_json = parsed.flags.contains(&"--json");
     let env = ProcessEnv;
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let table = localprofiles::read(&iris_os::path::separated(config, "profiles"));
     let flag = |f: &str| parsed.flags.contains(&f);
     let end = |res: Value| emit(res, repo, &table, as_json);
 
-    let prof = match lookup(repo, &table, &format!("{config}/sandboxes.json")) {
+    let prof = match lookup(repo, &table, &iris_os::path::separated(config, "sandboxes.json")) {
         Lookup::Found(p) => *p,
         Lookup::SandboxRefused(message) => return crate::serve::sandbox_refusal(&message, as_json),
         Lookup::Unknown => return end(sweep::result("refused:no-profile", repo, &crate::verbs::unknown_reason(repo, &table), vec![])),

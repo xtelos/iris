@@ -1,5 +1,5 @@
 //! `iris-os`: the operating system calls under iris's process supervision, the DevTools pipe, the MCP server's wait, the doors to
-//! its files and what it asks of the host, in one crate, so that another platform can be added
+//! its files and what it asks of the host, and the rules for the text of a local path, in one crate, so that another platform can be added
 //! as a directory beside `linux/` that answers to the same names. What is done with the answers (which child is guarded, what an
 //! interrupt tears down, when a process may be signalled) stays in `iris-proc`, which re-exports what its callers use, and which
 //! path is refused, in which words and in which order it is checked stays with the crate that owns the door.
@@ -19,6 +19,8 @@
 //!   count, access and free-space questions, and the sync of a directory;
 //! * [`flock`]: a lock on an open file, and the kernel's table of who holds one;
 //! * [`account`]: the real and effective uid this process runs as, and its home in the password database;
+//! * [`path`]: what is absolute, how two parts join, dots, the last component, the parent, the parts, and whether one path is
+//!   inside another, all from the text alone;
 //! * [`errno`]: which failure an error number is, for a caller that words each one itself;
 //! * [`library`]: a shared library loaded by name, and the address of a symbol in it (what the symbol is, is the caller's).
 //!
@@ -35,4 +37,4 @@ compile_error!("iris-os has no implementation for this platform: Linux is the on
 mod linux;
 
 #[cfg(target_os = "linux")]
-pub use linux::{account, errno, files, flock, interrupt, library, marked, pin, pipe, procnet, snapshot, spawn, stop, sys};
+pub use linux::{account, errno, files, flock, interrupt, library, marked, path, pin, pipe, procnet, snapshot, spawn, stop, sys};

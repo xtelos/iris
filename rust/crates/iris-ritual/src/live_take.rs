@@ -12,6 +12,7 @@
 
 use std::sync::Mutex;
 
+use iris_os::path;
 use iris_state::dirs::Env;
 use iris_state::outpath::Door;
 use iris_verdict::{pystr, Value};
@@ -171,12 +172,12 @@ pub fn default_out(door: &Door, sid: &str, artifact_dir: &str) -> Result<String,
         artifact_dir.to_string()
     } else {
         let root = door.artifact_root()?;
-        format!("{}/{sid}", root.trim_end_matches('/'))
+        path::separated(path::trim_trailing_separators(&root), sid)
     };
     for k in 1..1000 {
-        let taken = DEFAULT_NAMES.iter().any(|n| std::fs::symlink_metadata(format!("{}/{}", base.trim_end_matches('/'), n.replace("{}", &k.to_string()))).is_ok());
+        let taken = DEFAULT_NAMES.iter().any(|n| std::fs::symlink_metadata(path::separated(path::trim_trailing_separators(&base), &n.replace("{}", &k.to_string()))).is_ok());
         if !taken {
-            return Ok(format!("{}/take-{k}.mp4", base.trim_end_matches('/')));
+            return Ok(path::separated(path::trim_trailing_separators(&base), &format!("take-{k}.mp4")));
         }
     }
     Err("the session's artifact directory holds 999 takes already: pass `out`".to_string())

@@ -141,8 +141,8 @@ fn is_no_target(parsed: &Parsed, table: &localprofiles::Table, pin: Option<&iris
 pub fn mcp_refusal(parsed: &Parsed) -> Option<String> {
     let env = ProcessEnv;
     let config = dirs::config_dir(Platform::current(), &env).ok()?;
-    let table = localprofiles::read(&format!("{config}/profiles"));
-    let pin = crate::sandbox_run::resolve_once(parsed.value("--repo"), parsed.value("--url"), &format!("{config}/sandboxes.json")).ok()?;
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
+    let pin = crate::sandbox_run::resolve_once(parsed.value("--repo"), parsed.value("--url"), &iris_os::path::separated(&config, "sandboxes.json")).ok()?;
     is_no_target(parsed, &table, pin.as_ref()).then(|| {
         "iris_look failed: unverified:no-target: repo names a profile and no page of it: pass route (or url) to say which page to look at".to_string()
     })
@@ -155,9 +155,9 @@ pub fn answer(parsed: &Parsed, discovery: Mode) -> Answer {
     let as_json = parsed.flags.contains(&"--json");
     let env = ProcessEnv;
     let config = dirs::config_dir(Platform::current(), &env).unwrap_or_default();
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
     // `run_verb`'s `resolve_once` (P8-39): the sandbox this run names, resolved before anything else
-    let pin = match crate::sandbox_run::resolve_once(parsed.value("--repo"), parsed.value("--url"), &format!("{config}/sandboxes.json")) {
+    let pin = match crate::sandbox_run::resolve_once(parsed.value("--repo"), parsed.value("--url"), &iris_os::path::separated(&config, "sandboxes.json")) {
         Ok(p) => p,
         Err(message) => return crate::serve::sandbox_refusal(&message, as_json),
     };

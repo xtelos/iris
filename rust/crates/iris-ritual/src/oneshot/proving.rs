@@ -92,8 +92,8 @@ pub fn open(req: &Request, world: &World<'_>, prepared: &Prepared) -> Result<Pro
     let url = req.url.as_str();
     let exe = prepared.exe.as_path();
     let config = dirs::config_dir(world.platform, world.env).unwrap_or_default();
-    let sandboxes_file = format!("{config}/sandboxes.json");
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let sandboxes_file = iris_os::path::separated(&config, "sandboxes.json");
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
     let entries: Vec<Served> = plan::entries_for(&table, req.named_profile.as_deref());
     let local_hosts = plan::local_allow_hosts_for_url(url, &entries);
     // The plan is made ONCE, before the browser: the flag Chrome gets and the rule every verdict reports are one value
@@ -146,8 +146,8 @@ impl Learning {
 /// [`OpenError`]. A pin whose store could not be built is `refused:sandbox` with nothing launched.
 pub fn open_for_learn(url: &str, world: &World<'_>, exe: &Path, pin: Option<&Sandbox>) -> Result<Learning, OpenError> {
     let config = dirs::config_dir(world.platform, world.env).unwrap_or_default();
-    let sandboxes_file = format!("{config}/sandboxes.json");
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let sandboxes_file = iris_os::path::separated(&config, "sandboxes.json");
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
     let entries: Vec<Served> = plan::entries_for(&table, None);
     let plan = sandbox::plan_run(url, true, &[], false, &entries, pin, &sandboxes_file).map_err(OpenError::Failed)?;
     if let Some(why) = plan.pin.as_ref().and_then(|sbx| crate::sandbox_pin::policy(sbx, true, &[])) {

@@ -501,7 +501,7 @@ fn snap_held(host: &Host<'_>, parsed: &Parsed, sid: &str) -> Value {
         let artifact = (!sess.artifact_dir.is_empty()).then(|| sess.artifact_dir.clone());
         let out_path = match (out_flag, &artifact) {
             (Some(p), _) => Some(p.to_string()),
-            (None, Some(dir)) => Some(format!("{}/snap-{}.png", dir.trim_end_matches('/'), sess.steps.len() + 1)),
+            (None, Some(dir)) => Some(iris_os::path::separated(iris_os::path::trim_trailing_separators(dir), &format!("snap-{}.png", sess.steps.len() + 1))),
             (None, None) => None,
         };
         let Some(out_path) = out_path else {

@@ -8,11 +8,11 @@ An agent that says "I checked the page" has often checked less than it claims: a
 
 ## Install
 
-iris builds from source with Rust (the repo pins the toolchain in `rust/rust-toolchain.toml`, and rustup picks it up).
+iris builds from source with Rust. The repo pins the toolchain in `rust/rust-toolchain.toml`, and rustup picks it up for cargo commands run from inside `rust/`, so build from there.
 
 ```sh
 git clone https://github.com/xtelos/iris iris && cd iris
-cargo build --release --locked --manifest-path rust/Cargo.toml
+(cd rust && cargo build --release --locked)
 ln -sf "$PWD/rust/target/release/iris" ~/.local/bin/iris
 iris browser install   # downloads the pinned chrome-headless-shell and checks it against a SHA-256 built into iris
 iris doctor            # reports what this machine can do

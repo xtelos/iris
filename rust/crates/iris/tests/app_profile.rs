@@ -349,6 +349,23 @@ fn a_signal_ends_a_helper_that_does_not_carry_the_instance_folder() {
 }
 
 #[test]
+fn an_app_profile_is_listed_and_named_as_known_and_marked_as_verify_only() {
+    let w = world("list");
+    w.put(&w.document(""), 0o600);
+    for args in [vec!["profiles", "--json"], vec!["profiles", "--repo", "desk", "--json"]] {
+        let out = w.iris(&args);
+        let said = text(&out);
+        assert!(out.status.success(), "{args:?}: {said}");
+        for want in [r#""count": 1"#, r#""name": "desk""#, r#""kind": "app""#, r#""only_verb": "verify""#, "sample-desk://app/"] {
+            assert!(said.contains(want), "{args:?}: {want}: {said}");
+        }
+    }
+    let out = w.iris(&["verify", "nope", "/", "--json"]);
+    assert!(text(&out).contains("app profiles (verify only): desk"), "{}", text(&out));
+    assert_eq!(w.launches(), "");
+}
+
+#[test]
 fn an_instance_a_killed_iris_left_behind_is_ended_by_the_next_launch() {
     let w = world("kill9");
     w.mode("quiet");

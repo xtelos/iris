@@ -181,7 +181,7 @@ A fourth power, `app`, says the name is not served at a port: it is an Electron 
 
 An app profile takes `routes`, `settle`, `ready*`, `allow_hosts`, `optional_requests`, `stay` and `scrolls_horizontally`, and `verify` takes `--settle`, `--out`, `--outside-root`, `--stay`, `--allow-host`, `--allow-internal-hosts` and `--json`. Everything else is refused by name, and no other verb can use the profile. The host blackhole covers the app's pages, not what its own main process or background services send.
 
-When the run ends, every process that names the throwaway folder is ended (a detached background service included) and the folder is removed. SIGINT, SIGTERM and SIGHUP do the same. A repeated SIGTERM or SIGHUP does not cut it short (a second ctrl-C does). A helper that the app handed an environment without the folder is found only through its parent, so it is missed if the app exits before iris does. After a SIGKILL of iris the service and the folder stay until the next app run removes them.
+When the run ends, every process that names the throwaway folder is ended (a detached background service included) and the folder is removed. SIGINT, SIGTERM and SIGHUP do the same. A repeated SIGTERM or SIGHUP does not cut it short (a second ctrl-C does). A helper that the app handed an environment without the folder is found only through its parent, so it is missed if the app exits before iris does. `iris profiles` lists an app profile with `kind` `app` and `only_verb` `verify`. iris takes the first window of `origin` it sees, so an app that shows a start-up screen in a window of its own on that origin has that window judged. After a SIGKILL of iris the service and the folder stay until the next app run removes them.
 
 ## Sandbox copies of a remote profile
 

@@ -45,14 +45,14 @@ A profile file is untrusted input to a tool that opens browsers, so iris is stri
 
 - It is a regular file (iris opens it without following a symlink), owned by the user running iris, not writable by group or others, and at most 64 KiB.
 - It is UTF-8 JSON, one object, with no duplicate key.
-- `format` is `1` (or `2` for a file that uses a power, below), `name` matches the file name, and every key is in the known set. An unknown key, a wrong type or an out-of-range number is refused. A key that would run something or say where the app lives (`start`, `host`, `login` and similar names) is refused in a format 1 file with a sentence that says why.
+- `format` is `1` (or `2` for a file that uses a power or names an app, below), `name` matches the file name, and every key is in the known set. An unknown key, a wrong type or an out-of-range number is refused. A key that would run something or say where the app lives (`start`, `host`, `login` and similar names) is refused in a format 1 file with a sentence that says why.
 - Hosts in `allow_hosts` pass the same validator `--allow-host` uses. A profile file cannot opt in to internal hosts.
 
 A call that names a profile whose file was refused answers `refused:no-profile` (or `unknown-repo` from `iris serve`), and the reason names the skipped file and its first problem. A refused file never turns into a pass.
 
 ## Keys
 
-`format`, `name` and `port` are required. Everything else has a default.
+`format`, `name` and `port` are required, except that an [app profile](#a-desktop-app-iris-launches) has no `port`. Everything else has a default.
 
 | Key | Meaning |
 | --- | --- |
@@ -157,6 +157,31 @@ A file that fails is refused whole. It is never loaded with the power dropped, b
 ```
 demo-serve.json | start | uses start, and a profile file may use that only from a guarded location: the profiles directory ~/.config/iris/profiles is writable by group or others (mode 0775): chmod 700 it. The whole file is refused, never loaded without start
 ```
+
+## A desktop app iris launches
+
+A fourth power, `app`, says the name is not served at a port: it is an Electron app that `iris verify NAME ROUTE` launches itself, over the debugging pipe, into a throwaway instance. It names a program iris runs, so it needs `"format": 2` and passes the guard above. No command-line flag or MCP argument can grant it.
+
+```json
+{
+  "format": 2,
+  "name": "desk",
+  "app": {
+    "exec": "/path/to/app/node_modules/electron/dist/electron",
+    "dir": "/path/to/app",
+    "origin": "myapp://app/",
+    "isolate": ["MYAPP_HOME"]
+  },
+  "ready": {"text": "Welcome"},
+  "ready_timeout": 120
+}
+```
+
+`origin` is the one `scheme://host/` iris attaches to, navigates in and judges. `isolate` names the app's own state variables, each pointed into the throwaway folder along with `HOME`, `TMPDIR` and the XDG directories. `ready` (or `ready_by_route`) is required, so a start-up screen is never judged as the app; `ready_timeout` defaults to 90 seconds and is at most 180. The app gets none of the caller's environment except `PATH`, `USER`, `LOGNAME`, `LANG`, `SHELL` and the display. iris needs `DISPLAY`, and the app opens a real window. Linux only.
+
+An app profile takes `routes`, `settle`, `ready*`, `allow_hosts`, `optional_requests`, `stay` and `scrolls_horizontally`, and `verify` takes `--settle`, `--out`, `--outside-root`, `--stay`, `--allow-host`, `--allow-internal-hosts` and `--json`. Everything else is refused by name, and no other verb can use the profile. The host blackhole covers the app's pages, not what its own main process or background services send.
+
+When the run ends, every process that names the throwaway folder is ended (a detached background service included) and the folder is removed. SIGINT, SIGTERM and SIGHUP do the same. After a SIGKILL of iris the service and the folder stay until the next app run removes them.
 
 ## Sandbox copies of a remote profile
 

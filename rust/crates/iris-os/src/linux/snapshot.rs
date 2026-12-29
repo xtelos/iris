@@ -251,6 +251,12 @@ pub fn own_uid() -> Option<u32> {
     fs::metadata("/proc/self").ok().map(|m| m.uid())
 }
 
+/// This process's pid namespace, or `?` where `/proc` does not say: a pid recorded in another one says nothing here.
+#[must_use]
+pub fn own_pid_namespace() -> String {
+    fs::read_link("/proc/self/ns/pid").map_or_else(|_| "?".to_string(), |p| p.to_string_lossy().into_owned())
+}
+
 /// Does the process GROUP `pgid` have at least one member that is not a zombie? The ONE place this crate lists `/proc`: it is
 /// asked by group number (field 5 of each `stat`), never by name, and never signals. `true` when `/proc` cannot be listed: a
 /// group iris cannot inspect is not one it may call empty.

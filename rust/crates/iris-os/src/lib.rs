@@ -10,6 +10,7 @@
 //! * [`pin`]: a held handle for a process iris did not spawn, so a signal goes to the confirmed process and no other;
 //! * [`interrupt`]: the handlers behind the operator's ctrl-C and the pipe that wakes the thread which tears a run down;
 //! * [`procnet`]: the kernel's list of listening TCP sockets;
+//! * [`marked`]: the processes that carry a folder this run made and handed to an app it launched, and whether one pid still does;
 //! * [`pipe`]: the two pipes to a browser, how its ends are handed to it, and a read or a write with a time limit (what is said on them is `iris-cdp`'s);
 //! * [`stop`]: the MCP server's wait for stdin or a request to stop, and the handlers behind that request (what a stop does is `iris-mcp`'s);
 //! * [`sys`]: the Linux system calls `std` does not wrap, with no signal 0 and no broadcast to be had from them, and what the
@@ -34,4 +35,4 @@ compile_error!("iris-os has no implementation for this platform: Linux is the on
 mod linux;
 
 #[cfg(target_os = "linux")]
-pub use linux::{account, errno, files, flock, interrupt, library, pin, pipe, procnet, snapshot, spawn, stop, sys};
+pub use linux::{account, errno, files, flock, interrupt, library, marked, pin, pipe, procnet, snapshot, spawn, stop, sys};

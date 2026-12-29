@@ -30,7 +30,7 @@ fn source_with(name: &str, table: &Table, is_shipped: &dyn Fn(&str) -> bool) -> 
         // a sandbox copy of a shipped profile OR of a profile file (`<file name>@<sandbox>`)
         return (table.profiles.contains_key(base) || is_shipped(base)).then_some("sandbox");
     }
-    if table.profiles.contains_key(name) {
+    if table.profiles.contains_key(name) || table.apps.contains_key(name) {
         return Some("local");
     }
     is_shipped(name).then(|| if invalid_for(name, table).next().is_some() { "local-invalid-fell-back" } else { "shipped" })
@@ -155,7 +155,7 @@ mod tests {
     use iris_session::localprofiles::InvalidRow;
 
     fn fell_back() -> Table {
-        let mut t = Table { dir: String::new(), state: "ok", note: None, profiles: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
+        let mut t = Table { dir: String::new(), state: "ok", note: None, profiles: Default::default(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
         t.invalid.push(InvalidRow { file: "demo.json".into(), stem: Some("demo".into()), key: Some("port".into()), reason: "must be a whole number".into(), standing: iris_session::localprofiles::Standing::Local, past_cap: Vec::new() });
         t
     }
@@ -202,7 +202,7 @@ mod tests {
             assert_eq!(v.get("verdict"), before.get("verdict"));
             assert!(changed, "the nested film pass is still a pass over the wrong target");
         }
-        let honoured = Table { dir: String::new(), state: "ok", note: None, profiles: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
+        let honoured = Table { dir: String::new(), state: "ok", note: None, profiles: Default::default(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
         let mut v = result("pass");
         assert!(!demote_fallback_with(&mut v, "demo", &honoured, &shipped));
         assert_eq!(v.get("verdict").and_then(Value::as_str), Some("pass"));

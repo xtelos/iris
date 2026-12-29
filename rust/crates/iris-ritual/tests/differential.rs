@@ -46,7 +46,7 @@ fn report(what: &str, total: usize, wrong: &[String]) {
 /// The one profile the recorded `plan` rows need: an app on `localhost:3000` that allows one third-party host. It is a profile file here (the plan reads its host, port and
 /// `allow_hosts`); every row is judged against it.
 fn empty_table() -> Table {
-    let mut t = Table { dir: String::new(), state: "ok", note: None, profiles: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
+    let mut t = Table { dir: String::new(), state: "ok", note: None, profiles: Default::default(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
     t.profiles.insert(
         "demo".to_string(),
         iris_session::localprofiles::Profile { name: "demo".into(), port: 3000, host: "localhost".into(), allow_hosts: vec!["*.clerk.accounts.dev".into()], ..Default::default() },

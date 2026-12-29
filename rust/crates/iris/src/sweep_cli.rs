@@ -258,7 +258,7 @@ mod tests {
 
     #[test]
     fn a_result_that_is_not_swept_is_exit_1_and_a_swept_one_is_exit_0() {
-        let table = Table { dir: String::new(), state: "absent", note: None, profiles: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
+        let table = Table { dir: String::new(), state: "absent", note: None, profiles: Default::default(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
         let swept = sweep::result("swept", "demo", "0 route(s), 0 indistinguishable pair(s)", vec![]);
         assert_eq!(emit(swept, "demo", &table, true).code, 0);
         let refused = sweep::result("refused:no-profile", "nope", "unknown", vec![]);

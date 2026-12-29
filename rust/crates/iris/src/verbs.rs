@@ -68,6 +68,9 @@ pub(crate) fn unknown_reason(name: &str, table: &Table) -> String {
 
 /// [`unknown_reason`] for a repo that may not have been given at all: the Python formats `None` with `%r`, so a run that named no repo says `unknown repo None`.
 pub(crate) fn unknown_reason_of(name: Option<&str>, table: &Table) -> String {
+    if let Some(app) = name.filter(|n| table.apps.contains_key(*n)) {
+        return format!("{} is an app profile: only `iris verify {app} ROUTE` runs it. Serving, sweeping, sessions, look, contrast, baselines, film and recurrence are not available for an app yet", pystr::str_repr(app));
+    }
     let mut shown = format!("unknown repo {}; known: {}", name.map_or_else(|| "None".to_string(), pystr::str_repr), known(table).join(", "));
     for row in table.invalid.iter().filter(|r| name.is_some() && r.stem.as_deref() == name) {
         let problem = match &row.key {
@@ -468,7 +471,7 @@ mod tests {
     use iris_session::localprofiles::Profile;
 
     fn table_of(profiles: Vec<Profile>) -> Table {
-        Table { dir: String::new(), state: "ok", note: None, profiles: profiles.into_iter().map(|p| (p.name.clone(), p)).collect(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false }
+        Table { dir: String::new(), state: "ok", note: None, profiles: profiles.into_iter().map(|p| (p.name.clone(), p)).collect(), apps: Default::default(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false }
     }
 
     #[test]

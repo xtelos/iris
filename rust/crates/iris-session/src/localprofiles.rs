@@ -13,7 +13,11 @@
 //! names (see that module), and the tails of the three sentences a format 1 file earns for `start`, `host` and `login` (`EXEC`, `WHERE`, `LOGIN`), which named
 //! `profiles.py` and `servers._REMOTE_REPOS` (neither exists any more) and now name the format 2 file and its guard.
 //!
-//! **THE THREE POWERS (format 2, 2026-12-18).** A file that says `"format": 2` AND carries at least one of the keys below (a format 2 file with none is refused with the
+//! **THE APP POWER (format 2).** `app` says that this name is not served at a port: it is a desktop (Electron) app iris LAUNCHES itself, on the debugging pipe, into a
+//! throwaway instance (`iris_ritual::app`). It names the program iris runs, so it is guarded like the other powers; it can only come from a file, never from a call. An
+//! app profile is kept in [`Table::apps`], apart from `profiles`, so the one verb that launches it (`iris verify`) asks for it by name and every other verb finds nothing.
+//!
+//! **THE THREE SERVED POWERS (format 2, 2026-12-18).** A file that says `"format": 2` AND carries at least one of the keys below (a format 2 file with none is refused with the
 //! old sentence, "reads format 1 only", so no recorded refusal moved) may carry `start` (the shell command that brings the app's dev server up), a
 //! remote `host` (with `scheme`, and the explicit marker `"remote": true`) and a `login` (the route, the recorded flow's NAME and the credential KEY: only
 //! names, the secret stays in `credentials.json`). A format 1 file carrying any of them is refused with the same sentence as ever. A file that uses a power
@@ -43,7 +47,18 @@ pub const FORMAT: i64 = 1;
 /// The format a file must say to use `start`, a remote `host` or `login`.
 pub const FORMAT_POWERS: i64 = 2;
 /// The keys only a format 2 file may carry: each one is a POWER and is judged by the guard.
-pub const POWER_KEYS: &[&str] = &["start", "host", "scheme", "remote", "login"];
+pub const POWER_KEYS: &[&str] = &["start", "host", "scheme", "remote", "login", "app"];
+/// The keys an `app` profile cannot carry: each is about a served URL, a second load of it or a tab iris makes, none of which an app has here.
+pub const NOT_FOR_APPS: &[&str] = &["port", "start", "host", "scheme", "remote", "login", "canvas_routes", "recur", "contrast", "a11y", "aliases", "states"];
+/// How long an app may take to open its window and meet `ready`: the default and the ceiling (a first run under load is slow).
+pub const APP_READY_TIMEOUT: f64 = 90.0;
+pub const APP_MAX_READY_TIMEOUT: f64 = 180.0;
+pub const MAX_APP_PATH: usize = 1024;
+pub const MAX_ISOLATE: usize = 16;
+/// Schemes an app origin may never use: the web's and the browser's own, which other doors of iris judge.
+const NOT_AN_APP_SCHEME: &[&str] = &["http", "https", "ws", "wss", "ftp", "file", "data", "blob", "javascript", "about", "filesystem", "view-source", "chrome", "chrome-error", "chrome-untrusted", "chrome-extension", "devtools"];
+/// Variables iris sets itself for an instance, so a profile cannot point them anywhere with `isolate`.
+const RESERVED_ENV: &[&str] = &["PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "DISPLAY", "XAUTHORITY", "TMPDIR", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"];
 pub const MAX_START: usize = 512;
 pub const MAX_HOST: usize = 253;
 pub const MAX_CRED: usize = 64;
@@ -73,6 +88,7 @@ const BOOL_KEYS: &[&str] = &["recur", "scrolls_horizontally", "contrast", "a11y"
 const EXEC: &str = "it would be a program or a place iris runs or enters: a profile file is data, so a `start` command needs a format 2 file (`format: 2`) in a guarded profiles directory (yours, and not writable by group or others)";
 const WHERE: &str = "a format 1 profile file is always local (localhost, http) and cannot say where an app is served or that it is remote: a remote profile needs a format 2 file with `remote: true` and a `host` that is not this box (with its `scheme`), in a guarded profiles directory (yours, and not writable by group or others)";
 const LOGIN: &str = "a credential KEY would be typed into whatever page the file's port serves: a file never carries a secret or a user name, and a login is the `login` power of a format 2 file (the route, the NAME of a recorded flow and the credential KEY kept in credentials.json, with `scheme: https`) in a guarded profiles directory";
+const APP: &str = "it is a program iris launches: a desktop app needs a format 2 file (`format: 2`) with `app` in a guarded profiles directory (yours, and not writable by group or others)";
 const SANDBOX: &str = "a sandbox is declared in sandboxes.json behind a pinned certificate key, never here";
 
 /// `REFUSED_KEYS`: the reason a key is refused by name.
@@ -84,7 +100,9 @@ fn refused_key(key: &str) -> Option<&'static str> {
     const W: &[&str] = &["host", "hostname", "hosts", "remote", "local", "scheme", "protocol", "url", "origin", "base_url", "address", "connect", "ip"];
     const L: &[&str] = &["login", "cred", "creds", "credential", "credentials", "password", "passwd", "pass", "user", "username", "token", "secret", "auth"];
     const S: &[&str] = &["sandbox", "sandboxes", "base", "ca_file", "spki"];
-    if E.contains(&key) {
+    if key == "app" {
+        Some(APP)
+    } else if E.contains(&key) {
         Some(EXEC)
     } else if W.contains(&key) {
         Some(WHERE)
@@ -422,6 +440,21 @@ pub struct Profile {
     pub remote: bool,
     /// Which of the three powers this file uses, in the order `start`, `host`, `login` (`host` stands for any of `host`, `scheme` and `remote`).
     pub powers: Vec<&'static str>,
+    /// The POWER `app` (format 2): the desktop app iris launches. `None` for every served profile; a profile with one has no `port`.
+    pub app: Option<App>,
+}
+
+/// The `app` power: what iris runs, where its window lives and which of the app's own state variables go into the throwaway folder.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct App {
+    /// The Electron binary, an absolute path.
+    pub exec: String,
+    /// The app's folder (the positional argument and the working directory), or `None` for a binary that is the app.
+    pub dir: Option<String>,
+    /// `scheme://host/`: the one origin iris attaches to, navigates in and judges.
+    pub origin: String,
+    /// Variables of the app's own that name a place it keeps state: iris points each into the throwaway folder.
+    pub isolate: Vec<String>,
 }
 
 /// `profiles.Login(flow=, cred=, route=)` for a profile FILE: the route the sign-in form is on, the NAME of the recorded flow and the credential KEY. Only names.
@@ -709,6 +742,61 @@ fn powers(items: &[(String, Value)]) -> R<Granted> {
     Ok(granted)
 }
 
+/// The `app` object: `{exec, dir?, origin, isolate?}`, a closed set.
+fn app_power(value: &Value) -> R<App> {
+    let Value::Dict(items) = value else {
+        return refuse(Some("app"), format!("must be an object {{exec, dir, origin, isolate}}, got {}", kind(value)));
+    };
+    if let Some((k, _)) = items.iter().find(|(k, _)| !["exec", "dir", "origin", "isolate"].contains(&k.as_str())) {
+        return refuse(Some("app"), format!("has no key {} (the closed set is exec, dir, origin, isolate): iris writes the app's command line and environment itself", qs(k, 40)));
+    }
+    let path = |key: &str, v: &Value| -> R<String> {
+        let p = text_item("app", v, MAX_APP_PATH, &format!("`{key}`"))?;
+        if !p.starts_with('/') {
+            return refuse(Some("app"), format!("`{key}` must be an absolute path, got {}", qs(&p, 80)));
+        }
+        Ok(p)
+    };
+    let Some(exec) = get(items, "exec") else { return refuse(Some("app"), "needs `exec`, the absolute path of the app's Electron binary") };
+    let exec = path("exec", exec)?;
+    let dir = get(items, "dir").map(|v| path("dir", v)).transpose()?;
+    let Some(origin) = get(items, "origin") else { return refuse(Some("app"), "needs `origin`, the `scheme://host/` the app's window is served from") };
+    let origin = text_item("app", origin, MAX_HOST, "`origin`")?;
+    if !app_origin_ok(&origin) {
+        return refuse(
+            Some("app"),
+            format!("`origin` must be `scheme://host/` with a scheme of the app's own (lower case, never a web or browser scheme), with the final slash and nothing after it, got {}", qs(&origin, 80)),
+        );
+    }
+    let mut isolate = Vec::new();
+    if let Some(v) = get(items, "isolate") {
+        let Value::List(names) = v else { return refuse(Some("app"), format!("`isolate` must be a list of variable names, got {}", kind(v))) };
+        if names.len() > MAX_ISOLATE {
+            return refuse(Some("app"), format!("`isolate` holds {} names, at most {MAX_ISOLATE} are read", names.len()));
+        }
+        for n in names {
+            let ok = matches!(n, Value::Str(n) if env_name_ok(n) && !RESERVED_ENV.contains(&n.as_str()));
+            let Value::Str(name) = n else { return refuse(Some("app"), "`isolate` names must be text") };
+            if !ok {
+                return refuse(Some("app"), format!("`isolate` takes the app's own variable names (capitals, digits and _), not one iris sets itself, got {}", qs(name, 40)));
+            }
+            isolate.push(name.clone());
+        }
+    }
+    Ok(App { exec, dir, origin, isolate })
+}
+
+fn env_name_ok(s: &str) -> bool {
+    !s.is_empty() && s.len() <= 64 && s.bytes().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == b'_') && !s.starts_with(|c: char| c.is_ascii_digit())
+}
+
+fn app_origin_ok(origin: &str) -> bool {
+    let Some((scheme, rest)) = origin.split_once("://") else { return false };
+    let Some(host) = rest.strip_suffix('/') else { return false };
+    let scheme_ok = scheme.starts_with(|c: char| c.is_ascii_lowercase()) && scheme.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, b'+' | b'-' | b'.'));
+    scheme_ok && !NOT_AN_APP_SCHEME.contains(&scheme) && host_ok(host) && host.bytes().all(|c| !c.is_ascii_uppercase())
+}
+
 /// `parse(doc, stem)`: a profile from a parsed document, or the refusal naming the key.
 pub fn parse(doc: &Value, stem: Option<&str>) -> R<Profile> {
     let Value::Dict(items) = doc else {
@@ -733,16 +821,20 @@ pub fn parse(doc: &Value, stem: Option<&str>) -> R<Profile> {
             return refuse(Some(key), format!("is not a key a profile file has (the closed set is {})", DATA_KEYS.join(", ")));
         }
     }
-    for key in REQUIRED_KEYS {
+    let is_app = powers_allowed && get(items, "app").is_some();
+    if is_app && let Some((key, _)) = items.iter().find(|(k, _)| NOT_FOR_APPS.contains(&k.as_str())) {
+        return refuse(Some(key), "an app profile cannot declare this: an app has no served port, and iris gives it one look at one window (no second load, tab, film or sign-in)");
+    }
+    for key in REQUIRED_KEYS.iter().filter(|k| !(is_app && **k == "port")) {
         if get(items, key).is_none() {
             return refuse(Some(key), "is required");
         }
     }
     let name = check_name(items, stem)?;
-    let port_v = get(items, "port").expect("required");
-    let port = match port_v {
-        Value::Int(p) if (1..65536).contains(p) => *p,
-        _ => return refuse(Some("port"), format!("must be a whole number from 1 to 65535, got {}", q(port_v, 20))),
+    let port = match get(items, "port") {
+        None => 0,
+        Some(Value::Int(p)) if (1..65536).contains(p) => *p,
+        Some(port_v) => return refuse(Some("port"), format!("must be a whole number from 1 to 65535, got {}", q(port_v, 20))),
     };
     let mut routes = Vec::new();
     for r in list(items, "routes", MAX_ROUTES)? {
@@ -791,7 +883,8 @@ pub fn parse(doc: &Value, stem: Option<&str>) -> R<Profile> {
             route("ready_by_route", &Value::Str(r.clone()))?;
         }
     }
-    let ready_timeout = number(items, "ready_timeout", MAX_READY_TIMEOUT, 5.0)?;
+    let (max_wait, default_wait) = if is_app { (APP_MAX_READY_TIMEOUT, APP_READY_TIMEOUT) } else { (MAX_READY_TIMEOUT, 5.0) };
+    let ready_timeout = number(items, "ready_timeout", max_wait, default_wait)?;
     let mut flags = std::collections::BTreeMap::new();
     for key in BOOL_KEYS {
         flags.insert(*key, bool_key(items, key)?);
@@ -858,6 +951,13 @@ pub fn parse(doc: &Value, stem: Option<&str>) -> R<Profile> {
         states.push((sname.clone(), sroute, flow));
     }
     let granted = powers(items)?;
+    let app = match get(items, "app") {
+        None => None,
+        Some(v) => Some(app_power(v)?),
+    };
+    if app.is_some() && ready.is_none() && !by_route.is_some_and(|b| matches!(b, Value::Dict(d) if !d.is_empty())) {
+        return refuse(Some("ready"), "an app profile needs a readiness condition (`ready` or `ready_by_route`): without one, the app's own start-up screen would be judged as the app");
+    }
     if let Err(msg) = constructor_checks(&name, &routes, &optional, ready, by_route, &aliases, &states) {
         return refuse(Some("profile"), crate::pyprint::printable(&msg, Some(300)).into_string());
     }
@@ -889,7 +989,8 @@ pub fn parse(doc: &Value, stem: Option<&str>) -> R<Profile> {
         start: granted.start,
         login: granted.login,
         remote: granted.remote,
-        powers: granted.used,
+        powers: if app.is_some() { vec!["app"] } else { granted.used },
+        app,
     })
 }
 
@@ -982,6 +1083,8 @@ pub struct Table {
     pub state: &'static str,
     pub note: Option<String>,
     pub profiles: BTreeMap<String, Profile>,
+    /// The loaded `app` profiles, apart from `profiles`: nothing that looks a served profile up ever finds one.
+    pub apps: BTreeMap<String, Profile>,
     pub invalid: Vec<InvalidRow>,
     /// Every file that parsed AND uses a power, loaded or refused by the guard, in file-name order: what `iris doctor` lists. Empty when no file uses one.
     pub powered: Vec<PowerRow>,
@@ -1045,7 +1148,7 @@ impl Table {
     /// not one of the files past [`MAX_FILES`]). A table that listed everything knows a name with no row has no file, and a name that was read is known whatever the cap did.
     #[must_use]
     pub fn unseen(&self, name: &str) -> bool {
-        self.listing_cut && !self.profiles.contains_key(name) && self.remote_standing(name).is_none()
+        self.listing_cut && !self.profiles.contains_key(name) && !self.apps.contains_key(name) && self.remote_standing(name).is_none()
     }
 
     /// Is the file of this name one of those past the first [`MAX_FILES`], which were listed and never opened?
@@ -1075,7 +1178,7 @@ pub fn read_with(directory: &str, fs: &dyn crate::guard::Fs) -> Table {
 /// [`read_with`] with the listing cap as a parameter, so a test hits it with a handful of files and not 4097.
 #[must_use]
 pub fn read_capped(directory: &str, fs: &dyn crate::guard::Fs, max_listed: usize) -> Table {
-    let mut table = Table { dir: directory.to_string(), state: "ok", note: None, profiles: BTreeMap::new(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
+    let mut table = Table { dir: directory.to_string(), state: "ok", note: None, profiles: BTreeMap::new(), apps: BTreeMap::new(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
     let meta = match fs::metadata(directory) {
         Ok(m) => m,
         Err(e) if matches!(e.kind(), std::io::ErrorKind::NotFound) || e.raw_os_error().and_then(errno::classify) == Some(Errno::NotDirectory) => {
@@ -1179,6 +1282,9 @@ pub fn read_capped(directory: &str, fs: &dyn crate::guard::Fs, max_listed: usize
                     refused: verdict.clone().err(),
                 });
                 match verdict {
+                    Ok(()) if p.app.is_some() => {
+                        table.apps.insert(p.name.clone(), p);
+                    }
                     Ok(()) => {
                         table.profiles.insert(p.name.clone(), p);
                     }
@@ -1335,6 +1441,35 @@ mod tests {
     fn a_minimal_profile_parses_and_is_local() {
         let p = parse(&doc("{\"format\": 1, \"name\": \"mine\", \"port\": 39291, \"routes\": [\"/\", \"/about\"]}"), Some("mine")).unwrap();
         assert_eq!((p.name.as_str(), p.port, p.host.as_str()), ("mine", 39291, "localhost"));
+    }
+
+    fn app_doc(origin: &str, extra: &str) -> String {
+        format!("{{\"format\": 2, \"name\": \"desk\", \"app\": {{\"exec\": \"/a/electron\", \"origin\": \"{origin}\"{extra}}}, \"ready\": {{\"text\": \"Hi\"}}}}")
+    }
+
+    #[test]
+    fn an_app_profile_needs_no_port_and_takes_an_origin_of_its_own_scheme_only() {
+        let p = parse(&doc(&app_doc("sample-desk://app/", ", \"dir\": \"/a\", \"isolate\": [\"SAMPLE_DESK_HOME\"]")), Some("desk")).unwrap();
+        let app = p.app.clone().unwrap();
+        assert_eq!((p.port, p.powers.clone(), p.ready_timeout), (0, vec!["app"], APP_READY_TIMEOUT));
+        assert_eq!((app.exec.as_str(), app.dir.as_deref(), app.origin.as_str(), app.isolate), ("/a/electron", Some("/a"), "sample-desk://app/", vec!["SAMPLE_DESK_HOME".to_string()]));
+        for origin in [
+            "http://localhost/", "https://app/", "file://app/", "data://app/", "javascript://app/", "chrome://app/", "devtools://app/", "sample-desk://app", "sample-desk://app/x/",
+            "sample-desk:///", "sample-desk://user@app/", "sample-desk://app:1/", "Sample://app/", "sample-desk://App/", "app/", "",
+        ] {
+            assert!(parse(&doc(&app_doc(origin, "")), Some("desk")).is_err(), "{origin} was accepted");
+        }
+    }
+
+    #[test]
+    fn an_app_names_a_closed_set_and_cannot_point_the_variables_iris_sets() {
+        for extra in [", \"args\": [\"--remote-debugging-port=1\"]", ", \"env\": {}", ", \"isolate\": [\"HOME\"]", ", \"isolate\": [\"LD_PRELOAD=x\"]", ", \"isolate\": [\"a\"]", ", \"dir\": \"relative\""] {
+            let e = parse(&doc(&app_doc("a://b/", extra)), Some("desk")).unwrap_err();
+            assert_eq!(e.key.as_deref(), Some("app"), "{extra}: {}", e.why);
+        }
+        let (k, why) = bad("{\"format\": 1, \"name\": \"x\", \"port\": 1, \"app\": {}}");
+        assert_eq!(k.as_deref(), Some("app"));
+        assert!(why.contains("format 2"), "{why}");
     }
 
     #[test]
@@ -1741,7 +1876,7 @@ mod tests {
 
     #[test]
     fn an_origin_owned_by_another_profile_is_a_collision_by_name_only() {
-        let mut t = Table { dir: "/d".into(), state: "ok", note: None, profiles: BTreeMap::new(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
+        let mut t = Table { dir: "/d".into(), state: "ok", note: None, profiles: BTreeMap::new(), apps: BTreeMap::new(), invalid: Vec::new(), powered: Vec::new(), listing_cut: false };
         t.profiles.insert("first".into(), Profile { name: "first".into(), port: 8100, host: "localhost".into(), ..Profile::default() });
         t.profiles.insert("mine".into(), Profile { name: "mine".into(), port: 8100, host: "localhost".into(), allow_hosts: vec!["cdn.example.com".into()], ..Profile::default() });
         let r = report(&t);

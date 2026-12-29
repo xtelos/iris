@@ -1,7 +1,7 @@
 {
- "case_sha256": "fe5d8ae66034cefd38c0622ec5082c24111cafeda306de3952870b239fad2b82",
+ "case_sha256": "6f4014215d9c5eb232811ae1ba7907e3144030fde33c28c15dc149779f256c32",
  "format": 1,
- "id": "reg-doctor-playwright-build-with-a-link",
+ "id": "dr-playwright-build-with-a-link",
  "observed": {
   "exit": 1,
   "stderr": "",
@@ -91,6 +91,6 @@
   "impl": "rust-reviewed",
   "iris_tree_sha256": null,
   "iris_version": null,
-  "reviewed_by": "the implementing agent, against discover.rs playwright_build and trust.rs; the golden diff is for review"
+  "reviewed_by": "coordinator agent: the observed answer is byte for byte the one this branch recorded under another name, read against discover.rs and trust.rs"
  }
 }

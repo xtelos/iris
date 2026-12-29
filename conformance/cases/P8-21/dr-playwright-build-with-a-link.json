@@ -7,7 +7,7 @@
   "IRIS_BROWSER_SLOTS": "4"
  },
  "face": "cli",
- "id": "reg-doctor-playwright-build-with-a-link",
+ "id": "dr-playwright-build-with-a-link",
  "note": "the build in Playwright's cache is judged by the layout-trust rule before it may run: a link inside it (which holds whatever directory the run is in, unlike a permission bit under the private 0700 root) is refused by name and the script is not run",
  "owner": "P8-21",
  "parse": {

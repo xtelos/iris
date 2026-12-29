@@ -58,7 +58,7 @@ pub const MAX_ISOLATE: usize = 16;
 /// Schemes an app origin may never use: the web's and the browser's own, which other doors of iris judge.
 const NOT_AN_APP_SCHEME: &[&str] = &["http", "https", "ws", "wss", "ftp", "file", "data", "blob", "javascript", "about", "filesystem", "view-source", "chrome", "chrome-error", "chrome-untrusted", "chrome-extension", "devtools"];
 /// Variables iris sets itself for an instance, so a profile cannot point them anywhere with `isolate`.
-const RESERVED_ENV: &[&str] = &["PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "DISPLAY", "XAUTHORITY", "TMPDIR", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"];
+const RESERVED_ENV: &[&str] = &["PATH", "BROWSER", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "DISPLAY", "XAUTHORITY", "TMPDIR", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"];
 pub const MAX_START: usize = 512;
 pub const MAX_HOST: usize = 253;
 pub const MAX_CRED: usize = 64;

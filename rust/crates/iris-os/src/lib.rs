@@ -4,6 +4,7 @@
 //! interrupt tears down, when a process may be signalled) stays in `iris-proc`, which re-exports what its callers use, and which
 //! path is refused, in which words and in which order it is checked stays with the crate that owns the door.
 //!
+//! * [`confine`]: what a child and everything it starts may not execute;
 //! * [`spawn`]: the one door a supervised child is started through, the containment it is started under, and the handle held on it;
 //! * [`snapshot`]: `(exe, start time)`, state, group and command line of one process, what it costs, this process's own uid and
 //!   the time since boot;
@@ -37,4 +38,4 @@ compile_error!("iris-os has no implementation for this platform: Linux is the on
 mod linux;
 
 #[cfg(target_os = "linux")]
-pub use linux::{account, errno, files, flock, interrupt, library, marked, path, pin, pipe, procnet, snapshot, spawn, stop, sys};
+pub use linux::{account, confine, errno, files, flock, interrupt, library, marked, path, pin, pipe, procnet, snapshot, spawn, stop, sys};

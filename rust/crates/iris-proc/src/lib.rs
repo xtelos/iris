@@ -19,7 +19,7 @@
 #[cfg(not(target_os = "linux"))]
 compile_error!("iris-proc is Linux only until the macOS and Windows supervisors are ported; see lib.rs");
 
-pub use iris_os::{marked, pin, procnet, snapshot, sys};
+pub use iris_os::{confine, marked, pin, procnet, snapshot, sys};
 
 pub mod interrupt;
 pub mod profile;

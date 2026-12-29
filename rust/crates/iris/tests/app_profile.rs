@@ -10,6 +10,9 @@ use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
 use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
 
+#[path = "support/openers.rs"]
+mod openers;
+
 struct World {
     root: PathBuf,
 }
@@ -22,13 +25,17 @@ here = os.path.dirname(os.path.abspath(__file__))
 mode = open(os.path.join(here, "mode")).read().strip()
 with open(os.path.join(here, "launched"), "a") as f:
     f.write(json.dumps({"argv": sys.argv[1:], "env": dict(os.environ), "cwd": os.getcwd()}) + "\n")
+if mode == "open":
+    #OPENERS
+    try_openers(here)
+    sys.exit(3)
 quiet = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
 # the daemon: in a session of its own, outliving the app, and starting its real process LATE (still starting at teardown)
 subprocess.Popen(["sh", "-c", "sleep 1; exec sleep 120"], start_new_session=True, **quiet)
 if mode == "exit":
     sys.exit(3)
 if mode == "bare":
-    helper = subprocess.Popen(["sleep", "120"], env={"PATH": os.environ["PATH"]}, start_new_session=True, cwd="/", **quiet)
+    helper = subprocess.Popen(["sleep", "120"], env={"PATH": "/usr/bin:/bin"}, start_new_session=True, cwd="/", **quiet)
     with open(os.path.join(here, "helper"), "w") as f:
         f.write(str(helper.pid))
 buf = b""
@@ -48,6 +55,11 @@ while True:
         os.write(4, json.dumps({"id": ask["id"], "result": result}).encode() + b"\0")
 "#;
 
+/// `code` as the body of a block.
+fn indented(code: &str) -> String {
+    code.lines().map(|l| format!("    {l}\n")).collect()
+}
+
 fn world(tag: &str) -> World {
     let n = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().subsec_nanos();
     // short on purpose: the instance's folder lies under TMPDIR and a unix socket path has 108 bytes
@@ -57,7 +69,7 @@ fn world(tag: &str) -> World {
     }
     std::fs::DirBuilder::new().recursive(true).mode(0o700).create(root.join("config/iris/profiles")).unwrap();
     let exe = root.join("app/electron");
-    std::fs::write(&exe, STAND_IN).unwrap();
+    std::fs::write(&exe, STAND_IN.replace("    #OPENERS\n", &indented(openers::PYTHON))).unwrap();
     std::fs::set_permissions(&exe, std::fs::Permissions::from_mode(0o755)).unwrap();
     let w = World { root };
     w.mode("exit");
@@ -390,5 +402,17 @@ fn an_instance_a_killed_iris_left_behind_is_ended_by_the_next_launch() {
     w.mode("exit");
     let out = w.iris(&["verify", "desk", "/", "--json"]);
     assert!(!out.status.success(), "{}", text(&out));
+    w.assert_nothing_left();
+}
+
+#[test]
+fn nothing_the_app_starts_in_a_one_shot_can_open_the_users_browser() {
+    let w = world("open");
+    w.mode("open");
+    w.put(&w.document(""), 0o600);
+    let (path, browser) = openers::fake_user(&w.root);
+    let out = w.command(&["verify", "desk", "/", "--json"]).env("PATH", path).env("BROWSER", browser).output().unwrap();
+    assert!(!out.status.success(), "{}", text(&out));
+    openers::assert_all_blocked(&w.root, &w.root.join("app"));
     w.assert_nothing_left();
 }

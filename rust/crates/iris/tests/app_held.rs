@@ -8,6 +8,8 @@
 #![cfg(target_os = "linux")]
 
 mod support;
+#[path = "support/openers.rs"]
+mod openers;
 
 use std::io::{BufRead, BufReader, Write};
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
@@ -24,9 +26,12 @@ import fcntl, http.server, json, os, subprocess, sys, threading, time
 # as Electron's main process does, the app's own process shows nothing of the instance in its environment block or its command line: it starts again with a
 # clean one and takes its real environment back in memory, which its children still inherit
 if "KEPT" not in os.environ:
-    os.execve(sys.executable, [sys.executable, os.path.abspath(__file__)], {"PATH": os.environ["PATH"], "KEPT": json.dumps(dict(os.environ))})
+    os.execve(sys.executable, [sys.executable, os.path.abspath(__file__)], {"PATH": "/usr/bin:/bin", "KEPT": json.dumps(dict(os.environ))})
 os.environ.update(json.loads(os.environ.pop("KEPT")))
 here = os.path.dirname(os.path.abspath(__file__))
+#OPENERS
+if os.path.isdir(os.path.join(os.path.dirname(here), "fake")):
+    try_openers(here)
 # iris's pipe, moved out of the way of the browser's own descriptors 3 and 4
 from_iris = fcntl.fcntl(3, fcntl.F_DUPFD, 20)
 to_iris = fcntl.fcntl(4, fcntl.F_DUPFD, 20)
@@ -164,7 +169,7 @@ fn world(tag: &str) -> World {
     }
     std::fs::DirBuilder::new().recursive(true).mode(0o700).create(root.join("config/iris/profiles")).unwrap();
     let exe = root.join("app/electron");
-    std::fs::write(&exe, RELAY).unwrap();
+    std::fs::write(&exe, RELAY.replace("#OPENERS\n", openers::PYTHON)).unwrap();
     std::fs::set_permissions(&exe, std::fs::Permissions::from_mode(0o755)).unwrap();
     std::fs::write(root.join("app/chrome"), chrome().to_str().unwrap()).unwrap();
     let profile = format!(
@@ -269,9 +274,7 @@ impl World {
     }
 
     fn serve(&self) -> Server {
-        let mut child = self.command(&["mcp"]).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().unwrap();
-        let (stdin, stdout) = (child.stdin.take(), BufReader::new(child.stdout.take().unwrap()));
-        Server { child, stdin, stdout, id: 0 }
+        Server::start(self.command(&["mcp"]))
     }
 }
 
@@ -290,6 +293,12 @@ impl Drop for Server {
 }
 
 impl Server {
+    fn start(mut command: Command) -> Server {
+        let mut child = command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().unwrap();
+        let (stdin, stdout) = (child.stdin.take(), BufReader::new(child.stdout.take().unwrap()));
+        Server { child, stdin, stdout, id: 0 }
+    }
+
     /// One tool call: the payload's text, parsed.
     fn call(&mut self, tool: &str, arguments: &str) -> Value {
         self.id += 1;
@@ -525,4 +534,15 @@ fn two_held_apps_are_two_instances_and_one_that_dies_takes_only_its_own() {
     assert!(s.names(&second).contains("Save"), "the other app is untouched");
     assert_eq!(state(&s.call("iris_close", &format!(r#"{{"session":"{second}"}}"#))), "closed");
     within(30, "the second app's instance was not ended", || w.folders().is_empty() && w.processes().is_empty());
+}
+
+#[test]
+fn nothing_a_held_app_starts_can_open_the_users_browser() {
+    let w = world("open");
+    let (path, browser) = openers::fake_user(&w.root);
+    let mut command = w.command(&["mcp"]);
+    command.env("PATH", path).env("BROWSER", browser);
+    let mut s = Server::start(command);
+    s.open("");
+    openers::assert_all_blocked(&w.root, &w.root.join("app"));
 }

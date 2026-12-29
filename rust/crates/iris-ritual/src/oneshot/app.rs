@@ -79,7 +79,7 @@ pub(crate) fn launch(world: &World<'_>, spec: &App, rule: &str, dialogs: DialogP
     let instance = Instance::create(&tmp, spec, world.env, leftover).map_err(|why| (None, format!("the app was not launched: {why}")))?;
     let args = iris_cdp::launch::app_args(&[format!("{}{rule}", plan::FLAG)], spec.dir.as_deref()).map_err(|e| (None, e.to_string()))?;
     let cwd = spec.dir.as_ref().map_or_else(|| instance.home(), PathBuf::from);
-    let browser = Browser::open_pipe_isolated(&exe, args, instance.env(), &cwd, dialogs).map_err(|e| (None, format!("failed to start the app {}: {e}", exe.display())))?;
+    let browser = Browser::open_pipe_isolated(&exe, args, instance.env(), &cwd, dialogs, instance.confinement()).map_err(|e| (None, format!("failed to start the app {}: {e}", exe.display())))?;
     let record = instance.record_on_interrupt(browser.pid());
     let recorder = instance.recorder(browser.pid());
     let mut up = AppUp { record, recorder, browser, instance, target: String::new() };

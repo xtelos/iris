@@ -5,6 +5,12 @@
 //! `HOME` would otherwise hide), and every place a program keeps state is inside the folder: `HOME`, `TMPDIR`, the XDG directories, the runtime directory and
 //! the app's own variables the profile names (`isolate`). The session bus is switched off, so no keyring of the user's is read or written.
 //!
+//! **No browser of the user's.** Nothing the instance starts may open a URL outside it. A directory of stand-ins for the openers and browsers comes first on
+//! `PATH` (again after a login shell), `BROWSER` names one, and the instance's own desktop handlers answer the system's openers called by their path. On WSL,
+//! where a Windows program is run by a path, the app is also confined so that nothing under a mounted Windows drive executes, and those folders are left off
+//! `PATH`. Open still: a system BROWSER run by its absolute path, a process that builds its own environment and runs one, a Windows program copied into Linux
+//! or handed to `/init` by hand, and a request to a service outside the instance that opens things itself.
+//!
 //! **Which processes are the instance's.** Only those that name the folder: a variable of their environment points into it, or a `--switch=<folder>/...` of their
 //! command line does (Chromium's helpers overwrite their environment block), and the descendants of the app recorded while it was alive. The folder's name is
 //! random and made by this run, so a process of the user's own copy of the app can never match. A daemon that detaches and outlives the app is found by the
@@ -16,13 +22,14 @@
 //! What could not be ended or removed is said in [`Leftover`], which the verb turns into `leaked-server`.
 
 use std::fs;
-use std::io::Read;
+use std::io::{Read, Write};
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use iris_os::{files, path};
-use iris_proc::{marked, snapshot};
+use iris_proc::{confine, marked, snapshot};
 use iris_proc::sys::Sig;
 use iris_session::localprofiles::App;
 use iris_state::dirs::Env;
@@ -48,6 +55,7 @@ pub struct Instance {
     recorded: Arc<Mutex<Vec<(u32, u64)>>>,
     leftover: Leftover,
     _interrupt: iris_proc::interrupt::Cleanup,
+    confinement: Option<confine::Confinement>,
 }
 
 impl Instance {
@@ -73,10 +81,15 @@ impl Instance {
         let interrupt = iris_proc::interrupt::register(move || {
             let _ = end(&job_root, &lock(&job_recorded));
         });
-        let mut instance = Instance { root, env: Vec::new(), recorded, leftover, _interrupt: interrupt };
+        let mut instance = Instance { root, env: Vec::new(), recorded, leftover, _interrupt: interrupt, confinement: None };
         fs::write(instance.root.join("owner"), format!("{me} {started} {}", snapshot::own_pid_namespace())).map_err(|e| format!("could not claim {root_text} ({e})"))?;
         let mut vars: Vec<(String, String)> = Vec::new();
-        for (name, value) in [("PATH", "/usr/local/bin:/usr/bin:/bin"), ("USER", ""), ("LOGNAME", ""), ("LANG", ""), ("SHELL", "/bin/sh")] {
+        let drives = confine::windows_drives(&fs::read_to_string("/proc/mounts").map_err(|e| format!("could not read the mount table ({e})"))?);
+        if !drives.is_empty() {
+            let confined = confine::Confinement::no_execute_under(&drives);
+            instance.confinement = Some(confined.map_err(|e| format!("iris cannot stop it from running Windows programs, which would let it open your own browser: {e}"))?);
+        }
+        for (name, value) in [("USER", ""), ("LOGNAME", ""), ("LANG", ""), ("SHELL", "/bin/sh")] {
             let value = env.get(name).unwrap_or_else(|| value.to_string());
             if !value.is_empty() {
                 vars.push((name.to_string(), value));
@@ -92,6 +105,11 @@ impl Instance {
             make(&instance.root.join(dir))?;
             vars.push((name.to_string(), path::separated(&root_text, dir)));
         }
+        let search = env.get("PATH").filter(|p| !p.is_empty()).unwrap_or_else(|| "/usr/local/bin:/usr/bin:/bin".to_string());
+        let kept: Vec<&str> = search.split(':').filter(|p| !drives.iter().any(|d| Path::new(p).starts_with(d))).collect();
+        let browser = stand_ins(&instance.root, &root_text, &kept).map_err(|why| format!("iris cannot stand in for the browser: {why}"))?;
+        vars.push(("PATH".to_string(), format!("{}:{}", path::separated(&root_text, STAND_INS), kept.join(":"))));
+        vars.push(("BROWSER".to_string(), browser));
         for (i, name) in app.isolate.iter().enumerate() {
             let dir = format!("i{i}");
             make(&instance.root.join(&dir))?;
@@ -104,6 +122,12 @@ impl Instance {
     #[must_use]
     pub fn env(&self) -> &[(String, String)] {
         &self.env
+    }
+
+    /// What the app may not execute (`None` where there is nothing to keep it from).
+    #[must_use]
+    pub fn confinement(&self) -> Option<confine::Confinement> {
+        self.confinement.clone()
     }
 
     /// The instance's own `HOME`: the working directory of an app that names none.
@@ -150,6 +174,57 @@ impl Drop for Instance {
             *lock(&self.leftover) = Some(why);
         }
     }
+}
+
+/// The directory of stand-ins in an instance.
+const STAND_INS: &str = "b";
+/// Every name a program uses to open a URL or a browser. Each gets a stand-in that notes the call in `opened` and opens nothing.
+const OPENERS: &[&str] = &[
+    "xdg-open", "gvfs-open", "gnome-open", "kde-open", "kde-open5", "exo-open", "wslview", "wsl-open", "sensible-browser", "x-www-browser", "www-browser",
+    "gnome-www-browser", "firefox", "chromium", "chromium-browser", "google-chrome", "google-chrome-stable", "brave-browser", "microsoft-edge", "powershell.exe",
+    "pwsh.exe", "cmd.exe", "explorer.exe", "rundll32.exe", "chrome.exe", "msedge.exe", "firefox.exe",
+];
+/// What the instance's desktop handlers take over.
+const HANDLED: &[&str] = &["x-scheme-handler/http", "x-scheme-handler/https", "x-scheme-handler/ftp", "x-scheme-handler/mailto", "text/html", "application/xhtml+xml"];
+
+fn quoted(text: &str) -> String {
+    format!("'{}'", text.replace('\'', "'\\''"))
+}
+
+/// Write the stand-ins, the desktop handlers and the shell startup files into the instance. Answers what `BROWSER` names.
+fn stand_ins(root: &Path, root_text: &str, search: &[&str]) -> Result<String, String> {
+    if confine::is_noexec(root) {
+        return Err(format!("{root_text} is mounted noexec"));
+    }
+    let said = |e: std::io::Error| format!("could not write into {root_text} ({e})");
+    let dir = root.join(STAND_INS);
+    files::dir_builder(0o700).create(&dir).map_err(said)?;
+    let program = |name: &str, body: String| -> Result<(), String> {
+        let mut file = fs::OpenOptions::new().write(true).create_new(true).mode(0o700).open(dir.join(name)).map_err(said)?;
+        file.write_all(format!("#!/bin/sh\n{body}").as_bytes()).map_err(said)
+    };
+    let note = format!("printf '%s\\n' \"$0 $*\" >> {}\n", quoted(&path::separated(root_text, "opened")));
+    for name in OPENERS.iter().chain(&["iris-blocked"]) {
+        program(name, format!("{note}exit 0\n"))?;
+    }
+    // `gio` does other work: only what opens is stopped
+    let real = search.iter().map(|p| Path::new(p).join("gio")).find(|p| p.is_file()).and_then(|p| p.to_str().map(quoted));
+    let rest = real.map_or_else(|| "exit 127".to_string(), |g| format!("exec {g} \"$@\""));
+    program("gio", format!("case \"$1\" in open|launch|mime) {}exit 0 ;; esac\n{rest}\n", note.replace('\n', "; ")))?;
+    let browser = path::separated(&path::separated(root_text, STAND_INS), "iris-blocked");
+    let apps = root.join("d/applications");
+    files::dir_builder(0o700).create(&apps).map_err(said)?;
+    // `xdg-open` takes the first word of `Exec` as it stands, quotes and all, so they are written only where the path cannot do without them
+    let exec = if browser.contains(' ') { format!("\"{browser}\"") } else { browser.clone() };
+    let entry = format!("[Desktop Entry]\nType=Application\nName=iris blocked\nExec={exec} %u\nMimeType={};\n", HANDLED.join(";"));
+    fs::write(apps.join("iris-blocked.desktop"), entry).map_err(said)?;
+    let defaults: String = HANDLED.iter().map(|kind| format!("{kind}=iris-blocked.desktop\n")).collect();
+    fs::write(root.join("c/mimeapps.list"), format!("[Default Applications]\n{defaults}")).map_err(said)?;
+    let first = format!("PATH={}:\"$PATH\"; export PATH\n", quoted(&path::separated(root_text, STAND_INS)));
+    for startup in [".profile", ".bashrc", ".zshenv", ".zprofile"] {
+        fs::write(root.join("h").join(startup), &first).map_err(said)?;
+    }
+    Ok(browser)
 }
 
 fn record_into(recorded: &Mutex<Vec<(u32, u64)>>, leader: u32) {

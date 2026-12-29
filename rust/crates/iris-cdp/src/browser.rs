@@ -46,8 +46,8 @@ pub struct Page {
 enum Surroundings {
     /// iris's own environment and working directory, with the caller's variables over them.
     Inherited,
-    /// Only the caller's variables, in this working directory.
-    Only(std::path::PathBuf),
+    /// Only the caller's variables, in this working directory, and what it may not execute.
+    Only(std::path::PathBuf, Option<iris_proc::confine::Confinement>),
 }
 
 /// A live browser.
@@ -143,9 +143,16 @@ impl Browser {
     }
 
     /// [`Browser::open_pipe`] for an app iris launches into a throwaway instance: the child's environment is EXACTLY `env` (nothing of iris's own is inherited)
-    /// and its working directory is `cwd`.
-    pub fn open_pipe_isolated(program: &std::path::Path, args: Vec<String>, env: &[(String, String)], cwd: &std::path::Path, dialogs: DialogPolicy) -> Result<Browser, LaunchError> {
-        Browser::spawn_on_pipe(program, args, env, Surroundings::Only(cwd.to_path_buf()), dialogs, false)
+    /// and its working directory is `cwd`. `confinement` is what the app and everything it starts may not execute.
+    pub fn open_pipe_isolated(
+        program: &std::path::Path,
+        args: Vec<String>,
+        env: &[(String, String)],
+        cwd: &std::path::Path,
+        dialogs: DialogPolicy,
+        confinement: Option<iris_proc::confine::Confinement>,
+    ) -> Result<Browser, LaunchError> {
+        Browser::spawn_on_pipe(program, args, env, Surroundings::Only(cwd.to_path_buf(), confinement), dialogs, false)
     }
 
     fn spawn_on_pipe(program: &std::path::Path, args: Vec<String>, env: &[(String, String)], around: Surroundings, dialogs: DialogPolicy, trace: bool) -> Result<Browser, LaunchError> {
@@ -157,8 +164,11 @@ impl Browser {
         let rest = args;
         let spawned = supervisor.spawn(Spec::browser(program).keeping(grant.keep_fds()), move |cmd: &mut Command| {
             cmd.args(&rest);
-            if let Surroundings::Only(cwd) = &around {
+            if let Surroundings::Only(cwd, confinement) = &around {
                 cmd.env_clear().current_dir(cwd);
+                if let Some(c) = confinement {
+                    c.apply(cmd);
+                }
             }
             for (name, value) in &env {
                 cmd.env(name, value);

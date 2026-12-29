@@ -52,7 +52,7 @@ pub fn decide(parsed: &Parsed, discovery: Mode) -> Answer {
     let config = dirs::config_dir(Platform::current(), &env).unwrap_or_default();
     // `run_verb`'s `resolve_once`: a sandbox name or a remote-host url is resolved from `sandboxes.json` before anything else. A name that does not resolve is refused here; one that does is
     // the run's pin (D-14): the launch takes the private certificate store and the leaf check from the plan, and the allow-list is judged against it before a browser exists
-    let pin = match crate::sandbox_run::resolve_once(repo, url, &format!("{config}/sandboxes.json")) {
+    let pin = match crate::sandbox_run::resolve_once(repo, url, &iris_os::path::separated(&config, "sandboxes.json")) {
         Ok(pin) => pin,
         Err(message) => {
             crate::verbs::reap();
@@ -123,7 +123,7 @@ struct Plan {
 
 /// The profile branch of `cmd_prove`: the profile, a state if one was named, and the route. `Err` is the finished refusal (with the state it names, if any).
 fn plan_for_repo(parsed: &Parsed, repo: &str, table: &Table, config: &str) -> Result<Plan, (Ended, Option<String>)> {
-    let prof = match lookup(repo, table, &format!("{config}/sandboxes.json")) {
+    let prof = match lookup(repo, table, &iris_os::path::separated(config, "sandboxes.json")) {
         Lookup::Found(p) => *p,
         Lookup::SandboxRefused(_) | Lookup::Unknown => return Err((refused("refused:no-profile", "", &crate::verbs::unknown_reason(repo, table)), None)),
     };
@@ -163,7 +163,7 @@ fn plan_for_repo(parsed: &Parsed, repo: &str, table: &Table, config: &str) -> Re
 pub fn answer(parsed: &Parsed, discovery: Mode, config: &str, pin: Option<Sandbox>) -> Answer {
     let as_json = parsed.flags.contains(&"--json");
     let env = ProcessEnv;
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let table = localprofiles::read(&iris_os::path::separated(config, "profiles"));
     let flag = |f: &str| parsed.flags.contains(&f);
     let repo: Option<&str> = parsed.truthy("--repo");
     let no_target = repo.is_none() && parsed.value("--url").is_none();

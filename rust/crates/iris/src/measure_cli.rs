@@ -61,9 +61,9 @@ pub fn answer(parsed: &Parsed, discovery: Mode) -> Answer {
     let as_json = parsed.flags.contains(&"--json");
     let env = ProcessEnv;
     let config = dirs::config_dir(Platform::current(), &env).unwrap_or_default();
-    let table = localprofiles::read(&format!("{config}/profiles"));
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
     // `run_verb`'s `resolve_once` (P8-39): the sandbox this run names, resolved before anything else
-    let pin = match crate::sandbox_run::resolve_once(parsed.value("--repo"), parsed.value("--url"), &format!("{config}/sandboxes.json")) {
+    let pin = match crate::sandbox_run::resolve_once(parsed.value("--repo"), parsed.value("--url"), &iris_os::path::separated(&config, "sandboxes.json")) {
         Ok(p) => p,
         Err(message) => return crate::serve::sandbox_refusal(&message, as_json),
     };

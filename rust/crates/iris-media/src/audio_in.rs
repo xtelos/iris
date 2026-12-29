@@ -12,6 +12,7 @@
 
 use std::io::Read as _;
 
+use iris_os::path as pathtext;
 use iris_os::files;
 use iris_ritual::mp4;
 use iris_verdict::{text, Value};
@@ -79,11 +80,6 @@ fn printable(s: &str, limit: usize) -> String {
     text::printable(s, Some(limit)).into_string()
 }
 
-/// `os.path.basename`.
-fn basename(path: &str) -> &str {
-    &path[path.rfind('/').map_or(0, |i| i + 1)..]
-}
-
 // ---------------------------------------------------------------------------
 // 1. The door: one regular file, read once, hashed as it is read
 // ---------------------------------------------------------------------------
@@ -103,7 +99,7 @@ pub fn read_file(raw: &str) -> Result<(String, Vec<u8>, String), AudioError> {
     }
     let absolute = pyos::abspath(raw).map_err(|class| AudioError::Raised(class.to_string()))?;
     // THE BASENAME ONLY (P7-44 review): a refusal that echoes the absolute path, the error's class or a size tells a caller who did not name it nothing it needs. The class and size stay in `detail`.
-    let leaf = basename(&absolute);
+    let leaf = pathtext::file_name(&absolute);
     let shown = printable(if leaf.is_empty() { &absolute } else { leaf }, 120);
     let lst = match std::fs::symlink_metadata(&absolute) {
         Ok(m) => m,
@@ -868,7 +864,7 @@ pub fn judge_bytes(absolute: &str, data: Vec<u8>, digest: String) -> Result<Judg
     let Some(kind) = sniff(&data[..data.len().min(16)]) else {
         return Err(fmt(format!(
             "the audio {} is not one of {} by its own first bytes (the name is never trusted)",
-            printable(basename(absolute), 120),
+            printable(pathtext::file_name(absolute), 120),
             FORMATS.join(", ")
         ))
         .into());
@@ -902,7 +898,7 @@ pub fn judge_bytes(absolute: &str, data: Vec<u8>, digest: String) -> Result<Judg
         )
         .into());
     }
-    let name = printable(basename(absolute), 120);
+    let name = printable(pathtext::file_name(absolute), 120);
     let bytes = data.len() as i64;
     Ok(Judged { scan, name, sha256: digest, bytes, decoded_bytes_bound: decoded, data })
 }

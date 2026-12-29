@@ -25,6 +25,7 @@ use std::fs;
 use std::io::{Read, Write};
 use std::path::Path;
 
+use iris_os::path::file_name;
 use iris_os::files;
 use iris_proc::profile::ProfileDir;
 use iris_state::dirs::{self, Env, TempDirError};
@@ -416,7 +417,7 @@ fn run_in(use_: Use, door: &Door<'_>, req: &Request<'_>, bounds: &Bounds, found:
         Err(why) => return refused_input(use_, &why),
     };
     let Some(demuxer) = sniff(&staged.head, use_) else {
-        let base = absolute.rsplit('/').next().unwrap_or(absolute);
+        let base = file_name(absolute);
         let what = if use_ == Use::Remux {
             "an mp4 (its first bytes carry no `ftyp`), and the demuxer is forced, never probed"
         } else {
@@ -487,7 +488,7 @@ fn run_in(use_: Use, door: &Door<'_>, req: &Request<'_>, bounds: &Bounds, found:
         ("tool", s("ffmpeg")),
         ("version", text_or_null(found.version.as_ref())),
         ("version_line", text_or_null(found.version_line.as_ref())),
-        ("binary", found.path.as_deref().and_then(|p| p.rsplit('/').next()).filter(|b| !b.is_empty()).map_or(Value::Null, s)),
+        ("binary", found.path.as_deref().map(file_name).filter(|b| !b.is_empty()).map_or(Value::Null, s)),
         ("use", s(use_.name())),
         ("input_sha256", s(&staged.sha256)),
         ("output_sha256", s(&out_sha)),
@@ -497,7 +498,7 @@ fn run_in(use_: Use, door: &Door<'_>, req: &Request<'_>, bounds: &Bounds, found:
             d(vec![("decided_by", Value::List(["-demuxers", "-muxers", "-decoders", "-encoders", "-filters"].iter().map(|f| s(f)).collect())), ("capabilities", caps)]),
         ),
     ]);
-    let base = absolute.rsplit('/').next().unwrap_or(absolute);
+    let base = file_name(absolute);
     let duration = info.movie_duration_s.map_or(Value::Null, Value::Float);
     let doc = d(vec![
         ("iris_version", s(env!("CARGO_PKG_VERSION"))),

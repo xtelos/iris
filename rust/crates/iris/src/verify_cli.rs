@@ -157,8 +157,8 @@ pub fn decide(parsed: &Parsed, discovery: Mode) -> Answer {
 fn decide_with(parsed: &Parsed, discovery: Mode, config_dir: &dyn Fn() -> Result<String, ()>) -> Answer {
     let (Some(repo), Some(route)) = (parsed.value("repo"), parsed.value("route")) else { return crate::route::parse_left_none(parsed.path, "repo or route") };
     let Ok(config) = config_dir() else { return no_config() };
-    let table = localprofiles::read(&format!("{config}/profiles"));
-    let found = lookup(repo, &table, &format!("{config}/sandboxes.json"));
+    let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
+    let found = lookup(repo, &table, &iris_os::path::separated(&config, "sandboxes.json"));
     // `cli.main` reaps expired sessions on the way past, after the parse and before the verb
     crate::verbs::reap();
     run(parsed, repo, route, found, &table, discovery)
@@ -167,7 +167,7 @@ fn decide_with(parsed: &Parsed, discovery: Mode, config_dir: &dyn Fn() -> Result
 /// Where a flow's NAME resolves (`paths.flow_path`): the config directory's `flows/`, then the checkout's. `None` for the checkout when this binary found none above itself.
 pub(crate) fn flow_roots(env: &ProcessEnv) -> iris_script::flow::FlowRoots {
     let config = dirs::config_dir(Platform::current(), env).unwrap_or_default();
-    iris_script::flow::FlowRoots { config: format!("{config}/flows"), checkout: crate::doctor::checkout().map(|c| c.join("flows").to_string_lossy().into_owned()) }
+    iris_script::flow::FlowRoots { config: iris_os::path::separated(&config, "flows"), checkout: crate::doctor::checkout().map(|c| c.join("flows").to_string_lossy().into_owned()) }
 }
 
 fn no_config() -> Answer {

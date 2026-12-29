@@ -741,7 +741,7 @@ impl<'a> Host<'a> {
             Err(e) => (Vec::new(), Some(e.0)),
         };
         // THE PART OF THE RULE A PROFILE FILE WIDENED: the session reports the union it was launched with, never the call's list alone
-        let table = localprofiles::read(&format!("{config}/profiles"));
+        let table = localprofiles::read(&iris_os::path::separated(&config, "profiles"));
         let entries: Vec<Served> = plan::entries_for(&table, None);
         let file_hosts = plan::local_allow_hosts_for_url(url, &entries);
         let widened = hostlist::merge(&[&file_hosts, &hosts]);
@@ -905,7 +905,7 @@ impl<'a> Host<'a> {
         let url = req.url.as_str();
         let blackhole = !req.allow_all_hosts;
         let config = dirs::config_dir(self.world.platform, self.world.env).unwrap_or_default();
-        let sandboxes_file = format!("{config}/sandboxes.json");
+        let sandboxes_file = iris_os::path::separated(&config, "sandboxes.json");
         // the preflight, asked BEFORE the browser is built: pointing a headless browser at a dead target hangs for 20 s and looks exactly like a broken binary
         let pf = match sandbox::preflight(url, preflight::TIMEOUT, None, &sandboxes_file) {
             Ok(p) => p,
@@ -1066,7 +1066,7 @@ impl<'a> Host<'a> {
         let sid = sid_of(live.browser.pid());
         let now = self.now();
         let artifacts = ArtifactsRoot::beside(&self.sessions_file);
-        let artifact_dir = contain::join(artifacts.as_str(), &sid);
+        let artifact_dir = iris_os::path::join_relative(artifacts.as_str(), &sid);
         self.make_artifact_dir(&artifact_dir);
         // P7-29, THE OPT-IN. The directory is made (0700, inside this session's artifact directory, through the out-path door) BEFORE Chrome is told to write into it, and a session that
         // asked to save downloads and could not is no session: deny is the only other honest policy, and a caller who opted in must not be handed one that silently refuses.
@@ -1314,7 +1314,7 @@ impl<'a> Host<'a> {
     /// `session._make_artifact_dir`: make a session's artifact directory, and the artifacts root above it, owner-only (0700). Never raises: artifacts are
     /// evidence, not lifecycle, and a directory iris cannot create must not cost the caller the session.
     fn make_artifact_dir(&self, artifact_dir: &str) {
-        let root = contain::dirname(artifact_dir);
+        let root = iris_os::path::parent(artifact_dir);
         let door = iris_state::outpath::Door::new(self.world.env);
         if door.ensure_private_root(&root).is_none() {
             let _ = iris_os::files::dir_builder(0o700).recursive(true).create(artifact_dir);

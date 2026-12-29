@@ -211,7 +211,7 @@ fn safe_name(scrub: Option<&Scrub>, seq: i64, name: &str) -> (String, bool) {
 fn stat_size(dir: Option<String>) -> impl FnMut(&str) -> Option<i64> {
     move |name| {
         let d = dir.as_deref()?;
-        std::fs::metadata(format!("{d}/{name}")).ok().map(|m| i64::try_from(m.len()).unwrap_or(i64::MAX))
+        std::fs::metadata(iris_os::path::separated(d, name)).ok().map(|m| i64::try_from(m.len()).unwrap_or(i64::MAX))
     }
 }
 

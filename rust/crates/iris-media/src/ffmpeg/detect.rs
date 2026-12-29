@@ -228,7 +228,7 @@ fn locate_core(override_: Option<&OsStr>, path_var: Option<&OsStr>, ceiling: Opt
     // The candidate is resolved ONCE and what was judged is what is carried on: `(source, the real path, its stat)`. An override is resolved here too; the PATH search resolves each entry's file as
     // it goes, judges the whole chain, and stops at the first that passes.
     let (source, candidate): (&'static str, PathBuf) = if let Some(o) = override_ {
-        if !o.as_encoded_bytes().starts_with(b"/") {
+        if !iris_os::path::is_absolute_bytes(o.as_encoded_bytes()) {
             return Located::none(
                 "env",
                 format!(
@@ -248,7 +248,7 @@ fn locate_core(override_: Option<&OsStr>, path_var: Option<&OsStr>, ceiling: Opt
         let mut stuck_dirs: Vec<String> = Vec::new();
         let mut found: Option<(PathBuf, PathBuf, fs::Metadata)> = None;
         for dir in path_var.unwrap_or_default().as_encoded_bytes().split(|b| *b == b':') {
-            if dir.is_empty() || dir[0] != b'/' {
+            if !iris_os::path::is_absolute_bytes(dir) {
                 continue;
             }
             let dir = Path::new(files::name_from_bytes(dir));

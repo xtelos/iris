@@ -10,7 +10,7 @@ use std::path::Path;
 use iris_os::files;
 use iris_verdict::pystr;
 
-use crate::contain::dirname;
+use iris_os::path::parent as dirname;
 
 /// The Python's exception class for an error number.
 fn py_oserror_name(n: i32) -> &'static str {

@@ -624,7 +624,7 @@ pub fn finish(ran: Ran, repo: &str, plan: &Plan, declared_states: &[(String, Str
                     base
                 }
             };
-            let path = if dir.ends_with('/') { format!("{dir}{name}.png") } else { format!("{dir}/{name}.png") };
+            let path = iris_os::path::child_of(&dir, &format!("{name}.png"));
             out_error = out.door.write_out(&path, png, out.outside_root, &[]);
             if out_error.is_some() {
                 break;

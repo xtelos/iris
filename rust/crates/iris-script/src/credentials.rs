@@ -37,6 +37,7 @@
 
 use iris_os::errno::{self, Errno};
 use iris_os::files;
+use iris_os::path;
 use iris_state::dirs::{Env, DirsError, Platform};
 use iris_verdict::Value;
 
@@ -166,16 +167,7 @@ impl Failure {
 
 /// `os.path.join(base, "iris", "credentials.json")`.
 fn join_config(base: &str) -> String {
-    let mut out = base.to_string();
-    for part in ["iris", "credentials.json"] {
-        if out.ends_with('/') {
-            out.push_str(part);
-        } else {
-            out.push('/');
-            out.push_str(part);
-        }
-    }
-    out
+    path::child_of(&path::child_of(base, "iris"), "credentials.json")
 }
 
 /// `credentials.config_path()`: where a per-box override lives. `$XDG_CONFIG_HOME` when it is non-empty, WHATEVER IT HOLDS (a relative value is kept as the
@@ -196,7 +188,7 @@ pub fn config_path(platform: Platform, env: &dyn Env) -> Result<String, DirsErro
                 return Ok(join_config(&base));
             }
             let home = iris_state::dirs::home(env)?;
-            Ok(join_config(&format!("{}/.config", home.trim_end_matches('/'))))
+            Ok(join_config(&path::separated(path::trim_trailing_separators(&home), ".config")))
         }
         Platform::MacOs | Platform::Windows => iris_state::dirs::config_dir(platform, env).map(|d| format!("{d}/credentials.json")),
     }

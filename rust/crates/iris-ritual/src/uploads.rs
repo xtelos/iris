@@ -33,13 +33,13 @@ use std::fs::{self, File};
 use std::io::{self, Read, Write};
 use std::path::Path;
 
+use iris_os::path as pathtext;
 use iris_os::account;
 use iris_os::files::{self, HeldDir};
 use iris_script::unicode::{cps_of, nfkc, string_of};
 use iris_script::unicode_tables::FORMAT;
-use iris_state::contain::{basename, dirname, normpath};
 use iris_state::dirs::{self, Env, Platform};
-use iris_state::outpath::{inside, realpath, short_name_shaped, Door};
+use iris_state::outpath::{realpath, short_name_shaped, Door};
 use iris_verdict::numeric::{self, Cast, Number};
 use iris_verdict::{pystr, text, Value};
 use ring::digest;
@@ -139,21 +139,6 @@ fn s(x: &str) -> Value {
 
 fn pr(x: &str, limit: usize) -> String {
     text::printable(x, Some(limit)).into_string()
-}
-
-fn is_abs(p: &str) -> bool {
-    p.starts_with('/')
-}
-
-/// `os.path.join(a, b)`.
-fn pjoin(a: &str, b: &str) -> String {
-    if is_abs(b) {
-        b.to_string()
-    } else if a.is_empty() || a.ends_with('/') {
-        format!("{a}{b}")
-    } else {
-        format!("{a}/{b}")
-    }
 }
 
 /// `type(exc).__name__` of an `OSError`, for the sentences that print it.
@@ -513,17 +498,7 @@ fn utf8(value: &str) -> bool {
 /// `os.path.realpath(path, strict=True)`: every component must exist, a loop is an error.
 fn realpath_strict(path: &str) -> Option<String> {
     // `posixpath._joinrealpath` skips an empty or `.` component, so `a.txt/` and `a.txt/.` name `a.txt` there; `canonicalize` asks the kernel, which answers ENOTDIR for both
-    let mut flat = String::from(if is_abs(path) { "/" } else { "" });
-    for part in path.split('/').filter(|p| !p.is_empty() && *p != ".") {
-        if !flat.is_empty() && !flat.ends_with('/') {
-            flat.push('/');
-        }
-        flat.push_str(part);
-    }
-    if flat.is_empty() {
-        flat.push('.');
-    }
-    fs::canonicalize(flat).ok().and_then(|p| p.to_str().map(str::to_string))
+    fs::canonicalize(pathtext::without_dot_components(path)).ok().and_then(|p| p.to_str().map(str::to_string))
 }
 
 /// What `fstatat` said about a name, the fields the door judges.
@@ -543,10 +518,10 @@ struct Looked {
 /// re-resolved: a component that is a link at the moment its step runs is `ELOOP`, never followed, and one swapped AFTER its step is a directory the walk already holds. Nothing outside the
 /// path that was judged can be reached, whatever happens to the names above it.
 fn walk_to_parent(real: &str) -> io::Result<(HeldDir, String)> {
-    let mut names: Vec<&str> = real.split('/').filter(|c| !c.is_empty()).collect();
+    let mut names: Vec<&str> = pathtext::names(real).collect();
     let not_a_path = || io::Error::from(io::ErrorKind::InvalidInput);
     let Some(leaf) = names.pop() else { return Err(not_a_path()) };
-    if !real.starts_with('/') || names.iter().chain(std::iter::once(&leaf)).any(|c| *c == "." || *c == "..") {
+    if !pathtext::is_absolute(real) || names.iter().chain(std::iter::once(&leaf)).any(|c| *c == "." || *c == "..") {
         return Err(not_a_path());
     }
     let mut dir = HeldDir::open_search_root()?;
@@ -581,7 +556,7 @@ fn ismount(path: &str) -> bool {
     if s1.file_type().is_symlink() {
         return false;
     }
-    let Ok(s2) = fs::symlink_metadata(pjoin(path, "..")) else { return false };
+    let Ok(s2) = fs::symlink_metadata(pathtext::join(path, "..")) else { return false };
     let ((dev1, ino1), (dev2, ino2)) = (files::file_identity(&s1), files::file_identity(&s2));
     dev1 != dev2 || ino1 == ino2
 }
@@ -621,7 +596,7 @@ fn glob_star(dir: &str) -> Vec<String> {
     let Ok(rd) = fs::read_dir(dir) else { return Vec::new() };
     let mut names: Vec<String> = rd.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| !n.starts_with('.')).collect();
     names.sort();
-    names.into_iter().map(|n| pjoin(dir, &n)).collect()
+    names.into_iter().map(|n| pathtext::join(dir, &n)).collect()
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -673,24 +648,24 @@ impl<'e> Judge<'e> {
         let mut add = |where_: Option<String>| {
             // `/` is skipped: an artifact root of `/` names no state of iris's, it names the whole box, and `check_root` refuses `/` and anything shallow on its own account
             if let Some(w) = where_ {
-                if is_abs(&w) && w != "/" && !found.contains(&w) {
+                if pathtext::is_absolute(&w) && !pathtext::is_root(&w) && !found.contains(&w) {
                     found.push(w);
                 }
             }
         };
         let door = self.door();
-        add(dirs::sessions_file(self.platform, self.env).ok().map(|p| dirname(&p)));
+        add(dirs::sessions_file(self.platform, self.env).ok().map(|p| pathtext::parent(&p)));
         add(Some(door.artifacts_root()));
         add(door.artifact_root().ok());
-        add(dirs::servers_file(self.platform, self.env).ok().map(|p| dirname(&p)));
+        add(dirs::servers_file(self.platform, self.env).ok().map(|p| pathtext::parent(&p)));
         // `credentials.config_path()`: XDG_CONFIG_HOME as the box says it (even a relative one), else `~/.config`
         let cred_base = self.env.get("XDG_CONFIG_HOME").filter(|b| !b.is_empty()).unwrap_or_else(|| door.expand_home("/.config"));
-        add(Some(pjoin(&cred_base, "iris")));
+        add(Some(pathtext::join(&cred_base, "iris")));
         let config = dirs::config_dir(self.platform, self.env).ok();
-        add(config.as_ref().map(|c| format!("{c}/flows")));
-        add(config.as_ref().map(|c| format!("{c}/sandboxes.json")));
+        add(config.as_ref().map(|c| pathtext::separated(c, "flows")));
+        add(config.as_ref().map(|c| pathtext::separated(c, "sandboxes.json")));
         if let Some(checkout) = &self.checkout {
-            add(Some(format!("{checkout}/flows")));
+            add(Some(pathtext::separated(checkout, "flows")));
             add(Some(checkout.clone()));
         }
         found
@@ -709,11 +684,11 @@ impl<'e> Judge<'e> {
         if let Some(shared) = door.sensitive(path, directory) {
             return Some(format!("a startup, key or system location ({shared})"));
         }
-        let parts: Vec<String> = path.split('/').map(fold).filter(|f| !f.is_empty()).collect();
+        let parts: Vec<String> = pathtext::names(path).map(fold).filter(|f| !f.is_empty()).collect();
         if parts.is_empty() {
             return Some("the filesystem root".to_string());
         }
-        let folded_path = format!("/{}", parts.join("/"));
+        let folded_path = pathtext::rooted(&parts);
         if folded_path != path {
             if let Some(shared) = door.sensitive(&folded_path, directory) {
                 return Some(format!("a startup, key or system location ({shared})"));
@@ -730,10 +705,10 @@ impl<'e> Judge<'e> {
                 &owned
             }
         };
-        let candidate = normpath(path);
+        let candidate = pathtext::normalize(path);
         for own in where_ {
-            let own = normpath(own);
-            if !own.is_empty() && inside(&candidate, &own) {
+            let own = pathtext::normalize(own);
+            if !own.is_empty() && pathtext::is_within(&candidate, &own) {
                 return Some("iris's own state".to_string());
             }
         }
@@ -749,9 +724,9 @@ impl<'e> Judge<'e> {
     fn all_homes(&self) -> Vec<String> {
         let mut found: Vec<String> = Vec::new();
         let mut add = |path: &str| {
-            if is_abs(path) && Path::new(path).is_dir() {
+            if pathtext::is_absolute(path) && Path::new(path).is_dir() {
                 let real = real_or(path);
-                if real != "/" && !found.contains(&real) {
+                if !pathtext::is_root(&real) && !found.contains(&real) {
                     found.push(real);
                 }
             }
@@ -796,10 +771,10 @@ impl<'e> Judge<'e> {
         if raw.chars().count() > PATH_LIMIT || control(raw) || !utf8(raw) {
             return Err("the upload root is not a usable path (a control character, a non-UTF-8 byte or too long)".to_string());
         }
-        if !is_abs(raw) {
+        if !pathtext::is_absolute(raw) {
             return Err("the upload root must be an ABSOLUTE path: a relative one would resolve against whatever directory the server happened to start in".to_string());
         }
-        if raw.split('/').any(|c| c == "..") {
+        if pathtext::names(raw).any(|c| c == "..") {
             return Err("the upload root may not contain a '..' component".to_string());
         }
         let owned;
@@ -814,10 +789,10 @@ impl<'e> Judge<'e> {
         if !Path::new(&real).is_dir() {
             return Err("the upload root must be a directory".to_string());
         }
-        if real == "/" {
+        if pathtext::is_root(&real) {
             return Err("the upload root may not be the filesystem root".to_string());
         }
-        if real.split('/').filter(|p| !p.is_empty()).count() < MIN_ROOT_DEPTH {
+        if pathtext::names(&real).count() < MIN_ROOT_DEPTH {
             return Err(format!("the upload root is too broad: name a directory at least {MIN_ROOT_DEPTH} levels deep that only you write into, such as ~/Pictures/uploads"));
         }
         if SHARED_TEMP.iter().any(|t| real_or(t) == real) {
@@ -827,7 +802,7 @@ impl<'e> Judge<'e> {
         if ismount(&real) || mount_list.iter().any(|m| real_or(m) == real) {
             return Err("the upload root may not be a filesystem mount point (it is a whole volume, not a folder)".to_string());
         }
-        if mount_list.iter().any(|m| !m.is_empty() && real_or(m) != real && inside(&real_or(m), &real)) {
+        if mount_list.iter().any(|m| !m.is_empty() && real_or(m) != real && pathtext::is_within(&real_or(m), &real)) {
             return Err("the upload root may not contain another filesystem mount (it would carry that volume in)".to_string());
         }
         let home_list: Vec<String> = match homes {
@@ -835,11 +810,11 @@ impl<'e> Judge<'e> {
             None => self.all_homes(),
         };
         for home_real in &home_list {
-            if real == *home_real || inside(home_real, &real) {
+            if real == *home_real || pathtext::is_within(home_real, &real) {
                 return Err("the upload root may not be a home directory or contain one: it would reach ~/.ssh, ~/.aws and every other secret in it. Name a subdirectory such as ~/Pictures".to_string());
             }
         }
-        if real.split('/').any(|p| pystr::casefold(p) == "appdata") {
+        if pathtext::names(&real).any(|p| pystr::casefold(p) == "appdata") {
             return Err("the upload root may not be inside a Windows AppData directory (credential stores live there)".to_string());
         }
         for form in [raw, real.as_str()] {
@@ -849,7 +824,7 @@ impl<'e> Judge<'e> {
         }
         for own in where_ {
             let own_real = real_or(own);
-            if inside(&own_real, &real) {
+            if pathtext::is_within(&own_real, &real) {
                 return Err("the upload root would contain iris's own state, which iris never uploads".to_string());
             }
         }
@@ -897,7 +872,7 @@ impl<'e> Judge<'e> {
             return Err(refusal(BAD_PATH, "bad-path", &format!("refused: {why}. Nothing was sent to the page."), vec![]));
         }
         let raw = raw.as_str().unwrap_or("");
-        let joined = if is_abs(raw) { raw.to_string() } else { pjoin(root_real, raw) };
+        let joined = if pathtext::is_absolute(raw) { raw.to_string() } else { pathtext::join(root_real, raw) };
         let owned;
         let where_: &[String] = match locations {
             Some(l) => l,
@@ -910,7 +885,7 @@ impl<'e> Judge<'e> {
             return Err(credential(&cause, raw));
         }
         let Some(real) = realpath_strict(&joined) else { return Err(not_in_root(raw)) };
-        if !inside(&real, root_real) || real == root_real {
+        if !pathtext::is_within(&real, root_real) || real == root_real {
             return Err(not_in_root(raw));
         }
         if let Some(cause) = self.credential_cause(&real, false, Some(where_)) {
@@ -923,7 +898,7 @@ impl<'e> Judge<'e> {
         if let Some(bad) = stat_refusal(st.mode, st.nlink, st.size, max_bytes, &leaf(raw)) {
             return Err(bad);
         }
-        Ok(Checked { base: basename(&real).to_string(), size: st.size, dev: st.dev, ino: st.ino, real })
+        Ok(Checked { base: pathtext::file_name(&real).to_string(), size: st.size, dev: st.dev, ino: st.ino, real })
     }
 
     /// `check_paths(raws, root_real, max_bytes, locations)`: the whole list or nothing, judged in order, first failure wins. The count is checked before any path is touched. The refusal of a bad
@@ -974,7 +949,7 @@ impl<'e> Judge<'e> {
         if let Some(why) = crate::downloads_fs::owned_session_dir(&door, artifact_dir) {
             return Err(format!("iris has no private directory to stage the copy in ({})", pr(&why, 120)));
         }
-        let target = pjoin(artifact_dir, STAGE_DIRNAME);
+        let target = pathtext::join(artifact_dir, STAGE_DIRNAME);
         let made = || -> io::Result<Result<(), String>> {
             match files::dir_builder(0o700).create(&target) {
                 Ok(()) => {}
@@ -988,7 +963,7 @@ impl<'e> Judge<'e> {
             if files::permission_bits(&st) & 0o077 != 0 {
                 files::set_permission_bits(&target, 0o700)?;
             }
-            if real_or(&target) != pjoin(&real_or(artifact_dir), STAGE_DIRNAME) {
+            if real_or(&target) != pathtext::join(&real_or(artifact_dir), STAGE_DIRNAME) {
                 return Ok(Err("the staging directory resolves outside the session's artifact directory".to_string()));
             }
             Ok(Ok(()))
@@ -1031,11 +1006,11 @@ impl<'e> Judge<'e> {
         };
         let mut out: Vec<Staged> = Vec::new();
         for (index, (item, file)) in checked.iter().zip(files).enumerate() {
-            let where_ = pjoin(&made, &(index + 1).to_string());
+            let where_ = pathtext::join(&made, &(index + 1).to_string());
             let step = (|| -> Result<Staged, Result<Value, io::Error>> {
                 files::dir_builder(0o700).create(&where_).map_err(Err)?;
                 let name = stage_name(&item.base);
-                let path = pjoin(&where_, &name);
+                let path = pathtext::join(&where_, &name);
                 match copy_one(file, &path, max_bytes).map_err(Err)? {
                     Copied::TooBig => Err(Ok(refusal(
                         BAD_PATH,
@@ -1075,7 +1050,7 @@ impl<'e> Judge<'e> {
             }
         }
         if let Ok(rd) = fs::read_dir(&root) {
-            let made_name = basename(&made).to_string();
+            let made_name = pathtext::file_name(&made).to_string();
             for entry in rd.flatten() {
                 let name = entry.file_name().to_string_lossy().into_owned();
                 if name.starts_with(&prefix) && name != made_name {
@@ -1102,7 +1077,7 @@ fn shape(raw: &Value) -> Option<String> {
     if !utf8(raw) {
         return Some("a path that is not valid UTF-8 (Chrome names a file in UTF-8)".to_string());
     }
-    if raw.split('/').any(|c| c == "..") {
+    if pathtext::names(raw).any(|c| c == "..") {
         return Some("a path with a '..' component (refused even when it lands inside the root)".to_string());
     }
     None
@@ -1110,7 +1085,7 @@ fn shape(raw: &Value) -> Option<String> {
 
 /// `_leaf(raw)`: a short, escaped label for a refusal: the last component only, never the directories above it.
 fn leaf(raw: &str) -> String {
-    pr(basename(raw.trim_end_matches('/')), 60)
+    pr(pathtext::file_name(pathtext::trim_trailing_separators(raw)), 60)
 }
 
 /// `_not_in_root(raw)`: the ONE message for a path that is not provably a regular file inside the root as the caller can see it: it does not exist, or it resolves outside the root, or it is an
@@ -1164,11 +1139,11 @@ pub fn stat_refusal(mode: u32, nlink: u64, size: i64, max_bytes: i64, leaf: &str
 /// elsewhere. A relative or malformed value is not.
 #[must_use]
 pub fn root_allowed(raw: &str, roots: &[String]) -> bool {
-    if raw.is_empty() || !is_abs(raw) || raw.contains('\0') {
+    if raw.is_empty() || !pathtext::is_absolute(raw) || raw.contains('\0') {
         return false;
     }
     let Ok(real) = realpath(raw) else { return false };
-    roots.iter().any(|root| inside(&real, root))
+    roots.iter().any(|root| pathtext::is_within(&real, root))
 }
 
 /// `not_allowed_reason()`.
@@ -1217,7 +1192,7 @@ pub fn verify_open_between(checked: &[Checked], max_bytes: i64, between: &mut dy
         between(Window::AfterOpen);
         // the DESCRIPTOR's own name is judged too: `/proc/self/fd` keeps the name the kernel was asked for, so an NTFS alias stays an alias there (audit 2026-12-07, finding 1)
         let by_fd = fs::read_link(files::path_of_open_file(&file)).ok().and_then(|p| p.to_str().map(str::to_string));
-        if [by_fd.as_deref().unwrap_or(&item.real), item.real.as_str()].iter().any(|name| short_name_shaped(&fold(basename(name)))) {
+        if [by_fd.as_deref().unwrap_or(&item.real), item.real.as_str()].iter().any(|name| short_name_shaped(&fold(pathtext::file_name(name)))) {
             return Err(credential(SHORT_NAME_CAUSE, &item.base));
         }
         let Ok(st) = file.metadata() else {
@@ -1297,7 +1272,7 @@ fn mkdtemp(dir: &str, prefix: &str) -> io::Result<String> {
         let mut raw = [0_u8; 8];
         SystemRandom::new().fill(&mut raw).map_err(|_| io::Error::other("no random source"))?;
         let name: String = raw.iter().map(|b| ALPHABET[usize::from(*b) % ALPHABET.len()] as char).collect();
-        let path = pjoin(dir, &format!("{prefix}{name}"));
+        let path = pathtext::join(dir, &format!("{prefix}{name}"));
         match files::dir_builder(0o700).create(&path) {
             Ok(()) => return Ok(path),
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}

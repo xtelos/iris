@@ -15,7 +15,8 @@ use std::fs;
 use std::path::Path;
 use std::sync::Mutex;
 
-use crate::contain::{dirname, normpath};
+use iris_os::path;
+
 use crate::dirs::Env;
 
 /// The one variable that turns the seam on.
@@ -65,46 +66,41 @@ pub fn parse(text: &str) -> Option<(f64, f64)> {
 /// A path with a symlink loop is returned with the unresolved remainder. `None` unless `value` is an absolute path (a relative
 /// one would resolve against whatever directory the process started in).
 fn realpath(value: &str) -> Option<String> {
-    if value.is_empty() || value.contains('\0') || !value.starts_with('/') {
+    if value.is_empty() || value.contains('\0') || !path::is_absolute(value) {
         return None;
     }
     let mut resolved: Vec<String> = Vec::new();
-    let mut queue: Vec<String> = value.split('/').filter(|c| !c.is_empty() && *c != ".").map(str::to_string).rev().collect();
+    let mut queue: Vec<String> = path::components(value).map(str::to_string).rev().collect();
     let mut links = 0;
     while let Some(name) = queue.pop() {
         if name == ".." {
             resolved.pop();
             continue;
         }
-        let candidate = format!("/{}", resolved.iter().chain(std::iter::once(&name)).cloned().collect::<Vec<_>>().join("/"));
+        let candidate = path::rooted(&resolved.iter().chain(std::iter::once(&name)).cloned().collect::<Vec<_>>());
         match fs::read_link(&candidate) {
             Ok(target) => {
                 links += 1;
                 if links > 40 {
                     queue.push(name);
                     let rest: Vec<String> = queue.into_iter().rev().collect();
-                    return Some(normpath(&format!("/{}/{}", resolved.join("/"), rest.join("/"))));
+                    return Some(path::normalize(&path::separated(&path::rooted(&resolved), &path::relative(&rest))));
                 }
                 let target = target.to_string_lossy().into_owned();
-                if target.starts_with('/') {
+                if path::is_absolute(&target) {
                     resolved.clear();
                 }
-                queue.extend(target.split('/').filter(|c| !c.is_empty() && *c != ".").map(str::to_string).rev());
+                queue.extend(path::components(&target).map(str::to_string).rev());
             }
             Err(_) => resolved.push(name),
         }
     }
-    Some(format!("/{}", resolved.join("/")))
+    Some(path::rooted(&resolved))
 }
 
-/// `os.path.commonpath([a, b])` for two absolute, normalised paths.
-fn commonpath(a: &str, b: &str) -> String {
-    let common: Vec<&str> = a.split('/').filter(|c| !c.is_empty()).zip(b.split('/').filter(|c| !c.is_empty())).take_while(|(x, y)| x == y).map(|(x, _)| x).collect();
-    format!("/{}", common.join("/"))
-}
-
-fn inside(path: &str, root: &str) -> bool {
-    path != root && commonpath(root, path) == root
+/// STRICTLY inside, for two real paths: `root` itself is not.
+fn inside(got: &str, root: &str) -> bool {
+    got != root && path::common_ancestor(root, got) == root
 }
 
 fn is_link(path: &str) -> bool {
@@ -126,10 +122,10 @@ pub fn private_root(env: &dyn Env) -> Option<String> {
         if is_link(&value) {
             return None;
         }
-        dirs.push(realpath(&dirname(&value))?);
+        dirs.push(realpath(&path::parent(&value))?);
     }
     let root = dirs[0].clone();
-    if dirs[1] != root || root == dirname(&root) || SHARED.contains(&root.as_str()) {
+    if dirs[1] != root || root == path::parent(&root) || SHARED.contains(&root.as_str()) {
         return None;
     }
     for name in ["HOME", "TMPDIR", "XDG_CONFIG_HOME", "XDG_STATE_HOME"] {
@@ -146,11 +142,11 @@ pub fn private_root(env: &dyn Env) -> Option<String> {
         }
     }
     if let Some(home) = crate::dirs::passwd_home().and_then(|h| realpath(&h)) {
-        let theirs = [format!("{home}/.local/state/iris"), format!("{home}/.config/iris")];
-        if root == home || commonpath(&root, &home) == root {
+        let theirs = [path::separated(&home, ".local/state/iris"), path::separated(&home, ".config/iris")];
+        if root == home || path::common_ancestor(&root, &home) == root {
             return None;
         }
-        if theirs.iter().any(|t| root == *t || [root.as_str(), t.as_str()].contains(&commonpath(&root, t).as_str())) {
+        if theirs.iter().any(|t| root == *t || [root.as_str(), t.as_str()].contains(&path::common_ancestor(&root, t).as_str())) {
             return None;
         }
     }

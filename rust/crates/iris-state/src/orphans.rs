@@ -77,7 +77,7 @@ pub fn sweep(tmp: &TempRoot, procs: &dyn Procs, in_use: &[String]) -> Sweep {
 pub fn sweep_with(tmp: &TempRoot, procs: &dyn Procs, in_use: &[String], caps: Caps) -> Sweep {
     let mut out = Sweep::default();
     let Ok(entries) = fs::read_dir(tmp.as_str()) else { return out };
-    let in_use: Vec<String> = in_use.iter().map(|d| contain::normpath(d)).collect();
+    let in_use: Vec<String> = in_use.iter().map(|d| iris_os::path::normalize(d)).collect();
     let (mut listed, mut examined) = (0usize, 0usize);
     for entry in entries.flatten() {
         listed += 1;
@@ -94,7 +94,7 @@ pub fn sweep_with(tmp: &TempRoot, procs: &dyn Procs, in_use: &[String], caps: Ca
         // the cheap facts of the DIRECTORY first: a link, a file, another user's directory or one a record stands on costs no process
         // read, and it does NOT count against the cap (review P8-18 round 2: counted first, planted names the sweep can never remove
         // took every slot on every run, in the same listing order, and a real orphan behind them was never reached)
-        let path = contain::join(tmp.as_str(), name);
+        let path = iris_os::path::join_relative(tmp.as_str(), name);
         let Ok(token) = contain::contain_profile_dir(&path, tmp) else { continue };
         if in_use.iter().any(|d| d == token.as_str()) || !contain::is_real_dir_owned_by_us(&token) {
             continue;

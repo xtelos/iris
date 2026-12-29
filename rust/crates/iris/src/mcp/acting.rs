@@ -385,7 +385,7 @@ fn upload_held(host: &Host<'_>, parsed: &Parsed, sid: &str) -> Out {
 
 fn flow_roots() -> Result<script_flow::FlowRoots, Raised> {
     let config = dirs::config_dir(Platform::current(), &ProcessEnv).map_err(|e| Raised { exc: "OSError", detail: format!("iris: no configuration location ({e:?})") })?;
-    Ok(script_flow::FlowRoots { config: format!("{config}/flows"), checkout: crate::doctor::checkout().map(|c| c.join("flows").to_string_lossy().into_owned()) })
+    Ok(script_flow::FlowRoots { config: iris_os::path::separated(&config, "flows"), checkout: crate::doctor::checkout().map(|c| c.join("flows").to_string_lossy().into_owned()) })
 }
 
 /// `cli._leads_with_a_dialog_step(path)`: is the first step of the flow at `path` (a pause aside) a `dialog` step? False on ANY trouble.

@@ -132,7 +132,7 @@ impl std::error::Error for ArgvError {}
 
 /// `_checked_path`: an absolute path (never one that starts with `-`) with no control character.
 fn checked_path(value: &str, what: &str) -> Result<(), ArgvError> {
-    if !value.starts_with('/') || value.starts_with('-') {
+    if !iris_os::path::is_absolute(value) || value.starts_with('-') {
         return Err(ArgvError(format!("{what} must be an absolute path (never one that starts with '-')")));
     }
     if value.chars().any(|c| (c as u32) < 0x20) || value.contains('\x7f') {

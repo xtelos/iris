@@ -65,6 +65,13 @@ pub fn confirmed(record: &Value, tmp: &TempRoot, procs: &dyn Procs) -> bool {
     confirmation(record, tmp, procs) == Confirmation::Ours
 }
 
+/// Does `pid`, or a member of the process group it leads, carry the app instance's folder? The app's own main process may not: Electron writes its process
+/// title over its environment block. Its renderers do, in its group. No stranger's group can, the folder's name being this run's own, and neither can the
+/// group of a shell or a server the app descends from, since iris starts the app in a group of its own.
+fn leads_a_carrier(pid: u32, dir: &str, procs: &dyn Procs) -> bool {
+    iris_proc::marked::names(pid, dir) || iris_proc::marked::naming(dir).into_iter().any(|c| procs.getpgid(c) == Some(pid))
+}
+
 /// `session._confirmed` in three answers, decided from ONE observation of the process (P8-18):
 ///
 /// * [`Confirmation::NotOurs`] when a claim the Python also makes fails (it drops the record);
@@ -84,10 +91,17 @@ pub fn confirmed(record: &Value, tmp: &TempRoot, procs: &dyn Procs) -> bool {
 pub fn confirmation(record: &Value, tmp: &TempRoot, procs: &dyn Procs) -> Confirmation {
     let Some(pid) = pid_of(record.get("pid")) else { return Confirmation::NotOurs };
     let Some(exe) = record.get("exe").and_then(Value::as_str) else { return Confirmation::NotOurs };
-    if iris_os::path::file_name(exe) != SHELL_BASENAME {
+    // AN APP iris launched (an app profile's session) runs whatever binary the profile names: its directory is the throwaway instance's folder, and the
+    // process must CARRY that folder, whose name is random and this run's own. `release` never removes such a folder (it is not a profile directory): the
+    // instance's own teardown does, after it ended every process of it
+    let app = record.get("user_data_dir").and_then(Value::as_str).filter(|dir| contain::is_app_instance_dir(dir, tmp));
+    if app.is_none() && iris_os::path::file_name(exe) != SHELL_BASENAME {
         return Confirmation::NotOurs;
     }
-    let Some(profile) = contained_profile_dir(record.get("user_data_dir"), tmp) else { return Confirmation::NotOurs };
+    let profile = contained_profile_dir(record.get("user_data_dir"), tmp);
+    if app.is_none() && profile.is_none() {
+        return Confirmation::NotOurs;
+    }
     let finite = |key: &str| record.get(key).is_some_and(is_finite_number);
     if !finite("deadline") || !finite("ttl") {
         return Confirmation::NotOurs;
@@ -100,8 +114,11 @@ pub fn confirmation(record: &Value, tmp: &TempRoot, procs: &dyn Procs) -> Confir
         return Confirmation::NotOurs;
     }
     // what the process was LAUNCHED with is the string iris recorded: the record's own text, not its normalisation
+    if let Some(dir) = app {
+        return if contain::is_real_app_dir_owned_by_us(dir) && leads_a_carrier(pid, dir, procs) { Confirmation::Ours } else { Confirmation::Held };
+    }
     let named_by_the_process = record.get("user_data_dir").and_then(Value::as_str).is_some_and(|dir| seen.names_user_data_dir(dir));
-    if contain::is_real_dir_owned_by_us(&profile) && named_by_the_process { Confirmation::Ours } else { Confirmation::Held }
+    if profile.is_some_and(|p| contain::is_real_dir_owned_by_us(&p)) && named_by_the_process { Confirmation::Ours } else { Confirmation::Held }
 }
 
 /// What a reap released for one dropped record, for a caller that reports (and a test that checks).

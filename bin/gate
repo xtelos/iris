@@ -79,7 +79,7 @@ set -u
 #   TOOLING_BIN_FLOOR / TOOLING_CONF_FLOOR            tests that RAN in the bin/tests and conformance/tests suites (less the replay
 #                     module, which bin/gate_replay.py already is), a full or nightly gate
 #   FAST_TOOLING_BIN_FLOOR / FAST_TOOLING_CONF_FLOOR  the same for the quick modules a fast gate runs
-RUST_FLOOR=2430
+RUST_FLOOR=2451
 RUST_DOC_FLOOR=13
 REPLAY_FLOOR=2136
 FAST_RUST_FLOOR=1992

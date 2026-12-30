@@ -422,6 +422,7 @@ pub fn report(world: &World) -> Result<(Value, bool), String> {
     let now = || now_seconds(world.env);
     let doors = Doors::new(&sessions_file, &servers_file, tmp, &procs, &signals, &now);
     if world.reap {
+        iris_ritual::instance::sweep_dead(std::path::Path::new(&tmp_dir));
         let _ = doors.reap_expired();
     }
 
@@ -671,6 +672,7 @@ pub(crate) fn entry(world: &World, rows: bool) -> Result<Option<SessionsView>, S
     };
     let doors = Doors::new(&sessions_file, &servers_file, tmp, &procs, &signals, &now);
     if world.reap {
+        iris_ritual::instance::sweep_dead(std::path::Path::new(&tmp_dir));
         let _ = doors.reap_expired();
     }
     if !rows {

@@ -10,6 +10,9 @@ use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
 use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
 
+#[path = "support/openers.rs"]
+mod openers;
+
 struct World {
     root: PathBuf,
 }
@@ -22,13 +25,17 @@ here = os.path.dirname(os.path.abspath(__file__))
 mode = open(os.path.join(here, "mode")).read().strip()
 with open(os.path.join(here, "launched"), "a") as f:
     f.write(json.dumps({"argv": sys.argv[1:], "env": dict(os.environ), "cwd": os.getcwd()}) + "\n")
+if mode == "open":
+    #OPENERS
+    try_openers(here)
+    sys.exit(3)
 quiet = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
 # the daemon: in a session of its own, outliving the app, and starting its real process LATE (still starting at teardown)
 subprocess.Popen(["sh", "-c", "sleep 1; exec sleep 120"], start_new_session=True, **quiet)
 if mode == "exit":
     sys.exit(3)
 if mode == "bare":
-    helper = subprocess.Popen(["sleep", "120"], env={"PATH": os.environ["PATH"]}, start_new_session=True, cwd="/", **quiet)
+    helper = subprocess.Popen(["sleep", "120"], env={"PATH": "/usr/bin:/bin"}, start_new_session=True, cwd="/", **quiet)
     with open(os.path.join(here, "helper"), "w") as f:
         f.write(str(helper.pid))
 buf = b""
@@ -48,6 +55,11 @@ while True:
         os.write(4, json.dumps({"id": ask["id"], "result": result}).encode() + b"\0")
 "#;
 
+/// `code` as the body of a block.
+fn indented(code: &str) -> String {
+    code.lines().map(|l| format!("    {l}\n")).collect()
+}
+
 fn world(tag: &str) -> World {
     let n = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().subsec_nanos();
     // short on purpose: the instance's folder lies under TMPDIR and a unix socket path has 108 bytes
@@ -57,7 +69,7 @@ fn world(tag: &str) -> World {
     }
     std::fs::DirBuilder::new().recursive(true).mode(0o700).create(root.join("config/iris/profiles")).unwrap();
     let exe = root.join("app/electron");
-    std::fs::write(&exe, STAND_IN).unwrap();
+    std::fs::write(&exe, STAND_IN.replace("    #OPENERS\n", &indented(openers::PYTHON))).unwrap();
     std::fs::set_permissions(&exe, std::fs::Permissions::from_mode(0o755)).unwrap();
     let w = World { root };
     w.mode("exit");
@@ -267,7 +279,6 @@ fn what_needs_more_than_a_one_shot_look_is_refused_by_name_before_the_app_is_lau
     for args in [
         vec!["sweep", "desk", "--json"],
         vec!["serve", "desk", "--json"],
-        vec!["session", "open", "--repo", "desk", "--json"],
         vec!["baseline", "record", "b", "--repo", "desk", "--route", "/", "--json"],
         vec!["look", "--repo", "desk", "--route", "/", "--json"],
     ] {
@@ -335,7 +346,15 @@ fn a_signal_ends_a_helper_that_does_not_carry_the_instance_folder() {
     let w = world("bare");
     w.mode("bare");
     let mut child = waiting(&w);
-    let helper: u32 = std::fs::read_to_string(w.root.join("app/helper")).expect("the helper was started").parse().unwrap();
+    // the stand-in starts the helper after it says it was launched: waited for, never assumed
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    let helper: u32 = loop {
+        if let Some(pid) = std::fs::read_to_string(w.root.join("app/helper")).ok().and_then(|t| t.parse().ok()) {
+            break pid;
+        }
+        assert!(std::time::Instant::now() < until, "the helper was never started");
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    };
     let pinned = iris_proc::pin::pin(helper).expect("the helper runs");
     let running = || std::fs::read_to_string(format!("/proc/{helper}/stat")).is_ok_and(|s| !s.rsplit_once(')').is_some_and(|(_, rest)| rest.trim_start().starts_with('Z')));
     assert!(running() && !w.processes().contains(&helper), "the control: the helper runs and nothing but its parent says whose it is");
@@ -349,19 +368,19 @@ fn a_signal_ends_a_helper_that_does_not_carry_the_instance_folder() {
 }
 
 #[test]
-fn an_app_profile_is_listed_and_named_as_known_and_marked_as_verify_only() {
+fn an_app_profile_is_listed_and_named_as_known_and_marked_with_its_two_verbs() {
     let w = world("list");
     w.put(&w.document(""), 0o600);
     for args in [vec!["profiles", "--json"], vec!["profiles", "--repo", "desk", "--json"]] {
         let out = w.iris(&args);
         let said = text(&out);
         assert!(out.status.success(), "{args:?}: {said}");
-        for want in [r#""count": 1"#, r#""name": "desk""#, r#""kind": "app""#, r#""only_verb": "verify""#, "sample-desk://app/"] {
+        for want in [r#""count": 1"#, r#""name": "desk""#, r#""kind": "app""#, r#""session open""#, "sample-desk://app/"] {
             assert!(said.contains(want), "{args:?}: {want}: {said}");
         }
     }
     let out = w.iris(&["verify", "nope", "/", "--json"]);
-    assert!(text(&out).contains("app profiles (verify only): desk"), "{}", text(&out));
+    assert!(text(&out).contains("app profiles (verify and session open only): desk"), "{}", text(&out));
     assert_eq!(w.launches(), "");
 }
 
@@ -383,5 +402,17 @@ fn an_instance_a_killed_iris_left_behind_is_ended_by_the_next_launch() {
     w.mode("exit");
     let out = w.iris(&["verify", "desk", "/", "--json"]);
     assert!(!out.status.success(), "{}", text(&out));
+    w.assert_nothing_left();
+}
+
+#[test]
+fn nothing_the_app_starts_in_a_one_shot_can_open_the_users_browser() {
+    let w = world("open");
+    w.mode("open");
+    w.put(&w.document(""), 0o600);
+    let (path, browser) = openers::fake_user(&w.root);
+    let out = w.command(&["verify", "desk", "/", "--json"]).env("PATH", path).env("BROWSER", browser).output().unwrap();
+    assert!(!out.status.success(), "{}", text(&out));
+    openers::assert_all_blocked(&w.root, &w.root.join("app"));
     w.assert_nothing_left();
 }

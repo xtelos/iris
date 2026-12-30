@@ -3,6 +3,19 @@
  "about": "The in-page JavaScript of the frozen Python tree, one file per string literal that reaches Chrome as script, byte for byte what the literal evaluates to (placeholders kept: `%s`, `%(name)s`, `.replace` tokens, `/*@iris:NAME*/` markers). `source` is the iris module and the module-level name (or function, or `piece.NAME`) the literal sits in. License is the Rust workspace's own (rust/Cargo.toml), because this is iris's own code. SITES.json lists every sink and how its string is assembled. Since the cutover (D-24) these files ARE the source: the frozen Python that generated them (`tests/js_assets_run.py`, an AST census of `iris/`) was deleted, so an edit is made here by hand, with its `sha256` (and `bytes`, `lines`) updated in this manifest in the same commit; `bin/vendor-check` fails on any file that disagrees with its entry, and the `source`/`line` keys are the provenance in the last Python tree (`5786ab9f`, the parent of the deletion commit `d85d872b`; `f22224b` is only the D-7 freeze, and these assets were regenerated from a later tree), not a path that exists. SITES.json is the record of the sinks and cases the frozen census found; nothing regenerates it. The `gifenc/` entries are not in-page literals of iris's own: they are the vendored GIF encoder (gifenc 1.0.3, MIT AND MPL-2.0) and its notices, moved here from the frozen Python tree's `iris/vendor/` (cutover), pinned by the same SHA-256 and compiled into the binary by `iris-media`.",
  "files": [
   {
+   "path": "app_origin/ORIGIN_GUARD.js",
+   "sha256": "67ffe89378e5852253901fade8a5411b455d5c8f50a9161bbbd5378a1a421f1a",
+   "license": "MIT OR Apache-2.0",
+   "source": "iris-ritual/src/oneshot/app.rs:GUARD",
+   "line": 1,
+   "key": "app:GUARD",
+   "bytes": 520,
+   "lines": 1,
+   "placeholders": [
+    "/*@iris:origin*/"
+   ]
+  },
+  {
    "path": "actions_gate/MEASURE.js",
    "sha256": "960abd042ed211105708e31ff7571474710d4694119e45656435681c941e5e35",
    "license": "MIT OR Apache-2.0",

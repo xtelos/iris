@@ -115,6 +115,9 @@ fn start(backend: &FrontBackend, args: &Value) -> Done {
     if let Some((state, reason)) = held::gate(host, &sid, true) {
         return Done::rust(lt::result(&state, Some(&sid), Some(&reason)));
     }
+    if host.with_session(&sid, |s| s.app.is_some()) == Some(true) {
+        return Done::rust(lt::result("refused:use", Some(&sid), Some("refused:use: a recording is not available on a session over an app profile, so nothing was started")));
+    }
     // `refusal_for_start`: one take per session and one per server, judged BEFORE the out path (the frozen order), and a take whose session is gone is forgotten here
     let token = host.token_of(&sid).unwrap_or(0);
     if let Some((state, reason)) = host.takes().refusal_for_start(&sid, token, &|s| host.token_of(s)) {

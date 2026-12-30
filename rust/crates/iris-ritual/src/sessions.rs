@@ -44,7 +44,8 @@ use crate::oneshot::{self, World, ATTACH_BUDGET, NAVIGATE_BUDGET};
 use crate::plan::{self, Served};
 use crate::result;
 use crate::sandbox_pin::Check;
-use crate::{closed, downloads, downloads_fs, emulation, listing, moved, preflight, sandbox, uploads};
+use crate::instance::{self, Instance, Leftover, Recorder};
+use crate::{closed, downloads, downloads_fs, emulation, listing, moved, preflight, presence, ready, sandbox, uploads};
 
 /// The holder kind of a CLI process (`procs._HOLDER_KIND`'s default) and of the MCP server (`cli.cmd_mcp`: `procs.declare_holder_kind("iris mcp")`). The words go into
 /// every record's `holder.kind` and into `holder_label` (`iris mcp pid 4242`), so the server writes the Python's own string, with the space.
@@ -216,7 +217,27 @@ pub struct OpenRequest {
     /// verb that names it is answered as one for an id nobody holds (`no-such-session`), which is what the frozen server's serial loop gives it (an open and the sign-in inside it
     /// are one call, so no other call can see the id before the open answers). A `close` of the session ends it.
     pub unrevealed: bool,
+    /// Set when the target is an app profile's: the open launches that app ([`Host::open`]) and `url` is a route of its origin.
+    pub app: Option<Box<AppOpen>>,
 }
+
+/// What an open of an app profile takes from the profile's file.
+#[derive(Clone, Debug)]
+pub struct AppOpen {
+    pub spec: localprofiles::App,
+    /// The profile's readiness condition for the route: a session is opened only once it is met, so a start-up screen is never driven as the app.
+    pub ready: ready::Spec,
+    /// The profile's `ready_timeout`: how long the window may take to appear, and how long the condition may.
+    pub budget: f64,
+    /// The profile's own `allow_hosts`.
+    pub hosts: Vec<String>,
+}
+
+/// What a held app session carries beside a browser's.
+pub struct AppHeld {
+    pub origin: String,
+}
+
 
 /// What a session opened with `--allow-uploads DIR` holds (`Session.uploads`, P7-30): the realpath of the root the human named, the per-file cap and the clamp note. Fixed for the
 /// session's life and never in the record.
@@ -303,16 +324,46 @@ pub struct Session {
     /// `uploads` (P7-30): `Some` for a session opened with `--allow-uploads DIR`. `None` is the default, and the `upload` verb then answers `refused:uploads-off`.
     pub uploads: Option<UploadConfig>,
     pub steps: Vec<Step>,
+    /// Set for a session over an app iris launched.
+    pub app: Option<AppHeld>,
 }
 
 /// What a launch holds, dropped in the order that is the teardown: the browser first (its process group ends), then the slot (the `flock` is released), then
-/// the profile directory (removed, contained: it is a directory this process made).
+/// the profile directory (removed, contained: it is a directory this process made), or the app's instance (every process of it ended and its folder
+/// removed). An app's tree is recorded BEFORE its process goes.
 struct Live {
+    #[allow(dead_code)]
+    record: Option<iris_proc::interrupt::Cleanup>,
+    #[allow(dead_code)]
+    recorder: Option<Recorder>,
     /// Shared so a live take's camera can hold a `Weak` of it (P8-46): the take's compositor outlives every call, and no call may keep Chrome alive after the session is closed.
     browser: Arc<Browser>,
     #[allow(dead_code)]
     slot: Option<slots::Slot>,
-    profile: ProfileDir,
+    home: Home,
+}
+
+/// Where a session's browser keeps what it writes.
+enum Home {
+    Profile(ProfileDir),
+    App(Instance, Leftover),
+}
+
+impl Home {
+    fn path(&self) -> &Path {
+        match self {
+            Home::Profile(p) => p.path(),
+            Home::App(i, _) => i.root(),
+        }
+    }
+
+    /// What could not be ended or removed, read after the session was dropped.
+    fn leftover(&self) -> Option<Leftover> {
+        match self {
+            Home::Profile(_) => None,
+            Home::App(_, l) => Some(l.clone()),
+        }
+    }
 }
 
 /// What one session's entry and its `Session` share: the deadline and whether the last touch could be written.
@@ -361,6 +412,27 @@ impl Session {
     #[must_use]
     pub fn deadline_unsaved(&self) -> bool {
         self.timing.lock().unwrap_or_else(PoisonError::into_inner).unsaved
+    }
+
+    /// Why nothing of an app session's window may be read or driven now, or what it just tried: `None` for any other session, for an app whose window is
+    /// under its origin with nothing cancelled since the last look, and while a dialog is open (no page call can run then).
+    #[must_use]
+    pub fn app_problem(&self) -> Option<String> {
+        let origin = &self.app.as_ref()?.origin;
+        let b = self.browser();
+        if b.pending_dialog().is_some() {
+            return None;
+        }
+        if !b.is_running() {
+            return Some("refused:target: the app exited, so there is nothing to read; close this session".to_string());
+        }
+        let now = oneshot::top_url(b, &self.page);
+        if !now.as_deref().is_some_and(|u| oneshot::under(origin, u)) {
+            let shown = now.map_or_else(|| "a document iris cannot read".to_string(), |u| policy::redact(&u, 120));
+            return Some(format!("refused:target: the window left the app's origin {origin} and shows {shown}, so iris reads and drives nothing there; close this session"));
+        }
+        // installed (and read) on every look, so a document loaded since the last one has it before the next input
+        oneshot::guard(b, &self.page, origin).unwrap_or_else(Some).map(|why| format!("refused:target: {why}"))
     }
 
     #[must_use]
@@ -433,7 +505,7 @@ impl Session {
 
 /// The path of the profile directory a session's browser was started with.
 fn profile_of(sess: &Session) -> PathBuf {
-    sess.live.profile.path().to_path_buf()
+    sess.live.home.path().to_path_buf()
 }
 
 /// The registries, the clock and the handles of one process. Build one per process (the MCP server) or per command (the CLI).
@@ -731,6 +803,9 @@ impl<'a> Host<'a> {
     /// `unverified:device`, `opened`.
     #[must_use]
     pub fn open(&self, req: &OpenRequest) -> Value {
+        if let Some(app) = &req.app {
+            return self.open_app(req, app);
+        }
         let url = req.url.as_str();
         let blackhole = !req.allow_all_hosts;
         let config = dirs::config_dir(self.world.platform, self.world.env).unwrap_or_default();
@@ -840,26 +915,7 @@ impl<'a> Host<'a> {
             None
         };
         // BEFORE ANYTHING IS SPAWNED OR RECORDED: the one door both `--ttl` and the MCP `ttl` go through, so a value nobody can age never reaches a record
-        let asked_ttl = req.ttl.clone().unwrap_or(Value::Float(DEFAULT_TTL));
-        let clamp = numeric::clamped(
-            "ttl",
-            &asked_ttl,
-            numeric::Number::Float(DEFAULT_TTL),
-            numeric::Number::Int(TTL_MIN as i64),
-            numeric::Number::Int(TTL_MAX as i64),
-            numeric::Cast::Float,
-            true,
-        );
-        let (ttl, ttl_note) = match clamp {
-            Ok(c) => (
-                match c.value {
-                    numeric::Number::Float(f) => f,
-                    numeric::Number::Int(i) => i as f64,
-                },
-                c.note,
-            ),
-            Err(_) => (DEFAULT_TTL, None),
-        };
+        let (ttl, ttl_note) = ttl_of(req);
         let exe = match discover::discover_with(self.world.discovery, self.world.chrome_override.as_deref(), self.world.env, self.world.target) {
             Discovery::Found { exec, .. } => PathBuf::from(exec),
             Discovery::OverrideMissing { value } => {
@@ -984,7 +1040,7 @@ impl<'a> Host<'a> {
             Ok(b) => b,
             Err(e) => return failed(format!("failed to start {}: {e}", exe.display())),
         };
-        let live = Live { browser: Arc::new(browser), slot, profile };
+        let live = Live { record: None, recorder: None, browser: Arc::new(browser), slot, home: Home::Profile(profile) };
         {
             let mut st = live.browser.emulated();
             st.window = Some((i64::from(opts.window.0), i64::from(opts.window.1)));
@@ -1113,7 +1169,7 @@ impl<'a> Host<'a> {
                 ("total_max_mb".to_string(), Value::Int(iris_cdp::downloads::TOTAL_MAX_BYTES / iris_cdp::downloads::MIB)),
             ]));
         }
-        let profile_dir = live.profile.path().to_string_lossy().into_owned();
+        let profile_dir = live.home.path().to_string_lossy().into_owned();
         let device_name = req.device.as_deref().filter(|_| device_block.is_some());
         let mut entry = new_entry(
             &NewEntry {
@@ -1188,6 +1244,7 @@ impl<'a> Host<'a> {
             downloads: dl_block.clone(),
             uploads: upload_cfg.clone(),
             steps: Vec::new(),
+            app: None,
         };
         sess.log_step("open", Some(url));
         // THE TARGET IS THE CALLER'S AND CAN HAVE COME FROM A PAGE'S LINK: the sentence prints the escaped, cut form. The `url` field and the log keep it whole.
@@ -1256,19 +1313,7 @@ impl<'a> Host<'a> {
         }
         let rule = plan.rule.clone();
         let pid = sess.browser().pid();
-        let entry = Entry {
-            token: sess.token,
-            ttl: sess.ttl,
-            timing: Arc::clone(&sess.timing),
-            opened_at: sess.steps.first().map(|st| st.at),
-            profile: profile_of(&sess),
-            session: Mutex::new(Some(sess)),
-        };
-        if req.unrevealed {
-            // BEFORE THE HANDLE IS PUBLISHED, so there is no instant at which another call can find the session and drive it
-            self.unrevealed().insert(sid.clone());
-        }
-        self.handles().insert(sid.clone(), Arc::new(entry));
+        self.publish(sess, req.unrevealed);
         finish(
             "opened",
             Some(&sid),
@@ -1286,6 +1331,220 @@ impl<'a> Host<'a> {
                 ("keep_tabs", Value::Bool(req.keep_tabs)),
                 ("downloads", dl_block.unwrap_or_else(|| Value::Dict(vec![("allowed".to_string(), Value::Bool(false))]))),
                 ("uploads", up_block),
+            ],
+        )
+    }
+
+    /// Put a recorded session in the table of handles.
+    fn publish(&self, sess: Session, unrevealed: bool) {
+        let sid = sess.sid.clone();
+        let entry = Entry {
+            token: sess.token,
+            ttl: sess.ttl,
+            timing: Arc::clone(&sess.timing),
+            opened_at: sess.steps.first().map(|st| st.at),
+            profile: profile_of(&sess),
+            session: Mutex::new(Some(sess)),
+        };
+        if unrevealed {
+            // BEFORE THE HANDLE IS PUBLISHED, so there is no instant at which another call can find the session and drive it
+            self.unrevealed().insert(sid.clone());
+        }
+        self.handles().insert(sid, Arc::new(entry));
+    }
+
+    /// [`Host::open`] of an app profile: the app launched on the pipe into its own instance, its window taken to the route and waited on until the
+    /// profile's readiness condition is met. Every refusal that costs nothing comes first, and every one after the launch leaves nothing running.
+    fn open_app(&self, req: &OpenRequest, app: &AppOpen) -> Value {
+        let url = req.url.as_str();
+        let origin = app.spec.origin.as_str();
+        let refused = |state: &str, reason: &str, extra: Vec<(&str, Value)>| res(state, None, Some(&iris_session::pyprint::encode_real(url)), reason, extra);
+        let asked: Vec<&str> = [
+            (req.device.is_some(), "a device"),
+            (req.window.is_some(), "a window size"),
+            (req.dpr != 1, "a pixel ratio"),
+            (req.keep_tabs, "keep_tabs"),
+            (req.allow_downloads || req.max_download_mb.is_some(), "downloads"),
+            (req.allow_uploads.is_some() || req.max_upload_mb.is_some(), "uploads"),
+            (req.allow_all_hosts, "allow_all_hosts"),
+            (!req.allow_schemes.is_empty(), "allow_scheme"),
+        ]
+        .into_iter()
+        .filter_map(|(on, name)| on.then_some(name))
+        .collect();
+        if !asked.is_empty() {
+            return refused("refused:use", &format!("refused:use: {} cannot be asked of an app profile's session, so nothing was launched", asked.join(", ")), vec![]);
+        }
+        if !oneshot::under(origin, url) {
+            return refused("refused:target", &format!("refused:target: the url is not under the app's origin {origin}"), vec![]);
+        }
+        let hosts_value = req.allow_hosts.as_ref().map_or(Value::Null, |h| Value::List(h.iter().map(|x| s(x)).collect()));
+        let call_hosts = match hostlist::check(&hosts_value, req.allow_internal_hosts, Some(hostlist::MAX_ENTRIES)) {
+            Ok(h) => h,
+            Err(e) => return refused(hostlist::STATE, &e.0, vec![]),
+        };
+        let widened = hostlist::merge(&[&app.hosts, &call_hosts]);
+        if let Some(bad) = validate_owner(req.owner.as_deref()) {
+            return refused("refused:owner", &bad, vec![]);
+        }
+        if testclock::arm(self.world.env).is_some() {
+            return refused(testclock::REFUSED, &testclock::refusal("start the app"), vec![]);
+        }
+        if !Path::new(&app.spec.exec).is_file() {
+            return refused("open-failed", &format!("the app's binary is not there: {}", app.spec.exec), vec![]);
+        }
+        let (ttl, ttl_note) = ttl_of(req);
+        let _ = self.reap_expired();
+        let _reservation = if req.held {
+            match self.reserve(url, true) {
+                Ok(r) => Some(r),
+                Err(refusal) => return refusal,
+            }
+        } else {
+            None
+        };
+        // a probe is a one-shot and takes a box-wide slot, as every probe does
+        let slot = if req.held {
+            None
+        } else {
+            match oneshot::acquire_slot(self.world.env, self.world.platform) {
+                Ok(slot) => slot,
+                Err(e) => return refused("refused:busy", &e.reason, vec![]),
+            }
+        };
+        let rule = oneshot::resolver_rule(&widened);
+        let leftover = Leftover::default();
+        let dialogs = if req.held { DialogPolicy::Hold } else { DialogPolicy::Dismiss };
+        let up = match oneshot::launch(&self.world, &app.spec, &rule, dialogs, app.budget, leftover.clone()) {
+            Ok(up) => up,
+            Err((arm, why)) => return refused(arm.unwrap_or("open-failed"), &why, vec![]),
+        };
+        let oneshot::AppUp { record, recorder, browser, instance, target } = up;
+        let live = Live { record: Some(record), recorder: Some(recorder), browser: Arc::new(browser), slot, home: Home::App(instance, leftover) };
+        let b = &live.browser;
+        let failed = |why: String| refused("open-failed", &format!("the app could not be held: {why}"), vec![]);
+        let page = match b.attach_target(&target, Deadline::after(ATTACH_BUDGET)) {
+            Ok(p) => p,
+            Err(e) => return failed(oneshot::failure_text(&e, ATTACH_BUDGET)),
+        };
+        b.evidence_arm();
+        let _ = b.call(None, "Browser.setDownloadBehavior", iris_cdp::codec::dict(vec![("behavior", s("deny")), ("eventsEnabled", Value::Bool(true))]), Deadline::after(ATTACH_BUDGET));
+        let _ = b.discover_targets(&page.target_id, Deadline::after(ATTACH_BUDGET));
+        let (width, height) = oneshot::APP_WINDOW;
+        if let Err(e) = emulation::hold_size(b, &page, width, height, ATTACH_BUDGET.as_secs_f64()) {
+            return failed(format!("its window could not be set to {width}x{height}: {e}"));
+        }
+        if let Err(why) = oneshot::guard_new_documents(b, &page, origin) {
+            return failed(why);
+        }
+        if let Err(e) = b.navigate(&page, url, Deadline::after(NAVIGATE_BUDGET)) {
+            return match oneshot::navigation_of(url, &e) {
+                Some(nav) => refused("refused:no-document", &format!("{}; no session was opened", nav.reason), vec![]),
+                None => failed(oneshot::failure_text(&e, NAVIGATE_BUDGET)),
+            };
+        }
+        let clock = crate::settle::RealClock::new();
+        let waited = ready::wait_within(&app.ready, Some(app.budget), app.budget, &clock, &mut |t| presence::read(b, &page, &app.ready, t));
+        if iris_cdp::cancelled() {
+            return failed("the call was cancelled while iris waited for the app to be ready".to_string());
+        }
+        if !waited.met {
+            return failed(format!("the readiness condition {} was not met within {:.0}s ({}), and a start-up screen is never handed out as the app", ready::describe(&app.ready), app.budget, waited.reason));
+        }
+        let sid = sid_of(b.pid());
+        let now = self.now();
+        let artifacts = ArtifactsRoot::beside(&self.sessions_file);
+        let artifact_dir = iris_os::path::join_relative(artifacts.as_str(), &sid);
+        self.make_artifact_dir(&artifact_dir);
+        let undo = || {
+            let _ = contain::contain_artifact_dir(&sid, &artifact_dir, &artifacts).map(|t| contain::remove_empty_artifact_dir(&t));
+        };
+        let folder = live.home.path().to_string_lossy().into_owned();
+        let entry = new_entry(
+            &NewEntry {
+                pid: b.pid(),
+                url,
+                user_data_dir: &folder,
+                artifact_dir: &artifact_dir,
+                opened_at: now,
+                ttl,
+                blackhole: true,
+                owner: req.owner.as_deref(),
+                allow_hosts: &widened,
+                file_hosts: &app.hosts,
+                device: None,
+                holder_kind: &self.holder_kind,
+            },
+            self.own_pid,
+            &self.procs,
+        );
+        if iris_state::session::confirmation(&entry, &self.tmp, &self.procs) != iris_state::session::Confirmation::Ours {
+            let pid = b.pid();
+            drop(live);
+            undo();
+            return refused("refused:unconfirmable", &format!("the app started, but iris could not read back an identity for pid {pid} that its own reaper would accept; iris closed it"), vec![]);
+        }
+        let deadline = entry.get("deadline").and_then(as_f64).unwrap_or(now + ttl);
+        if !self.doors(|d| d.record(&sid, entry)) {
+            let why = self.doors(|d| d.sessions().blocked_reason()).unwrap_or_else(|| self.sessions_file.clone());
+            drop(live);
+            undo();
+            return refused("refused:unrecordable", &format!("the session state file could not be written ({why}), so nothing could age the app out; iris closed it"), vec![]);
+        }
+        let pid = b.pid();
+        let mut sess = Session {
+            sid: sid.clone(),
+            token: NEXT_TOKEN.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
+            live,
+            page,
+            check: None,
+            url: url.to_string(),
+            artifact_dir: artifact_dir.clone(),
+            ttl,
+            timing: Arc::new(Mutex::new(Timing { deadline, unsaved: false })),
+            blackhole: true,
+            allow_hosts: widened.clone(),
+            file_hosts: app.hosts.clone(),
+            device: None,
+            keep_tabs: false,
+            downloads: None,
+            uploads: None,
+            steps: Vec::new(),
+            app: Some(AppHeld { origin: origin.to_string() }),
+        };
+        sess.log_step("open", Some(url));
+        // the guard goes in before any input, and a window already elsewhere is no session
+        if let Some(why) = sess.app_problem() {
+            drop(sess);
+            self.doors(|d| d.forget(&sid));
+            undo();
+            return refused("refused:target", &why, vec![]);
+        }
+        let mut reason = format!("opened a session on the app at {}; idle TTL {}s", text::printable(&iris_session::pyprint::encode_real(url), Some(text::URL_LIMIT)).into_string(), py_f0(ttl));
+        if let Some(note) = &ttl_note {
+            reason = format!("{reason} ({note})");
+        }
+        let reason = result::say_blackhole(&result::say_widened(&reason, &call_hosts, true, &app.hosts), true);
+        self.publish(sess, req.unrevealed);
+        let sources = hostlist::sources(&widened, &app.hosts, None);
+        res(
+            "opened",
+            Some(&sid),
+            Some(&iris_session::pyprint::encode_real(url)),
+            &reason,
+            vec![
+                ("pid", Value::Int(i64::from(pid))),
+                ("artifact_dir", Value::Str(artifact_dir)),
+                ("deadline", Value::Float(deadline)),
+                ("owner", opt(req.owner.clone())),
+                ("blackhole", Value::Bool(true)),
+                ("isolation", s(hostlist::isolation(&widened, true))),
+                ("allow_hosts", Value::List(widened.iter().cloned().map(Value::Str).collect())),
+                ("allow_host_sources", Value::Dict(sources.into_iter().map(|(h, w)| (h, s(w))).collect())),
+                ("resolver_rule", s(&rule)),
+                ("keep_tabs", Value::Bool(false)),
+                ("downloads", Value::Dict(vec![("allowed".to_string(), Value::Bool(false))])),
+                ("uploads", Value::Dict(vec![("allowed".to_string(), Value::Bool(false))])),
             ],
         )
     }
@@ -1481,8 +1740,12 @@ impl<'a> Host<'a> {
             let pid = live.browser().pid();
             let guids = self.finish_downloads(&live);
             let artifact_dir = live.artifact_dir.clone();
+            let leftover = live.live.home.leftover();
             drop(live);
             self.undo_downloads_dir(sid, &artifact_dir, &ArtifactsRoot::beside(&self.sessions_file), Some(guids));
+            if let Some(why) = leftover.and_then(|l| l.lock().unwrap_or_else(PoisonError::into_inner).take()) {
+                return res("leaked-browser", Some(sid), Some(&url), &why, vec![]);
+            }
             let reason = if view.persisted {
                 "closed a live session that was no longer in the state file".to_string()
             } else {
@@ -1500,6 +1763,7 @@ impl<'a> Host<'a> {
         if live.browser().downloads(|t| t.on) {
             iris_state::partials::remember_unadopted(sid, self.finish_downloads(&live));
         }
+        let leftover = live.live.home.leftover();
         drop(live);
         let mut state = "closed".to_string();
         let mut reason = "closed the session this process opened".to_string();
@@ -1521,6 +1785,10 @@ impl<'a> Host<'a> {
                 note = outcome.note.clone();
                 reason = outcome.note.unwrap_or_else(|| format!("teardown reported {state}"));
             }
+        }
+        if let Some(why) = leftover.and_then(|l| l.lock().unwrap_or_else(PoisonError::into_inner).take()) {
+            state = "leaked-browser".to_string();
+            reason = why;
         }
         let mut row = res(&state, Some(sid), url.as_str(), &reason, vec![("holder", Value::Str(holder)), ("owner", owner)]);
         let _ = note;
@@ -1603,6 +1871,8 @@ impl<'a> Host<'a> {
     /// A claim is compare-and-act under one lock (`touch` refuses a claimed record), the kill is outside it, a record under a live CALL LEASE is not claimed,
     /// and a handle THIS process holds whose last touch could not be saved is REPAIRED, not claimed.
     pub fn reap_expired(&self) -> Vec<Value> {
+        // an app a killed iris held has a detached service no record can reach
+        instance::sweep_dead(Path::new(self.tmp.as_str()));
         let rows = std::cell::RefCell::new(Vec::new());
         let reaped = self.doors(|d| {
             d.reap_expired_with(self, &|sid| {
@@ -1688,6 +1958,30 @@ impl Handles for Host<'_> {
             let t = h.timing();
             HandleDeadline { deadline: t.deadline, unsaved: t.unsaved }
         })
+    }
+}
+
+/// The idle TTL an open asked for, held inside the bounds, and what to say when it was moved.
+fn ttl_of(req: &OpenRequest) -> (f64, Option<String>) {
+    let asked = req.ttl.clone().unwrap_or(Value::Float(DEFAULT_TTL));
+    let clamp = numeric::clamped(
+        "ttl",
+        &asked,
+        numeric::Number::Float(DEFAULT_TTL),
+        numeric::Number::Int(TTL_MIN as i64),
+        numeric::Number::Int(TTL_MAX as i64),
+        numeric::Cast::Float,
+        true,
+    );
+    match clamp {
+        Ok(c) => (
+            match c.value {
+                numeric::Number::Float(f) => f,
+                numeric::Number::Int(i) => i as f64,
+            },
+            c.note,
+        ),
+        Err(_) => (DEFAULT_TTL, None),
     }
 }
 

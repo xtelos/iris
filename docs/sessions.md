@@ -2,6 +2,10 @@
 
 A session is a browser iris keeps open across calls, so an agent can look at a page, act on it and look again. This page covers the loop, the rules it follows, and the three opt-in features that reach outside the page.
 
+## Desktop apps
+
+A session can also hold a desktop app that iris launches from a profile file, with `iris_open {"repo": "NAME"}` or `iris session open --repo NAME`. What it takes, what it refuses and how it ends are under [holding an app open](profiles.md#holding-an-app-open).
+
 ## One process holds a session
 
 A session cannot outlive the process that opened it. iris talks to Chrome over a pipe it owns (no debugging port), so when the opener exits the pipe closes and Chrome shuts itself down. There is no reattach.
